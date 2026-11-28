@@ -64,6 +64,7 @@ def test_calibration_measures_every_sampled_chunk(config, baseline) -> None:
     assert len(table) == sample
     assert result.verdict in {"pass", "fail", "undefined"}
     assert result.details["repeats"] == config.experiment.calibration.repeats
+    assert result.details["n_measured"] + result.details["n_unmeasured"] == sample
     for name in ("calibration.json", "summary.md", "manifest.json", "calls.jsonl"):
         assert (result.run_dir / name).is_file(), name
     repeats = sorted(path.name for path in (result.run_dir / "rewrites").iterdir())
