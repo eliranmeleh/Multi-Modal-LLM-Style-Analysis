@@ -21,7 +21,13 @@ those of all ``M`` runs is recommended, unless the share of unstable chunks says
 
 The sweep is a set of ordinary runs, ``<sweep id>-P<P>``, each immutable and resumable like any run,
 plus one directory ``<sweep id>`` holding the tables and the verdict. Every ``P`` changes the chunks,
-so no ``P`` reuses another's answers: the plan prints the cost before anything is sent.
+so no ``P`` reuses another's rewrites; Step 1 does not depend on ``P``, so the profiles are extracted
+by the first ``P`` and every later one reads them from the cache. The plan counts them once and
+prints the cost before anything is sent.
+
+A sweep is resumed with its id. Before any call, every member that already exists is checked as a
+resumed run is: under the same configuration and the same code, so that a change of setup cannot
+pass for an effect of ``P``.
 """
 
 from __future__ import annotations
@@ -42,9 +48,12 @@ from mmlsa.experiments.validation import coefficient_of_variation
 from mmlsa.pipeline.classify import AUTHENTIC, SUSPICIOUS, compute_threshold
 from mmlsa.pipeline.orchestrator import (
     DryRunPlan,
+    RunError,
     _code_version,
     _dump,
     build_run_id,
+    check_resume_code,
+    check_resume_config,
     execute_run,
     is_complete,
     plan_run,
@@ -105,9 +114,23 @@ class SweepPlan:
         return sum(plan.total_calls for _, plan in self.members)
 
     @property
+    def shared_profile_calls(self) -> int:
+        """New profile calls of later members, answered by the first member's run instead.
+
+        Step 1 does not depend on ``P``, so every member sends the same profile requests; whatever
+        the first member has to ask, the others then find in the cache.
+        """
+        if not self.members:
+            return 0
+        _, first = self.members[0]
+        new_profile = max(0, first.profile_calls - first.cached_profile_calls)
+        return new_profile * (len(self.members) - 1)
+
+    @property
     def calls_to_issue(self) -> int:
-        """The calls the cache does not already answer."""
-        return sum(plan.calls_to_issue for _, plan in self.members)
+        """The calls the cache does not already answer, each shared profile call counted once."""
+        issued = sum(plan.calls_to_issue for _, plan in self.members)
+        return max(0, issued - self.shared_profile_calls)
 
 
 def plan_sweep(config: Config, sweep_id: str) -> SweepPlan:
@@ -155,7 +178,7 @@ def read_member(run_dir: Path, chunk_size: int, runs: int) -> MemberScores:
             name = row["creation_id"]
             per_run[name] = [_number(row.get(f"s_{r}")) for r in range(1, runs + 1)]
             score[name] = _number(row["score_mean"])
-            label[name] = row["label"]
+            label[name] = row["label"] or "unscored"  # a creation with no score has no label
             if row.get("borderline", "").strip().lower() in {"true", "1"}:
                 borderline.add(name)
 
@@ -296,7 +319,7 @@ def p_sweep_rows(members: Sequence[MemberScores], exempt: set[str]) -> list[dict
         near = False
         for member in members:
             row[f"score_P{member.P}"] = member.score.get(name)
-            label = member.label.get(name, "unscored")
+            label = member.label.get(name) or "unscored"
             row[f"label_P{member.P}"] = label
             if label != "unscored":
                 labels.add(label)
@@ -346,26 +369,59 @@ class SweepResult:
     details: dict[str, Any] = field(default_factory=dict)
 
 
-def run_sweep(config: Config, sweep_id: str = "", *, progress: bool = True) -> SweepResult:
+def check_members(
+    config: Config, sweep_id: str, *, allow_code_change: bool = False
+) -> dict[int, Path]:
+    """Every member's run directory, after checking each one that exists against this sweep.
+
+    A finished member is reused as it is and an interrupted one is continued, so each must have been
+    made under this sweep's configuration (at its own ``P``) and this code. All are checked before
+    any call is made: a refusal half-way would leave a sweep that is part new and part old.
+    """
+    out = config.path(config.run.out_dir)
+    run_dirs: dict[int, Path] = {}
+    for size in _sweep_values(config):
+        run_dir = out / member_run_id(sweep_id, size)
+        member = member_config(config, size)
+        try:
+            check_resume_config(run_dir, member)
+            check_resume_code(run_dir, member, allow_code_change=allow_code_change)
+        except RunError as exc:
+            raise SensitivityError(
+                f"sweep '{sweep_id}' cannot continue, its run at P = {size} differs: {exc}"
+            ) from exc
+        run_dirs[size] = run_dir
+    return run_dirs
+
+
+def run_sweep(
+    config: Config,
+    sweep_id: str = "",
+    *,
+    progress: bool = True,
+    allow_code_change: bool = False,
+) -> SweepResult:
     """Run (or resume) one pipeline run per ``P``, then write the tables and the verdict."""
     sweep_id = sweep_id or build_run_id(config)
-    values = _sweep_values(config)
     out = config.path(config.run.out_dir)
     sweep_dir = out / sweep_id
     if is_complete(sweep_dir):
         raise SensitivityError(f"sweep '{sweep_id}' is already complete at {sweep_dir} (R9)")
 
-    for size in values:
-        run_id = member_run_id(sweep_id, size)
-        if is_complete(out / run_id):
-            logger.info("sensitivity.reuse", run_id=run_id)
+    run_dirs = check_members(config, sweep_id, allow_code_change=allow_code_change)
+    for size, run_dir in run_dirs.items():
+        if is_complete(run_dir):
+            logger.info("sensitivity.reuse", run_id=run_dir.name)
             continue
-        logger.info("sensitivity.run", run_id=run_id, P=size)
-        execute_run(member_config(config, size), run_id=run_id, progress=progress)
+        logger.info("sensitivity.run", run_id=run_dir.name, P=size)
+        execute_run(
+            member_config(config, size),
+            run_id=run_dir.name,
+            progress=progress,
+            allow_code_change=allow_code_change,
+        )
 
-    return analyse_sweep(
-        config, sweep_id, {size: out / member_run_id(sweep_id, size) for size in values}
-    )
+    return analyse_sweep(config, sweep_id, run_dirs)
 
 
 def analyse_sweep(config: Config, sweep_id: str, run_dirs: dict[int, Path]) -> SweepResult:

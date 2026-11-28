@@ -436,6 +436,13 @@ its summary says which it was. `--set noise.enabled=false` gives the other readi
 noise on, it is the stability of the method as specified. Decide which one success metric 1 is
 judged on before the sweep runs.
 
+**A second point for the same meeting (Miron's review of #38, point 3).** The `M` recommendation
+ignores the verdict, so a summary can show "Verdict: fail" next to "M = 3", while the spec says to
+raise `M` when condition (a) fails. And the rule decides on raising `M` from the per-chunk CV of a
+single rewrite, which does not shrink as `M` grows (the same problem as Q21, point 5). Proposal: let
+the rule look at the stability of the mean over runs, the quantity `M` actually improves, and say
+"raise M" whenever (a) fails.
+
 ---
 
 ## Resolved

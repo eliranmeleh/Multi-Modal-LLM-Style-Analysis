@@ -90,6 +90,8 @@ class DryRunPlan:
     in neither, because whether they happen depends on the answers."""
     cache_checked: bool = False
     """Whether the cache was consulted at all; False when the provider cannot be named offline."""
+    cached_profile_calls: int = 0
+    """The part of ``cached_calls`` that is Step 1: profile calls already answered."""
 
     @property
     def total_calls(self) -> int:
@@ -464,8 +466,11 @@ def _count_cached(
     chunks: dict[str, list[Chunk]],
     noise: NoiseAssignment,
     noise_texts: dict[str, str],
-) -> tuple[int, bool]:
+) -> tuple[int, bool, int]:
     """How many of the plan's calls are already answered in the cache, and whether it was checked.
+
+    Returns ``(cached, checked, cached_profile)``, where ``cached_profile`` is the Step 1 share of
+    ``cached``.
 
     Step 1 runs through a :class:`_CacheProbe`. Where a run's profile is fully cached, its rewrite
     prompts are known, and each chunk's first-attempt request is looked up by key. Where it is not,
@@ -473,9 +478,10 @@ def _count_cached(
     """
     probe, checked = cache_probe(config)
     if probe is None:
-        return 0, checked
+        return 0, checked, 0
 
     cached = 0
+    cached_profile = 0
     for run_index in range(1, config.run.M + 1):
         corpus = dict(texts)
         run_chunks = list(chunks.items())
@@ -497,8 +503,10 @@ def _count_cached(
             )
         except ProfileError:
             cached += probe.hits - before  # the profile calls that were found, and no rewrite
+            cached_profile += probe.hits - before
             continue
         cached += probe.hits - before
+        cached_profile += probe.hits - before
 
         profile_text = profile.profile.render()
         for _, creation_chunks in run_chunks:
@@ -512,7 +520,7 @@ def _count_cached(
                 )
                 cached += probe.cache.contains(probe.key(request))
 
-    return cached, True
+    return cached, True, cached_profile
 
 
 def plan_run(
@@ -599,7 +607,7 @@ def plan_run(
         rewrite_calls += n_chunks
         estimated_tokens += corpus_chunk_tokens
 
-    cached, checked = _count_cached(config, texts, chunks, noise, noise_texts)
+    cached, checked, cached_profile = _count_cached(config, texts, chunks, noise, noise_texts)
 
     return DryRunPlan(
         run_id=run_id or build_run_id(config),
@@ -612,6 +620,7 @@ def plan_run(
         estimated_input_tokens=estimated_tokens,
         cached_calls=cached,
         cache_checked=checked,
+        cached_profile_calls=cached_profile,
     )
 
 
