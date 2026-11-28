@@ -147,6 +147,9 @@ the measured value next to its condition, and fails if the check does not pass.
    `python -m mmlsa reproduce --run-id <run_id> --set run.out_dir=<folder>/runs --set
    llm.cache_dir=<folder>/cache`. It must print `REPRODUCED`.
 
-Step 5 is not optional. A run that cannot be replayed cannot be defended. Replay needs no key once
-#37 is merged; before that, a run made with a live provider also needs that provider's SDK and a
-placeholder key in the environment, though nothing is sent.
+Step 5 is not optional. A run that cannot be replayed cannot be defended.
+
+Replay needs no API key and no provider SDK: under `--mode replay` the live provider is never built,
+and a stand-in serves the recorded answers under its name and model. A missing answer stops the run
+with a cache miss; nothing is ever sent. So a peer examiner reproduces a run with the released cache
+alone.
