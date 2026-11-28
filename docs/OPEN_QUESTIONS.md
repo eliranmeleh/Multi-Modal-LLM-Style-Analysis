@@ -382,6 +382,13 @@ call. `experiment.control.alternative: less` switches the verdict to the one-sid
 **Recommendation.** Keep two-sided. A reader cannot suspect that the sides were chosen after seeing
 the data, and with about 300 pairs the difference between the two decides only a borderline result.
 
+**A second point for the same meeting (Miron's review of #32, point 1).** A chunk enters the test
+only when both arms produced a valid rewrite. Validation rejects a rewrite on its length and on how
+much of the passage it keeps, both tied to the size of the delta, so the chunks left out are the most
+rewritten ones, and the test can be biased without anyone seeing it. The counts per arm are already
+in `control.json` and `summary.md`, and each failed rewrite's reason in `pairs.csv`. Proposal: also a
+McNemar test on the failures, which asks whether one arm fails more often than the other.
+
 ## Q21. The pass conditions the validation checks leave unnumbered
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #34, while building M14.
 
@@ -401,6 +408,19 @@ can return pass or fail, and each is now a config key with an interim value:
 **Recommendation.** Keep the three interim values, and fix them before the first recorded check, so
 that no number is chosen after seeing the result.
 
+**Two problems found in review (Miron's review of #34, points 1 and 2).** Both are about whether the
+check, as specified, can give a meaningful answer on the full corpus.
+
+4. **The mixture check can hardly pass at corpus scale.** `splice_words: 800` touches at most 3 of
+   the 30 to 75 chunks of a creation, so even a large delta on those chunks moves the creation's mean
+   by under about 0.04. The default targets are also the creations furthest below `tau`. A fail
+   would then say nothing about the method. Options: size the splice relative to the target's length,
+   choose short targets, or state the condition at chunk level (the peak alone).
+5. **The calibration remedy cannot work.** The check measures the CV of a single rewrite per chunk,
+   which does not depend on `run.M`, yet the spec's remedy for a fail is to raise `run.M`. Raising
+   `M` can never make it pass. Options: measure the CV of the `M`-averaged delta, or change the
+   remedy.
+
 ## Q22. "Identical inputs" in Stage 2 and the injected noise
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M11.
 
@@ -415,6 +435,13 @@ its summary says which it was. `--set noise.enabled=false` gives the other readi
 **Recommendation.** Report both: with noise off, (a) is the reproducibility the book means; with
 noise on, it is the stability of the method as specified. Decide which one success metric 1 is
 judged on before the sweep runs.
+
+**A second point for the same meeting (Miron's review of #38, point 3).** The `M` recommendation
+ignores the verdict, so a summary can show "Verdict: fail" next to "M = 3", while the spec says to
+raise `M` when condition (a) fails. And the rule decides on raising `M` from the per-chunk CV of a
+single rewrite, which does not shrink as `M` grows (the same problem as Q21, point 5). Proposal: let
+the rule look at the stability of the mean over runs, the quantity `M` actually improves, and say
+"raise M" whenever (a) fails.
 
 ## Q23. The prior study's full list of flagged works
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M15.

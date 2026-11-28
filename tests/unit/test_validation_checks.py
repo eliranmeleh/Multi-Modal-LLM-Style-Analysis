@@ -123,6 +123,17 @@ def test_the_peak_is_the_highest_mean_and_the_first_on_a_tie() -> None:
     assert peak_chunk([0.0, 0.0]) == 0
 
 
+def test_the_short_tail_chunk_is_not_a_peak_candidate() -> None:
+    """A short last chunk is noisier and can outscore the splice by chance (review of #35, 3)."""
+    means = [0.1, 0.6, 0.2, 0.9]
+    assert peak_chunk(means) == 3
+    assert peak_chunk(means, [400, 400, 400, 37], 400) == 1
+
+
+def test_a_creation_with_no_full_length_chunk_keeps_its_peak() -> None:
+    assert peak_chunk([0.3, 0.5], [120, 80], 400) == 1
+
+
 def baseline(scores: dict[str, float | None], labels: dict[str, str], borderline=()) -> Baseline:
     return Baseline(
         run_id="base",

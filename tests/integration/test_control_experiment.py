@@ -147,6 +147,40 @@ def test_the_plan_counts_one_profile_call_and_two_rewrites_per_chunk(config) -> 
     assert plan.total_calls == plan.profile_calls + 2 * SAMPLE
 
 
+def test_the_plan_finds_nothing_saved_in_an_empty_cache(config) -> None:
+    plan = plan_control(config)
+
+    assert plan.cache_checked
+    assert (plan.cached_calls, plan.calls_to_issue) == (0, plan.total_calls)
+
+
+def test_the_plan_counts_every_call_of_a_finished_experiment_as_saved(config, finished) -> None:
+    plan = plan_control(config)
+
+    assert plan.cached_calls == plan.total_calls
+    assert plan.calls_to_issue == 0
+
+
+def test_after_a_run_with_a_plain_first_run_the_plan_counts_mode_a_as_saved(tmp_path) -> None:
+    """Mode A repeats run 1 of a run only when run 1 was plain; the plan checks rather than assumes."""
+    execute_run(mini(tmp_path), progress=False)
+
+    plan = plan_control(mini(tmp_path))
+
+    assert plan.cached_calls == plan.profile_calls + plan.n_sample
+    assert plan.calls_to_issue == plan.n_sample  # Mode B
+
+
+def test_after_a_run_with_noise_in_run_1_the_plan_counts_mode_a_as_new(tmp_path) -> None:
+    """With noise in run 1 the run's profile is not Mode A's, so nothing of Mode A is saved (#32, 4)."""
+    execute_run(mini(tmp_path, "noise.first_run_plain=false", "run.M=1"), progress=False)
+
+    plan = plan_control(mini(tmp_path))
+
+    assert plan.cached_calls == 0
+    assert plan.calls_to_issue == plan.total_calls
+
+
 def test_the_command_stops_at_the_plan_without_yes(tmp_path: Path) -> None:
     result = CliRunner().invoke(
         app,
