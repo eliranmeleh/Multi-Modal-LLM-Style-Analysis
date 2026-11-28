@@ -41,6 +41,21 @@ def config(tmp_path: Path):
     return build_config(CONFIGS_DIR / "mini.yaml", set_options=options(tmp_path))
 
 
+def code_at(monkeypatch: pytest.MonkeyPatch, commit: str) -> None:
+    """Pin the code version every run records, so a resume does not depend on the working tree."""
+    from mmlsa.pipeline import orchestrator
+
+    monkeypatch.setattr(
+        orchestrator, "_code_version", lambda root: {"git_commit": commit, "dirty": False}
+    )
+    monkeypatch.setattr(orchestrator, "_code_differs", lambda root, then, now: then != now)
+
+
+@pytest.fixture(autouse=True)
+def clean_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    code_at(monkeypatch, "a" * 40)
+
+
 def test_the_sweep_runs_once_per_p_and_writes_its_tables(config, tmp_path: Path) -> None:
     result = run_sweep(config, "sweep", progress=False)
 
@@ -73,6 +88,79 @@ def test_a_sweep_resumes_without_redoing_a_finished_p(config, tmp_path: Path) ->
     run_sweep(config, "sweep", progress=False)
 
     assert (first.run_dir / "manifest.json").stat().st_mtime_ns == finished
+
+
+def test_a_sweep_refuses_a_finished_p_run_under_another_setup(config, tmp_path: Path) -> None:
+    """A change of setup between two invocations must not pass for an effect of P (#39, point 1)."""
+    run_sweep_members(config, 80)
+    changed = build_config(
+        CONFIGS_DIR / "mini.yaml", set_options=[*options(tmp_path), "llm.temperature=0.7"]
+    )
+
+    with pytest.raises(SensitivityError, match=r"P = 80.*llm\.temperature"):
+        run_sweep(changed, "sweep", progress=False)
+    assert not (tmp_path / "runs" / "sweep-P120").exists()  # nothing was started
+
+
+def test_a_sweep_refuses_another_number_of_runs(config, tmp_path: Path) -> None:
+    """After a change of run.M the finished run cannot be read as the new M; say so, do not crash."""
+    run_sweep_members(config, 80)
+    changed = build_config(
+        CONFIGS_DIR / "mini.yaml",
+        set_options=[*options(tmp_path), "run.M=2", "experiment.sensitivity.M_values=[1,2]"],
+    )
+
+    with pytest.raises(SensitivityError, match=r"run\.M"):
+        run_sweep(changed, "sweep", progress=False)
+
+
+def test_the_plan_counts_the_shared_profile_calls_once(config) -> None:
+    """Step 1 does not depend on P, so the second P reads the profiles the first one asked for."""
+    plan = plan_sweep(config, "sweep")
+    _, first = plan.members[0]
+
+    assert plan.shared_profile_calls == first.profile_calls * (len(plan.members) - 1)
+    assert plan.calls_to_issue == plan.total_calls - plan.shared_profile_calls
+
+
+def test_the_second_p_asks_no_profile_call(config, tmp_path: Path) -> None:
+    """What the plan assumes about Step 1 is what the sweep does."""
+    from mmlsa.llm.ledger import read_ledger
+
+    plan = plan_sweep(config, "sweep")
+    run_sweep(config, "sweep", progress=False)
+
+    second = read_ledger(tmp_path / "runs" / "sweep-P120" / "calls.jsonl")
+    profile = [entry for entry in second if entry["tag"].startswith("profile")]
+    assert profile and all(entry["cached"] for entry in profile)
+    live = sum(
+        not entry["cached"]
+        for name in ("sweep-P80", "sweep-P120")
+        for entry in read_ledger(tmp_path / "runs" / name / "calls.jsonl")
+    )
+    assert live <= plan.calls_to_issue  # a passage shorter than both P is the same chunk at both
+
+
+def test_a_sweep_refuses_a_finished_p_made_under_other_code(
+    config, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run_sweep_members(config, 80)
+    code_at(monkeypatch, "b" * 40)
+
+    with pytest.raises(SensitivityError, match=r"P = 80.*different code"):
+        run_sweep(config, "sweep", progress=False)
+    result = run_sweep(config, "sweep", progress=False, allow_code_change=True)
+    assert result.verdict in {"pass", "fail", "undefined"}
+
+
+def run_sweep_members(config, *sizes: int) -> None:
+    """Finish the sweep's runs at the given P, as an earlier invocation would have."""
+    from mmlsa.experiments.sensitivity import member_config
+
+    for size in sizes:
+        execute_run(
+            member_config(config, size), run_id=member_run_id("sweep", size), progress=False
+        )
 
 
 def test_a_finished_sweep_is_never_overwritten(config) -> None:

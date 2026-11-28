@@ -492,6 +492,12 @@ def run_calibration(config: Config, baseline_id: str, *, progress: bool = True) 
         cvs, calibration.max_cv, calibration.min_stable_share
     )
     measured_cvs = [cv for cv in cvs if cv is not None]
+    unmeasured = len(sample) - measured
+    left_out = (
+        f"; {unmeasured} of {len(sample)} sampled chunks left out, with fewer than 2 valid rewrites"
+        if unmeasured
+        else ""
+    )
     if verdict == UNDEFINED:
         reason = "No chunk had two valid rewrites, so no spread could be measured."
     elif verdict == PASS:
@@ -508,9 +514,9 @@ def run_calibration(config: Config, baseline_id: str, *, progress: bool = True) 
         baseline=baseline.run_id,
         verdict=verdict,
         measured=(
-            f"{stable} of {measured} chunks ({share:.1%}) have CV <= {calibration.max_cv}"
+            f"{stable} of {measured} chunks ({share:.1%}) have CV <= {calibration.max_cv}{left_out}"
             if share is not None
-            else "no chunk measured"
+            else f"no chunk measured{left_out}"
         ),
         condition=f"at least {calibration.min_stable_share:.0%} of chunks have CV <= "
         f"{calibration.max_cv}",
@@ -518,6 +524,7 @@ def run_calibration(config: Config, baseline_id: str, *, progress: bool = True) 
         details={
             "n_sample": len(sample),
             "n_measured": measured,
+            "n_unmeasured": unmeasured,
             "n_stable": stable,
             "stable_share": share,
             "repeats": calibration.repeats,
@@ -632,12 +639,25 @@ def mean_by_chunk(by_chunk: list[list[float | None]]) -> list[float | None]:
     return means
 
 
-def peak_chunk(means: Sequence[float | None]) -> int | None:
-    """The chunk with the highest mean delta; the first such chunk on a tie."""
+def peak_chunk(
+    means: Sequence[float | None],
+    n_words: Sequence[int] | None = None,
+    full_length: int = 0,
+) -> int | None:
+    """The chunk with the highest mean delta; the first such chunk on a tie.
+
+    With ``n_words`` and ``full_length``, only full-length chunks are candidates: the short tail
+    chunk at the end of a creation has fewer words, so its delta is noisier and can top the list by
+    chance, away from the splice. A creation with no full-length chunk falls back to all of them.
+    """
+    candidates = set(range(len(means)))
+    if n_words is not None and full_length > 0:
+        full = {index for index in candidates if n_words[index] >= full_length}
+        candidates = full or candidates
     best: int | None = None
     best_value = 0.0
     for index, value in enumerate(means):
-        if value is not None and (best is None or value > best_value):
+        if index in candidates and value is not None and (best is None or value > best_value):
             best, best_value = index, value
     return best
 
@@ -712,7 +732,8 @@ def run_mixture(config: Config, baseline_id: str, *, progress: bool = True) -> C
     chunk_rows: list[dict[str, Any]] = []
     for record in splices:
         means = mean_by_chunk(by_chunk[record.creation_id])
-        peak = peak_chunk(means)
+        lengths = [chunk.n_words for chunk in chunks[record.creation_id]]
+        peak = peak_chunk(means, lengths, config.chunking.P)
         score = scores[record.creation_id].score
         label, borderline = label_for(score, baseline.tau, config.classify.borderline_band)
         tolerance = mixture.tolerance_chunks

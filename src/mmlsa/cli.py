@@ -683,7 +683,12 @@ def experiment_control(
     typer.echo(f"profile calls   {plan.profile_calls:,}")
     typer.echo(f"rewrite calls   {plan.rewrite_calls:,}  (both arms, before any retry)")
     typer.secho(f"TOTAL CALLS     {plan.total_calls:,}", bold=True)
-    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated)")
+    if plan.cache_checked:
+        typer.echo(f"already saved   {plan.cached_calls:,}  (in {resolved.llm.cache_dir}, no cost)")
+        typer.secho(f"new calls       {plan.calls_to_issue:,}", bold=True)
+    else:
+        typer.echo("already saved   not checked: the model cannot be named offline")
+    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated, for every call)")
 
     if not yes:
         typer.echo("\nNothing was requested. Re-run with --yes to issue these calls.")
@@ -827,12 +832,19 @@ def experiment_sensitivity(
     mode: ModeOption = None,
     set_options: SetOption = None,
     yes: YesOption = False,
+    allow_code_change: Annotated[
+        bool,
+        typer.Option(
+            "--allow-code-change",
+            help="Continue a sweep whose runs were made under other code.",
+        ),
+    ] = False,
     verbose: VerboseOption = False,
 ) -> None:
     """Stage 2: stability across the M runs, and across chunk lengths P (M11).
 
-    One full run per P. Every P changes the chunks, so no P reuses another's answers; the plan
-    prints the cost first and nothing is sent without --yes.
+    One full run per P. Every P changes the chunks, so no P reuses another's rewrites; the profiles
+    are shared. The plan prints the cost first and nothing is sent without --yes.
     """
     from mmlsa.corpus.loader import CorpusError
     from mmlsa.experiments.sensitivity import SensitivityError, plan_sweep, run_sweep
@@ -858,6 +870,11 @@ def experiment_sensitivity(
         typer.echo(
             f"  P = {size:<5}     {member.total_calls:>7,} calls, {member.cached_calls:,} already saved"
         )
+    if plan.shared_profile_calls:
+        typer.echo(
+            f"  shared          {plan.shared_profile_calls:,} profile calls, asked once by the "
+            "first P and then read from the cache"
+        )
     typer.secho(f"NEW CALLS       {plan.calls_to_issue:,} of {plan.total_calls:,}", bold=True)
 
     if not yes:
@@ -868,7 +885,7 @@ def experiment_sensitivity(
         return
 
     try:
-        result = run_sweep(resolved, sweep)
+        result = run_sweep(resolved, sweep, allow_code_change=allow_code_change)
     except (SensitivityError, RunError, CorpusError, NoiseError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
