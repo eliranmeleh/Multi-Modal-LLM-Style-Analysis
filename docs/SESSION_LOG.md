@@ -21,6 +21,32 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-11-28 (later) — Merges, the stack on the new `main`, and the supervisor note.
+
+**Goal.** Merge what Miron approved, carry the rest of the stack onto the new `main`, and prepare the
+one-page note of decisions for the supervisors.
+
+**Done.** #30, #33, #37 and #32 merged into `main`, in that order; #21 closed, all its parts
+merged. #35 now targets `main`. `main` merged into #35's branch and carried up through #39, #41, #43
+and #45 (one conflict, in `docs/RUNBOOK.md`: the replay paragraph now says what is true after #37). A
+one-page note of decisions for the supervisors, kept outside the repository. Q23 corrected, agenda
+item O reworded, `STATUS.md` next actions brought up to date.
+
+**Verified.** CI green on `main` at `f0541f7`. On the stack: 798 passed on #35 and 861 passed, 4
+skipped, on #45; `ruff check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The note asks which of the paper's sets the agreement table uses, not for the list
+itself, and proposes Table 7's fifteen, the number the approved book cites.
+
+**Surprised by.** Q23 asked the supervisors for a list their own paper already prints, in Tables 4, 7
+and 9. The three tables do not agree (14, 15 and a smaller set flagged by both models), which is
+what the question should have been about.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45; then complete `data/prior_findings.yaml` from
+Table 7.
+
+---
+
 ## 2026-11-28 — Act on Miron's reviews of the open pull requests.
 
 **Goal.** Miron reviewed all nine open pull requests on 2026-11-28: #30, #32, #33 and #37 approved;
