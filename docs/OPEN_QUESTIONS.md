@@ -348,6 +348,13 @@ is chosen, the run should also report which creations a profile's quoted example
 one-play profile is caught before Step 3 spends anything; that check needs no supervisor and can be
 built now.
 
+**Measured 2026-11-28 (F-16).** Option 1, with `profile.context_budget_tokens = 76000`, on the five PoC
+plays: every merged profile describes what the plays share and quotes no one-play example, and the
+three expected-suspicious creations score above the two expected-authentic ones. Within Henry VIII
+and Timon the co-authors' scenes do not stand out yet. At full scale it means 20 or 21 extraction calls
+per run instead of 3, at almost no extra cost. The decision, which changes `k`, is still the
+supervisors'.
+
 ## Q19. Without the injected noise creation, every play scored about half as much
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-24 by Miron in #4, from the M10 pilot
 (`docs/RESULTS.md` F-15).
@@ -366,6 +373,10 @@ each, and compare the per-play means. That is the M14 comparison at the size of 
 pilot's cost of $1.40. If every play still scores lower without noise, the question for the
 supervisors is whether the noise step stays as specified, with the variant without noise reported
 beside it.
+
+**Not reproduced on 2026-11-28 (F-16).** With smaller extraction bins, run 1 without noise scored
+0.0558 on average, between run 2 (0.0848, The Fatal Dowry) and run 3 (0.0440, James the Fourth). One
+foreign play does not simply raise every score; the question stays open.
 
 ## Q20. One-sided or two-sided test in the control experiment
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #31, while building M13.

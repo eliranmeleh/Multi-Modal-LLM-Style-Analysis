@@ -562,6 +562,81 @@ the pilot with a corrected profile costs about the same as the pilot, $1.40.
 
 ---
 
+### F-16. Smaller extraction bins: the profile describes what the plays share, and the order matches the prediction
+
+**Milestone:** M10, as a second pilot (Q18, #49). Not a run of record: Q10 and Q15 are still open.
+**Status:** measured.
+**Run:** `20261128T1834-86d84184-s20260731-poc`, live, 2026-11-28, at `1b1647a` (`main` at `f0541f7`
+plus the book draft), with `configs/poc.yaml` and one change from F-15:
+`--set profile.context_budget_tokens=76000`, the smallest budget that still holds the largest creation
+of the three runs (The Fatal Dowry, about 74,400 estimated tokens). `gemini-3.1-flash-lite`, `M = 3`,
+`P = 400`, noise on as in F-15 (The Fatal Dowry in run 2, James the Fourth in run 3). 990 calls: 8
+extraction, 3 merge and 979 rewrites, of which 10 were validation retries; none failed. 1,687,129
+input and 614,311 output tokens, $1.34, about five minutes. The run directory and the
+saved answers are on the first computer, outside the repository, not committed.
+
+**Packing.** Step 1 now takes two or three extraction calls per run, then the specified merge call:
+
+| Run | Extraction calls |
+|-----|------------------|
+| 1 | Timon + Hamlet; A Yorkshire Tragedy + Henry VIII + Macbeth |
+| 2 | The Fatal Dowry; Timon + Hamlet; A Yorkshire Tragedy + Henry VIII + Macbeth |
+| 3 | James the Fourth + Hamlet; A Yorkshire Tragedy + Henry VIII + Timon; Macbeth |
+
+**The profile describes what the plays share.** The profile source check (I37) found, in none of the
+three merged profiles, a quoted example that occurs in only one creation; in F-15 the first run's
+profile quoted six from A Yorkshire Tragedy alone. Run 1's merged profile, 283 words, describes verse
+and prose by social register, *thou* against *you*, soliloquies and asides, and rhetorical punctuation;
+the one example the check could trace, *'tis*, occurs in all five plays. The merge call did what the
+specification's prompt asks of it ("keep only patterns that are consistent across the analyses").
+
+**Result.**
+
+| Creation | Expected | `score_mean` | `s_1` | `s_2` | `s_3` | Label | In F-15 |
+|----------|----------|--------------|-------|-------|-------|-------|---------|
+| A Yorkshire Tragedy | suspicious | 0.1071 | 0.1090 | 0.1344 | 0.0779 | suspicious | 0.0565 |
+| Henry VIII | suspicious | 0.0674 | 0.0587 | 0.0929 | 0.0506 | authentic | 0.0340 |
+| Timon of Athens | suspicious | 0.0585 | 0.0399 | 0.1056 | 0.0300 | authentic | 0.0266 |
+| Macbeth | authentic | 0.0382 | 0.0372 | 0.0414 | 0.0360 | authentic | 0.0288 |
+| Hamlet | authentic | 0.0366 | 0.0344 | 0.0499 | 0.0254 | authentic | 0.0284 |
+
+`tau = 0.0872`, exact Otsu over the five scores, bimodality check passed (separability 0.79), the split
+falling between Henry VIII and A Yorkshire Tragedy. The binned cross-check puts its threshold at
+0.0673, just under Henry VIII's 0.0674, the behaviour Q11 describes. The Fatal Dowry scored 0.1762 in
+run 2, above `tau`; James the Fourth 0.0739 in run 3, below it.
+
+**Verdict.** The ranking is the one the prediction implies: the three expected-suspicious creations
+score above the two expected-authentic ones, where in F-15 Timon scored lowest of all. The threshold,
+set on five scores, separates A Yorkshire Tragedy alone, so by label the prediction again finds one of
+three. Every score is higher than in F-15, and `tau` nearly doubles (0.0453 to 0.0872).
+
+**Scene by scene, the rule of F-15.** The same mapping code, run on F-15's replay, reproduces F-15's
+table exactly; on this run:
+
+| Play | Shakespeare | Co-author | Mann-Whitney, two-sided | In F-15 |
+|------|-------------|-----------|-------------------------|---------|
+| Henry VIII | 0.0808 (19 chunks) | Fletcher 0.0633 (31 chunks) | p = 0.36 | 0.0459 against 0.0284, p = 0.036 |
+| Timon of Athens | 0.0526 (32 chunks) | Middleton 0.0613 (16 chunks) | p = 0.26 | 0.0264 against 0.0254, p = 0.86 |
+
+Within the two co-authored plays the co-author's scenes do not stand out: Fletcher's still score below
+Shakespeare's, no longer significantly, and Middleton's above, not significantly. So Henry VIII's
+higher score is not carried by Fletcher's scenes. Neighbouring chunks are not independent, so the
+p-values overstate the certainty.
+
+**Noise (Q19).** The pattern of F-15, run 1 without noise at about half of runs 2 and 3, did not recur:
+the mean over the five plays is 0.0558 in run 1, 0.0848 in run 2 (The Fatal Dowry) and 0.0440 in run 3
+(James the Fourth). One foreign play does not simply raise every score. With one run per condition
+and a different profile in each, the question stays open.
+
+**At full scale.** `run --config configs/full.yaml --dry-run` with the same budget packs each run into
+20 or 21 extraction calls: 65 profile calls in all, against 8,259 rewrites, 8,324 calls (F-13 planned
+8,270). The corpus is sent once per run either way, so the cost hardly changes.
+
+**Action.** Bring this to the supervisors with Q18: option 1 does what it was proposed for, at almost no
+cost, and changes `k`. Until they decide, the run of record waits, as before, for Q18 and Q10.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -581,7 +656,7 @@ anything discovered during implementation.
 | LLM memorization of the corpus | Control experiment (F-06) | |
 | Uniform modernization inflating all deltas | **Checked at M9 and not observed.** Both models archaize toward the profile rather than modernize (F-11) | F-11 |
 | **A contrastive profile flattening the signal** | **Observed at M9 on real text, both models** (F-09 item 4, Q15). A profile that describes each creation separately invites Step 3 to rewrite a chunk toward its own creation's style, which shrinks every delta | Q15; tested at M10 by whether the known cases separate |
-| **A profile that describes only the first creation of a long input** | **Observed in the M10 pilot, all three runs** (F-15). One extraction call over five or six plays returned a profile of Creation 1 alone, and Step 3 rewrote every play toward it. The same request had covered all five plays in August | F-15, Q18 |
+| **A profile that describes only the first creation of a long input** | **Observed in the M10 pilot, all three runs** (F-15). One extraction call over five or six plays returned a profile of Creation 1 alone, and Step 3 rewrote every play toward it. The same request had covered all five plays in August. **With smaller extraction bins and the merge call, no merged profile quotes a one-play example** (F-16) | F-15, F-16, Q18 |
 | **The same request returning a different profile over time** | **Observed** (F-15): a byte-identical extraction request at `temperature = 0` gave a different profile in August and November | Reproduction replays the saved answers (agenda item D) |
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |

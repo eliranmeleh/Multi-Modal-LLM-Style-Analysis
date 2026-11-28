@@ -95,8 +95,10 @@ In order. Keep this list short; three to five items.
    items A to L in `docs/MEETINGS.md`. Record each answer in `docs/DECISIONS.md` the same day.
 1. **Settle Q18 before M10.** The pilot's profile described A Yorkshire Tragedy alone, so its scores
    test nothing. The proposal is smaller extraction bins, so the specified merge call keeps only what
-   the plays share; it changes `k`, so it needs the supervisors' word. Rerunning the pilot that way
-   costs about $1.40.
+   the plays share; it changes `k`, so it needs the supervisors' word. **Measured on 2026-11-28
+   (F-16):** with `profile.context_budget_tokens = 76000` every merged profile describes what the
+   plays share, and the three expected-suspicious plays score above the two expected-authentic ones;
+   within Henry VIII and Timon the co-authors' scenes do not stand out yet. Bring it to the meeting.
 2. **#21 has only #33 left.** `MyDrive/mmlsa` has its `SHARED_FOLDER.txt`, and its `cache` now holds
    the pilot's 1,005 answers beside the 26 from Colab, 1,031 in all (copied 2026-11-26). Until #9
    changes the default model, a command reuses them only with
