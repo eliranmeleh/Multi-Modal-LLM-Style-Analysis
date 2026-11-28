@@ -23,7 +23,7 @@ from __future__ import annotations
 import json
 import platform
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -633,8 +633,12 @@ def execute_run(
     run_id: str = "",
     progress: bool = True,
     allow_code_change: bool = False,
+    recorded_failures: Mapping[str, tuple[str, str]] | None = None,
 ) -> RunResult:
     """Run the whole pipeline and write an immutable run directory.
+
+    ``recorded_failures`` is for replay: the calls that failed in the run being replayed, by cache
+    key, which the replay fails again in the same way (see ``reporting.release``).
 
     The loop is: for each of the `M` runs, assemble that run's corpus (plain for run 1, plus one
     foreign creation thereafter), extract a profile from it, rewrite every chunk of every creation
@@ -705,6 +709,7 @@ def execute_run(
         max_transient_retries=config.llm.max_transient_retries,
         mode=config.llm.mode,
         progress=progress,
+        recorded_failures=recorded_failures,
     )
 
     # Step 2, once. Chunks do not depend on the run.

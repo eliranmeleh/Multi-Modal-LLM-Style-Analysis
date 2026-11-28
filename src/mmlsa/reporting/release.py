@@ -7,6 +7,13 @@ rest of the cache. A SHA-256 of the archive is written beside it.
 ``reproduce`` re-runs a finished run in replay mode from its own configuration snapshot, into a
 scratch directory, and compares ``scores.csv`` and ``threshold.json`` byte for byte with the
 original. That comparison is M15's acceptance test (``docs/PLAN.md``).
+
+A call that failed in the original run has no stored answer. Its failure is in the run's own ledger,
+which the archive carries, so the replay fails that call again in the same way instead of stopping
+at it: the scores of a run with an allowed failure reproduce too.
+
+The code matters as much as the answers. ``reproduce`` warns when the code checked out is not the
+commit the run was made at (``code_version.json``); the archive's ``RELEASE.md`` names that commit.
 """
 
 from __future__ import annotations
@@ -24,7 +31,13 @@ import yaml
 from mmlsa.config import Config
 from mmlsa.llm.cache import ResponseCache
 from mmlsa.llm.ledger import read_ledger
-from mmlsa.pipeline.orchestrator import execute_run, is_complete
+from mmlsa.pipeline.orchestrator import (
+    CODE_VERSION_FILE,
+    _code_differs,
+    _code_version,
+    execute_run,
+    is_complete,
+)
 
 COMPARED = ("scores.csv", "threshold.json")
 """The files a reproduction must match byte for byte."""
@@ -40,8 +53,8 @@ class ReleaseError(Exception):
 def used_cache_keys(run_dir: Path) -> list[str]:
     """The cache keys of every answered call in a run's ledger, in first-use order.
 
-    A call that failed was never stored, so its key is left out; a call answered from the cache is
-    kept, because a replay needs that answer too.
+    A call that failed was never stored, so its key is left out (:func:`recorded_failures` carries
+    it); a call answered from the cache is kept, because a replay needs that answer too.
     """
     keys: dict[str, None] = {}
     for entry in read_ledger(run_dir / "calls.jsonl"):
@@ -51,6 +64,34 @@ def used_cache_keys(run_dir: Path) -> list[str]:
         if key:
             keys[key] = None
     return list(keys)
+
+
+def recorded_failures(run_dir: Path) -> dict[str, tuple[str, str]]:
+    """The calls that failed in a run and were never answered in it, as ``{key: (error, class)}``.
+
+    A key that failed once and was answered later in the same run (a resumed run, say) is left out:
+    the answer is in the cache, and the run's scores came from it.
+    """
+    failed: dict[str, tuple[str, str]] = {}
+    answered: set[str] = set()
+    for entry in read_ledger(run_dir / "calls.jsonl"):
+        key = entry.get("cache_key")
+        if not key:
+            continue
+        if entry.get("error"):
+            failed.setdefault(key, (str(entry["error"]), str(entry.get("error_class") or "")))
+        else:
+            answered.add(key)
+    return {key: value for key, value in failed.items() if key not in answered}
+
+
+def run_commit(run_dir: Path) -> str:
+    """The commit a run was made at, from its ``code_version.json``; empty when unrecorded."""
+    try:
+        record = json.loads((run_dir / CODE_VERSION_FILE).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    return str(record.get("git_commit", "")) if isinstance(record, dict) else ""
 
 
 @dataclass(frozen=True)
@@ -99,12 +140,22 @@ def build_release(
     if archive.exists():
         raise ReleaseError(f"{archive} exists; a release is never overwritten")
 
+    commits = {run_id: run_commit(runs / run_id) for run_id in run_ids}
+    commit_lines = "".join(
+        f"    {run_id}: {commit or 'not recorded'}\n" for run_id, commit in commits.items()
+    )
+    first_commit = next((commit for commit in commits.values() if commit), "<commit>")
     readme = (
         "This archive holds finished runs and exactly the cached model answers they used.\n\n"
-        "Unpack it in the repository root, so runs/ and cache/ land there, then run\n\n"
+        "1. Check out the commit each run was made at, so the replay runs the same code:\n\n"
+        f"{commit_lines}\n"
+        f"    git checkout {first_commit}\n\n"
+        "2. Unpack the archive in the repository root, so runs/ and cache/ land there.\n\n"
+        "3. Run\n\n"
         "    python -m mmlsa reproduce --run-id <run_id>\n\n"
         "which replays the run from the cache, sends no request and needs no key, and compares\n"
-        "scores.csv and threshold.json byte for byte with the released run.\n\n"
+        "scores.csv and threshold.json byte for byte with the released run. It warns when the\n"
+        "code checked out is not the run's commit.\n\n"
         f"Runs: {', '.join(run_ids)}\nCache entries: {len(keys)}\n"
     )
     with tarfile.open(archive, "w:gz") as tar:
@@ -118,7 +169,9 @@ def build_release(
             tar.add(note, arcname="RELEASE.md")
 
     sha = _sha256(archive)
-    (out / f"{archive.name}.sha256").write_text(f"{sha}  {archive.name}\n", encoding="utf-8")
+    (out / f"{archive.name}.sha256").write_text(
+        f"{sha}  {archive.name}\n", encoding="utf-8", newline="\n"
+    )
     return Release(archive=archive, sha256=sha, run_ids=list(run_ids), n_cache_entries=len(keys))
 
 
@@ -132,6 +185,12 @@ class Reproduction:
     run_id: str
     replay_dir: Path
     matches: dict[str, bool] = field(default_factory=dict)
+    run_commit: str = ""
+    """The commit the original run was made at."""
+    current_commit: str = ""
+    """The commit checked out when it was replayed."""
+    code_differs: bool = False
+    """Whether the code replayed differs from the run's: a mismatch then may be the code's doing."""
 
     @property
     def identical(self) -> bool:
@@ -168,8 +227,25 @@ def reproduce_run(
     replay.llm.cache_dir = str(config.path(config.llm.cache_dir))
     replay.llm.mode = "replay"
 
-    result = execute_run(replay, run_id=run_id, progress=progress, allow_code_change=True)
-    outcome = Reproduction(run_id=run_id, replay_dir=result.run_dir)
+    then = run_commit(original)
+    current = _code_version(config.root)
+    now = str(current["git_commit"])
+    differs = bool(current["dirty"]) or (bool(then) and _code_differs(config.root, then, now))
+
+    result = execute_run(
+        replay,
+        run_id=run_id,
+        progress=progress,
+        allow_code_change=True,
+        recorded_failures=recorded_failures(original),
+    )
+    outcome = Reproduction(
+        run_id=run_id,
+        replay_dir=result.run_dir,
+        run_commit=then,
+        current_commit=now,
+        code_differs=differs,
+    )
     for name in COMPARED:
         first, second = original / name, result.run_dir / name
         outcome.matches[name] = (
@@ -181,8 +257,15 @@ def reproduce_run(
 def write_reproduction(outcome: Reproduction) -> Path:
     """Record the comparison beside the replayed run."""
     path = outcome.replay_dir.parent / f"{outcome.run_id}.reproduction.json"
-    payload = {"run_id": outcome.run_id, "identical": outcome.identical, "files": outcome.matches}
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    payload = {
+        "run_id": outcome.run_id,
+        "identical": outcome.identical,
+        "files": outcome.matches,
+        "run_commit": outcome.run_commit,
+        "current_commit": outcome.current_commit,
+        "code_differs": outcome.code_differs,
+    }
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
@@ -192,7 +275,9 @@ __all__ = [
     "ReleaseError",
     "Reproduction",
     "build_release",
+    "recorded_failures",
     "reproduce_run",
+    "run_commit",
     "snapshot_config",
     "used_cache_keys",
     "write_reproduction",

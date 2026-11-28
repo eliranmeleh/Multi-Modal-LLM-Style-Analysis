@@ -611,9 +611,11 @@ def reproduce(
 ) -> None:
     """Replay a finished run from the cache and compare it byte for byte (M15's acceptance test).
 
-    Replay mode sends nothing and needs no key: an answer missing from the cache is an error.
+    Replay mode sends nothing and needs no key: an answer missing from the cache is an error. A
+    call that failed in the original run fails again in the replay, as recorded in its ledger.
     """
     from mmlsa.corpus.loader import CorpusError
+    from mmlsa.llm.base import ProviderError
     from mmlsa.pipeline.noise import NoiseError
     from mmlsa.pipeline.orchestrator import RunError
     from mmlsa.reporting.release import ReleaseError, reproduce_run, write_reproduction
@@ -622,11 +624,19 @@ def reproduce(
     resolved = _load(config, None, None, None, set_options)
     try:
         outcome = reproduce_run(resolved, run_id, out_dir=out_dir, progress=not verbose)
-    except (ReleaseError, RunError, CorpusError, NoiseError) as exc:
+    except (ReleaseError, RunError, CorpusError, NoiseError, ProviderError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
     record = write_reproduction(outcome)
 
+    if outcome.code_differs:
+        typer.secho(
+            f"WARNING         the run was made at commit {outcome.run_commit[:12] or 'unknown'} "
+            f"and the code now is {outcome.current_commit[:12] or 'unknown'} or has local "
+            f"changes; check out {outcome.run_commit[:12] or 'the run commit'} for a fair replay",
+            fg=typer.colors.YELLOW,
+            err=True,
+        )
     typer.echo(f"replayed run    {outcome.replay_dir}")
     for name, same in outcome.matches.items():
         typer.echo(f"  {name:<16} {'identical' if same else 'DIFFERENT'}")
