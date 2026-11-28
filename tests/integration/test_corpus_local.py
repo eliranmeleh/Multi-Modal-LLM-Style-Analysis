@@ -35,8 +35,8 @@ def workspace(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def invoke(command: str, workspace: Path):
-    arguments = ["corpus", command, "--config", str(CONFIGS_DIR / "mini.yaml")]
+def invoke(command: str, workspace: Path, *extra: str):
+    arguments = ["corpus", command, "--config", str(CONFIGS_DIR / "mini.yaml"), *extra]
     options = {key: (workspace / folder).as_posix() for key, folder in FOLDERS.items()}
     options["corpus.manifest"] = (workspace / "manifest.json").as_posix()
     for key, value in options.items():
@@ -93,4 +93,41 @@ def test_fetch_names_a_missing_local_text(workspace: Path) -> None:
 
     assert outcome.exit_code == 1
     assert "mini_heldout_kin: supplied locally, but no text at" in outcome.output
+    assert not (workspace / "manifest.json").exists()
+
+
+def test_fetch_refuses_to_re_record_an_edited_local_text(workspace: Path) -> None:
+    """Fetching again must not make an edited text pass verify again (review of #45, point 1)."""
+    invoke("fetch", workspace)
+    recorded = (workspace / "manifest.json").read_bytes()
+    text = workspace / "mini_corpus" / "mini_beta.txt"
+    text.write_text(text.read_text(encoding="utf-8") + "\nAn added line.\n", encoding="utf-8")
+
+    outcome = invoke("fetch", workspace)
+
+    assert outcome.exit_code == 1
+    assert "mini_beta: changed since the manifest recorded it" in outcome.output
+    assert (workspace / "manifest.json").read_bytes() == recorded
+    assert invoke("verify", workspace).exit_code == 1
+
+
+def test_force_records_an_edited_local_text(workspace: Path) -> None:
+    invoke("fetch", workspace)
+    text = workspace / "mini_corpus" / "mini_beta.txt"
+    text.write_text(text.read_text(encoding="utf-8") + "\nAn added line.\n", encoding="utf-8")
+
+    outcome = invoke("fetch", workspace, "--force")
+
+    assert outcome.exit_code == 0, outcome.output
+    assert invoke("verify", workspace).exit_code == 0
+
+
+def test_fetch_reports_a_local_text_that_is_not_utf8(workspace: Path) -> None:
+    """Reported as verify reports it, not as a traceback (review of #45, point 2)."""
+    (workspace / "mini_corpus" / "mini_gamma.txt").write_bytes(b"caf\xe9 au lait\n")
+
+    outcome = invoke("fetch", workspace)
+
+    assert outcome.exit_code == 1, outcome.output
+    assert "mini_gamma: not valid UTF-8" in outcome.output
     assert not (workspace / "manifest.json").exists()

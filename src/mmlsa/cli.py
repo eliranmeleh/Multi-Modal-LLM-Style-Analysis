@@ -156,7 +156,12 @@ def corpus_fetch(
         typer.Option("--only", help="Fetch one set: texts, noise_pool, heldout, mixture_sources."),
     ] = None,
     force: Annotated[
-        bool, typer.Option("--force", help="Re-download even when a raw copy is already cached.")
+        bool,
+        typer.Option(
+            "--force",
+            help="Re-download even when a raw copy is already cached, and record a local text "
+            "that changed since the manifest recorded it.",
+        ),
     ] = False,
     pause: Annotated[
         float,
@@ -167,8 +172,10 @@ def corpus_fetch(
     """Download, strip Gutenberg boilerplate, normalize, and write the manifest.
 
     A text declared with ``gutenberg_id: null`` is supplied locally: it is read from its folder, as
-    it is, and recorded in the manifest so that ``corpus verify`` can check it too. Every text is
-    read from and written to the folders the configuration selects.
+    it is, and recorded in the manifest so that ``corpus verify`` can check it too. A local text
+    that no longer matches its manifest entry is refused unless --force: otherwise fetching again
+    would silently re-record an edited text, and verify would pass again. Every text is read from
+    and written to the folders the configuration selects.
     """
     from mmlsa.corpus.loader import (
         SET_NAMES,
@@ -179,11 +186,29 @@ def corpus_fetch(
         text_path,
         write_text,
     )
-    from mmlsa.corpus.manifest import build_manifest, write_manifest
+    from mmlsa.corpus.manifest import build_manifest, read_manifest, write_manifest
+    from mmlsa.utils.hashing import hash_text
 
     resolved = _load(config, None, None, None, set_options)
     sources = load_sources(resolved.path(resolved.corpus.sources))
     directories = directories_from_config(resolved)
+    manifest_path = resolved.path(resolved.corpus.manifest)
+    recorded: dict[str, str] = {}
+    if manifest_path.is_file():
+        try:
+            previous = read_manifest(manifest_path)
+        except (CorpusError, ValueError) as exc:
+            typer.secho(
+                f"the manifest at {manifest_path} is unreadable: {exc}",
+                fg=typer.colors.RED,
+                err=True,
+            )
+            raise typer.Exit(code=2) from exc
+        recorded = {
+            entry["id"]: entry.get("sha256", "")
+            for entries in previous.get("sets", {}).values()
+            for entry in entries
+        }
 
     wanted = [only] if only else list(SET_NAMES)
     if only and only not in SET_NAMES:
@@ -206,8 +231,22 @@ def corpus_fetch(
                     failures.append(f"{source.id}: supplied locally, but no text at {path}")
                     typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
                     continue
-                texts[source.id] = path.read_text(encoding="utf-8")
-                typer.echo(f"  local {source.id:42} {len(texts[source.id].split()):>7,} words")
+                try:
+                    text = path.read_text(encoding="utf-8")
+                except UnicodeDecodeError as exc:
+                    failures.append(f"{source.id}: not valid UTF-8 at {path} ({exc})")
+                    typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
+                    continue
+                before = recorded.get(source.id)
+                if before and before != hash_text(text) and not force:
+                    failures.append(
+                        f"{source.id}: changed since the manifest recorded it ({path}). Restore "
+                        "it, or pass --force to record the new text"
+                    )
+                    typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
+                    continue
+                texts[source.id] = text
+                typer.echo(f"  local {source.id:42} {len(text.split()):>7,} words")
                 continue
             try:
                 text, report = fetch_text(source, resolved.root, force=force, pause_seconds=pause)
@@ -230,7 +269,7 @@ def corpus_fetch(
     manifest = build_manifest(
         sources, resolved.root, texts, reports, function_words_path=resolved.distance.function_words
     )
-    path = write_manifest(manifest, resolved.path(resolved.corpus.manifest))
+    path = write_manifest(manifest, manifest_path)
     typer.echo(f"\nmanifest written to {path}")
     typer.echo(
         f"corpus: {manifest['totals']['n_texts']} creations, {manifest['totals']['n_words']:,} words"
