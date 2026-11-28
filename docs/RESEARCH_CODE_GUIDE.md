@@ -301,11 +301,11 @@ ruff check . && ruff format --check . && mypy src
 | `tests/integration/` | whole runs and experiments on the three-text mini corpus with the fake provider; release and reproduce |
 | `tests/contract/` | every provider against the protocol (`test_provider_contract.py`), and the live ones against stub SDKs (`test_live_providers.py`) |
 | `tests/data/` | corpus integrity and that the four text sets are disjoint |
-| `tests/validation/` | replays recorded runs of the four validation checks and asserts their verdicts |
+| `tests/validation/` | will replay recorded runs of the four validation checks and assert their verdicts; skipped until they are recorded from the run of record |
 
 The fake provider answers deterministically from a hash of the prompt, so integration tests check
-behaviour and structure, never the scientific result. The scientific results are checked by
-`tests/validation/` on recorded real runs, and by Appendix 1's `reproduce`.
+behaviour and structure, never the scientific result. The scientific results will be checked by
+`tests/validation/` on recorded real runs, once they exist, and by Appendix 1's `reproduce`.
 
 ## 7. Further documentation
 

@@ -154,6 +154,15 @@ def test_borderline_at_any_p_is_left_out() -> None:
     assert verdict(p_sweep_rows([small, large], set())) == ("undefined", [], 0)
 
 
+def test_an_empty_label_is_unscored_not_a_change() -> None:
+    """A creation with no score at one P has an empty label; it is no third label (#39, point 2)."""
+    small = member({"a": [0.1]}, size=200, label={"a": ""})
+    large = member({"a": [0.1]}, size=400, label={"a": "authentic"})
+    rows = p_sweep_rows([small, large], set())
+    assert rows[0]["label_P200"] == "unscored"
+    assert rows[0]["label_changed"] is False
+
+
 # ----------------------------------------------------------------------------------- set up
 
 

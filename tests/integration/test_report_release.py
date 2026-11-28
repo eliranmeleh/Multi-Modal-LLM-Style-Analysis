@@ -161,6 +161,96 @@ def test_replay_never_calls_for_a_missing_answer(tmp_path: Path, config, run_id)
         reproduce_run(config, run_id, out_dir=tmp_path / "replayed")
 
 
+def test_the_compared_files_end_lines_with_lf_on_every_os(tmp_path: Path, run_id) -> None:
+    """A run made on Windows must compare equal on Linux, byte for byte (review of #41, point 2)."""
+    for name in ("scores.csv", "threshold.json"):
+        data = (tmp_path / "runs" / run_id / name).read_bytes()
+        assert b"\r" not in data, name
+        assert data.endswith(b"\n"), name
+
+
+def failing_once(monkeypatch: pytest.MonkeyPatch, tag: str = "rewrite") -> None:
+    """Make the fake provider refuse the first request with ``tag`` for good, as a live one may."""
+    from mmlsa.llm.base import PermanentProviderError
+    from mmlsa.llm.providers.fake import FakeProvider
+
+    answer = FakeProvider.complete
+    refused: list[str] = []
+
+    def complete(self, request):
+        if request.tag == tag and (not refused or refused[0] == request.prompt):
+            refused[:1] = [request.prompt]
+            raise PermanentProviderError("the model declined this passage")
+        return answer(self, request)
+
+    monkeypatch.setattr(FakeProvider, "complete", complete)
+
+
+def test_a_run_with_a_failed_call_reproduces_from_the_archive(
+    tmp_path: Path, config, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The failure is in the ledger, so the replay fails that call again (review of #41, point 1)."""
+    failing_once(monkeypatch)
+    run = execute_run(config, run_id="with-failure", progress=False)
+    monkeypatch.undo()
+    failed = [entry for entry in read_ledger(run.run_dir / "calls.jsonl") if entry.get("error")]
+    assert failed, "the run should have recorded a failed call"
+
+    packed = build_release(config, [run.run_id], out_dir=tmp_path / "release")
+    clean = tmp_path / "clean"
+    with tarfile.open(packed.archive) as tar:
+        tar.extractall(clean, filter="data")
+    outcome = reproduce_run(
+        mini(clean / "runs", clean / "cache"), run.run_id, out_dir=tmp_path / "replayed"
+    )
+
+    assert outcome.identical, outcome.matches
+    replayed = read_ledger(outcome.replay_dir / "calls.jsonl")
+    assert sum(1 for entry in replayed if entry.get("error")) == len(failed)
+
+
+def test_the_cli_reports_a_missing_answer_without_a_traceback(tmp_path: Path, run_id) -> None:
+    next((tmp_path / "cache").rglob("*.json")).unlink()
+    arguments = ["reproduce", "--run-id", run_id, "--config", str(CONFIGS_DIR / "mini.yaml")]
+    arguments += ["--out", str(tmp_path / "replayed")]
+    for option in options(tmp_path / "runs", tmp_path / "cache"):
+        arguments += ["--set", option]
+    outcome = CliRunner().invoke(app, arguments)
+
+    assert outcome.exit_code == 2, outcome.output
+    assert "cache miss in replay mode" in outcome.output
+    assert not isinstance(outcome.exception, Exception) or isinstance(outcome.exception, SystemExit)
+
+
+def test_a_replay_under_other_code_is_flagged(
+    tmp_path: Path, config, run_id, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A mismatch could be the code's doing, so the outcome says the code differs (#41, point 3)."""
+    from mmlsa.reporting import release
+
+    monkeypatch.setattr(
+        release, "_code_version", lambda root: {"git_commit": "f" * 40, "dirty": False}
+    )
+    monkeypatch.setattr(release, "_code_differs", lambda root, then, now: then != now)
+
+    outcome = reproduce_run(config, run_id, out_dir=tmp_path / "replayed")
+
+    assert outcome.code_differs
+    assert outcome.current_commit == "f" * 40
+
+
+def test_the_release_note_names_the_commit_to_check_out(tmp_path: Path, config, run_id) -> None:
+    from mmlsa.reporting.release import run_commit
+
+    packed = build_release(config, [run_id], out_dir=tmp_path / "release")
+    with tarfile.open(packed.archive) as tar:
+        note = tar.extractfile("RELEASE.md").read().decode("utf-8")
+
+    commit = run_commit(tmp_path / "runs" / run_id)
+    assert "git checkout" in note
+    assert (commit or "not recorded") in note
+
+
 def test_the_cli_reports_a_reproduction(tmp_path: Path, run_id) -> None:
     arguments = ["reproduce", "--run-id", run_id, "--config", str(CONFIGS_DIR / "mini.yaml")]
     arguments += ["--out", str(tmp_path / "replayed")]

@@ -642,9 +642,11 @@ def reproduce(
 ) -> None:
     """Replay a finished run from the cache and compare it byte for byte (M15's acceptance test).
 
-    Replay mode sends nothing and needs no key: an answer missing from the cache is an error.
+    Replay mode sends nothing and needs no key: an answer missing from the cache is an error. A
+    call that failed in the original run fails again in the replay, as recorded in its ledger.
     """
     from mmlsa.corpus.loader import CorpusError
+    from mmlsa.llm.base import ProviderError
     from mmlsa.pipeline.noise import NoiseError
     from mmlsa.pipeline.orchestrator import RunError
     from mmlsa.reporting.release import ReleaseError, reproduce_run, write_reproduction
@@ -653,11 +655,19 @@ def reproduce(
     resolved = _load(config, None, None, None, set_options)
     try:
         outcome = reproduce_run(resolved, run_id, out_dir=out_dir, progress=not verbose)
-    except (ReleaseError, RunError, CorpusError, NoiseError) as exc:
+    except (ReleaseError, RunError, CorpusError, NoiseError, ProviderError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
     record = write_reproduction(outcome)
 
+    if outcome.code_differs:
+        typer.secho(
+            f"WARNING         the run was made at commit {outcome.run_commit[:12] or 'unknown'} "
+            f"and the code now is {outcome.current_commit[:12] or 'unknown'} or has local "
+            f"changes; check out {outcome.run_commit[:12] or 'the run commit'} for a fair replay",
+            fg=typer.colors.YELLOW,
+            err=True,
+        )
     typer.echo(f"replayed run    {outcome.replay_dir}")
     for name, same in outcome.matches.items():
         typer.echo(f"  {name:<16} {'identical' if same else 'DIFFERENT'}")
@@ -714,7 +724,12 @@ def experiment_control(
     typer.echo(f"profile calls   {plan.profile_calls:,}")
     typer.echo(f"rewrite calls   {plan.rewrite_calls:,}  (both arms, before any retry)")
     typer.secho(f"TOTAL CALLS     {plan.total_calls:,}", bold=True)
-    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated)")
+    if plan.cache_checked:
+        typer.echo(f"already saved   {plan.cached_calls:,}  (in {resolved.llm.cache_dir}, no cost)")
+        typer.secho(f"new calls       {plan.calls_to_issue:,}", bold=True)
+    else:
+        typer.echo("already saved   not checked: the model cannot be named offline")
+    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated, for every call)")
 
     if not yes:
         typer.echo("\nNothing was requested. Re-run with --yes to issue these calls.")
@@ -858,12 +873,19 @@ def experiment_sensitivity(
     mode: ModeOption = None,
     set_options: SetOption = None,
     yes: YesOption = False,
+    allow_code_change: Annotated[
+        bool,
+        typer.Option(
+            "--allow-code-change",
+            help="Continue a sweep whose runs were made under other code.",
+        ),
+    ] = False,
     verbose: VerboseOption = False,
 ) -> None:
     """Stage 2: stability across the M runs, and across chunk lengths P (M11).
 
-    One full run per P. Every P changes the chunks, so no P reuses another's answers; the plan
-    prints the cost first and nothing is sent without --yes.
+    One full run per P. Every P changes the chunks, so no P reuses another's rewrites; the profiles
+    are shared. The plan prints the cost first and nothing is sent without --yes.
     """
     from mmlsa.corpus.loader import CorpusError
     from mmlsa.experiments.sensitivity import SensitivityError, plan_sweep, run_sweep
@@ -889,6 +911,11 @@ def experiment_sensitivity(
         typer.echo(
             f"  P = {size:<5}     {member.total_calls:>7,} calls, {member.cached_calls:,} already saved"
         )
+    if plan.shared_profile_calls:
+        typer.echo(
+            f"  shared          {plan.shared_profile_calls:,} profile calls, asked once by the "
+            "first P and then read from the cache"
+        )
     typer.secho(f"NEW CALLS       {plan.calls_to_issue:,} of {plan.total_calls:,}", bold=True)
 
     if not yes:
@@ -899,7 +926,7 @@ def experiment_sensitivity(
         return
 
     try:
-        result = run_sweep(resolved, sweep)
+        result = run_sweep(resolved, sweep, allow_code_change=allow_code_change)
     except (SensitivityError, RunError, CorpusError, NoiseError) as exc:
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc

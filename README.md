@@ -112,16 +112,20 @@ To extend the experiment, change the model or the distance, or run it on another
 
 Every LLM call is content-addressed and logged. A recorded run can be replayed exactly, offline and with
 no API calls and no key. Download a release archive and its `.sha256` from the repository's GitHub
-releases, unpack it in the repository root (it holds `runs/<run_id>/` and exactly the cached answers that
-run used), then:
+releases. Its `RELEASE.md` names the commit the run was made at; check it out first, so the replay runs
+the same code. Then unpack the archive in the repository root (it holds `runs/<run_id>/` and exactly
+the cached answers that run used), and run:
 
 ```bash
+git checkout <commit from RELEASE.md>
 python -m mmlsa reproduce --run-id <run_id>
 ```
 
 This re-runs the run from its own configuration snapshot in replay mode, into a scratch folder, and
 compares `scores.csv` and `threshold.json` byte for byte with the released run. It prints `REPRODUCED`
-or exits with code 1. An answer missing from the cache is an error, never a request.
+or exits with code 1, and warns when the code checked out is not the run's commit. An answer missing
+from the cache is an error (exit code 2), never a request; a call that failed in the original run
+fails again in the replay, as its ledger records.
 `python -m mmlsa run --config configs/full.yaml --mode replay` does the same run without the comparison.
 
 Each run writes an immutable directory under `runs/` containing the resolved configuration, the extracted
