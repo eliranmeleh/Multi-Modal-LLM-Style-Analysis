@@ -21,6 +21,55 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-11-28 — Act on Miron's reviews of the open pull requests.
+
+**Goal.** Miron reviewed all nine open pull requests on 2026-11-28: #30, #32, #33 and #37 approved;
+#35, #39, #41, #43 and #45 with points to fix. Fix every `[fix]` point, and carry every `[decision]`
+point to the supervisors' agenda.
+
+**Done.** One commit per pull request, each on its own branch, merged up the stack
+(#35 -> #39 -> #41 -> #43 -> #45):
+- **#32's points, on #35's branch** (so the approval of #32 stays valid): the control plan now looks
+  every request up in the cache and prints how many are already saved, instead of assuming Mode A is
+  free (it is free only after a run whose run 1 was plain); a run never reads `experiment.*`, so a
+  resume ignores those keys (`RESUMABLE_PREFIXES`), which also covers the keys #35 and #39 add; the
+  summary labels the interval two-sided, and a one-sided fail says "Mode A is not significantly lower
+  than Mode B".
+- **#35:** the mixture check's peak is looked for among full-length chunks; calibration reports how
+  many chunks it left out.
+- **#39:** every existing run of a sweep is checked against its configuration and code before any
+  call, so a change of setup cannot pass for an effect of `P` (and a changed `run.M` gives a message,
+  not a missing-file error); an empty label is `unscored`; the profiles are shared across `P` and the
+  plan counts them once.
+- **#41:** a call that failed in a run is replayed as the same failure, from the run's ledger, so a
+  run with an allowed failure reproduces; `reproduce` exits 2 on a provider error; `scores.csv` and
+  `threshold.json` are written with LF on every OS; `RELEASE.md` and the README say to check out the
+  run's commit, and `reproduce` warns when the code differs; the M15 acceptance line names
+  `reproduce`.
+- **#43:** the experiment commands name `--config`; the replay line pins `llm.model_id`; the guides
+  describe the run of record and the recorded checks as still to come.
+- **#45:** `corpus fetch` refuses a local text that changed since the manifest recorded it, unless
+  `--force`; a local text that is not UTF-8 is reported, not a traceback.
+- `OPEN_QUESTIONS.md` Q20, Q21 and Q22 gained the review's decision points; agenda items L, M and N
+  in `MEETINGS.md` say so in one line each.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest` on the top of the stack: 854 passed, 4 skipped; `ruff
+check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The resume fix ignores the whole `experiment.` section rather than adding one key, as
+the validation checks already do with `FREE_PREFIXES`: a run never reads it, and one key at a time
+would break again with every experiment key added. The release fix replays recorded failures rather
+than refusing runs that have any: the run of record, at about 7,500 calls, may well have one.
+
+**Surprised by.** The sweep's plan overstated its cost twice over: the profiles are shared across
+`P`, and a passage shorter than every `P` is the same chunk at each, so the second `P` finds its
+rewrite in the cache too. The plan is now an upper bound, and the test says so.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45. Merge #30, #33, #37 and #32 (approved), in
+that order, then the stack from the bottom.
+
+---
+
 ## 2026-11-26 (night, after the appendices) — `corpus fetch` and `verify` for one's own texts.
 
 **Goal.** Make the code guide's recipe for another corpus work end to end, as Eliran asked.
