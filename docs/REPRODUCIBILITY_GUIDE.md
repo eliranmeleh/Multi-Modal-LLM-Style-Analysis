@@ -11,15 +11,21 @@ There are two ways to reproduce the results:
 | Path | What it does | Needs | Time | Cost |
 |---|---|---|---|---|
 | **A. Replay** (recommended) | Re-runs every step of the method from the model answers recorded in the original run, and checks that the scores come out byte for byte the same | Python, the repository, the release archive | minutes | none |
-| **B. Live re-run** | Sends every request to the model again | Python, the repository, an API key | about 1 to 2 hours for the full corpus | a few dollars |
+| **B. Live re-run** | Sends every request to the model again | Python, the repository, a paid API key | about 1 to 2 hours for the full corpus on a paid key; a free key's daily limit is far below a full run | a few dollars |
 
 Path A reproduces the reported numbers exactly. Path B reproduces the method: a language model at
 temperature 0 is close to deterministic but not exactly so, so a live re-run gives scores close to,
 not identical with, the reported ones. Section 6 explains why that is expected.
 
 **Placeholders.** `<RUN_ID>` stands for the run of record, whose id is given in the project book
-and in `docs/RESULTS.md`; `<RELEASE_URL>` for the GitHub release that holds its archive. Every other
+and in `docs/RESULTS.md`; `<RELEASE_URL>` for the GitHub release that holds its archive; `<commit>`
+for the commit that run was made at, and `<model_id>` for its model, both in the run's
+`manifest.json` (fields `git_commit` and `model_id`) and in the archive's `RELEASE.md`. Every other
 value in this guide is exact.
+
+**Status.** This guide describes the procedure. The run of record and its validation checks are made
+after the supervisors settle the open questions of `docs/OPEN_QUESTIONS.md`; until then the
+placeholders have no value, and the results that section 8 points to do not yet exist.
 
 ---
 
@@ -46,8 +52,9 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-To reproduce with the exact source code of the reported run, check out the commit recorded in that
-run's `manifest.json` (field `git_commit`) before installing: `git checkout <commit>`.
+**Check out the run's commit.** To reproduce with the exact source code of the reported run, check
+out the commit it was made at before installing: `git checkout <commit>`. `reproduce` (section 4)
+warns when the code checked out is not that commit.
 
 **Check the installation.** Both commands must succeed:
 
@@ -108,7 +115,9 @@ python -m mmlsa reproduce --run-id <RUN_ID>
 This reads the run's own configuration from `runs/<RUN_ID>/config.snapshot.yaml`, re-runs all six
 steps of the method in **replay mode** into a temporary folder, and compares the result with the
 released run. Replay mode never contacts a model: every request is answered from `cache/`, and an
-answer that is missing is an error, not a request. No API key is needed.
+answer that is missing is an error (exit code 2), not a request. No API key is needed. A request that
+failed in the original run fails again in the replay, as the run's ledger records, so a run with an
+allowed failure reproduces too.
 
 **Expected output** (the replay folder differs per machine):
 
@@ -124,10 +133,11 @@ REPRODUCED      byte for byte
 its diagnostics. Byte-for-byte equality of both means every number in the book's results tables is
 reproduced. The command exits with code 0 when they match and 1 when they do not.
 
-The same replay without the comparison, writing a normal run directory, is:
+The same replay without the comparison, writing a normal run directory, is below. Name the model:
+the cache is keyed by it, and the default in the code may differ from the model of the run.
 
 ```bash
-python -m mmlsa run --config configs/full.yaml --mode replay
+python -m mmlsa run --config configs/full.yaml --set llm.model_id=<model_id> --mode replay
 ```
 
 ### 4.3 Regenerate the report
@@ -199,7 +209,7 @@ answered are read from `cache/` and are not paid for again.
   return a slightly different text for the same request, and providers update models behind a
   name. Expect individual scores to move a little. What should hold is what the book claims: the
   same creations on each side of the threshold, apart from those it reports as borderline. The
-  stability of labels across independent runs is measured, and reported, by the Stage 2 experiment.
+  stability of labels across independent runs is what the Stage 2 experiment (section 8) measures.
 - **Caching makes repeated runs free.** Every answer is stored under a hash of its request, so
   running the same command again costs nothing and returns the same result.
 
@@ -216,7 +226,7 @@ A run directory `runs/<RUN_ID>/`:
 
 | File | Contents |
 |---|---|
-| `manifest.json` | run id, code commit, model and model version, seed, start and end time, call and token counts |
+| `manifest.json` | run id, code commit, provider and model, seed, start and end time, call and token counts |
 | `config.snapshot.yaml` | every parameter of the run, resolved |
 | `profiles/run_<i>_merged.json` | the style profile extracted in run `i` |
 | `chunks/<creation>.jsonl` | the 400-word chunks of each creation |
@@ -226,7 +236,7 @@ A run directory `runs/<RUN_ID>/`:
 | `threshold.json` | `tau`, the method, and the bimodality diagnostics |
 | `noise_diagnostics.csv` | the score of each injected foreign text, which should lie above `tau` |
 | `figures/` | `sorted_scatter.png`, `histogram.png`, `run_variance.png` |
-| `calls.jsonl` | every model request and response, with model version, tokens, latency and time |
+| `calls.jsonl` | every model request and response, with the model version the provider reported, tokens, latency and time |
 
 The report `reports/<RUN_ID>/report.md` and the experiments:
 
@@ -237,10 +247,11 @@ The report `reports/<RUN_ID>/report.md` and the experiments:
 | Success metric 2: the profile matters | `experiment control --config configs/control.yaml --yes` | `control.json`, `summary.md` |
 | Success metric 3: consensus cases | `report --run-id <RUN_ID>` | report section "Success metric 3" |
 | Agreement with the prior study | `report --run-id <RUN_ID>` | report section and `prior_agreement.csv` |
-| Calibration, mixture, held-out checks | `experiment calibration\|mixture\|heldout --baseline <RUN_ID> --yes` | `<check>.json`, `summary.md` |
-| Noise robustness | `experiment noise --with-noise <RUN_ID> --without-noise <RUN_ID_2>` | `noise.json`, `summary.md` |
+| Calibration, mixture, held-out checks | `experiment calibration\|mixture\|heldout --config configs/full.yaml --baseline <RUN_ID> --yes` | `<check>.json`, `summary.md` |
+| Noise robustness | `experiment noise --config configs/full.yaml --with-noise <RUN_ID> --without-noise <RUN_ID_2>` | `noise.json`, `summary.md` |
 
 Every experiment command prints its plan (calls and tokens) and stops unless `--yes` is given.
 Each experiment writes its own run directory under `runs/`, and its release replays the same way as
-section 4: `python -m mmlsa reproduce` for the main run, and the recorded check bundles under
-`tests/fixtures/recorded_runs/` with `pytest tests/validation -q`.
+section 4: `python -m mmlsa reproduce` for the main run. Once the checks are recorded from the run of
+record, their bundles will sit under `tests/fixtures/recorded_runs/` and replay with
+`pytest tests/validation -q`; until then those tests are skipped.
