@@ -63,6 +63,13 @@ the `P` range. The exempt borderline set is Henry VIII, Pericles, Henry VI Parts
 **If it fails:** the book prescribes raising `M` and repeating. Record the coefficient-of-variation
 distribution that motivated the increase.
 
+**What the command writes** (`DECISIONS.md` I40). One ordinary run per `P`, `<sweep id>-P<P>`, and a
+directory `<sweep id>` with `stability.csv` (a), `chunk_cv.csv`, `m_check.csv` (the labels from the
+first `M` runs against all of them, for the `M` recommendation), `p_sweep.csv` (b), `sensitivity.json`
+and `summary.md`. The exempt set is `experiment.sensitivity.exempt` in `configs/default.yaml`. An
+interrupted sweep continues with `--sweep-id <sweep id>`; a finished `P` is not run again. Whether (a)
+is judged with noise injection on or off is Q22.
+
 ## Stage 3 — Full corpus run
 
 **Book section 4.3, Stage 3. Milestone M12.**
@@ -142,10 +149,14 @@ pytest tests/validation -q
 
 | Check | Command | Passes if |
 |-------|---------|-----------|
-| Calibration | `experiment calibration` | Delta variance across repeated rewrites is small on the large majority of sampled chunks. |
-| Synthetic mixture | `experiment mixture` | Spliced texts are flagged, and per-chunk delta peaks match the known splice positions. |
-| Held-out generalization | `experiment heldout` | The finalized pipeline classifies reserved unseen texts correctly. |
-| Noise robustness | `experiment noise` | Authentic labels are stable between the with-noise and without-noise variants. |
+| Calibration | `experiment calibration --config C --baseline R` | Delta variance across repeated rewrites is small on the large majority of sampled chunks. |
+| Synthetic mixture | `experiment mixture --config C --baseline R` | Spliced texts are flagged, and per-chunk delta peaks match the known splice positions. |
+| Held-out generalization | `experiment heldout --config C --baseline R` | The finalized pipeline classifies reserved unseen texts correctly. |
+| Noise robustness | `experiment noise --config C --with-noise R --without-noise R2` | Authentic labels are stable between the with-noise and without-noise variants. |
+
+Every check runs against a finished run of record `R`, the baseline, and reuses its profiles and its
+`tau` (`DECISIONS.md` I39). The numbers behind the conditions are in Q21. Noise robustness needs a
+second run, `R2`: the same configuration with `--set noise.enabled=false`.
 
 The **synthetic mixture test is the strongest evidence the project can produce**, because it is the only
 check with true ground truth: the non-authentic positions are known in advance. Give it real attention.

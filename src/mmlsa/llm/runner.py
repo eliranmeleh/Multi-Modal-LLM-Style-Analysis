@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any
@@ -146,6 +146,7 @@ class Runner:
         max_transient_retries: int = 5,
         mode: str = "live",
         progress: bool = False,
+        recorded_failures: Mapping[str, tuple[str, str]] | None = None,
     ) -> None:
         self.provider = provider
         self.cache = cache
@@ -155,6 +156,10 @@ class Runner:
         self.mode = mode
         self.progress = progress
         self.stats = RunnerStats()
+        # Replay only: calls that failed in the run being replayed, by cache key, as
+        # ``(error, error_class)``. They were never stored, so without this a replay of a run with
+        # an allowed failure would stop at it instead of reproducing it.
+        self.recorded_failures = dict(recorded_failures or {})
 
         # A backend that issues no requests has no quota to respect. Without this, the limit
         # sized for the live free tier (5 per minute) would also throttle FakeProvider, and the
@@ -209,6 +214,21 @@ class Runner:
             self._count(cached=True)
             self._record(job, key, cached=True, status="ok", response=cached)
             return JobResult(job=job, response=cached, cached=True, attempts=0)
+
+        if self.mode == "replay" and key in self.recorded_failures:
+            error, error_class = self.recorded_failures[key]
+            self._count(failed=True, error_class=error_class)
+            self._record(
+                job, key, cached=False, status="failed", error=error, error_class=error_class
+            )
+            return JobResult(
+                job=job,
+                response=None,
+                cached=False,
+                attempts=0,
+                error=error,
+                error_class=error_class,
+            )
 
         if self.mode == "replay":
             message = (

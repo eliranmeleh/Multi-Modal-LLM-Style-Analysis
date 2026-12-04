@@ -283,6 +283,11 @@ Sweep `P` over 200, 300, 400, 500, 600 and check that classifications hold.
 coefficient of variation is large on a non-trivial fraction of chunks, raise `M` and repeat, as the book
 requires.
 
+> **Code built, not run, 2026-11-26.** `python -m mmlsa experiment sensitivity --config
+> configs/sensitivity.yaml` prices one run per `P`, runs them with `--yes`, and writes the three
+> tables, the chunk CVs and the `M` recommendation (I40). Exercised end to end on the mini corpus
+> (23 tests). Done only after the sweep has run on the PoC subset, which waits for M10 and for Q22.
+
 ### [ ] M12. Stage 3, full corpus run
 
 All 49 creations, single round, `M` runs. Sorted scatter with `tau`, the suspicious set, per-creation
@@ -309,13 +314,28 @@ mixture, held-out generalization, noise robustness. Plus the no-added-noise vari
 reports pass or fail against the stated conditions. The book promises that future researchers can re-run
 the verification with a single command, so this must genuinely be one command.
 
+> **Code built, not recorded, 2026-11-26 (#34).** `python -m mmlsa experiment calibration | mixture |
+> heldout | noise` run each check against a finished run of record and write its verdict, the
+> measured value next to the condition, and the per-chunk table behind it. `pytest tests/validation
+> -q` replays each from a recorded bundle and skips, with a message, until one exists. Everything is
+> exercised offline on the mini corpus, the replay of a bundle included (38 tests). Done only when
+> the four bundles are recorded from the run of record, which waits for M12 and for Q21.
+
 ### [ ] M15. Reporting and repository finalization
 
 Run report generator, all figures, `README.md` with results and reproduction instructions, artifact
 release, final `docs/OPEN_QUESTIONS.md` sweep.
 
-**Accept:** a clean clone plus `python -m mmlsa run --config configs/full.yaml --mode replay` reproduces
-the published `scores.csv` byte for byte from the released artifacts.
+**Accept:** a clean clone at the run's commit, plus the release archive, plus
+`python -m mmlsa reproduce --run-id <run_id>` prints `REPRODUCED`: the published `scores.csv` and
+`threshold.json`, byte for byte. (`run --mode replay` replays without comparing, so it is not the test.)
+
+**Built (2026-11-26), not yet accepted.** `report --run-id R [--include R2 ...]` writes
+`reports/<R>/report.md` with success metrics 1 and 3 and the prior-study table; `release --run-id R`
+packs the run with exactly the cache entries it used; `reproduce --run-id R` replays it and compares
+`scores.csv` and `threshold.json` byte for byte. `tests/integration/test_report_release.py` runs the
+acceptance test in miniature: a mini run released, unpacked into an empty folder and reproduced from
+the archive alone. Accepted only on the run of record, after M12. The prior list is incomplete (Q23).
 
 ---
 

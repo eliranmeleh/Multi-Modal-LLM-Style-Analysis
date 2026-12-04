@@ -319,6 +319,23 @@ def test_a_resume_may_change_the_tag_and_the_report(config, tmp_path) -> None:
     assert is_complete(result.run_dir)
 
 
+def test_a_resume_ignores_the_experiments_settings(config, tmp_path) -> None:
+    """A run never reads ``experiment.*``, so a key added there since the run began is no reason
+    to refuse it, and neither is another value of one (review of #32, point 3)."""
+    import yaml
+
+    run_dir = interrupted_run(config)
+    snapshot_file = run_dir / "config.snapshot.yaml"
+    snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
+    del snapshot["experiment"]["control"]["alternative"]
+    snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
+    other = rebuilt(tmp_path, "experiment.control.alpha=0.01")
+
+    result = execute_run(other, run_id="interrupted", progress=False)
+
+    assert is_complete(result.run_dir)
+
+
 def test_a_key_the_snapshot_lacks_is_explained_as_a_code_change(config) -> None:
     """A run started on older code has no entry for a key added since; the message says why."""
     import yaml

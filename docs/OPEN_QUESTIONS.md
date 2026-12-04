@@ -348,6 +348,13 @@ is chosen, the run should also report which creations a profile's quoted example
 one-play profile is caught before Step 3 spends anything; that check needs no supervisor and can be
 built now.
 
+**Measured 2026-11-28 (F-16).** Option 1, with `profile.context_budget_tokens = 76000`, on the five PoC
+plays: every merged profile describes what the plays share and quotes no one-play example, and the
+three expected-suspicious creations score above the two expected-authentic ones. Within Henry VIII
+and Timon the co-authors' scenes do not stand out yet. At full scale it means 20 or 21 extraction calls
+per run instead of 3, at almost no extra cost. The decision, which changes `k`, is still the
+supervisors'.
+
 ## Q19. Without the injected noise creation, every play scored about half as much
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-24 by Miron in #4, from the M10 pilot
 (`docs/RESULTS.md` F-15).
@@ -367,6 +374,10 @@ pilot's cost of $1.40. If every play still scores lower without noise, the quest
 supervisors is whether the noise step stays as specified, with the variant without noise reported
 beside it.
 
+**Not reproduced on 2026-11-28 (F-16).** With smaller extraction bins, run 1 without noise scored
+0.0558 on average, between run 2 (0.0848, The Fatal Dowry) and run 3 (0.0440, James the Fourth). One
+foreign play does not simply raise every score; the question stays open.
+
 ## Q20. One-sided or two-sided test in the control experiment
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #31, while building M13.
 
@@ -381,6 +392,94 @@ call. `experiment.control.alternative: less` switches the verdict to the one-sid
 
 **Recommendation.** Keep two-sided. A reader cannot suspect that the sides were chosen after seeing
 the data, and with about 300 pairs the difference between the two decides only a borderline result.
+
+**A second point for the same meeting (Miron's review of #32, point 1).** A chunk enters the test
+only when both arms produced a valid rewrite. Validation rejects a rewrite on its length and on how
+much of the passage it keeps, both tied to the size of the delta, so the chunks left out are the most
+rewritten ones, and the test can be biased without anyone seeing it. The counts per arm are already
+in `control.json` and `summary.md`, and each failed rewrite's reason in `pairs.csv`. Proposal: also a
+McNemar test on the failures, which asks whether one arm fails more often than the other.
+
+## Q21. The pass conditions the validation checks leave unnumbered
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #34, while building M14.
+
+`docs/SPEC.md` section 7 states each condition in words. Three need a number or a rule before a check
+can return pass or fail, and each is now a config key with an interim value:
+
+1. **Calibration**, "small on the large majority of test chunks": a chunk is stable when its CV is at
+   most `experiment.calibration.max_cv` (0.15, already in the config), and the check passes when at
+   least `min_stable_share` of the measured chunks are stable. Interim: **0.9**.
+2. **Synthetic mixture**, "deltas peak at the spliced positions": the chunk with the highest mean
+   delta lies within `tolerance_chunks` of the splice. Interim: **1**, as `docs/TESTING.md` section 5
+   says. Which creations receive a splice: interim, the baseline's lowest-scoring clearly authentic
+   ones (`targets: null`), so that a flag is the splice's doing.
+3. **Held-out**, "correct classification": interim, **every** reserved text, with a borderline result
+   reported but counted by its label.
+
+**Recommendation.** Keep the three interim values, and fix them before the first recorded check, so
+that no number is chosen after seeing the result.
+
+**Two problems found in review (Miron's review of #34, points 1 and 2).** Both are about whether the
+check, as specified, can give a meaningful answer on the full corpus.
+
+4. **The mixture check can hardly pass at corpus scale.** `splice_words: 800` touches at most 3 of
+   the 30 to 75 chunks of a creation, so even a large delta on those chunks moves the creation's mean
+   by under about 0.04. The default targets are also the creations furthest below `tau`. A fail
+   would then say nothing about the method. Options: size the splice relative to the target's length,
+   choose short targets, or state the condition at chunk level (the peak alone).
+5. **The calibration remedy cannot work.** The check measures the CV of a single rewrite per chunk,
+   which does not depend on `run.M`, yet the spec's remedy for a fail is to raise `run.M`. Raising
+   `M` can never make it pass. Options: measure the CV of the `M`-averaged delta, or change the
+   remedy.
+
+## Q22. "Identical inputs" in Stage 2 and the injected noise
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M11.
+
+Stage 2(a) asks for "`M` independent runs on identical inputs". Under the main proposal runs 2 to
+`M` each inject a different foreign creation, so their inputs are not identical, and the pilot
+already showed that the injection moves every score (F-15, Q19). Measured with noise on, (a) mixes
+the model's own variation with the effect of the noise; with noise off, it measures only the model.
+
+**Interim behaviour** (`DECISIONS.md` I40): the sweep uses the configuration as given, noise on, and
+its summary says which it was. `--set noise.enabled=false` gives the other reading at the same cost.
+
+**Recommendation.** Report both: with noise off, (a) is the reproducibility the book means; with
+noise on, it is the stability of the method as specified. Decide which one success metric 1 is
+judged on before the sweep runs.
+
+**A second point for the same meeting (Miron's review of #38, point 3).** The `M` recommendation
+ignores the verdict, so a summary can show "Verdict: fail" next to "M = 3", while the spec says to
+raise `M` when condition (a) fails. And the rule decides on raising `M` from the per-chunk CV of a
+single rewrite, which does not shrink as `M` grows (the same problem as Q21, point 5). Proposal: let
+the rule look at the stability of the mean over runs, the quantity `M` actually improves, and say
+"raise M" whenever (a) fails.
+
+## Q23. The prior study's full list of flagged works
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M15.
+
+The book commits to an agreement table against the prior study on the same corpus (Volkovich and
+Avros 2025, *Digital Scholarship in the Humanities* 40(1)), whose CNN model flagged 15 works. Only 5
+of them are named in public sources: A Yorkshire Tragedy, Arden of Faversham, The Merry Wives of
+Windsor, Antony and Cleopatra and A Midsummer Night's Dream. The other 10 are in the paper's results,
+which this repository does not hold.
+
+**Interim behaviour** (`DECISIONS.md` I41): `data/prior_findings.yaml` lists the five and is marked
+`complete: false`. The report compares only those five and says so; the other creations are reported
+as unknown rather than authentic, and no kappa is computed.
+
+**Recommendation.** Ask the supervisors, who wrote the paper, for the full list of 15 by creation,
+ideally with the per-creation scores, then set `complete: true`. No code change is needed.
+
+**Corrected 2026-11-28: the list is in the paper.** The premise above is wrong: the paper we hold
+(`fqaf009.pdf`, DOI 10.1093/llc/fqaf009) names every flagged work. Its Table 4 puts 14 creations in
+the first cluster; Table 7 compares three summarizing methods, all three of which flag the same 15
+(A Lover's Complaint, A Midsummer Night's Dream, A Yorkshire Tragedy, Arden of Feversham, King Henry
+V, King Henry VI Parts I and III, King John, Locrine and Mucedorus, The Comedy of Errors, Timon of
+Athens, The London Prodigal, The Merry Wives of Windsor, The Puritan Widow, Venus and Adonis), with
+Henry VI Part II, Antony and Cleopatra and The Winter's Tale flagged by some; Table 9 lists the works
+both the CNN and the BERT model flag. So `data/prior_findings.yaml` can be completed from the paper.
+What is left for the supervisors is which of these sets the agreement table uses. Proposal: Table 7's
+fifteen, the number the approved book cites.
 
 ---
 
