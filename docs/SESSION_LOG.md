@@ -21,6 +21,105 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-11-28 (later) — Merges, the stack on the new `main`, and the supervisor note.
+
+**Goal.** Merge what Miron approved, carry the rest of the stack onto the new `main`, and prepare the
+one-page note of decisions for the supervisors.
+
+**Done.** #30, #33, #37 and #32 merged into `main`, in that order; #21 closed, all its parts
+merged. #35 now targets `main`. `main` merged into #35's branch and carried up through #39, #41, #43
+and #45 (one conflict, in `docs/RUNBOOK.md`: the replay paragraph now says what is true after #37). A
+one-page note of decisions for the supervisors, kept outside the repository. Q23 corrected, agenda
+item O reworded, `STATUS.md` next actions brought up to date.
+
+**Verified.** CI green on `main` at `f0541f7`. On the stack: 798 passed on #35 and 861 passed, 4
+skipped, on #45; `ruff check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The note asks which of the paper's sets the agreement table uses, not for the list
+itself, and proposes Table 7's fifteen, the number the approved book cites.
+
+**Surprised by.** Q23 asked the supervisors for a list their own paper already prints, in Tables 4, 7
+and 9. The three tables do not agree (14, 15 and a smaller set flagged by both models), which is
+what the question should have been about.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45; then complete `data/prior_findings.yaml` from
+Table 7.
+
+---
+
+## 2026-11-28 — Act on Miron's reviews of the open pull requests.
+
+**Goal.** Miron reviewed all nine open pull requests on 2026-11-28: #30, #32, #33 and #37 approved;
+#35, #39, #41, #43 and #45 with points to fix. Fix every `[fix]` point, and carry every `[decision]`
+point to the supervisors' agenda.
+
+**Done.** One commit per pull request, each on its own branch, merged up the stack
+(#35 -> #39 -> #41 -> #43 -> #45):
+- **#32's points, on #35's branch** (so the approval of #32 stays valid): the control plan now looks
+  every request up in the cache and prints how many are already saved, instead of assuming Mode A is
+  free (it is free only after a run whose run 1 was plain); a run never reads `experiment.*`, so a
+  resume ignores those keys (`RESUMABLE_PREFIXES`), which also covers the keys #35 and #39 add; the
+  summary labels the interval two-sided, and a one-sided fail says "Mode A is not significantly lower
+  than Mode B".
+- **#35:** the mixture check's peak is looked for among full-length chunks; calibration reports how
+  many chunks it left out.
+- **#39:** every existing run of a sweep is checked against its configuration and code before any
+  call, so a change of setup cannot pass for an effect of `P` (and a changed `run.M` gives a message,
+  not a missing-file error); an empty label is `unscored`; the profiles are shared across `P` and the
+  plan counts them once.
+- **#41:** a call that failed in a run is replayed as the same failure, from the run's ledger, so a
+  run with an allowed failure reproduces; `reproduce` exits 2 on a provider error; `scores.csv` and
+  `threshold.json` are written with LF on every OS; `RELEASE.md` and the README say to check out the
+  run's commit, and `reproduce` warns when the code differs; the M15 acceptance line names
+  `reproduce`.
+- **#43:** the experiment commands name `--config`; the replay line pins `llm.model_id`; the guides
+  describe the run of record and the recorded checks as still to come.
+- **#45:** `corpus fetch` refuses a local text that changed since the manifest recorded it, unless
+  `--force`; a local text that is not UTF-8 is reported, not a traceback.
+- `OPEN_QUESTIONS.md` Q20, Q21 and Q22 gained the review's decision points; agenda items L, M and N
+  in `MEETINGS.md` say so in one line each.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest` on the top of the stack: 854 passed, 4 skipped; `ruff
+check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The resume fix ignores the whole `experiment.` section rather than adding one key, as
+the validation checks already do with `FREE_PREFIXES`: a run never reads it, and one key at a time
+would break again with every experiment key added. The release fix replays recorded failures rather
+than refusing runs that have any: the run of record, at about 7,500 calls, may well have one.
+
+**Surprised by.** The sweep's plan overstated its cost twice over: the profiles are shared across
+`P`, and a passage shorter than every `P` is the same chunk at each, so the second `P` finds its
+rewrite in the cache too. The plan is now an upper bound, and the test says so.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45. Merge #30, #33, #37 and #32 (approved), in
+that order, then the stack from the bottom.
+
+---
+
+## 2026-11-26 (night, after the appendices) — `corpus fetch` and `verify` for one's own texts.
+
+**Goal.** Make the code guide's recipe for another corpus work end to end, as Eliran asked.
+
+**Done.** `corpus fetch` now reads a text declared with `gutenberg_id: null` from its folder, as it
+is, and records it in the manifest, where it used to refuse it and write no manifest at all. Both
+`fetch` and `verify` now follow the folders the configuration selects (`corpus.dir`,
+`noise.pool_dir`, `experiment.heldout.dir`, `experiment.mixture.dir`) and accept `--set`; before,
+they always used the default folders under `data/`. `write_text` and `verify` take the folders as an
+argument. 5 tests in `tests/integration/test_corpus_local.py`; the code guide's recipe updated.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest -q`: 831 passed, 4 skipped; ruff check, ruff format
+--check and mypy clean. The real corpus is unaffected: its folders are the defaults, and
+`corpus verify` still passes 70 checks.
+
+**Decided.** A local text is recorded as it is, not normalized again: the guide asks for normalized
+text, and re-normalizing a text someone prepared by hand could change it behind their back.
+
+**Surprised by.** That `fetch` and `verify` ignored the configured folders. Writing the guide's
+example, `corpus fetch --config configs/marlowe.yaml` would have written the new author's texts
+into `data/corpus/`, beside the 49 creations.
+
+**Next.** Reviews, in stack order, ending with this PR.
+
 ## 2026-11-26 (night, last) — The book's two appendices, drafted.
 
 **Goal.** Draft the research track's Appendix 1 (Reproducibility Guide) and Appendix 2 (Research

@@ -459,6 +459,17 @@ as unknown rather than authentic, and no kappa is computed.
 **Recommendation.** Ask the supervisors, who wrote the paper, for the full list of 15 by creation,
 ideally with the per-creation scores, then set `complete: true`. No code change is needed.
 
+**Corrected 2026-11-28: the list is in the paper.** The premise above is wrong: the paper we hold
+(`fqaf009.pdf`, DOI 10.1093/llc/fqaf009) names every flagged work. Its Table 4 puts 14 creations in
+the first cluster; Table 7 compares three summarizing methods, all three of which flag the same 15
+(A Lover's Complaint, A Midsummer Night's Dream, A Yorkshire Tragedy, Arden of Feversham, King Henry
+V, King Henry VI Parts I and III, King John, Locrine and Mucedorus, The Comedy of Errors, Timon of
+Athens, The London Prodigal, The Merry Wives of Windsor, The Puritan Widow, Venus and Adonis), with
+Henry VI Part II, Antony and Cleopatra and The Winter's Tale flagged by some; Table 9 lists the works
+both the CNN and the BERT model flag. So `data/prior_findings.yaml` can be completed from the paper.
+What is left for the supervisors is which of these sets the agreement table uses. Proposal: Table 7's
+fifteen, the number the approved book cites.
+
 ---
 
 ## Resolved
