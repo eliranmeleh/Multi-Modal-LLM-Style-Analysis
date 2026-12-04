@@ -19,7 +19,7 @@ The repository holds Book A (`book/Project_Book_Phase_A.pdf`), this Book B (`doc
 poster (<LINK: poster>) and the demo video (<LINK: demo video>), together with the code, the corpus,
 the configurations and the recorded runs.
 
-*Draft of 28 November 2026. Results of the run of record are marked `<TBD>`.*
+*Draft of 4 December 2026. Results of the run of record are marked `<TBD>`.*
 
 ---
 
@@ -58,9 +58,12 @@ corpus (Step 5), and an exact form of Otsu's threshold splits the scores into au
 
 In Phase B we implemented the method as a tested Python package that stores every model answer and can
 replay any run exactly, added a Google Colab notebook, and built the code for every planned
-experiment. We have compared two Gemini models and run a five-play pilot. The pilot failed its
+experiment. We compared two Gemini models and ran three five-play pilots. The first failed its
 prediction because the style profile described only the first play of its input; this led to an
-automatic check and to a question now with the supervisors, whose answer the run of record awaits.
+automatic check and to smaller extraction bins, under which the five plays fell in the predicted order.
+The third showed that at temperature 0 the model answers an identical request identically, so the `M`
+runs differ only by their injected noise creation. We settled the questions the run of record waited on
+as a team and sent them to the supervisors for confirmation.
 <TBD: one or two sentences with the headline result of the run of record and the verdict on the three
 success metrics.>
 
@@ -109,7 +112,8 @@ rather than frequency: how many of a passage's function words a model had to alt
 a fine-tuned BERT (Devlin et al., 2019) to discriminate between pairs of impostors, turn each creation
 into a signal of classifier outputs, and compare, score and partition the signals with dynamic time
 warping, Isolation Forest and K-medoids clustering. The CNN variant flags 15 of the 49 creations,
-including the co-authorship cases of Henry VI and Timon of Athens; the BERT variant flags 8.
+including the co-authorship cases of Henry VI and Timon of Athens; 8 of them are flagged by the BERT
+variant as well (their Table 9).
 
 **LLMs and authorship.** Huang et al. (2024) use an LLM for zero-shot authorship verification with
 explanations; Miralles-González et al. (2025) measure style transferability from an LLM's
@@ -410,20 +414,22 @@ pilot exposed was fixed, and the pilot recomputed from its saved answers with no
 
 ### 4.7 Building ahead while waiting
 
-The run of record waits for the answers to Q18 and Q10, and the second meeting has not yet been
-scheduled. Meanwhile we built and tested offline everything that does not depend on them: M11, M13,
-M14 and M15, replay without an API key, and the two appendices. Each raised questions the
-specification leaves open, which went onto the agenda with an interim behaviour and a recommendation
-(Q19 to Q23).
+The run of record waited for the answers to Q18 and Q10, and the second meeting was not scheduled.
+Meanwhile we built and tested offline everything that did not depend on them: M11, M13, M14 and M15,
+replay without an API key, and the two appendices. Each raised questions the specification leaves
+open, which went onto the agenda with an interim behaviour and a recommendation (Q19 to Q23). On 28
+November we measured the proposed remedy on the five pilot plays (F-16): every merged profile described
+what the plays share, and the plays fell in the predicted order. On 4 December, with still no meeting
+scheduled, we adopted the recorded proposals as team decisions (I42 to I47, Section 6.14), sent them to
+the supervisors for confirmation, and ran the pilot once more without noise (F-17, Section 7.5).
 
 ### 4.8 How we worked as a team
 
 Since 24 November we follow a written agreement: every task is an issue with its own branch; every
 change reaches `main` through a pull request that the other student reviews; review points are
 numbered and marked as a fix, a joint decision or a question; and decisions are recorded where they are
-made, a supervisor's in `docs/DECISIONS.md` the same day. By 28 November twenty pull requests had been
-merged: Miron's review of the nine then open approved four, which were merged, and led to a round of
-fixes on the other five. Findings enter
+made, a supervisor's in `docs/DECISIONS.md` the same day. <TBD at submission: how many pull requests
+were merged, each reviewed by the other student, and how many review points they raised.> Findings enter
 `docs/RESULTS.md` with their run ids as they happen, and each working session ends with a log entry
 recording what surprised us.
 
@@ -535,11 +541,12 @@ and overwrote the snapshot, so a run continued under another model or chunk leng
 experiments into one set of scores with no trace; and Colab pulls the newest code every session.
 *Decision:* a resume is refused if any key other than those that pace or place requests has changed
 (I31), or if the code differs from the commit recorded at the start, unless `--allow-code-change` is
-given and recorded (I36); Miron built both. *Reason:* every number must come from one configuration and
+given and recorded (I36). *Reason:* every number must come from one configuration and
 one version of the code.
 
 **6.12 The limits of the free tier.** *Problem:* the free tier allowed 5 requests a minute and a small
-daily quota (F-09, F-11), and caps input tokens per minute, which a retried profile request exhausted
+daily quota on the model of August (F-09, F-11), and 15 a minute on `gemini-3.1-flash-lite`, the model
+the notebook uses (F-13); it also caps input tokens per minute, which a retried profile request exhausted
 (F-12); the full corpus's profile requests can never pass it (F-13). *Decision:* pace the free tier in
 the notebook only, and move to a paid key with prepayment and automatic top-up off. *Reason:* the
 remaining experiments need 27,000 to 35,000 calls (F-13), and a prepaid key stops instead of
@@ -550,6 +557,13 @@ reported as done; the fake model ignored the injected noise, so every run got th
 corpus verification passed while cast lists survived normalization. *Decision:* a green CI is part of
 the definition of done, the fake model varies with its input, and the normalized texts were read by
 hand. *Reason:* the failures that matter here produce a plausible number, not an error.
+
+**6.14 Deciding without a meeting.** *Problem:* from 26 November the run of record waited on questions
+only the supervisors could settle (Q10, Q18 to Q23), and no meeting was scheduled. *Decision:* on 4
+December we adopted the proposals already on record as team decisions (I42 to I47), marked each as
+awaiting their confirmation, and sent them to the supervisors. *Reason:* each proposal had been measured
+or argued in the repository, a change after the run costs one rerun (about $40), and waiting cost the
+semester's time.
 
 ## 7. Results and conclusions
 
@@ -642,10 +656,38 @@ chunks are not independent, so the p-values overstate the certainty, and with th
 third play the comparison says nothing yet about the method. It is the first check to repeat once the
 profile is fixed.
 
+**Second pilot: smaller extraction bins (F-16).** Run `20261128T1834-86d84184-s20260731-poc`, the same
+configuration with `profile.context_budget_tokens = 76000`, so that Step 1 makes two or three extraction
+calls per run and the merge call keeps what they share (990 calls, $1.34). No merged profile quotes an
+example found in one play only.
+
+| Creation | Expected | `score_mean` | `s_1` | `s_2` | `s_3` | Label |
+|---|---|---|---|---|---|---|
+| A Yorkshire Tragedy | suspicious | 0.1071 | 0.1090 | 0.1344 | 0.0779 | suspicious |
+| Henry VIII | suspicious | 0.0674 | 0.0587 | 0.0929 | 0.0506 | authentic |
+| Timon of Athens | suspicious | 0.0585 | 0.0399 | 0.1056 | 0.0300 | authentic |
+| Macbeth | authentic | 0.0382 | 0.0372 | 0.0414 | 0.0360 | authentic |
+| Hamlet | authentic | 0.0366 | 0.0344 | 0.0499 | 0.0254 | authentic |
+
+`tau = 0.0872`. The three expected-suspicious plays now score above the two expected-authentic ones, the
+order the prediction implies, though the threshold, set on five scores, separates A Yorkshire Tragedy
+alone. Within the co-authored plays the co-author's scenes still do not stand out: Henry VIII,
+Shakespeare 0.0808 against Fletcher 0.0633 (p = 0.36); Timon, Shakespeare 0.0526 against Middleton
+0.0613 (p = 0.26). Shakespeare's own scenes of Henry VIII score twice Macbeth's, so the ranking may come
+from something other than authorship, such as genre or date.
+
+**Third pilot: no noise (F-17).** Run `20261204T2018-17b6bebb-s20260731-poc`, the second pilot's
+configuration with noise off (520 new calls, $0.66). All three runs returned the same profile and the
+same 257 rewrites, byte for byte, and run 1's answers were six days older than the others. At
+temperature 0 this model adds no variation of its own: without noise the `M` runs are copies, and in
+the main proposal they differ only by their noise creation, which moved the mean of the five plays from
+0.0558 without noise to 0.0848 with The Fatal Dowry and 0.0440 with James the Fourth. F-15's halving
+without noise did not recur (Q19), and the variant without noise is simply run 1 (I45, Q24).
+
 ### 7.6 Results of the run of record
 
-Completed once the supervisors settle Q18 and Q10 and the runs are made; each item will name its run
-id, and its numbers will come from `python -m mmlsa report`.
+Completed once the run of record is made under the decisions of 4 December (I42 to I47); each item will
+name its run id, and its numbers will come from `python -m mmlsa report`.
 
 - <TBD: the configuration of record: model snapshot, `P`, `M`, seed, function-word list, commit, run
   id.>
@@ -662,8 +704,7 @@ id, and its numbers will come from `python -m mmlsa report`.
 - <TBD: Stage 2 stability table, `P` sweep and recommended `M`; the four validation checks, each
   measured value beside its condition.>
 - <TBD: agreement with Volkovich and Avros (2025) in both directions, against the fifteen creations
-  all three of their summarizing methods flag (their Table 7), unless the supervisors choose another of
-  their sets (Q23, agenda item O).>
+  all three of their summarizing methods flag (their Table 7, I47).>
 - <TBD: scores split by genre, plays against poems (Q5), and the distance and classifier comparison
   (E7) if it is run.>
 
@@ -673,10 +714,10 @@ id, and its numbers will come from `python -m mmlsa report`.
 |---|---|
 | Profile contamination: the profile is drawn from a corpus that may contain the texts sought | Stated limitation of the single-round method (Book A) |
 | Memorization of the corpus by the model | The model names the plays it is shown (F-14); measured by the control experiment |
-| Run-to-run stochasticity, even at `temperature = 0` | Averaged over `M` runs, measured by Stage 2; a byte-identical request changed its answer over time (F-15), so results are reproduced from recorded answers |
+| Run-to-run stochasticity, even at `temperature = 0` | Not observed within a week: identical requests got identical answers six days apart (F-17), so the `M` runs differ only by their noise creation. Between August and November a byte-identical request did change its answer (F-15), so results are reproduced from recorded answers |
 | Long-context rewrite fidelity | `P` kept in the faithful range; the `P` sweep of Stage 2 quantifies it |
 | Uniform modernization inflating every delta | Checked at M9, not observed: the models archaize (F-11) |
-| A profile that enumerates the creations or describes one of them | Observed (F-09, F-15); checked before Step 3 (I37); remedy with the supervisors (Q15, Q18) |
+| A profile that enumerates the creations or describes one of them | Observed (F-09, F-15); checked before Step 3 (I37); smaller extraction bins removed it in the pilot (F-16, I42) |
 | Genre (plays against poems), or editions differing from the prior study's | Genre split to be reported (Q5); edition family to be confirmed (Q12, Q13) |
 | Non-bimodal score distribution | Measured per run; Gaussian-mixture fallback |
 
@@ -687,12 +728,18 @@ id, and its numbers will come from `python -m mmlsa report`.
 2. On real text the rewrites are clean and move function words toward the profile, so FWED reads the
    change the method intends to measure (F-11).
 3. The weak point is Step 1. Twice the profile failed to describe the corpus's shared style, by
-   enumerating the creations (F-09) or by describing one (F-15), and nothing downstream showed it.
-   Until the profile is fixed no score can test the method; such a run now stops before Step 3.
+   enumerating the creations (F-09) or by describing one (F-15), and nothing downstream showed it; such
+   a run now stops before Step 3. With smaller extraction bins the merged profile describes what the
+   plays share, and the five pilot plays fall in the predicted order (F-16). The co-authors' scenes do
+   not yet stand out, and Shakespeare's own scenes of Henry VIII score twice Macbeth's, so the ranking
+   may come from something other than authorship.
 4. Hosted models change behind the same name: two models we configured became unavailable, and a
    byte-identical request gave a different profile three months apart. Reproducibility must rest on
    recorded answers, which is how the project is built.
-5. <TBD: conclusions from the run of record: whether the scores separate the consensus cases, whether
+5. Within a week, at temperature 0, the model answered identical requests identically (F-17). The
+   averaging over `M` runs therefore averages over injected noise creations, not over the model's own
+   variation, and the variant without noise costs a single run.
+6. <TBD: conclusions from the run of record: whether the scores separate the consensus cases, whether
    the profile contributes beyond the model's memory, how the result compares with the prior study,
    and whether the injected noise matters.>
 
@@ -719,9 +766,9 @@ id, and its numbers will come from `python -m mmlsa report`.
 - **Test with real material earlier.** Tests built from our own examples could not expose false
   refusals in dialogue, and a three-text fixture misled us about how the model behaves on real text. A
   few live calls on real chunks belong early in the plan.
-- **Settle method questions before building ahead.** The function-word question (Q10) has been open
-  since August and now, with Q18, blocks the run of record. A fixed meeting cadence, as agenda item I
-  proposes, would have settled it sooner.
+- **Settle method questions before building ahead.** The function-word question (Q10) was open from
+  August and, with Q18, blocked the run of record until we decided both ourselves on 4 December. A
+  fixed meeting cadence, as agenda item I proposes, would have settled them sooner.
 - **Treat the provider as changing.** Pin models, measure capabilities instead of trusting
   documentation, and keep saved answers on durable storage from the first call.
 - **Check CI, not only the local run.** Five milestones were reported done on a red CI because the two
@@ -729,15 +776,19 @@ id, and its numbers will come from `python -m mmlsa report`.
 
 ## 9. Meeting the research metrics
 
-| Success metric (Book A 4.8) | How it is measured | Status, 28 Nov 2026 | Final verdict |
+| Success metric (Book A 4.8) | How it is measured | Status, 4 Dec 2026 | Final verdict |
 |---|---|---|---|
-| **1. Reproducibility.** Labels stable across the `M` runs for every non-borderline creation; only the six named borderline creations may vary, so at least 40 of 49 | Each of the `M` runs of the run of record thresholded on its own scores (`report`); Stage 2 adds the sweep over `P` | Not measured. Code built and tested. Open: is stability judged with noise injection on or off (Q22)? | <TBD> |
-| **2. Profile contribution.** Mode A delta significantly lower than Mode B delta, paired t-test by chunk at `alpha = 0.05` | `experiment control`: about 300 stratified chunks; paired t-test, confidence interval, Cohen's `d_z`, Wilcoxon, achieved power | Not measured. Code built and tested. Open: one-sided or two-sided, and a test on failures per arm (Q20) | <TBD> |
-| **3. Agreement with consensus.** At least 4 of Henry VIII, Henry VI Parts 1 to 3 and Timon of Athens classified suspicious | `report` against `data/consensus_cases.yaml`, which the pipeline never reads | Not measured on the full corpus. The pilot labelled Henry VIII and Timon authentic, but did not test the method (F-15) | <TBD> |
+| **1. Reproducibility.** Labels stable across the `M` runs for every non-borderline creation; only the six named borderline creations may vary, so at least 40 of 49 | Each of the `M` runs of the run of record thresholded on its own scores (`report`); Stage 2 adds the sweep over `P` | Not measured. Code built and tested. Judged with noise injection, as specified (I45); at temperature 0 the runs differ only by their noise creation (F-17) | <TBD> |
+| **2. Profile contribution.** Mode A delta significantly lower than Mode B delta, paired t-test by chunk at `alpha = 0.05` | `experiment control`: about 300 stratified chunks; paired t-test, confidence interval, Cohen's `d_z`, Wilcoxon, achieved power | Not measured. Code built and tested. Two-sided (I46); a test on failures per arm is still open (Q20) | <TBD> |
+| **3. Agreement with consensus.** At least 4 of Henry VIII, Henry VI Parts 1 to 3 and Timon of Athens classified suspicious | `report` against `data/consensus_cases.yaml`, which the pipeline never reads | Not measured on the full corpus. With the bins of I42 the pilot ranked Henry VIII and Timon above both authentic plays, but below the five-play threshold (F-16) | <TBD> |
+
+Book A states metric 1 as "at least 40 of 49". If only the six named borderline creations may vary,
+the bar it implies is 43; we keep Book A's number as the metric and report the result against both.
 
 The four validation checks of Book A 4.9 are likewise built but not measured. The numbers behind their
-worded conditions are open (Q21) and will be fixed before any check is recorded, so that no threshold
-is chosen after seeing its result. <TBD: the verdict of each check, from Section 7.6.>
+worded conditions were fixed on 4 December (I46), before any check is recorded, so that no threshold is
+chosen after seeing its result; two of the checks still need changing before they can say anything
+(Q21 points 4 and 5). <TBD: the verdict of each check, from Section 7.6.>
 
 ## 10. Use of AI tools
 
