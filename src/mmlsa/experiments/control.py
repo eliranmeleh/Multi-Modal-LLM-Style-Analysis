@@ -25,7 +25,9 @@ Q20).
 
 The profile comes from the plain corpus, as in run 1 of a run: no noise is injected, because the
 experiment compares prompts, not runs. Mode A's requests are then the same as run 1's in a run over
-the same corpus and model, so where that run is in the cache, Mode A costs nothing.
+the same corpus and model **only when that run's first run was plain too** (``noise.first_run_plain:
+true``). The plan does not assume it: it looks every request up in ``llm.cache_dir`` and prints how
+many are already answered, as the plan of a run does.
 
 The run's own helpers are reused (``_profile_options``, the profile source check, the artifact
 writers), so the two cannot drift apart.
@@ -42,7 +44,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 from scipy import stats as scipy_stats
@@ -64,11 +66,14 @@ from mmlsa.pipeline.orchestrator import (
     _write_chunks,
     _write_profile,
     build_run_id,
+    cache_probe,
 )
-from mmlsa.pipeline.profile import ProfileResult, extract_profile, plan_packing
+from mmlsa.pipeline.profile import ProfileError, ProfileResult, extract_profile, plan_packing
 from mmlsa.pipeline.rewrite import (
     ChunkRewrite,
     ValidationConfig,
+    build_generic_rewrite_request,
+    build_rewrite_request,
     rewrite_chunks,
     rewrite_chunks_generic,
 )
@@ -269,12 +274,16 @@ def paired_statistics(
                 wilcoxon["statistic"] = float(outcome.statistic)
 
     deciding = p_two_sided if alternative == "two-sided" else p_less
+    side = "two-sided" if alternative == "two-sided" else "one-sided"
+    p_text = f"{side} p = {deciding:.3g}"
     if deciding < alpha and mean < 0:
-        verdict, reason = "pass", f"Mode A is significantly lower (p = {deciding:.3g} < {alpha})"
+        verdict, reason = "pass", f"Mode A is significantly lower ({p_text} < {alpha})"
     elif deciding < alpha:
-        verdict, reason = "fail", f"Mode A is significantly higher (p = {deciding:.3g})"
+        verdict, reason = "fail", f"Mode A is significantly higher ({p_text})"
+    elif alternative == "less":
+        verdict, reason = "fail", f"Mode A is not significantly lower than Mode B ({p_text})"
     else:
-        verdict, reason = "fail", f"no significant difference (p = {deciding:.3g} >= {alpha})"
+        verdict, reason = "fail", f"no significant difference ({p_text} >= {alpha})"
 
     blank.update(
         ci_low=mean - margin,
@@ -305,6 +314,11 @@ class ControlPlan:
     model: str
     author_label: str
     estimated_input_tokens: int
+    cached_calls: int = 0
+    """Calls of the plan already answered in ``llm.cache_dir``: the profile calls and the first
+    attempt of each rewrite in both arms, the same calls ``total_calls`` counts."""
+    cache_checked: bool = False
+    """Whether the cache was consulted at all; False when the provider cannot be named offline."""
 
     @property
     def rewrite_calls(self) -> int:
@@ -315,6 +329,11 @@ class ControlPlan:
     def total_calls(self) -> int:
         """Every call the experiment would make before any retry."""
         return self.profile_calls + self.rewrite_calls
+
+    @property
+    def calls_to_issue(self) -> int:
+        """Calls that would actually reach the provider."""
+        return max(0, self.total_calls - self.cached_calls)
 
 
 def plan_control(config: Config) -> ControlPlan:
@@ -340,6 +359,7 @@ def plan_control(config: Config) -> ControlPlan:
     per_word = config.profile.tokens_per_word
     corpus_tokens = sum(estimate_tokens(text, per_word) for text in texts.values())
     sample_tokens = sum(estimate_tokens(chunk.text, per_word) for chunk in sample)
+    cached, checked = _count_cached(config, texts, sample, author_label)
 
     return ControlPlan(
         n_creations=len(texts),
@@ -349,7 +369,48 @@ def plan_control(config: Config) -> ControlPlan:
         model=model or "the provider's own default",
         author_label=author_label,
         estimated_input_tokens=corpus_tokens + 2 * sample_tokens,
+        cached_calls=cached,
+        cache_checked=checked,
     )
+
+
+def _count_cached(
+    config: Config, texts: dict[str, str], sample: Sequence[Chunk], author_label: str
+) -> tuple[int, bool]:
+    """How many of the plan's calls the cache already answers, and whether it was checked.
+
+    Step 1 runs through the same cache probe as the plan of a run. Mode A's rewrites are looked up
+    only when the whole profile is cached, since otherwise their prompts embed a profile not yet
+    extracted. Mode B's prompts need no profile, so they are always looked up.
+    """
+    probe, checked = cache_probe(config)
+    if probe is None:
+        return 0, checked
+
+    options: dict[str, Any] = {
+        "max_output_tokens": config.rewrite.max_output_tokens,
+        "temperature": config.llm.temperature,
+        "replicate": RUN_INDEX,
+    }
+    cached = sum(
+        probe.cache.contains(
+            probe.key(build_generic_rewrite_request(chunk.text, author_label, **options))
+        )
+        for chunk in sample
+    )
+    try:
+        profile = extract_profile(
+            texts, cast(Runner, probe), run_index=RUN_INDEX, **_profile_options(config)
+        )
+    except ProfileError:
+        return cached + probe.hits, True
+    profile_text = profile.profile.render()
+    cached += probe.hits
+    cached += sum(
+        probe.cache.contains(probe.key(build_rewrite_request(chunk.text, profile_text, **options)))
+        for chunk in sample
+    )
+    return cached, True
 
 
 # -------------------------------------------------------------------------------- the experiment
@@ -489,7 +550,7 @@ def run_control(config: Config, *, run_id: str = "", progress: bool = True) -> C
         "run_id": run_id,
         "experiment": "control",
         "started_utc": started.isoformat(),
-        "finished_utc": datetime.now(UTC).isoformat(),
+        "ended_utc": datetime.now(UTC).isoformat(),
         "config_hash": config.config_hash(),
         "provider": config.llm.provider,
         "model_id": provider.model_id,
@@ -594,7 +655,7 @@ def render_summary(run_id: str, counts: dict[str, int], result: PairedStatistics
         ("mean delta, Mode B (generic)", _figure(result.mean_b)),
         ("mean difference A - B", _figure(result.mean_difference)),
         (
-            f"{confidence}% confidence interval",
+            f"{confidence}% confidence interval (two-sided)",
             f"{_figure(result.ci_low)} to {_figure(result.ci_high)}",
         ),
         ("t, df", f"{_figure(result.t_statistic, 3)}, {result.df}"),

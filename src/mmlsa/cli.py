@@ -8,7 +8,7 @@ something that does not work.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 import yaml
@@ -156,19 +156,59 @@ def corpus_fetch(
         typer.Option("--only", help="Fetch one set: texts, noise_pool, heldout, mixture_sources."),
     ] = None,
     force: Annotated[
-        bool, typer.Option("--force", help="Re-download even when a raw copy is already cached.")
+        bool,
+        typer.Option(
+            "--force",
+            help="Re-download even when a raw copy is already cached, and record a local text "
+            "that changed since the manifest recorded it.",
+        ),
     ] = False,
     pause: Annotated[
         float,
         typer.Option("--pause", help="Seconds between requests. Gutenberg is a donated service."),
     ] = 1.0,
+    set_options: SetOption = None,
 ) -> None:
-    """Download, strip Gutenberg boilerplate, normalize, and write the manifest."""
-    from mmlsa.corpus.loader import SET_NAMES, CorpusError, fetch_text, load_sources, write_text
-    from mmlsa.corpus.manifest import build_manifest, write_manifest
+    """Download, strip Gutenberg boilerplate, normalize, and write the manifest.
 
-    resolved = _load(config, None, None, None, None)
+    A text declared with ``gutenberg_id: null`` is supplied locally: it is read from its folder, as
+    it is, and recorded in the manifest so that ``corpus verify`` can check it too. A local text
+    that no longer matches its manifest entry is refused unless --force: otherwise fetching again
+    would silently re-record an edited text, and verify would pass again. Every text is read from
+    and written to the folders the configuration selects.
+    """
+    from mmlsa.corpus.loader import (
+        SET_NAMES,
+        CorpusError,
+        directories_from_config,
+        fetch_text,
+        load_sources,
+        text_path,
+        write_text,
+    )
+    from mmlsa.corpus.manifest import build_manifest, read_manifest, write_manifest
+    from mmlsa.utils.hashing import hash_text
+
+    resolved = _load(config, None, None, None, set_options)
     sources = load_sources(resolved.path(resolved.corpus.sources))
+    directories = directories_from_config(resolved)
+    manifest_path = resolved.path(resolved.corpus.manifest)
+    recorded: dict[str, str] = {}
+    if manifest_path.is_file():
+        try:
+            previous = read_manifest(manifest_path)
+        except (CorpusError, ValueError) as exc:
+            typer.secho(
+                f"the manifest at {manifest_path} is unreadable: {exc}",
+                fg=typer.colors.RED,
+                err=True,
+            )
+            raise typer.Exit(code=2) from exc
+        recorded = {
+            entry["id"]: entry.get("sha256", "")
+            for entries in previous.get("sets", {}).values()
+            for entry in entries
+        }
 
     wanted = [only] if only else list(SET_NAMES)
     if only and only not in SET_NAMES:
@@ -185,6 +225,29 @@ def corpus_fetch(
         declared = sources.sets.get(set_name, [])
         typer.echo(f"\n{set_name} ({len(declared)} texts)")
         for source in declared:
+            if source.is_local:
+                path = text_path(resolved.root, source, directories)
+                if not path.is_file():
+                    failures.append(f"{source.id}: supplied locally, but no text at {path}")
+                    typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
+                    continue
+                try:
+                    text = path.read_text(encoding="utf-8")
+                except UnicodeDecodeError as exc:
+                    failures.append(f"{source.id}: not valid UTF-8 at {path} ({exc})")
+                    typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
+                    continue
+                before = recorded.get(source.id)
+                if before and before != hash_text(text) and not force:
+                    failures.append(
+                        f"{source.id}: changed since the manifest recorded it ({path}). Restore "
+                        "it, or pass --force to record the new text"
+                    )
+                    typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
+                    continue
+                texts[source.id] = text
+                typer.echo(f"  local {source.id:42} {len(text.split()):>7,} words")
+                continue
             try:
                 text, report = fetch_text(source, resolved.root, force=force, pause_seconds=pause)
             except CorpusError as exc:
@@ -192,7 +255,7 @@ def corpus_fetch(
                 typer.secho(f"  FAIL  {source.id}", fg=typer.colors.RED)
                 continue
 
-            write_text(source, resolved.root, text)
+            write_text(source, resolved.root, text, directories)
             texts[source.id] = text
             reports[source.id] = report
             typer.echo(f"  ok    {source.id:42} {len(text.split()):>7,} words")
@@ -206,7 +269,7 @@ def corpus_fetch(
     manifest = build_manifest(
         sources, resolved.root, texts, reports, function_words_path=resolved.distance.function_words
     )
-    path = write_manifest(manifest, resolved.path(resolved.corpus.manifest))
+    path = write_manifest(manifest, manifest_path)
     typer.echo(f"\nmanifest written to {path}")
     typer.echo(
         f"corpus: {manifest['totals']['n_texts']} creations, {manifest['totals']['n_words']:,} words"
@@ -216,12 +279,13 @@ def corpus_fetch(
 @corpus_app.command("verify")
 def corpus_verify(
     config: ConfigOption = Path("configs/default.yaml"),
+    set_options: SetOption = None,
 ) -> None:
     """Check every text against the manifest: checksums, counts, boilerplate, set disjointness."""
-    from mmlsa.corpus.loader import CorpusError, load_sources
+    from mmlsa.corpus.loader import CorpusError, directories_from_config, load_sources
     from mmlsa.corpus.manifest import read_manifest, verify
 
-    resolved = _load(config, None, None, None, None)
+    resolved = _load(config, None, None, None, set_options)
     try:
         sources = load_sources(resolved.path(resolved.corpus.sources))
         manifest = read_manifest(resolved.path(resolved.corpus.manifest))
@@ -229,7 +293,13 @@ def corpus_verify(
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
 
-    result = verify(sources, resolved.root, manifest, expected_count=resolved.corpus.expected_count)
+    result = verify(
+        sources,
+        resolved.root,
+        manifest,
+        expected_count=resolved.corpus.expected_count,
+        directories=directories_from_config(resolved),
+    )
 
     for warning in result.warnings:
         typer.secho(f"warn  {warning}", fg=typer.colors.YELLOW)
@@ -515,6 +585,139 @@ def compare(
     typer.echo("is quietly modernizing spelling (docs/TESTING.md section 7).")
 
 
+RunIdOption = Annotated[
+    str, typer.Option("--run-id", "-r", help="A finished run under run.out_dir.")
+]
+
+
+@app.command()
+def report(
+    run_id: RunIdOption,
+    config: ConfigOption = Path("configs/default.yaml"),
+    include: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--include", help="A finished experiment run to summarise in the report. Repeatable."
+        ),
+    ] = None,
+    out_dir: Annotated[
+        Path | None, typer.Option("--out", help="Where to write. Defaults to reports/<run_id>/.")
+    ] = None,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """Write the final report of a finished run (M15). Sends no request.
+
+    --config says where to look (run.out_dir) and what to judge against (report.consensus_cases,
+    report.compare_to_prior); the run's own settings come from its snapshot.
+    """
+    from mmlsa.experiments.sensitivity import SensitivityError
+    from mmlsa.reporting.report import ReportError, build_report
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        built = build_report(resolved, run_id, out_dir=out_dir, include=include or [])
+    except (ReportError, SensitivityError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    typer.secho(f"report          {built.out_dir / 'report.md'}", bold=True)
+    typer.echo(f"stability       {built.stability_verdict} (success metric 1)")
+    typer.echo(
+        f"consensus       {built.consensus.verdict}: {built.consensus.n_correct} of "
+        f"{built.consensus.n_cases}, at least {built.consensus.min_correct} required "
+        "(success metric 3)"
+    )
+    note = "" if built.prior.complete else " (prior list incomplete)"
+    typer.echo(f"prior study     {built.prior.counts}{note}")
+    for line in built.experiments:
+        typer.echo(f"{line['experiment']:<15} {line['verdict']}  {line['run_id']}")
+
+
+@app.command()
+def release(
+    run_ids: Annotated[
+        list[str], typer.Option("--run-id", "-r", help="A finished run to pack. Repeatable.")
+    ],
+    config: ConfigOption = Path("configs/default.yaml"),
+    name: Annotated[
+        str, typer.Option("--name", help="Archive name. Defaults to the first run id.")
+    ] = "",
+    out_dir: Annotated[
+        Path | None, typer.Option("--out", help="Where to write. Defaults to release/.")
+    ] = None,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """Pack finished runs with exactly the cached answers they used (M15). Sends no request."""
+    from mmlsa.reporting.release import ReleaseError, build_release
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        packed = build_release(resolved, run_ids, out_dir=out_dir, name=name)
+    except ReleaseError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    typer.secho(f"archive         {packed.archive}", bold=True)
+    typer.echo(f"runs            {', '.join(packed.run_ids)}")
+    typer.echo(f"cache entries   {packed.n_cache_entries:,}")
+    typer.echo(f"sha256          {packed.sha256}")
+    typer.echo("\nAttach the archive and its .sha256 to a GitHub release; never commit it.")
+
+
+@app.command()
+def reproduce(
+    run_id: RunIdOption,
+    config: ConfigOption = Path("configs/default.yaml"),
+    out_dir: Annotated[
+        Path | None,
+        typer.Option("--out", help="Where to write the replayed run. Defaults to a temp folder."),
+    ] = None,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """Replay a finished run from the cache and compare it byte for byte (M15's acceptance test).
+
+    Replay mode sends nothing and needs no key: an answer missing from the cache is an error. A
+    call that failed in the original run fails again in the replay, as recorded in its ledger.
+    """
+    from mmlsa.corpus.loader import CorpusError
+    from mmlsa.llm.base import ProviderError
+    from mmlsa.pipeline.noise import NoiseError
+    from mmlsa.pipeline.orchestrator import RunError
+    from mmlsa.reporting.release import ReleaseError, reproduce_run, write_reproduction
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        outcome = reproduce_run(resolved, run_id, out_dir=out_dir, progress=not verbose)
+    except (ReleaseError, RunError, CorpusError, NoiseError, ProviderError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    record = write_reproduction(outcome)
+
+    if outcome.code_differs:
+        typer.secho(
+            f"WARNING         the run was made at commit {outcome.run_commit[:12] or 'unknown'} "
+            f"and the code now is {outcome.current_commit[:12] or 'unknown'} or has local "
+            f"changes; check out {outcome.run_commit[:12] or 'the run commit'} for a fair replay",
+            fg=typer.colors.YELLOW,
+            err=True,
+        )
+    typer.echo(f"replayed run    {outcome.replay_dir}")
+    for name, same in outcome.matches.items():
+        typer.echo(f"  {name:<16} {'identical' if same else 'DIFFERENT'}")
+    typer.echo(f"record          {record}")
+    if outcome.identical:
+        typer.secho("REPRODUCED      byte for byte", fg=typer.colors.GREEN, bold=True)
+    else:
+        typer.secho("NOT REPRODUCED", fg=typer.colors.RED, bold=True)
+        raise typer.Exit(code=1)
+
+
 @experiment_app.command("control")
 def experiment_control(
     config: ConfigOption,
@@ -560,7 +763,12 @@ def experiment_control(
     typer.echo(f"profile calls   {plan.profile_calls:,}")
     typer.echo(f"rewrite calls   {plan.rewrite_calls:,}  (both arms, before any retry)")
     typer.secho(f"TOTAL CALLS     {plan.total_calls:,}", bold=True)
-    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated)")
+    if plan.cache_checked:
+        typer.echo(f"already saved   {plan.cached_calls:,}  (in {resolved.llm.cache_dir}, no cost)")
+        typer.secho(f"new calls       {plan.calls_to_issue:,}", bold=True)
+    else:
+        typer.echo("already saved   not checked: the model cannot be named offline")
+    typer.echo(f"input tokens    ~{plan.estimated_input_tokens:,} (estimated, for every call)")
 
     if not yes:
         typer.echo("\nNothing was requested. Re-run with --yes to issue these calls.")
@@ -581,6 +789,222 @@ def experiment_control(
         typer.echo(f"mean A - B      {figures.mean_difference:+.4f}")
     typer.secho(f"verdict         {figures.verdict}: {figures.reason}", bold=True)
     typer.echo("\nRead summary.md, and the two arms side by side in rewrites/.")
+
+
+BaselineOption = Annotated[
+    str,
+    typer.Option("--baseline", "-b", help="The finished run of record the check measures against."),
+]
+YesOption = Annotated[
+    bool, typer.Option("--yes", "-y", help="Skip the confirmation and issue the calls.")
+]
+
+
+def _report_check(result: Any) -> None:
+    """Print a validation check's measured value next to its condition, and the verdict."""
+    typer.echo("")
+    typer.secho(f"run {result.run_id}", bold=True)
+    typer.echo(f"artifacts       {result.run_dir}")
+    typer.echo(f"measured        {result.measured}")
+    typer.echo(f"passes if       {result.condition}")
+    typer.secho(f"verdict         {result.verdict}: {result.reason}", bold=True)
+
+
+def _run_check(
+    check: str,
+    config: Path,
+    baseline: str,
+    provider: str | None,
+    mode: str | None,
+    set_options: list[str] | None,
+    yes: bool,
+    verbose: bool,
+) -> None:
+    """Plan a validation check that calls the model, and run it only with --yes."""
+    from mmlsa.corpus.loader import CorpusError
+    from mmlsa.experiments import validation
+    from mmlsa.pipeline.orchestrator import RunError
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, provider, mode, None, set_options)
+    try:
+        plan = validation.plan_check(resolved, check, baseline)
+    except (validation.CheckError, CorpusError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    typer.echo(f"check           {check}")
+    typer.echo(f"config          {config}")
+    typer.echo(f"baseline        {baseline}")
+    typer.echo(f"provider        {resolved.llm.provider}  (mode: {resolved.llm.mode})")
+    typer.echo(f"texts           {plan.n_texts}")
+    typer.echo(f"chunks          {plan.n_chunks:,}")
+    typer.secho(f"REWRITE CALLS   at most {plan.rewrite_calls:,}  (before any retry)", bold=True)
+    typer.echo("                calls the baseline already made come from the cache")
+
+    if not yes:
+        typer.echo("\nNothing was requested. Re-run with --yes to issue these calls.")
+        return
+
+    runners = {
+        "calibration": validation.run_calibration,
+        "mixture": validation.run_mixture,
+        "heldout": validation.run_heldout,
+    }
+    try:
+        result = runners[check](resolved, baseline)
+    except (validation.CheckError, RunError, CorpusError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    _report_check(result)
+
+
+@experiment_app.command("calibration")
+def experiment_calibration(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    provider: ProviderOption = None,
+    mode: ModeOption = None,
+    set_options: SetOption = None,
+    yes: YesOption = False,
+    verbose: VerboseOption = False,
+) -> None:
+    """Validation check 1: repeat rewrites of a chunk sample and measure their spread (M14)."""
+    _run_check("calibration", config, baseline, provider, mode, set_options, yes, verbose)
+
+
+@experiment_app.command("mixture")
+def experiment_mixture(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    provider: ProviderOption = None,
+    mode: ModeOption = None,
+    set_options: SetOption = None,
+    yes: YesOption = False,
+    verbose: VerboseOption = False,
+) -> None:
+    """Validation check 2: splice foreign passages into authentic creations and find them (M14)."""
+    _run_check("mixture", config, baseline, provider, mode, set_options, yes, verbose)
+
+
+@experiment_app.command("heldout")
+def experiment_heldout(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    provider: ProviderOption = None,
+    mode: ModeOption = None,
+    set_options: SetOption = None,
+    yes: YesOption = False,
+    verbose: VerboseOption = False,
+) -> None:
+    """Validation check 3: classify the reserved held-out texts (M14)."""
+    _run_check("heldout", config, baseline, provider, mode, set_options, yes, verbose)
+
+
+@experiment_app.command("sensitivity")
+def experiment_sensitivity(
+    config: ConfigOption,
+    sweep_id: Annotated[
+        str,
+        typer.Option("--sweep-id", help="Continue this sweep instead of starting a new one."),
+    ] = "",
+    provider: ProviderOption = None,
+    mode: ModeOption = None,
+    set_options: SetOption = None,
+    yes: YesOption = False,
+    allow_code_change: Annotated[
+        bool,
+        typer.Option(
+            "--allow-code-change",
+            help="Continue a sweep whose runs were made under other code.",
+        ),
+    ] = False,
+    verbose: VerboseOption = False,
+) -> None:
+    """Stage 2: stability across the M runs, and across chunk lengths P (M11).
+
+    One full run per P. Every P changes the chunks, so no P reuses another's rewrites; the profiles
+    are shared. The plan prints the cost first and nothing is sent without --yes.
+    """
+    from mmlsa.corpus.loader import CorpusError
+    from mmlsa.experiments.sensitivity import SensitivityError, plan_sweep, run_sweep
+    from mmlsa.pipeline.noise import NoiseError
+    from mmlsa.pipeline.orchestrator import RunError, build_run_id
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, provider, mode, None, set_options)
+    sweep = sweep_id or build_run_id(resolved)
+    try:
+        plan = plan_sweep(resolved, sweep)
+    except (SensitivityError, CorpusError, NoiseError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    typer.echo(f"sweep           {sweep}")
+    typer.echo(f"config          {config}")
+    typer.echo(f"provider        {resolved.llm.provider}  (mode: {resolved.llm.mode})")
+    typer.echo(
+        f"runs            M = {resolved.run.M} at each P; (a) is read at P = {resolved.chunking.P}"
+    )
+    for size, member in plan.members:
+        typer.echo(
+            f"  P = {size:<5}     {member.total_calls:>7,} calls, {member.cached_calls:,} already saved"
+        )
+    if plan.shared_profile_calls:
+        typer.echo(
+            f"  shared          {plan.shared_profile_calls:,} profile calls, asked once by the "
+            "first P and then read from the cache"
+        )
+    typer.secho(f"NEW CALLS       {plan.calls_to_issue:,} of {plan.total_calls:,}", bold=True)
+
+    if not yes:
+        typer.echo(
+            "\nNothing was requested. Re-run with --yes to issue these calls, and with "
+            f"--sweep-id {sweep} to continue this sweep later."
+        )
+        return
+
+    try:
+        result = run_sweep(resolved, sweep, allow_code_change=allow_code_change)
+    except (SensitivityError, RunError, CorpusError, NoiseError) as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    typer.echo("")
+    typer.secho(f"sweep {result.sweep_id}", bold=True)
+    typer.echo(f"artifacts       {result.sweep_dir}")
+    typer.echo(f"(a) runs        {result.stability}")
+    typer.echo(f"(b) P           {result.p_sweep}")
+    typer.echo(f"recommendation  {result.recommendation}")
+    typer.secho(f"verdict         {result.verdict}", bold=True)
+
+
+@experiment_app.command("noise")
+def experiment_noise(
+    config: ConfigOption,
+    with_noise: Annotated[
+        str, typer.Option("--with-noise", help="The finished run with noise injection.")
+    ],
+    without_noise: Annotated[
+        str,
+        typer.Option(
+            "--without-noise",
+            help="The same run with --set noise.enabled=false.",
+        ),
+    ],
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """Validation check 4: do labels hold with and without noise injection? No calls (M14)."""
+    from mmlsa.experiments import validation
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        result = validation.run_noise(resolved, with_noise, without_noise)
+    except validation.CheckError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    _report_check(result)
 
 
 if __name__ == "__main__":

@@ -105,16 +105,47 @@ Note that changing `P` invalidates every rewrite cache entry, because the chunks
 This is the one place the cache cannot help, which is why the `P` sweep runs on the proof-of-concept
 subset rather than the full corpus.
 
+## Validation checks
+
+The four checks of `docs/SPEC.md` section 7 (M14) run against a finished run of record, the
+**baseline**, with the same `--config` and `--set` options as that run. Each prints its plan and
+issues nothing without `--yes`; calls the baseline already made come from the cache.
+
+```bash
+python -m mmlsa experiment calibration --config C --baseline R --yes
+python -m mmlsa experiment mixture     --config C --baseline R --yes
+python -m mmlsa experiment heldout     --config C --baseline R --yes
+python -m mmlsa run --config C --set noise.enabled=false            # the variant without noise, R2
+python -m mmlsa experiment noise --config C --with-noise R --without-noise R2
+```
+
+**Recording a check for `pytest tests/validation`.** Make a bundle in
+`tests/fixtures/recorded_runs/<check>/` (`noise` for noise robustness):
+
+1. `runs/<run id>/`: a copy of the run directory or directories the check reads.
+2. `cache/`: the saved answers the baseline and the check used. Copying the whole cache works;
+   only the files of the baseline's and the check's `calls.jsonl` keys are needed.
+3. `recording.yaml`: `config:` (the config file, relative to the repository), `set:` (the list of
+   `--set` options, empty if none), and `baseline:`, or `with_noise:` and `without_noise:`.
+
+`pytest tests/validation -q` then re-runs the check in replay mode, with no key and no call, prints
+the measured value next to its condition, and fails if the check does not pass.
+
 ## Publishing a run
 
-1. `python -m mmlsa report --run-id <run_id>` generates the tables and figures.
+1. `python -m mmlsa report --run-id <run_id> --config <same> [--include <experiment run> ...]` writes
+   `reports/<run_id>/`: `report.md`, its tables as CSV and the run's figures. It sends no request and
+   never writes into the run directory. Commit `reports/<run_id>/`.
 2. Commit the small artifacts: `manifest.json`, `config.snapshot.yaml`, `scores.csv`,
-   `threshold.json`, `noise_diagnostics.csv`, `figures/`.
-3. Gzip `rewrites/`, `deltas/` and `calls.jsonl`, attach them to a GitHub release, and record the
-   release URL in `manifest.json`.
-4. Add the finding to `docs/RESULTS.md`, with the run id.
-5. Verify the run replays: `python -m mmlsa run --config <same> --mode replay` reproduces `scores.csv`
-   byte for byte.
+   `threshold.json`, `noise_diagnostics.csv`, `figures/` (`git add -f`, since `runs/` is ignored).
+3. `python -m mmlsa release --run-id <run_id> [--run-id <another> ...] --config <same>` writes
+   `release/<run_id>.tar.gz` and its `.sha256`: each run directory whole, plus exactly the cache
+   entries its `calls.jsonl` used, so the archive replays without the rest of `cache/`. It stops if
+   an entry is missing. Attach both files to a GitHub release; `release/` is never committed.
+4. Add the finding to `docs/RESULTS.md`, with the run id and the release URL.
+5. Verify the run replays from the archive alone: unpack it into an empty folder and run
+   `python -m mmlsa reproduce --run-id <run_id> --set run.out_dir=<folder>/runs --set
+   llm.cache_dir=<folder>/cache`. It must print `REPRODUCED`.
 
 Step 5 is not optional. A run that cannot be replayed cannot be defended.
 

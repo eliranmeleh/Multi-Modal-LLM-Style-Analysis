@@ -18,6 +18,7 @@ from mmlsa.experiments.control import (
     achieved_power,
     allocate,
     paired_statistics,
+    render_summary,
     select_control_sample,
 )
 from mmlsa.pipeline.rewrite import GENERIC_TAG, build_generic_rewrite_request
@@ -148,6 +149,23 @@ def test_no_significant_difference_fails() -> None:
 
     assert result.verdict == "fail"
     assert "no significant difference" in result.reason
+
+
+def test_a_one_sided_fail_says_mode_a_is_not_lower() -> None:
+    """Under ``less`` the test asks one question; the reason answers that question (#32, point 2)."""
+    result = paired_statistics([1.0, 2.0, 3.0, 4.0], [1.1, 1.9, 3.2, 3.9], alternative="less")
+
+    assert result.verdict == "fail"
+    assert "not significantly lower than Mode B" in result.reason
+    assert "one-sided p" in result.reason
+
+
+def test_the_summary_says_the_interval_is_two_sided() -> None:
+    """The interval is two-sided whichever p-value decides, so its label says so (#32, point 2)."""
+    result = paired_statistics([1, 2, 3, 4], [2, 4, 6, 8], alternative="less")
+    counts = {"n_sample": 4, "n_failed_a": 0, "n_failed_b": 0}
+
+    assert "95% confidence interval (two-sided)" in render_summary("r", counts, result)
 
 
 def test_the_alternative_decides_which_p_value_counts() -> None:

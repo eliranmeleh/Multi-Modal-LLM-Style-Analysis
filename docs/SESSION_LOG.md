@@ -49,6 +49,249 @@ run of record.
 
 ---
 
+## 2026-11-28 (later) — Merges, the stack on the new `main`, and the supervisor note.
+
+**Goal.** Merge what Miron approved, carry the rest of the stack onto the new `main`, and prepare the
+one-page note of decisions for the supervisors.
+
+**Done.** #30, #33, #37 and #32 merged into `main`, in that order; #21 closed, all its parts
+merged. #35 now targets `main`. `main` merged into #35's branch and carried up through #39, #41, #43
+and #45 (one conflict, in `docs/RUNBOOK.md`: the replay paragraph now says what is true after #37). A
+one-page note of decisions for the supervisors, kept outside the repository. Q23 corrected, agenda
+item O reworded, `STATUS.md` next actions brought up to date.
+
+**Verified.** CI green on `main` at `f0541f7`. On the stack: 798 passed on #35 and 861 passed, 4
+skipped, on #45; `ruff check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The note asks which of the paper's sets the agreement table uses, not for the list
+itself, and proposes Table 7's fifteen, the number the approved book cites.
+
+**Surprised by.** Q23 asked the supervisors for a list their own paper already prints, in Tables 4, 7
+and 9. The three tables do not agree (14, 15 and a smaller set flagged by both models), which is
+what the question should have been about.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45; then complete `data/prior_findings.yaml` from
+Table 7.
+
+---
+
+## 2026-11-28 — Act on Miron's reviews of the open pull requests.
+
+**Goal.** Miron reviewed all nine open pull requests on 2026-11-28: #30, #32, #33 and #37 approved;
+#35, #39, #41, #43 and #45 with points to fix. Fix every `[fix]` point, and carry every `[decision]`
+point to the supervisors' agenda.
+
+**Done.** One commit per pull request, each on its own branch, merged up the stack
+(#35 -> #39 -> #41 -> #43 -> #45):
+- **#32's points, on #35's branch** (so the approval of #32 stays valid): the control plan now looks
+  every request up in the cache and prints how many are already saved, instead of assuming Mode A is
+  free (it is free only after a run whose run 1 was plain); a run never reads `experiment.*`, so a
+  resume ignores those keys (`RESUMABLE_PREFIXES`), which also covers the keys #35 and #39 add; the
+  summary labels the interval two-sided, and a one-sided fail says "Mode A is not significantly lower
+  than Mode B".
+- **#35:** the mixture check's peak is looked for among full-length chunks; calibration reports how
+  many chunks it left out.
+- **#39:** every existing run of a sweep is checked against its configuration and code before any
+  call, so a change of setup cannot pass for an effect of `P` (and a changed `run.M` gives a message,
+  not a missing-file error); an empty label is `unscored`; the profiles are shared across `P` and the
+  plan counts them once.
+- **#41:** a call that failed in a run is replayed as the same failure, from the run's ledger, so a
+  run with an allowed failure reproduces; `reproduce` exits 2 on a provider error; `scores.csv` and
+  `threshold.json` are written with LF on every OS; `RELEASE.md` and the README say to check out the
+  run's commit, and `reproduce` warns when the code differs; the M15 acceptance line names
+  `reproduce`.
+- **#43:** the experiment commands name `--config`; the replay line pins `llm.model_id`; the guides
+  describe the run of record and the recorded checks as still to come.
+- **#45:** `corpus fetch` refuses a local text that changed since the manifest recorded it, unless
+  `--force`; a local text that is not UTF-8 is reported, not a traceback.
+- `OPEN_QUESTIONS.md` Q20, Q21 and Q22 gained the review's decision points; agenda items L, M and N
+  in `MEETINGS.md` say so in one line each.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest` on the top of the stack: 854 passed, 4 skipped; `ruff
+check`, `ruff format --check` and `mypy src` clean.
+
+**Decided.** The resume fix ignores the whole `experiment.` section rather than adding one key, as
+the validation checks already do with `FREE_PREFIXES`: a run never reads it, and one key at a time
+would break again with every experiment key added. The release fix replays recorded failures rather
+than refusing runs that have any: the run of record, at about 7,500 calls, may well have one.
+
+**Surprised by.** The sweep's plan overstated its cost twice over: the profiles are shared across
+`P`, and a passage shorter than every `P` is the same chunk at each, so the second `P` finds its
+rewrite in the cache too. The plan is now an upper bound, and the test says so.
+
+**Next.** Miron re-reviews #35, #39, #41, #43 and #45. Merge #30, #33, #37 and #32 (approved), in
+that order, then the stack from the bottom.
+
+---
+
+## 2026-11-26 (night, after the appendices) — `corpus fetch` and `verify` for one's own texts.
+
+**Goal.** Make the code guide's recipe for another corpus work end to end, as Eliran asked.
+
+**Done.** `corpus fetch` now reads a text declared with `gutenberg_id: null` from its folder, as it
+is, and records it in the manifest, where it used to refuse it and write no manifest at all. Both
+`fetch` and `verify` now follow the folders the configuration selects (`corpus.dir`,
+`noise.pool_dir`, `experiment.heldout.dir`, `experiment.mixture.dir`) and accept `--set`; before,
+they always used the default folders under `data/`. `write_text` and `verify` take the folders as an
+argument. 5 tests in `tests/integration/test_corpus_local.py`; the code guide's recipe updated.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest -q`: 831 passed, 4 skipped; ruff check, ruff format
+--check and mypy clean. The real corpus is unaffected: its folders are the defaults, and
+`corpus verify` still passes 70 checks.
+
+**Decided.** A local text is recorded as it is, not normalized again: the guide asks for normalized
+text, and re-normalizing a text someone prepared by hand could change it behind their back.
+
+**Surprised by.** That `fetch` and `verify` ignored the configured folders. Writing the guide's
+example, `corpus fetch --config configs/marlowe.yaml` would have written the new author's texts
+into `data/corpus/`, beside the 49 creations.
+
+**Next.** Reviews, in stack order, ending with this PR.
+
+## 2026-11-26 (night, last) — The book's two appendices, drafted.
+
+**Goal.** Draft the research track's Appendix 1 (Reproducibility Guide) and Appendix 2 (Research
+Code Guide) to the course's deliverables document, which together carry 25% of the book's grade.
+
+**Done.** `docs/REPRODUCIBILITY_GUIDE.md`: requirements, install, a keyless first run with its exact
+expected output, replay of the released run with `reproduce` (path A, exact), a live re-run with the
+parameters of record (path B, close), what "reproduced" means, Colab, and a table from each book
+result to its command and output file. `docs/RESEARCH_CODE_GUIDE.md`: the method, dependencies, the
+package module by module, the data flow, the configuration, the rules that keep results valid, and
+how to change parameters, run on another author, use or add a model, add a distance, version the
+function words and prompts, and add an experiment. Linked from `README.md` and `CLAUDE.md`.
+
+**Verified.** Every command in both guides was run or checked against `--help`: the keyless first
+run prints `tau 0.0517` and `suspicious 1 of 3` (`mini_beta`) as stated; `corpus verify` passes 70
+checks; function, file and test names match the code. No code changed.
+
+**Decided.** The guides live in `docs/` so the examiner finds them in the repository the book links
+to; the book's appendices can be printed from them. `<RUN_ID>` and `<RELEASE_URL>` stay placeholders
+until the run of record exists.
+
+**Surprised by.** `corpus verify` needs the manifest that only `corpus fetch` writes, and `fetch`
+refuses locally supplied texts, so a corpus of one's own texts cannot be verified. The code guide
+says so; a follow-up could let `verify` build the manifest for local texts.
+
+**Next.** After M12: fill in the placeholders, and follow Appendix 1 on a clean clone, as the peer
+examiner will.
+
+## 2026-11-26 (night, later) — One end-of-run field for every run.
+
+**Goal.** Remove the surprise the previous entry recorded.
+**Done.** `src/mmlsa/experiments/control.py` writes `ended_utc`, as every other run does, instead of
+`finished_utc`; `report.py`'s check for a finished experiment now uses `is_complete`. Two tests: a
+finished control run reads as finished, and the report lists it with `--include`.
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest -q`: 826 passed, 4 skipped; ruff and mypy clean.
+**Decided.** Rename rather than accept both, since no control run has been recorded yet.
+**Surprised by.** Nothing.
+**Next.** Draft the book's two appendices once the course's deliverables PDF is on this computer.
+
+## 2026-11-26 (evening, later) — The final report, release and reproduce (M15), built offline.
+
+**Goal.** Build M15's tooling so the run of record, once made, turns into a report and a release
+that a peer examiner can reproduce, with no further code.
+
+**Done.**
+- `data/consensus_cases.yaml`: the five consensus co-authorship cases of success metric 3, each with
+  its co-author and a citation. `data/prior_findings.yaml`: the 2025 paper's CNN findings, with the
+  5 of its 15 flagged works that are public, marked `complete: false` (Q23).
+- `src/mmlsa/reporting/report.py` and `python -m mmlsa report --run-id R [--include R2 ...]`:
+  `reports/R/report.md` with the run header, `tau`, sorted scores, success metric 1 (each run
+  thresholded on its own scores, under the run's snapshot), success metric 3, the prior-study table
+  both ways with kappa only when the list is complete, the noise texts and included experiment
+  verdicts; its tables as CSV and the run's figures beside it.
+- `src/mmlsa/reporting/release.py`: `release --run-id R` writes `release/R.tar.gz` and a `.sha256`,
+  holding the run and exactly the cache entries its ledger used; `reproduce --run-id R` replays the
+  run from its snapshot in replay mode and compares `scores.csv` and `threshold.json` byte for byte.
+- Mini fixtures for both data files; `.gitignore` gains `release/`.
+- Docs: DECISIONS I41, OPEN_QUESTIONS Q23, MEETINGS item O, README (Reproducing, Results), RUNBOOK
+  (Publishing a run), PLAN, ARCHITECTURE, TRACEABILITY, STATUS.
+
+**Verified.** 19 new tests (`tests/unit/test_report.py`, `tests/integration/test_report_release.py`)
+pass, among them the acceptance test in miniature: a mini run released, unpacked into an empty
+folder and reproduced from the archive alone, byte for byte, with every call from the cache.
+`MMLSA_ALLOW_LIVE=0 pytest -q`: 824 passed, 4 skipped; ruff check, ruff format --check and mypy
+clean.
+
+**Decided.** While the prior list is incomplete, a creation it does not name is unknown, not
+authentic: reading the 44 others as authentic would invent up to 10 disagreements (I41).
+
+**Surprised by.** The control experiment's manifest records `finished_utc` where every other run
+records `ended_utc`, so `is_complete` reads a finished control run as unfinished. The report
+accepts either for experiment runs rather than changing a finished format.
+
+**Next.** Reviews in stack order (#30, #32, #35, the M11 PR, then M15); ask for the full prior list
+at the meeting (Q23).
+
+## 2026-11-26 (small hours) — Replay without a key (#36), and Stage 2's sweep (M11), built offline.
+
+**Goal.** Keep going while M10 waits for the supervisors: remove the key from replay, which the peer
+examiner needs, and build M11.
+
+**Done.**
+- #36, PR #37 from `main`: under `--mode replay`, `build_provider` builds a `ReplayProvider` under the
+  live provider's name and resolved model instead of the live client, so a run replays with no key
+  and no SDK. The orchestrator and `compare` pass the mode. 7 tests; a RUNBOOK paragraph.
+- M11, on top of #35: `src/mmlsa/experiments/sensitivity.py` and `python -m mmlsa experiment
+  sensitivity`. One run per `P`, then `stability.csv`, `chunk_cv.csv`, `m_check.csv`, `p_sweep.csv`,
+  `sensitivity.json` and `summary.md` (I40). `experiment.sensitivity.exempt` holds the spec's
+  borderline set in `configs/default.yaml`. 17 unit and 6 integration tests.
+- Docs: DECISIONS I40, OPEN_QUESTIONS Q22, MEETINGS item N, PLAN, EXPERIMENTS, TRACEABILITY, STATUS.
+
+**Verified.** On the M11 branch, `MMLSA_ALLOW_LIVE=0 pytest -q`: 805 passed, 4 skipped; ruff and
+mypy clean. On #37's branch, the full suite passed on a clean tree. By hand, a three-`P` sweep on
+`configs/mini.yaml` with noise off wrote every table and a verdict.
+
+**Decided.** Run-to-run stability thresholds each run on its own scores, since a label per run needs
+a threshold per run; the recommended `M` is the smallest whose labels from the first runs agree with
+all of them, unless too many chunks vary (I40).
+
+**Surprised by.** Two things. The spec's exempt set holds Henry VIII and Timon, two of the five PoC
+plays, so a sweep on the PoC subset judges only three creations. And "identical inputs" in Stage 2
+does not fit the main proposal, whose runs 2 to `M` each inject a different text (Q22).
+
+**Next.** Reviews, in order: #30, #32, #35, the M11 PR; #37 and #33 are independent. Then the
+meeting, with Q18, Q10, Q19, Q20, Q21 and Q22.
+
+## 2026-11-26 (after midnight) — The four validation checks (M14), built and tested offline.
+
+**Goal.** M14 while M10 waits for the supervisors: the four checks of `docs/SPEC.md` section 7 as
+commands, and `pytest tests/validation -q` as the one command that re-runs them (#34).
+
+**Done.**
+- `src/mmlsa/experiments/validation.py`: `run_calibration`, `run_mixture`, `run_heldout` and
+  `run_noise`, each against a finished baseline run whose profiles and `tau` it reuses (I39). Each
+  writes `<check>.json` (verdict, measured value, condition), `<check>.csv`, `summary.md`,
+  `manifest.json`, and for the three that call a model, `calls.jsonl` and the rewrites.
+- `python -m mmlsa experiment calibration | mixture | heldout --baseline R` print a plan and run
+  only with `--yes`; `experiment noise --with-noise R --without-noise R2` makes no call.
+- Config: `experiment.calibration.min_stable_share`, `experiment.mixture.{dir, targets,
+  tolerance_chunks}`, `experiment.heldout.dir`; `directories_from_config` now covers the held-out
+  and mixture sets. Fixture texts for both in `tests/fixtures/`, written for the repository.
+- `tests/validation/`: four tests that replay a bundle in `tests/fixtures/recorded_runs/<check>/`
+  and skip until one exists. 22 unit and 16 integration tests, the replay of a bundle included.
+- Docs: DECISIONS I39, OPEN_QUESTIONS Q21, MEETINGS item M, PLAN, TRACEABILITY, RUNBOOK
+  (running and recording), EXPERIMENTS, TESTING, ARCHITECTURE, STATUS.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest -q`: 782 passed, 4 skipped (the replay tests); `ruff
+check`, `ruff format --check`, `mypy src` clean. By hand on `configs/mini.yaml`: all four commands
+ran against a mini baseline, and the mixture check made 2 new calls and took 4 from the cache, the
+spliced chunk once per run.
+
+**Decided.** Checks score texts, never profile them, and refuse a configuration that differs from
+the baseline in a key that changes an answer (I39). The mixture check replaces words rather than
+inserting them, so the chunks it does not touch are the baseline's own. The spec's unnumbered
+conditions got interim numbers in config: 0.9 of chunks stable, a peak within one chunk, every
+held-out text correct (Q21).
+
+**Surprised by.** A live provider reads its API key when it is built, even in replay mode where it
+never sends a request. Replaying a Gemini bundle on CI, which has no key, therefore needs a
+placeholder key, which `tests/validation/conftest.py` sets. The same is true of `run --mode replay`
+and matters for M15's "clean clone reproduces `scores.csv`".
+
+**Next.** Review #32, then #34. Q21 goes to the meeting with the rest of the agenda.
+
 ## 2026-11-26 (late night) — The pilot's saved answers copied to the shared Drive folder.
 
 **Goal.** Point 2 of #21: the pilot's 1,005 saved answers were on the first computer only, so a PoC
