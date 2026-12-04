@@ -250,6 +250,18 @@ def check_resume_code(
     return current
 
 
+def _started_commit(run_dir: Path) -> str:
+    """The commit recorded before the run's first call (I36), or "" when there is no record.
+
+    The manifest is written when the run ends, and the checkout may have moved by then.
+    """
+    try:
+        record = json.loads((run_dir / CODE_VERSION_FILE).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    return str(record.get("git_commit", "")) if isinstance(record, dict) else ""
+
+
 def _record_code_version(
     run_dir: Path, config: Config, resumed_under: dict[str, Any] | None, *, new_run: bool
 ) -> None:
@@ -1079,7 +1091,7 @@ def _build_manifest(
         "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "ended_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "package_version": __version__,
-        "git_commit": _git_commit(config.root),
+        "git_commit": _started_commit(run_dir) or _git_commit(config.root),
         "python": platform.python_version(),
         "config_hash": config.config_hash(),
         "seed": config.run.seed,
