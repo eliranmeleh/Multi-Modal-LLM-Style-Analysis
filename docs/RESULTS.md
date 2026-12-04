@@ -635,6 +635,64 @@ and a different profile in each, the question stays open.
 **Action.** Bring this to the supervisors with Q18: option 1 does what it was proposed for, at almost no
 cost, and changes `k`. Until they decide, the run of record waits, as before, for Q18 and Q10.
 
+### F-17. At temperature 0 the model answers an identical request identically, so without noise the `M` runs are copies
+
+**Milestone:** M10, as a third pilot (Q19, #52). Not a run of record.
+**Status:** measured.
+**Run:** `20261204T2018-17b6bebb-s20260731-poc`, live, 2026-12-04, started at `8403f67` (`main` at
+`48fd1aa` plus F-16's record; no code differs from `main`), with F-16's configuration and noise off:
+`--set profile.context_budget_tokens=76000 --set noise.enabled=false`. `gemini-3.1-flash-lite`,
+`M = 3`, `P = 400`. 783 calls: 263 from the cache (run 1, whose requests are F-16's run 1, and run 2's
+two extraction calls, whose bins F-16's run 2 had sent too), 520 live; none failed. 712,259 input and
+324,087 output tokens, $0.66, under three minutes. The run directory and the saved answers are on the
+first computer, outside the repository, not committed.
+
+**What came back.** Runs 2 and 3 sent the same prompts as run 1, each under its own cache key (I32),
+and the model returned the same text every time:
+
+- all 257 rewrites: the same response in all three runs, byte for byte (`response_sha256` in
+  `calls.jsonl`);
+- Step 1: the extraction answers and the merged profile are the same files in all three runs.
+
+Run 1's answers were recorded on 2026-11-28 and those of runs 2 and 3 on 2026-12-04, so the answers
+held across six days. Every `s_i` equals the others, `score_std` is 0 for every play, and the scores are
+F-16's run 1 exactly.
+
+| Creation | Expected | No noise (every run) | F-16 run 2, with The Fatal Dowry | F-16 run 3, with James the Fourth |
+|----------|----------|----------------------|----------------------------------|-----------------------------------|
+| A Yorkshire Tragedy | suspicious | 0.1090 | 0.1344 | 0.0779 |
+| Henry VIII | suspicious | 0.0587 | 0.0929 | 0.0506 |
+| Timon of Athens | suspicious | 0.0399 | 0.1056 | 0.0300 |
+| Macbeth | authentic | 0.0372 | 0.0414 | 0.0360 |
+| Hamlet | authentic | 0.0344 | 0.0499 | 0.0254 |
+| Mean of the five | | 0.0558 | 0.0848 | 0.0440 |
+
+`tau = 0.0839`, exact Otsu, bimodality check passed (separability 0.91), A Yorkshire Tragedy alone
+above it. The order is again the predicted one, Timon only just above Macbeth (0.0399 against
+0.0372). The profile source check passed; the one example it could trace, *'tis*, occurs in all five
+plays.
+
+**What it means.**
+
+1. **The model adds no variation of its own at temperature 0.** Phase A expected the model to vary
+   from run to run ("the LLM adds noise by itself", meeting 11), and S2 averages `M` runs to cancel
+   that. For `gemini-3.1-flash-lite` at temperature 0 there is nothing to cancel: identical inputs
+   give identical outputs.
+2. **Under the main proposal, all the variation between runs is the injected noise.** Run 1 is the
+   result without noise; runs 2 to `M` differ from it only by their foreign creation, which can move
+   every score up (The Fatal Dowry) or down (James the Fourth). The mean over `M` runs is a mean over
+   noise creations.
+3. **Q19, for this model.** F-15's pattern, every play at about half its score without noise, came with
+   the one-play profiles. With F-16's profiles a noise creation shifts the scores in either direction.
+   The variant without noise costs one run, not `M`: its scores are run 1's.
+4. **Some checks measure a variance that is zero by construction.** Stage 2(a) with noise off, and the
+   calibration check, which repeats one request, will find no variation at all with this model. With
+   noise on, Stage 2(a) measures the effect of the noise creations. This bears on Q21 point 5 and Q22,
+   and is Q24.
+
+**Action.** Recorded with the team's decisions of 2026-12-04 (I42 to I47). For the supervisors: Q24,
+what the `M` runs are for when the model does not vary.
+
 ---
 
 ## Deviations from the specification
@@ -644,6 +702,7 @@ Empty is the expected state.
 
 | Date | What changed | Why | Approved by |
 |------|--------------|-----|-------------|
+| 2026-12-04 | `k`, the number of extraction calls in Step 1, is set by `profile.context_budget_tokens = 76000` instead of by the context window alone, so each call holds one to three creations | One call over five plays returned a profile of the first play alone (F-15); with the smaller bins the merged profile describes what the plays share (F-16) | The team, I42 (#52); sent to the supervisors for confirmation |
 
 ## Threats to validity
 
