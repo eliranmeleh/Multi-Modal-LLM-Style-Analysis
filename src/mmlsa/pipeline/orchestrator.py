@@ -292,6 +292,10 @@ RESUMABLE_KEYS = frozenset(
     }
 )
 
+RESUMABLE_PREFIXES = ("experiment.",)
+"""Sections a run never reads. The experiments' own settings change no answer and no score of a
+run, so a run started before such a key existed, or under another value of it, can be resumed."""
+
 
 def _flatten(mapping: dict[str, Any], prefix: str = "") -> dict[str, Any]:
     """A nested mapping as ``{"section.key": value}``."""
@@ -306,12 +310,14 @@ def _flatten(mapping: dict[str, Any], prefix: str = "") -> dict[str, Any]:
 
 
 def changed_keys(snapshot: dict[str, Any], current: dict[str, Any]) -> list[str]:
-    """The keys outside ``RESUMABLE_KEYS`` whose values differ between two configurations."""
+    """The keys outside ``RESUMABLE_KEYS`` and ``RESUMABLE_PREFIXES`` that differ between two configs."""
     before, after = _flatten(snapshot), _flatten(current)
     return sorted(
         key
         for key in before.keys() | after.keys()
-        if key not in RESUMABLE_KEYS and before.get(key) != after.get(key)
+        if key not in RESUMABLE_KEYS
+        and not key.startswith(RESUMABLE_PREFIXES)
+        and before.get(key) != after.get(key)
     )
 
 
@@ -427,6 +433,31 @@ class _CacheProbe:
         return self.run([Job(request=request, **provenance)])[0]
 
 
+def cache_probe(config: Config) -> tuple[_CacheProbe | None, bool]:
+    """A probe of ``llm.cache_dir`` for a plan, and whether the cache can be checked at all.
+
+    ``(None, True)`` means it was checked and holds nothing for the plan: a refresh run re-asks
+    everything, and a missing folder answers nothing. ``(None, False)`` means it cannot be checked
+    offline: a replay provider, or a provider whose model cannot be named without a client.
+    """
+    if config.llm.provider == "replay":
+        return None, False
+    if config.llm.mode == "refresh":
+        return None, True  # a refresh run re-asks everything, whatever is stored
+    cache_root = config.path(config.llm.cache_dir)
+    if not cache_root.is_dir():
+        return None, True
+
+    model_id = config.llm.model_id or default_model(config.llm.provider)
+    if not model_id:
+        return None, False
+    window = declared_context_window(config.llm.provider, model_id) or 1_000_000
+    probe = _CacheProbe(
+        _OfflineIdentity(config.llm.provider, model_id, window), ResponseCache(cache_root)
+    )
+    return probe, True
+
+
 def _count_cached(
     config: Config,
     texts: dict[str, str],
@@ -440,21 +471,9 @@ def _count_cached(
     prompts are known, and each chunk's first-attempt request is looked up by key. Where it is not,
     that run's rewrites are new by definition, since they embed a profile not yet extracted.
     """
-    if config.llm.provider == "replay":
-        return 0, False
-    if config.llm.mode == "refresh":
-        return 0, True  # a refresh run re-asks everything, whatever is stored
-    cache_root = config.path(config.llm.cache_dir)
-    if not cache_root.is_dir():
-        return 0, True
-
-    model_id = config.llm.model_id or default_model(config.llm.provider)
-    if not model_id:
-        return 0, False
-    window = declared_context_window(config.llm.provider, model_id) or 1_000_000
-    probe = _CacheProbe(
-        _OfflineIdentity(config.llm.provider, model_id, window), ResponseCache(cache_root)
-    )
+    probe, checked = cache_probe(config)
+    if probe is None:
+        return 0, checked
 
     cached = 0
     for run_index in range(1, config.run.M + 1):

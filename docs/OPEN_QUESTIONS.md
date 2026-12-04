@@ -382,6 +382,45 @@ call. `experiment.control.alternative: less` switches the verdict to the one-sid
 **Recommendation.** Keep two-sided. A reader cannot suspect that the sides were chosen after seeing
 the data, and with about 300 pairs the difference between the two decides only a borderline result.
 
+**A second point for the same meeting (Miron's review of #32, point 1).** A chunk enters the test
+only when both arms produced a valid rewrite. Validation rejects a rewrite on its length and on how
+much of the passage it keeps, both tied to the size of the delta, so the chunks left out are the most
+rewritten ones, and the test can be biased without anyone seeing it. The counts per arm are already
+in `control.json` and `summary.md`, and each failed rewrite's reason in `pairs.csv`. Proposal: also a
+McNemar test on the failures, which asks whether one arm fails more often than the other.
+
+## Q21. The pass conditions the validation checks leave unnumbered
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #34, while building M14.
+
+`docs/SPEC.md` section 7 states each condition in words. Three need a number or a rule before a check
+can return pass or fail, and each is now a config key with an interim value:
+
+1. **Calibration**, "small on the large majority of test chunks": a chunk is stable when its CV is at
+   most `experiment.calibration.max_cv` (0.15, already in the config), and the check passes when at
+   least `min_stable_share` of the measured chunks are stable. Interim: **0.9**.
+2. **Synthetic mixture**, "deltas peak at the spliced positions": the chunk with the highest mean
+   delta lies within `tolerance_chunks` of the splice. Interim: **1**, as `docs/TESTING.md` section 5
+   says. Which creations receive a splice: interim, the baseline's lowest-scoring clearly authentic
+   ones (`targets: null`), so that a flag is the splice's doing.
+3. **Held-out**, "correct classification": interim, **every** reserved text, with a borderline result
+   reported but counted by its label.
+
+**Recommendation.** Keep the three interim values, and fix them before the first recorded check, so
+that no number is chosen after seeing the result.
+
+**Two problems found in review (Miron's review of #34, points 1 and 2).** Both are about whether the
+check, as specified, can give a meaningful answer on the full corpus.
+
+4. **The mixture check can hardly pass at corpus scale.** `splice_words: 800` touches at most 3 of
+   the 30 to 75 chunks of a creation, so even a large delta on those chunks moves the creation's mean
+   by under about 0.04. The default targets are also the creations furthest below `tau`. A fail
+   would then say nothing about the method. Options: size the splice relative to the target's length,
+   choose short targets, or state the condition at chunk level (the peak alone).
+5. **The calibration remedy cannot work.** The check measures the CV of a single rewrite per chunk,
+   which does not depend on `run.M`, yet the spec's remedy for a fail is to raise `run.M`. Raising
+   `M` can never make it pass. Options: measure the CV of the `M`-averaged delta, or change the
+   remedy.
+
 ---
 
 ## Resolved
