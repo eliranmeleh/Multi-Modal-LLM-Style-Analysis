@@ -5,14 +5,25 @@ source: "Volkovich, Z., & Avros, R. (2025). Comprehension of the Shakespeare aut
 model: "CNN"
 n_flagged: 15
 
-# INCOMPLETE. Only the five works that the published press coverage of the study names are listed
-# (Popular Mechanics, 4 April 2025). The other ten are in the paper's own results, which this
-# repository does not yet hold; docs/OPEN_QUESTIONS.md Q23. Until the list is complete, the report
-# shows the agreement on these five only and says so.
-complete: false
+# The fifteen creations that all three summarizing methods of the paper's Table 7 flag
+# (docs/DECISIONS.md I47, docs/OPEN_QUESTIONS.md Q23). Left out: King Henry VI Part II, flagged by the
+# first method only, and Antony and Cleopatra and The Winter's Tale, flagged by the second and third
+# only. Table 4's first cluster (14 creations) and Table 9 (the 8 flagged by both the CNN and the BERT
+# model) are the paper's other two sets.
+complete: true
 flagged:
+  - a_lovers_complaint
+  - a_midsummer_nights_dream
   - a_yorkshire_tragedy
   - arden_of_feversham
+  - king_henry_v
+  - king_henry_vi_part_1
+  - king_henry_vi_part_3
+  - king_john
+  - locrine_mucedorus
+  - the_comedy_of_errors
+  - the_life_of_timon_of_athens
+  - the_london_prodigal
   - the_merry_wives_of_windsor
-  - the_tragedy_of_antony_and_cleopatra
-  - a_midsummer_nights_dream
+  - the_puritan_widow
+  - venus_and_adonis

@@ -335,7 +335,8 @@ release, final `docs/OPEN_QUESTIONS.md` sweep.
 packs the run with exactly the cache entries it used; `reproduce --run-id R` replays it and compares
 `scores.csv` and `threshold.json` byte for byte. `tests/integration/test_report_release.py` runs the
 acceptance test in miniature: a mini run released, unpacked into an empty folder and reproduced from
-the archive alone. Accepted only on the run of record, after M12. The prior list is incomplete (Q23).
+the archive alone. Accepted only on the run of record, after M12. The prior list holds Table 7's fifteen
+(I47), so kappa is computed.
 
 ---
 

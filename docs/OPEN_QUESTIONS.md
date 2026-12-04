@@ -114,7 +114,7 @@ the Gaussian-mixture threshold alongside. Do not silently substitute one for the
 say which was used and why.
 
 ## Q10. The function-word list has no wh-adverbs and no elided forms
-**Status:** open. **Needs:** supervisors. **Affects every number, and is expensive to change later.**
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I43: the list stays as specified**, sent to the supervisors for confirmation. **Affects every number, and is expensive to change later.**
 
 Implementing the tokenizer surfaced two gaps in the v1 list specified in `docs/DATA.md` section 5.1.
 
@@ -320,8 +320,8 @@ specification sets it. Change the budget only if the supervisors prefer the free
 different `k`.
 
 ## Q18. One extraction call over many plays returns a profile of the first play only
-**Status:** open, **blocks M10**. **Needs:** supervisors. **Raised:** 2026-11-26, from the M10
-pilot (`docs/RESULTS.md` F-15).
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I42: option 1, a budget of 76,000 tokens**, sent to the supervisors for confirmation. **Raised:** 2026-11-26, from
+the M10 pilot (`docs/RESULTS.md` F-15).
 
 Step 1 packs the corpus into as few calls as the context window allows. On the five PoC plays that is
 one call of about 160,000 tokens, and in all three runs of the pilot the profile that came back
@@ -356,8 +356,10 @@ per run instead of 3, at almost no extra cost. The decision, which changes `k`, 
 supervisors'.
 
 ## Q19. Without the injected noise creation, every play scored about half as much
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-24 by Miron in #4, from the M10 pilot
-(`docs/RESULTS.md` F-15).
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I45: noise as specified, the variant without it reported beside it**, sent to the supervisors for confirmation.
+**Raised:** 2026-11-24 by Miron in #4, from the M10 pilot (`docs/RESULTS.md` F-15). **Measured
+2026-12-04 (F-17):** without noise all three runs return the same answers, so the noise is the only
+thing that differs between runs; it moves the scores up or down depending on the foreign creation.
 
 In the pilot, run 1 has no injected noise creation and runs 2 and 3 have one each. Every play scored
 about half as much in run 1 (mean 0.0237, against 0.0429 and 0.0380). If one foreign play among the
@@ -379,7 +381,8 @@ beside it.
 foreign play does not simply raise every score; the question stays open.
 
 ## Q20. One-sided or two-sided test in the control experiment
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #31, while building M13.
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I46: two-sided**, sent to the supervisors for confirmation. The second point below, on the
+chunks one arm failed, is still open. **Raised:** 2026-11-26 in #31, while building M13.
 
 Success metric 2 (`docs/SPEC.md` section 6) asks that Mode A's delta be "statistically significantly
 lower" than Mode B's, by paired t-test at `alpha = 0.05`. The hypothesis has a direction, which argues
@@ -401,7 +404,9 @@ in `control.json` and `summary.md`, and each failed rewrite's reason in `pairs.c
 McNemar test on the failures, which asks whether one arm fails more often than the other.
 
 ## Q21. The pass conditions the validation checks leave unnumbered
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 in #34, while building M14.
+**Status:** points 1 to 3 decided by the team on 2026-12-04, **`DECISIONS.md` I46: the interim
+values**, sent to the supervisors for confirmation. **Points 4 and 5 are still open.** **Raised:**
+2026-11-26 in #34, while building M14.
 
 `docs/SPEC.md` section 7 states each condition in words. Three need a number or a rule before a check
 can return pass or fail, and each is now a config key with an interim value:
@@ -433,7 +438,9 @@ check, as specified, can give a meaningful answer on the full corpus.
    remedy.
 
 ## Q22. "Identical inputs" in Stage 2 and the injected noise
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M11.
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I45: success metric 1 is judged with noise, as specified, and
+the reading without noise is reported beside it**, sent to the supervisors for confirmation. The second point below, the rule
+that recommends `M`, is still open; see also Q24. **Raised:** 2026-11-26 while building M11.
 
 Stage 2(a) asks for "`M` independent runs on identical inputs". Under the main proposal runs 2 to
 `M` each inject a different foreign creation, so their inputs are not identical, and the pilot
@@ -455,7 +462,8 @@ the rule look at the stability of the mean over runs, the quantity `M` actually 
 "raise M" whenever (a) fails.
 
 ## Q23. The prior study's full list of flagged works
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M15.
+**Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I47: Table 7's fifteen**, sent to the supervisors for confirmation. `data/prior_findings.yaml` is
+complete. **Raised:** 2026-11-26 while building M15.
 
 The book commits to an agreement table against the prior study on the same corpus (Volkovich and
 Avros 2025, *Digital Scholarship in the Humanities* 40(1)), whose CNN model flagged 15 works. Only 5
@@ -481,8 +489,35 @@ both the CNN and the BERT model flag. So `data/prior_findings.yaml` can be compl
 What is left for the supervisors is which of these sets the agreement table uses. Proposal: Table 7's
 fifteen, the number the approved book cites.
 
+## Q24. The model does not vary at temperature 0: what are the `M` runs for?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-04, from the third pilot
+(`docs/RESULTS.md` F-17).
+
+Phase A specified `M` runs, averaged, to cancel the model's run-to-run variation (S2), and expected
+that variation to exist ("the LLM adds noise by itself", meeting 11). Measured on the five PoC plays
+with noise off, `gemini-3.1-flash-lite` at temperature 0 returned the same profile and the same 257
+rewrites in all three runs, byte for byte, six days apart. So:
+
+1. Under the main proposal, runs 2 to `M` differ from run 1 only by the injected noise creation, and
+   the mean over runs is a mean over noise creations. That is still the method as specified (S3).
+2. The variant without noise needs one run: its scores are run 1's.
+3. Stage 2(a) with noise off, and the calibration check as specified, measure a variation that is zero
+   by construction for this model. They pass, and tell the reader nothing.
+
+**Interim behaviour:** none needed; nothing in the code assumes the model varies. I45 keeps the noise
+as specified and reports run 1 as the variant without noise.
+
+**Recommendation.** Say in the book that the model is deterministic at temperature 0, as measured, and
+present the `M` runs as a test of robustness to a foreign creation, which is what they are. Report
+Stage 2(a) with noise, and state that without noise it is exact. Whether `M` should then be larger, to
+sample more noise creations, is the supervisors' call.
+
 ---
 
 ## Resolved
 
-*(Move entries here with the date and the resolution. Nothing resolved yet.)*
+*(Move entries here with the date and the resolution.)*
+
+Not yet moved: Q10, Q18, Q19, Q20 (first point), Q21 (points 1 to 3), Q22 (first point) and Q23 were
+decided by the team on 2026-12-04 (`DECISIONS.md` I42 to I47) and stay above, marked as decided,
+until the supervisors confirm them.
