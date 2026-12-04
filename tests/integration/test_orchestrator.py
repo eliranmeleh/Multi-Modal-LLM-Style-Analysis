@@ -399,6 +399,19 @@ def test_a_run_records_its_code_before_the_first_call(completed) -> None:
     assert isinstance(recorded["dirty"], bool)
 
 
+def test_the_manifest_names_the_commit_the_run_started_from(config, monkeypatch) -> None:
+    """#54. The checkout moved while F-17's run was going, and the manifest named the new commit."""
+    from mmlsa.pipeline import orchestrator
+
+    code_as(monkeypatch, STARTED["git_commit"])
+    monkeypatch.setattr(orchestrator, "_git_commit", lambda root: "c" * 40)
+
+    result = execute_run(config, run_id="moved", progress=False)
+
+    manifest = json.loads((result.run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["git_commit"] == STARTED["git_commit"]
+
+
 def test_a_run_from_before_the_record_is_marked_when_first_resumed(config) -> None:
     """Its starting code is unknown, so the record it gets must not pass for the starting code."""
     run_dir = interrupted_run(config)
