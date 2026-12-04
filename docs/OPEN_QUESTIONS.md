@@ -421,6 +421,28 @@ check, as specified, can give a meaningful answer on the full corpus.
    `M` can never make it pass. Options: measure the CV of the `M`-averaged delta, or change the
    remedy.
 
+## Q22. "Identical inputs" in Stage 2 and the injected noise
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-11-26 while building M11.
+
+Stage 2(a) asks for "`M` independent runs on identical inputs". Under the main proposal runs 2 to
+`M` each inject a different foreign creation, so their inputs are not identical, and the pilot
+already showed that the injection moves every score (F-15, Q19). Measured with noise on, (a) mixes
+the model's own variation with the effect of the noise; with noise off, it measures only the model.
+
+**Interim behaviour** (`DECISIONS.md` I40): the sweep uses the configuration as given, noise on, and
+its summary says which it was. `--set noise.enabled=false` gives the other reading at the same cost.
+
+**Recommendation.** Report both: with noise off, (a) is the reproducibility the book means; with
+noise on, it is the stability of the method as specified. Decide which one success metric 1 is
+judged on before the sweep runs.
+
+**A second point for the same meeting (Miron's review of #38, point 3).** The `M` recommendation
+ignores the verdict, so a summary can show "Verdict: fail" next to "M = 3", while the spec says to
+raise `M` when condition (a) fails. And the rule decides on raising `M` from the per-chunk CV of a
+single rewrite, which does not shrink as `M` grows (the same problem as Q21, point 5). Proposal: let
+the rule look at the stability of the mean over runs, the quantity `M` actually improves, and say
+"raise M" whenever (a) fails.
+
 ---
 
 ## Resolved
