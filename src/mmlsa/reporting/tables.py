@@ -85,7 +85,7 @@ def _first_chunk_count(creation: CreationScore) -> int | None:
 def write_scores_csv(frame: pd.DataFrame, path: Path) -> Path:
     """Write the per-creation results table."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(path, index=False)
+    frame.to_csv(path, index=False, lineterminator="\n")  # LF on every OS, so runs compare
     return path
 
 
@@ -111,7 +111,9 @@ def write_threshold_json(
         "borderline": sorted(classification.borderline),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
     return path
 
 
