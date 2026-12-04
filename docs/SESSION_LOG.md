@@ -21,6 +21,34 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-11-28 (evening) — The profile fix measured on the five pilot plays.
+
+**Goal.** Test Q18's option 1, smaller extraction bins, on the five PoC plays before the supervisors'
+meeting, so that the meeting sees a result and not only a proposal (#49; Eliran approved the cost).
+
+**Done.** One live run, `20261128T1834-86d84184-s20260731-poc`: the pilot's configuration with
+`profile.context_budget_tokens = 76000`. 990 calls, $1.34, about five minutes. Recorded as F-16;
+notes added to Q18 and Q19. The scene-level check of F-15 repeated with the same rule, and a dry run of
+the full corpus at the same budget.
+
+**Verified.** The source check passed in all three runs with no one-play example in any merged
+profile. The scene mapping, run on F-15's replay, gives F-15's table exactly (0.0459 against 0.0284,
+p = 0.036; 0.0264 against 0.0254, p = 0.86), so the comparison with this run is like for like.
+
+**Decided.** The budget was set by the largest creation of the three runs, The Fatal Dowry, not by the
+largest PoC play: the specification forbids splitting a creation, so a smaller budget would have failed
+in run 2.
+
+**Surprised by.** Every score nearly doubled (`tau` 0.0453 to 0.0872), and the noise pattern of F-15
+did not recur: run 1 without noise now falls between the two runs with it. The play-level order is
+right, but Fletcher's scenes of Henry VIII still score below Shakespeare's, so the higher score of
+Henry VIII does not come from its Fletcher scenes.
+
+**Next.** Bring F-16 to the supervisors with the one-page decision note; Q18 and Q10 still block the
+run of record.
+
+---
+
 ## 2026-11-28 (later) — Merges, the stack on the new `main`, and the supervisor note.
 
 **Goal.** Merge what Miron approved, carry the rest of the stack onto the new `main`, and prepare the
