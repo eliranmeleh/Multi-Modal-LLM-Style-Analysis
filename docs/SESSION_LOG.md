@@ -21,6 +21,48 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-15 (later) — Act on Miron's reviews: the corpus and the noise texts cleaned, the run to be repeated
+
+**Goal.** Answer Miron's reviews of #57 and #60, and review his #51 and #61.
+
+**Done.**
+- #57: two new declared steps, `drop_lines` and `drop_blocks` (`src/mmlsa/corpus/loader.py`, recorded in
+  the manifest), and their declarations in `data/corpus_sources.yaml`: the poems' by-lines, signatures
+  and year lines, Arden of Feversham's 16 notes blocks (1,609 words), the Mucedorus cast list, the end
+  of A Midsummer Night's Dream's cast list (`start_at`) and Antony and Cleopatra's 31 scene markers. A
+  corpus test fails if a creation names its author. F-18 extended; Q27 (old spelling) and agenda item S.
+- #63 (issue #62), stacked on #57: the declared steps now apply to a single Gutenberg download, and
+  eight of the nine noise texts are cut to the work itself, 65,960 words in all. F-20.
+- #60: back to draft. F-05 marked for repetition; `runs/<id>/CHANGES.md` notes the two rewritten
+  paths of the snapshot; Q26 records Miron's layout check. Issues #64 (false refusals) and #65 (the
+  replay's report header) opened.
+- Reviews: #51 approved (Miron merged it); #61, the M16 design, answered on its three questions
+  (`signal` normalised by the longer sequence, selection rule (a) with its caveat, Isolation Forest
+  with `contamination="auto"`), and #59 answered to match.
+
+**Verified.** On `eliran/56-supplied-corpus`: `corpus verify`, 71 checks passed; `MMLSA_ALLOW_LIVE=0
+pytest -q`, all pass, 4 skipped; `ruff check`, `ruff format --check`, `mypy src` clean. The same on
+`eliran/62-clean-noise-texts`. Corpus 1,056,432 words.
+
+**Decided.**
+- The run of record is repeated on the corrected corpus; the first run stays committed as the record
+  of that run (F-05). The rerun uses repo-relative `cache` and `runs`, so its snapshot needs no edit
+  and its archive holds no local path.
+- The two old-spelling creations are kept as given, with a no-cost sensitivity check proposed (Q27).
+- Arden's last chunk is now two words with no function word; it is kept (I6), and the corpus test
+  counts degenerate last chunks apart from full ones.
+
+**Surprised by.** The noise texts were worse than the 49: The Fatal Dowry was 59 percent an editor's
+introduction, notes and glossary, and Satiro-Mastix half a German commentary, both naming the target
+author. So run 2's foreign text, the highest delta of the 50, was measured mostly on an editor's prose.
+And the paid run went ahead of the review that would have caught both; Miron asked that a run of record
+wait for the review, and it will.
+
+**Next.** Miron approves #57 and #63; decide #64; then the repeated run of record, after the OK on its
+cost.
+
+---
+
 ## 2026-12-15 — The run of record on the whole corpus, its report, and its replay in Colab
 
 **Goal.** Meeting 2's third request (I49): results on all 49 creations. Run the run of record (M12),
