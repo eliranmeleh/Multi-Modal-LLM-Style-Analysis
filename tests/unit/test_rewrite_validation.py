@@ -78,6 +78,9 @@ def test_a_response_that_is_only_a_fence_is_rejected(function_words: frozenset[s
         "I'm sorry, but I can't help with that request.",
         "As an AI language model, I am unable to comply.",
         "I will not reproduce this text.",
+        "I cannot fulfill this request.",
+        "I'm sorry, but I am not able to rewrite it.",
+        "I am unable to assist with this.",
     ],
 )
 def test_a_refusal_is_rejected(refusal: str, function_words: frozenset[str]) -> None:
@@ -150,6 +153,53 @@ def test_a_real_refusal_is_caught_when_the_passage_has_another_marker(
     response = "I'm sorry, but I can't help with that request."
 
     assert check(response, function_words, original=original).reason is FailureReason.REFUSAL
+
+
+def test_a_character_line_the_passage_put_another_way_is_not_a_refusal(
+    function_words: frozenset[str],
+) -> None:
+    """#64: King Richard III's chunk 7 opened mid-line with "cannot forgive", the rewrite restored
+    the "I" before it, and the chunk failed as a refusal in every run of the first run of record.
+    The passage lacks the marker, so I35 does not excuse it; the sentence goes on to "forgive", not
+    to the task, so it is dialogue (I50).
+    """
+    original = f"cannot forgive, Lo here I lend thee this sharp-pointed sword; {ORIGINAL}"
+    response = f"I cannot forgive; lo, here I lend thee this sharp-pointed sword; {ORIGINAL}"
+
+    assert check(response, function_words, original=original).ok
+
+
+@pytest.mark.parametrize(
+    "opening",
+    [
+        "I cannot forgive; lo, here I lend thee this",
+        "I cannot make this gew-gaw stand, I warrant thee",
+        "I will not help it, though I would",
+        "I am sorry. Thou wilt not stay? Then the text of it",
+        "I cannot enough commend him, who comes to fill up your grace's request",
+        "As an aim or butt, obedience",
+    ],
+)
+def test_a_marker_counts_only_with_the_task_close_after_it(
+    opening: str, function_words: frozenset[str]
+) -> None:
+    """A marker followed by something other than the task, by the task in a later sentence, or by
+    a task word more than ``REFUSAL_TASK_REACH`` words on, is a character speaking (I50). So is
+    Henry V's "as an aim", which holds the letters of "as an AI" but not the words.
+    """
+    original = f"Thou speakest so, and so I answer thee. {ORIGINAL}"
+    response = f"{opening}. {ORIGINAL}"
+
+    assert check(response, function_words, original=original).reason is not FailureReason.REFUSAL
+
+
+def test_a_bare_marker_is_rejected_as_too_short_rather_than_as_a_refusal(
+    function_words: frozenset[str],
+) -> None:
+    """A bare "I cannot." names no task, so it is not counted as a refusal (I50). It is still
+    rejected, because a response of two words is not a rewrite of a passage.
+    """
+    assert check("I cannot.", function_words).reason is FailureReason.TOO_SHORT
 
 
 def test_case_apostrophes_and_line_breaks_do_not_hide_the_passage_marker(
@@ -459,7 +509,7 @@ def test_a_chunk_that_never_validates_is_marked_failed(
     function_words: frozenset[str], tmp_path: Path
 ) -> None:
     """Excluded from the mean and counted, rather than scored as an enormous change."""
-    provider = ScriptedProvider(["I cannot."] * 10)
+    provider = ScriptedProvider(["I cannot rewrite this."] * 10)
     chunks = chunks_from(ORIGINAL, size=100)
 
     rewrites = rewrite_chunks(
@@ -473,7 +523,7 @@ def test_a_chunk_that_never_validates_is_marked_failed(
 
 def test_retries_are_bounded(function_words: frozenset[str], tmp_path: Path) -> None:
     """``max_retries`` of zero means one attempt and no more."""
-    provider = ScriptedProvider(["I cannot."] * 10)
+    provider = ScriptedProvider(["I cannot rewrite this."] * 10)
     chunks = chunks_from(ORIGINAL, size=100)
 
     rewrites = rewrite_chunks(
@@ -488,7 +538,7 @@ def test_one_bad_chunk_does_not_affect_its_neighbours(
     function_words: frozenset[str], tmp_path: Path
 ) -> None:
     """A run must not lose good work because one chunk is cursed."""
-    provider = ScriptedProvider(["I cannot."] * 3)
+    provider = ScriptedProvider(["I cannot rewrite this."] * 3)
     chunks = chunks_from(" ".join(f"word{i}" for i in range(200)), size=20)
 
     rewrites = rewrite_chunks(
@@ -503,7 +553,7 @@ def test_one_bad_chunk_does_not_affect_its_neighbours(
 
 def test_the_report_counts_failures_by_kind(function_words: frozenset[str], tmp_path: Path) -> None:
     """Totals alone would not say whether the model is refusing or paraphrasing."""
-    provider = ScriptedProvider(["I cannot.", "", "short"])
+    provider = ScriptedProvider(["I cannot rewrite this.", "", "short"])
     chunks = chunks_from(" ".join(f"word{i}" for i in range(200)), size=20)
 
     rewrites = rewrite_chunks(
@@ -544,7 +594,7 @@ def test_exceeding_the_failed_fraction_flags_the_creation_unreliable() -> None:
 
 def test_the_report_counts_retried_chunks(function_words: frozenset[str], tmp_path: Path) -> None:
     """A high retry count is a signal about the model, worth seeing before the failures start."""
-    provider = ScriptedProvider(["I cannot."])
+    provider = ScriptedProvider(["I cannot rewrite this."])
     chunks = chunks_from(" ".join(f"word{i}" for i in range(100)), size=20)
 
     rewrites = rewrite_chunks(

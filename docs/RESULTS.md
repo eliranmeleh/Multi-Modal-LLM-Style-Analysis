@@ -336,6 +336,22 @@ pathological responses were all written by us, and we wrote refusals that look l
 one real creation's dialogue to expose it. Regression tests now cover the three markers most likely to
 appear in dramatic speech.
 
+**A third form, found in the first run of record (2026-12-15, #64).** Four chunks failed as refusals
+and none was one. King Richard III's chunk 7 opens mid-line, "cannot forgive, Lo here I lend thee this
+sharp-pointed sword", because the chunk boundary fell after the "I"; the rewrite restored it, the
+passage itself lacks "I cannot", and the chunk failed in all three runs. Sir John Oldcastle's chunk 50
+failed in run 2 on "I cannot make this gew-gaw stand". A marker now counts only when the task follows
+it within eight words of the same sentence, or when it is "as an AI" (`DECISIONS.md` I50). Measured
+before the change, with no call:
+
+| What was re-validated | Old rule flags | New rule flags |
+|---|---:|---:|
+| The run's 8,199 stored rewrites, against their chunks | 4 (the four above) | 0 |
+| The 730 sentences of the 49 creations and 9 noise texts that hold a marker, each read as a rewrite's opening | 730 | 0 |
+| The refusal forms in `tests/unit/test_rewrite_validation.py` | all | all |
+
+The repeated run of record uses the new rule, so these chunks are no longer rejected for what a character says.
+
 ### F-12. The free tier caps input tokens per minute, and a retried profile call can exhaust it
 
 **Milestone:** none; the Colab notebook asked for at meeting 1. **Status:** measured.

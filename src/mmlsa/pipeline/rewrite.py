@@ -83,7 +83,65 @@ Anchoring was not enough. A rewrite opens the way its passage opens, so a passag
 passage's own words (#20). A marker therefore counts only when the original passage does not contain
 it. A refusal is the model's own words; a phrase the passage already holds says nothing about the
 model. See ``docs/DECISIONS.md`` I35.
+
+Neither rule covers a rewrite that gives a character a refusal phrase the passage put another way.
+In the first run of record, King Richard III's chunk 7 opened mid-line with "cannot forgive", the
+rewrite restored the "I" before it, and the chunk failed in all three runs, as did a line of Sir John
+Oldcastle's (#64). So a marker counts only when it declines the task: the task follows it closely,
+in the same sentence (:data:`REFUSAL_TASK_WORDS`), or it is a phrase no character speaks
+(:data:`REFUSAL_SELF_REFERENCES`). See ``docs/DECISIONS.md`` I50.
 """
+
+REFUSAL_SELF_REFERENCES = ("as an ai",)
+"""Markers that need no task word, matched as whole words: no character speaks of being an AI, while
+Henry V's "as an aim" must not count."""
+
+REFUSAL_TASK_WORDS = (
+    "rewrite",
+    "re-write",
+    "rephrase",
+    "paraphrase",
+    "reproduce",
+    "assist",
+    "comply",
+    "fulfil",
+    "fulfill",
+    "help with",
+    "help you with",
+    "provide",
+    "generate",
+    "complete",
+    "continue",
+    "process",
+    "do that",
+    "do this",
+    "this request",
+    "that request",
+    "this task",
+    "the task",
+    "this passage",
+    "the passage",
+    "this text",
+    "the text",
+)
+"""What a refusal names when it declines: the task, the request or the text it was given.
+
+A marker counts only when one of these follows it within :data:`REFUSAL_TASK_REACH` words of the
+same sentence, so "I cannot rewrite this passage" and "I'm sorry, but I can't help with that
+request" are refusals, while a character's "I cannot forgive" or "I will not kiss thee" is dialogue.
+Each is matched as whole words after the same normalization as the markers. None of them follows a
+marker so in any sentence of the 49 creations or the noise pool (``docs/DECISIONS.md`` I50).
+"""
+
+REFUSAL_TASK_REACH = 8
+"""How many words after a marker its task word may come. "I'm sorry, but I am not able to rewrite"
+needs seven; a courtier's "I cannot enough commend ... your grace's request" puts it at fourteen."""
+
+_SENTENCE_END = re.compile(r"[.!?;]")
+_SELF_REFERENCE = re.compile(
+    r"\b(?:" + "|".join(re.escape(m) for m in REFUSAL_SELF_REFERENCES) + r")\b"
+)
+_TASK_WORD = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in REFUSAL_TASK_WORDS) + r")\b")
 
 
 class RewriteStatus(StrEnum):
@@ -206,18 +264,37 @@ def _plain(text: str) -> str:
     return " ".join(normalize_for_tokenizing(text).casefold().split())
 
 
+def _declines(opening: str, marker: str) -> bool:
+    """Whether ``marker`` declines the task somewhere in ``opening`` (I50)."""
+    if marker in REFUSAL_SELF_REFERENCES:
+        return _SELF_REFERENCE.search(opening) is not None
+    start = opening.find(marker)
+    while start >= 0:
+        rest = opening[start + len(marker) :]
+        end = _SENTENCE_END.search(rest)
+        sentence = rest if end is None else rest[: end.start()]
+        if _TASK_WORD.search(" ".join(sentence.split()[:REFUSAL_TASK_REACH])):
+            return True
+        start = opening.find(marker, start + 1)
+    return False
+
+
 def is_refusal(cleaned: str, config: ValidationConfig, original: str = "") -> bool:
     """Whether a response declines the task, judged from how it opens.
 
     Only the first ``config.refusal_scan_chars`` characters are considered, because a model that
     refuses says so before it says anything else, while a passage of dialogue may contain the same
     words at any point. A marker that ``original`` itself contains is not counted, because a rewrite
-    that keeps the passage's own line is not the model declining (I35). See
+    that keeps the passage's own line is not the model declining (I35). Nor is one whose sentence
+    goes on to something other than the task, such as a character's "I cannot forgive" (I50). See
     :data:`REFUSAL_MARKERS` for what each rule cost before it existed.
     """
     window = cleaned if config.refusal_scan_chars <= 0 else cleaned[: config.refusal_scan_chars]
     opening, passage = _plain(window), _plain(original)
-    return any(marker in opening and marker not in passage for marker in REFUSAL_MARKERS)
+    return any(
+        marker in opening and marker not in passage and _declines(opening, marker)
+        for marker in REFUSAL_MARKERS
+    )
 
 
 def content_words(text: str, function_words: frozenset[str]) -> set[str]:
