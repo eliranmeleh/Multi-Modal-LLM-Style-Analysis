@@ -15,7 +15,11 @@ chunking:
   P: 400
 
 llm:
-  model_id: null           # MUST be a pinned dated snapshot, not a floating alias
+  # The model of record, pinned with its provider (DECISIONS.md I44). The service publishes no dated
+  # snapshot of it: every answer of the first run of record reports `gemini-3.1-flash-lite` as its
+  # model version, which the ledger records per call, so a change of model would show there.
+  provider: "gemini"
+  model_id: "gemini-3.1-flash-lite"
   mode: "live"
   concurrency: 8
 
