@@ -4,7 +4,7 @@
     "file": "en_core_v1.txt",
     "sha256": "5c824dd40bf41feae9ceffe6c5e6d7e3799a5f242d0e923525e9635cadcdbcd2"
   },
-  "generated_utc": "2026-12-15T12:14:39Z",
+  "generated_utc": "2026-12-15T12:30:35Z",
   "normalization_version": 1,
   "sets": {
     "heldout": [
@@ -273,21 +273,24 @@
     "noise_pool": [
       {
         "author": "John Webster",
+        "cut_from": "FOOTNOTES:",
         "gutenberg_ids": [
           2232
         ],
         "id": "noise_duchess_of_malfi",
-        "n_chars": 168962,
-        "n_words": 26132,
+        "n_chars": 163047,
+        "n_words": 25268,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'FOOTNOTES:': 866 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 391,
           "removed_persons": true,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "98dbe3b3b238075159d9642e348e57e37ac017b5a838a6b8af1a82b08b0bea4b",
+        "sha256": "7cab595baf6538491ed4b7cc7f85814b6f8dc4fcef9c259fdbab54305ce401c3",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2232"
         ],
@@ -295,15 +298,18 @@
       },
       {
         "author": "Philip Sidney",
+        "cut_from": "FOOTNOTES.",
         "gutenberg_ids": [
           1962
         ],
         "id": "noise_defence_of_poesie",
-        "n_chars": 187824,
-        "n_words": 31701,
+        "n_chars": 157793,
+        "n_words": 26760,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'FOOTNOTES.': 2602 words removed",
+            "starts at 'AN APOLOGIE FOR POETRIE.': 2305 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -311,29 +317,33 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "fb55a3044cf5d1490ee4b091b1c1394e5f947162faee70615589ec4becd750f4",
+        "sha256": "f0a3b8917e0731cbedd7de7bdb56fc56fb088e3e30c0a002c23563fa49d53bdb",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/1962"
         ],
+        "start_at": "AN APOLOGIE FOR POETRIE.",
         "title": "A Defence of Poesie and Poems"
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "ENDNOTES TO THE TEXT",
         "gutenberg_ids": [
           16753
         ],
         "id": "noise_noble_spanish_soldier",
-        "n_chars": 89697,
-        "n_words": 15862,
+        "n_chars": 85232,
+        "n_words": 15082,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'ENDNOTES TO THE TEXT': 780 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 3724,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "630a4598f8c351f4eb74c7798d12e00e93f1f58058144958e5855db8c19871a7",
+        "sha256": "0ab3d4390297e54945f992e7e172a1f29b557ca4e34138c67d430f1fcfdf2367",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/16753"
         ],
@@ -341,15 +351,18 @@
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "TEXT-NOTEN.",
         "gutenberg_ids": [
           49636
         ],
         "id": "noise_satiro_mastix",
-        "n_chars": 297531,
-        "n_words": 48040,
+        "n_chars": 146045,
+        "n_words": 24803,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'TEXT-NOTEN.': 19183 words removed",
+            "starts at 'Ad Detractorem.': 4054 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -357,10 +370,11 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "6bad08551e1aca6d4ec1c9c89cff9a3a65a86081b25362ef9cceb66dad4c5d25",
+        "sha256": "08fe7c864b47f4839488d03396f6dfb3f76df974da8d7570c423eed4ee51330b",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/49636"
         ],
+        "start_at": "                            Ad Detractorem.",
         "title": "Satiro-Mastix; or, the Vntrussing of the Humorous Poet"
       },
       {
@@ -391,22 +405,24 @@
           43668
         ],
         "id": "noise_james_the_fourth",
-        "n_chars": 140990,
-        "n_words": 23821,
+        "n_chars": 128403,
+        "n_words": 21913,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'THE SCOTTISH': 1910 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "b2552df18cfa5caba0863fe189d1382a4bfbb99734dfcf6ed2cb822c3e6beec9",
+        "sha256": "1f13b546c7043acac1ad7c9d232457c953a9845776985eacb6df9e1a9a62e82d",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/43668"
         ],
+        "start_at": "THE SCOTTISH",
         "title": "The Scottish History of James the Fourth"
       },
       {
@@ -415,11 +431,12 @@
           2130
         ],
         "id": "noise_utopia",
-        "n_chars": 240761,
-        "n_words": 43619,
+        "n_chars": 232759,
+        "n_words": 42235,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1368 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -427,58 +444,67 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "e83367f98dc4be8fa3c961d2bd2c823991c08fa570aa398165e5c5bae0cdbcae",
+        "sha256": "9b1a180ef9e9e3b778d12df770fa4d3e2942591ee3071aae47e47869933e6bcc",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2130"
         ],
+        "start_at": "DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH",
         "title": "Utopia"
       },
       {
         "author": "James Shirley",
+        "cut_from": "Transcriber's note:",
         "gutenberg_ids": [
           45050
         ],
         "id": "noise_lady_of_pleasure",
-        "n_chars": 123430,
-        "n_words": 21940,
+        "n_chars": 121499,
+        "n_words": 21663,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'Transcriber's note:': 167 words removed",
+            "starts at 'TO': 112 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "7062318189ae202a1b16cc63cb5cd336492f5c61fb125dd54bcc7cab28b89dbe",
+        "sha256": "434c82ef5a35da5253cbe0bc75582af34641525493ebf8fcc8bbca59cf8474be",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/45050"
         ],
+        "start_at": "TO",
         "title": "The Lady of Pleasure"
       },
       {
         "author": "Philip Massinger",
+        "cut_from": "NOTES",
         "gutenberg_ids": [
           44015
         ],
         "id": "noise_fatal_dowry",
-        "n_chars": 347346,
-        "n_words": 55088,
+        "n_chars": 151202,
+        "n_words": 22519,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'NOTES': 14754 words removed",
+            "starts at '_Act. primus._': 17821 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 2
+          "removed_transcriber_notes": 0
         },
-        "sha256": "0b97a907257968f63302e6c0dff71203c8830a7203286274a643e5a496cd5360",
+        "sha256": "b43e5af49b2989f1b251ab8a079ace5ebcc1e46c57f2b58b75d5000223455b26",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/44015"
         ],
+        "start_at": "_Act. primus._",
         "title": "The Fatal Dowry"
       }
     ],
@@ -522,8 +548,8 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file cut before 'KING RICHARD THE SECOND': 23293 words of another work removed",
-            "supplied file starts at 'ACT I. SCENE I.': 128 words of front matter removed",
+            "cut before 'KING RICHARD THE SECOND': 23293 words removed",
+            "starts at 'ACT I. SCENE I.': 128 words before it removed",
             "no cast list and no repeated heading; front matter left untouched"
           ],
           "removed_contents": false,
@@ -730,7 +756,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file starts at 'Actus Primus. Scoena Prima.': 7 words of front matter removed",
+            "starts at 'Actus Primus. Scoena Prima.': 7 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -819,8 +845,8 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file cut before 'THE MERCHANT OF VENICE': 22250 words of another work removed",
-            "supplied file starts at 'ACT I. SCENE 1': 142 words of front matter removed",
+            "cut before 'THE MERCHANT OF VENICE': 22250 words removed",
+            "starts at 'ACT I. SCENE 1': 142 words before it removed",
             "no cast list and no repeated heading; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1530,7 +1556,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file starts at 'PROLOGVE.': 185 words of front matter removed",
+            "starts at 'PROLOGVE.': 185 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,

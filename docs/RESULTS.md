@@ -779,6 +779,49 @@ method would agree with it partly for a reason that is not style. Kept as given;
 
 ---
 
+### F-20. The noise texts were up to half editors' matter, and two of them named the target author
+
+**Milestone:** M2, data (#62). No LLM call.
+**Status:** measured.
+**Input:** the nine noise downloads, read line by line after the review of #57 found editorial matter
+in the 49. `python -m mmlsa corpus fetch`, then `corpus verify`.
+
+**What they held.** The noise pool is scholarly editions, and the rules for Gutenberg files keep an
+edition's own matter unless it sits before a cast list. Each text is now cut to the work itself, with
+the steps the supplied files use (`start_at`, `cut_from`), declared in `data/corpus_sources.yaml`:
+
+| Noise text | What was removed | Words before | Words after |
+|------------|------------------|-------------:|------------:|
+| The Fatal Dowry | preface, introduction, critical estimate, note on the text, the 1632 title page and cast list; notes, glossary, footnotes | 55,088 | **22,519** |
+| Satiro-Mastix | a German introduction and contents; German textual notes, commentary and index | 48,040 | **24,803** |
+| A Defence of Poesie | the 1891 edition's title page and introduction; footnotes | 31,701 | 26,760 |
+| James the Fourth | a transcriber's note, a list of irregular readings, a list of characters and a note on them, the title page | 23,821 | 21,913 |
+| Utopia | the editor's introduction and contents | 43,619 | 42,235 |
+| The Duchess of Malfi | footnotes and the transcriber's comments | 26,132 | 25,268 |
+| The Noble Spanish Soldier | the editor's endnotes | 15,862 | 15,082 |
+| The Lady of Pleasure | a note on page images, the title page, the cast list; a transcriber's list of corrections | 21,940 | 21,663 |
+| All for Love | nothing: the editor's note goes with the front matter | 22,053 | 22,053 |
+
+In all, **65,960 words** were not the works'. The Fatal Dowry was 59 percent editorial matter and named
+Shakespeare 22 times; Satiro-Mastix 48 percent, 21 times. No noise text names the target author now,
+and a test fails if one does. Every text stays inside the 10,000 to 60,000 words the pool requires.
+
+**What it means.**
+
+1. **The noise results of the run of record are confounded.** Run 2 injected The Fatal Dowry, so its
+   profile was extracted from a corpus that included a modern essay about Massinger and Shakespeare,
+   and its rewritten chunks were mostly an editor's prose. Its delta, the highest of the 50, measured
+   that prose as much as Massinger's verse. The run is repeated on the cleaned texts.
+2. **Old spelling is in the noise pool too.** Measured as in F-18, the share of function words hidden
+   by old spelling is 4.4 percent in The Fatal Dowry (the 1632 quarto), 4.3 in Satiro-Mastix, 3.2 in
+   James the Fourth and 1.5 in The Lady of Pleasure, and 0 in the other five. A noise text is meant to
+   be foreign, so this does not break the test it serves. But a high noise delta can come partly from
+   spelling, and the report says so when it reads the noise ranks (Q27).
+
+**Action.** The run of record is repeated once #57 and this change are merged.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
