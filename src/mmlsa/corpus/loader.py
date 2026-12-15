@@ -4,10 +4,15 @@ The four text sets are kept as one declaration in one file so that the disjointn
 ``docs/DATA.md`` section 1.1 can be checked mechanically. A text that is used both as injected noise
 and as a held-out test subject turns a validation test into a self-fulfilling result, and that is
 the kind of mistake that is invisible in the output.
+
+A text comes from one of three places: a Project Gutenberg download, a **supplied file** committed
+unchanged under ``data/supplied/`` and normalized exactly as a download is, or a text authored for
+the repository and stored already in its final form (the development fixtures).
 """
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
@@ -16,8 +21,20 @@ from typing import Any
 
 import yaml
 
-from mmlsa.corpus.gutenberg import GutenbergError, download, strip_boilerplate
+from mmlsa.corpus.gutenberg import (
+    START_MARKER,
+    GutenbergError,
+    download,
+    strip_boilerplate,
+    strip_licence_notices,
+)
 from mmlsa.corpus.normalize import NormalizationReport, count_words, normalize
+
+DEFAULT_SUPPLIED_DIR = "data/supplied"
+"""Where supplied files are read from, unless ``corpus_sources.yaml`` names another folder."""
+
+_YEAR_LINE = re.compile(r"^[ \t]*1\d{3}[ \t]*$")
+"""A line holding only a year. The older complete-works file sets one above every work's title."""
 
 SET_NAMES = ("texts", "noise_pool", "heldout", "mixture_sources")
 SET_DIRECTORIES = {
@@ -45,11 +62,24 @@ class TextSource:
     expected_words: int | None = None
     apocryphal: bool = False
     expected_label: str = ""
+    supplied_file: str = ""
+    """The supplied file this text is read from, relative to the repository root."""
+    start_at: str = ""
+    """A line of the supplied file at which the work itself begins; what precedes it is dropped."""
+    cut_from: str = ""
+    """A line of the supplied file at which another work begins; the text stops before it."""
+    notes_heading: str = ""
+    """How an editor's notes block opens in the supplied file; every such block is dropped."""
+
+    @property
+    def is_supplied(self) -> bool:
+        """Whether this text is read from a supplied file rather than downloaded."""
+        return bool(self.supplied_file)
 
     @property
     def is_local(self) -> bool:
         """Whether this text was authored for the repository rather than fetched."""
-        return not self.gutenberg_ids
+        return not self.gutenberg_ids and not self.supplied_file
 
     @property
     def is_composite(self) -> bool:
@@ -82,13 +112,18 @@ class CorpusSources:
         raise CorpusError(f"no text declared with id '{text_id}'")
 
 
-def _parse_entry(raw: dict[str, Any], set_name: str) -> TextSource:
+def _parse_entry(
+    raw: dict[str, Any], set_name: str, supplied_dir: str = DEFAULT_SUPPLIED_DIR
+) -> TextSource:
     """Build a ``TextSource`` from one YAML entry, failing loudly on a missing required field.
 
     ``gutenberg_id: null`` marks a **locally authored** text. The development fixtures under
     ``tests/fixtures/`` have no Gutenberg origin, and giving them invented identifiers would put
     numbers that look like provenance into the manifest. They are declared as having none, and the
     fetcher refuses them rather than trying to download something that does not exist.
+
+    ``supplied_file`` names a file in ``supplied_dir`` instead. An entry may have a Gutenberg origin
+    or a supplied file, never both, because the manifest must name exactly one source per text.
     """
     for required in ("id", "title"):
         if required not in raw:
@@ -100,6 +135,25 @@ def _parse_entry(raw: dict[str, Any], set_name: str) -> TextSource:
     elif not isinstance(identifiers, list):
         identifiers = [identifiers]
 
+    supplied = str(raw.get("supplied_file") or "")
+    start_at = str(raw.get("start_at") or "")
+    cut_from = str(raw.get("cut_from") or "")
+    notes_heading = str(raw.get("notes_heading") or "")
+    if supplied and identifiers:
+        raise CorpusError(
+            f"{set_name} entry '{raw['id']}' names both a Gutenberg text and a supplied file; "
+            "a text has one source"
+        )
+    for key, value in (
+        ("start_at", start_at),
+        ("cut_from", cut_from),
+        ("notes_heading", notes_heading),
+    ):
+        if value and not supplied:
+            raise CorpusError(
+                f"{set_name} entry '{raw['id']}' sets {key}, which applies only to a supplied file"
+            )
+
     return TextSource(
         id=str(raw["id"]),
         title=str(raw["title"]),
@@ -110,6 +164,10 @@ def _parse_entry(raw: dict[str, Any], set_name: str) -> TextSource:
         expected_words=raw.get("expected_words"),
         apocryphal=bool(raw.get("apocryphal", False)),
         expected_label=str(raw.get("expected_label", "")),
+        supplied_file=f"{supplied_dir.rstrip('/')}/{supplied}" if supplied else "",
+        start_at=start_at,
+        cut_from=cut_from,
+        notes_heading=notes_heading,
     )
 
 
@@ -127,20 +185,26 @@ def load_sources(path: Path) -> CorpusSources:
         raise CorpusError(f"{path} must contain a mapping at the top level")
 
     sources = CorpusSources(author_label=str(raw.get("author_label", "")))
+    supplied_dir = str(raw.get("supplied_dir") or DEFAULT_SUPPLIED_DIR)
     for name in SET_NAMES:
         entries = raw.get(name) or []
         if not isinstance(entries, list):
             raise CorpusError(f"{path}: '{name}' must be a list")
-        sources.sets[name] = [_parse_entry(entry, name) for entry in entries]
+        sources.sets[name] = [_parse_entry(entry, name, supplied_dir) for entry in entries]
 
     _check_disjointness(sources, path)
     return sources
 
 
 def _check_disjointness(sources: CorpusSources, path: Path) -> None:
-    """Enforce ``docs/DATA.md`` section 1.1: no identifier and no Gutenberg text in two sets."""
+    """Enforce ``docs/DATA.md`` section 1.1: no identifier and no source text in two sets.
+
+    A supplied file is held to the same rule as a Gutenberg text, and more strictly: no two entries
+    may read the same file, in one set or in two, since the same words would then be counted twice.
+    """
     seen_ids: dict[str, str] = {}
     seen_gutenberg: dict[int, str] = {}
+    seen_files: dict[str, str] = {}
 
     for source in sources.all_texts():
         if source.id in seen_ids:
@@ -149,6 +213,14 @@ def _check_disjointness(sources: CorpusSources, path: Path) -> None:
                 f"(in '{seen_ids[source.id]}' and '{source.set_name}')"
             )
         seen_ids[source.id] = source.set_name
+
+        if source.is_supplied:
+            if source.supplied_file in seen_files:
+                raise CorpusError(
+                    f"{path}: the supplied file '{source.supplied_file}' is read by both "
+                    f"'{seen_files[source.supplied_file]}' and '{source.id}'"
+                )
+            seen_files[source.supplied_file] = source.id
 
         for gutenberg_id in source.gutenberg_ids:
             if gutenberg_id in seen_gutenberg:
@@ -205,12 +277,17 @@ def fetch_text(
 
     A composite creation is assembled by concatenating its parts in declared order, each stripped
     and normalized independently, separated by a blank line.
+
+    A supplied file is read from the repository instead, with no network access; see
+    ``read_supplied``.
     """
     if source.is_local:
         raise CorpusError(
             f"'{source.id}' is a locally authored text with no Gutenberg origin; it is committed "
             "to the repository and must not be fetched."
         )
+    if source.is_supplied:
+        return read_supplied(source, root)
 
     parts: list[str] = []
     report = NormalizationReport()
@@ -246,6 +323,140 @@ def fetch_text(
         report.notes.extend(part_report.notes)
 
     return "\n\n".join(parts).strip() + "\n", report
+
+
+def _find_line(lines: list[str], marker: str, label: str, key: str) -> int:
+    """The index of the one line that reads ``marker``, for ``start_at`` and ``cut_from``.
+
+    The marker must match exactly one whole line as written, apart from trailing spaces. Leading
+    spaces count, because they are what tell a work's title from the same name in a cast list. Zero
+    matches means the declaration no longer fits the file, and two would leave the cut point a
+    guess; both are refused.
+    """
+    hits = [index for index, line in enumerate(lines) if line.rstrip() == marker]
+    if len(hits) != 1:
+        raise CorpusError(
+            f"{label}: {key} '{marker.strip()}' matches {len(hits)} lines of the supplied file, "
+            "expected exactly one"
+        )
+    return hits[0]
+
+
+def _start_at(text: str, marker: str, label: str) -> tuple[str, int]:
+    """Drop what precedes the line ``marker``, and say how many words that was."""
+    lines = text.split("\n")
+    start = _find_line(lines, marker, label, "start_at")
+    return "\n".join(lines[start:]), len("\n".join(lines[:start]).split())
+
+
+def _cut_before(text: str, marker: str, label: str) -> tuple[str, int]:
+    """Drop the work that begins at the line ``marker``, and the year line set above it."""
+    lines = text.split("\n")
+    cut = _find_line(lines, marker, label, "cut_from")
+    above = cut - 1
+    while above >= 0 and not lines[above].strip():
+        above -= 1
+    if above >= 0 and _YEAR_LINE.match(lines[above]):
+        cut = above
+    kept = "\n".join(lines[:cut])
+    return kept, len("\n".join(lines[cut:]).split())
+
+
+def _drop_notes(text: str, heading: str, label: str) -> tuple[str, int, int]:
+    """Remove every editor's notes block, and say how many blocks and words that was.
+
+    A block opens with a line that begins with ``heading``, written as the file writes it, and runs
+    to the next line that starts in the first column, where the text of the work resumes. Its
+    entries are all indented, and so are the work's stage directions, which is why a block ends
+    only at a line flush left. A declaration that matches no block no longer fits the file and is
+    refused.
+    """
+    lines = text.split("\n")
+    kept: list[str] = []
+    blocks = 0
+    dropped: list[str] = []
+    inside = False
+    for line in lines:
+        if line.startswith(heading):
+            inside = True
+            blocks += 1
+        elif inside and line[:1].strip():
+            inside = False
+        if inside:
+            dropped.append(line)
+        else:
+            kept.append(line)
+    if blocks == 0:
+        raise CorpusError(
+            f"{label}: notes_heading '{heading.strip()}' opens no block in the supplied file"
+        )
+    return "\n".join(kept), blocks, len("\n".join(dropped).split())
+
+
+def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationReport]:
+    """Read one supplied file and normalize it as a downloaded text would be.
+
+    The file itself is never modified: it is the record of what the project was given. Five steps
+    come before normalization, each only where the file needs it, and each is written into the
+    report and so into the manifest:
+
+    * ``cut_from``: the file runs on into another work, which the corpus already holds in a file of
+      its own; the text stops before that work's title line (and its year line, if one is set above).
+    * ``start_at``: the opening apparatus is laid out in a way the front-matter rules of
+      ``normalize`` do not recognise, such as a cast list with no heading or a Latin act heading,
+      so the line where the work begins is declared instead of guessed.
+    * ``notes_heading``: an edition sets its editor's textual notes inside the text, after each
+      scene; those blocks are the editor's words, not the author's, and are dropped.
+    * licence notices set inside the text by an older Gutenberg edition are removed.
+    * a file that still carries Gutenberg's start and end markers is stripped to the text between
+      them, exactly as a download is.
+    """
+    path = root / source.supplied_file
+    if not path.is_file():
+        raise CorpusError(f"{source.id}: supplied file not found at {path}")
+    try:
+        raw = path.read_bytes().decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise CorpusError(f"{source.id}: supplied file is not valid UTF-8 ({exc})") from exc
+
+    text = raw.replace("\r\n", "\n").replace("\r", "\n")
+    notes: list[str] = []
+
+    if source.cut_from:
+        text, removed_words = _cut_before(text, source.cut_from, source.id)
+        notes.append(
+            f"supplied file cut before '{source.cut_from}': {removed_words} words of another work "
+            "removed"
+        )
+
+    if source.start_at:
+        text, dropped_words = _start_at(text, source.start_at, source.id)
+        notes.append(
+            f"supplied file starts at '{source.start_at.strip()}': {dropped_words} words of front "
+            "matter removed"
+        )
+
+    if source.notes_heading:
+        text, blocks, note_words = _drop_notes(text, source.notes_heading, source.id)
+        notes.append(
+            f"{blocks} editor's notes blocks opening '{source.notes_heading.strip()}' removed: "
+            f"{note_words} words"
+        )
+
+    text, notices = strip_licence_notices(text)
+    if notices:
+        notes.append(f"{notices} licence notices removed from inside the text")
+
+    if START_MARKER.search(text):
+        try:
+            text = strip_boilerplate(text, source=f"{source.id} ({source.supplied_file})")
+        except GutenbergError as exc:
+            raise CorpusError(str(exc)) from exc
+        notes.append("Project Gutenberg header and footer removed")
+
+    normalized, report = normalize(text)
+    report.notes = notes + report.notes
+    return normalized.strip() + "\n", report
 
 
 def write_text(
@@ -324,6 +535,7 @@ __all__ = [
     "load_sources",
     "load_text",
     "raw_path",
+    "read_supplied",
     "text_path",
     "word_count_within_band",
     "write_text",

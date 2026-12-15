@@ -29,7 +29,7 @@ from mmlsa.corpus.loader import (
 )
 from mmlsa.corpus.normalize import NORMALIZATION_VERSION, NormalizationReport, count_words
 from mmlsa.distance.tokenize import load_function_words
-from mmlsa.utils.hashing import hash_text
+from mmlsa.utils.hashing import hash_file, hash_text
 
 DEFAULT_WORD_COUNT_TOLERANCE = 0.35
 """How far a measured word count may sit from its declared expectation.
@@ -75,8 +75,13 @@ def _entry(
     source: TextSource,
     text: str,
     report: NormalizationReport | None,
+    root: Path,
 ) -> dict[str, Any]:
-    """One manifest record for one text."""
+    """One manifest record for one text.
+
+    A text read from a supplied file records that file and the sha256 of its bytes, so that
+    ``corpus verify`` notices if the file the corpus was built from is ever replaced.
+    """
     entry: dict[str, Any] = {
         "id": source.id,
         "title": source.title,
@@ -96,6 +101,15 @@ def _entry(
         entry["apocryphal"] = True
     if source.expected_label:
         entry["expected_label"] = source.expected_label
+    if source.is_supplied:
+        entry["supplied_file"] = source.supplied_file
+        entry["supplied_sha256"] = hash_file(str(root / source.supplied_file))
+        if source.start_at:
+            entry["start_at"] = source.start_at
+        if source.cut_from:
+            entry["cut_from"] = source.cut_from
+        if source.notes_heading:
+            entry["notes_heading"] = source.notes_heading
     if report is not None:
         entry["normalization"] = {
             "removed_transcriber_notes": report.removed_transcriber_notes,
@@ -144,7 +158,7 @@ def build_manifest(
         for source in sources.sets.get(name, []):
             if source.id not in texts:
                 continue
-            entries.append(_entry(source, texts[source.id], reports.get(source.id)))
+            entries.append(_entry(source, texts[source.id], reports.get(source.id), root))
         manifest["sets"][name] = entries
 
     corpus_entries = manifest["sets"].get("texts", [])
@@ -226,6 +240,19 @@ def verify(
                     f"{source.id}: checksum drift. The file has changed since the manifest was "
                     f"generated (manifest {entry['sha256'][:12]}, file {digest[:12]})"
                 )
+
+            recorded_file = entry.get("supplied_sha256")
+            if source.is_supplied and recorded_file:
+                supplied = root / source.supplied_file
+                if not supplied.is_file():
+                    result.failures.append(
+                        f"{source.id}: the supplied file {source.supplied_file} is missing"
+                    )
+                elif hash_file(str(supplied)) != recorded_file:
+                    result.failures.append(
+                        f"{source.id}: the supplied file {source.supplied_file} has changed since "
+                        "the manifest was generated"
+                    )
 
             if has_residual_marker(text):
                 result.failures.append(
