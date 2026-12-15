@@ -266,6 +266,18 @@ def unstable_count(
     )
 
 
+VARIANTS = ("isolation_forest_fixed",)
+"""Classifiers reported beside the others but never named the winner: told in advance what share
+to flag, their counts cannot be compared with the rest (design section 5)."""
+
+
+def pick_winner(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The first sorted row that has a threshold and is not a variant, or None."""
+    return next(
+        (row for row in rows if not row["error"] and row["classifier"] not in VARIANTS), None
+    )
+
+
 def sort_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Consensus (highest first), then separability (highest first), then unstable (fewest first).
 
@@ -369,7 +381,7 @@ def render_summary(
     skipped: list[str],
 ) -> str:
     """The sorted table and how to read it, as markdown."""
-    winner = next((row for row in rows if not row["error"]), None)
+    winner = pick_winner(rows)
     specified = next(
         (r for r in rows if (r["distance"], r["classifier"]) == ("fwed", "otsu")), None
     )
@@ -414,8 +426,8 @@ def render_summary(
         "Sorted by consensus (highest first), then separability (highest first), then unstable "
         "(fewest first). Kappa is reported but never used to sort. `isolation_forest_fixed` is "
         "told in advance what share to flag, so its `n_suspicious` cannot be compared with the "
-        "others'. `monotone` is False where the Isolation Forest left a score above `tau` "
-        "unflagged.",
+        "others', and it is never named the winner. `monotone` is False where the Isolation "
+        "Forest left a score above `tau` unflagged.",
         "",
         "| " + " | ".join(columns) + " |",
         "|" + "---|" * len(columns),
@@ -471,7 +483,7 @@ def run_metrics(config: Config, baseline_id: str) -> Path:
         session.run_id, baseline_id, rows, len(cases.get("cases", [])), skipped
     )
     (session.run_dir / "summary.md").write_text(summary, encoding="utf-8", newline="\n")
-    winner = next((row for row in rows if not row["error"]), None)
+    winner = pick_winner(rows)
     _dump(
         session.run_dir / "manifest.json",
         {

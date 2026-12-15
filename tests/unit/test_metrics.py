@@ -79,6 +79,18 @@ def test_rows_sort_by_consensus_then_separability_then_fewest_unstable() -> None
     assert order == ["winner", "more_unstable", "lower_separability", "low_consensus", "error"]
 
 
+def test_the_fixed_forest_is_never_the_winner() -> None:
+    """It is told in advance what share to flag, so it is a variant, not a candidate (section 5)."""
+    rows = [
+        {"distance": "fwed", "classifier": "isolation_forest_fixed", "error": ""},
+        {"distance": "fwed", "classifier": "otsu", "error": ""},
+    ]
+
+    assert metrics.pick_winner(rows) == rows[1]
+    assert metrics.pick_winner(rows[:1]) is None
+    assert metrics.pick_winner([{**rows[1], "error": "no spread"}]) is None
+
+
 def test_classify_with_the_fixed_forest_uses_the_configured_share() -> None:
     scores = [0.10, 0.11, 0.12, 0.13, 0.50]
 

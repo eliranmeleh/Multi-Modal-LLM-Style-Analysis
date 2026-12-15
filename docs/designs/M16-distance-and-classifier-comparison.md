@@ -95,7 +95,7 @@ The output has one row for each pair of distance and classifier, with these colu
 
 Decided in #61, before any result was read. The table is sorted by option (a)
 in every case: first `consensus`, then `separability`, then fewest `unstable`. `kappa` is reported
-but never used to sort. Option (a) was agreed in #61, so the summary also names the winner. Choosing it by `consensus` uses the
+but never used to sort. Option (a) was agreed in #61, so the summary also names the winner, never `isolation_forest_fixed`, which is a variant (section 5). Choosing it by `consensus` uses the
 five known cases, so the winner's success metric 3 is no longer an independent test (the argument of
 Q25 (b)). The summary says so, and success metric 3 remains the one measured on the specified method,
 `fwed` with `otsu`.
