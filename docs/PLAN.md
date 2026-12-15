@@ -49,6 +49,11 @@ marker survives in any normalized file, and the set-disjointness test passes.
 > This milestone is the one most likely to be underestimated. Text acquisition and cleaning is where
 > silent errors enter. Budget real time for it and eyeball several normalized files by hand.
 
+> **Redone, 2026-12-15 (I48, #56).** At meeting 2 the supervisors gave us the reference paper's own
+> files, and the 49 are now read from them: `corpus verify` passes 71 checks, 49 creations, 1,058,194
+> words, and The Sonnets join the held-out set. Items 1 and 2 below are answered by those files (Q12,
+> Q13 resolved); the comparison with the reconstruction is `docs/RESULTS.md` F-18.
+>
 > **Done, 2026-08-15.** `corpus verify` passes 70 checks. 49 creations, 1,065,092 words.
 >
 > The warning about it being underestimated was correct. Four things had to be resolved that the

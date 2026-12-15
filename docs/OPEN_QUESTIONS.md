@@ -173,50 +173,6 @@ recorded in `threshold.json` regardless, so nothing is hidden.
 binned threshold does not merely differ cosmetically; on this example it moves a creation across the
 boundary. With 49 points, `nbins` really is a hidden hyperparameter that can change a label.
 
-## Q12. The reference paper gives titles, not Gutenberg identifiers
-**Status:** open. **Needs:** supervisors, ideally by asking the authors. **Affects comparability.**
-
-`docs/DATA.md` section 2 instructs us to take "the exact list of 49 titles and their Gutenberg
-identifiers from the reference paper". The paper's Table 4 lists all 49 titles. It gives **no
-identifiers**, only the statement that the texts come from Project Gutenberg.
-
-This matters because Gutenberg holds four largely parallel Shakespeare series (the 1100s, 1500s,
-1700s and 2200s) plus duplicates within them, and the editions differ in ways that change function
-words directly: modernized against original spelling, `you` against `thou`.
-
-**Interim behaviour.** The 1500 series was reconstructed as the source, on the evidence that it is the
-only one containing every unusual member of the paper's list: Pericles, The Rape of Lucrece, The Two
-Noble Kinsmen, Sir Thomas More, Locrine and Mucedorus. The other series are missing several of these.
-It supplies 39 of the 49; the remaining ten have a single Gutenberg edition each. Within the series,
-where Gutenberg holds a genuine duplicate, the entry whose format matches the rest of the series was
-taken, so that one original-spelling quarto is not mixed into a modernized corpus. Every identifier
-was checked against the Gutenberg catalogue, and the reasoning is written into
-`data/corpus_sources.yaml`.
-
-**Why this is a real risk.** Success metric 3 and the agreement report both compare our labels against
-theirs. If they used a different edition family, some part of any disagreement is editorial rather than
-methodological, and we would have no way to tell which.
-
-**Recommendation.** Ask the supervisors, who are the paper's authors, for the exact identifiers or the
-files themselves. This is a five-minute question that removes a permanent caveat from the report.
-
-## Q13. Locrine and Mucedorus are one creation in the paper and two on Gutenberg
-**Status:** open. **Needs:** supervisors. Follows from Q12.
-
-The paper's Table 4 lists a single creation, "LOCRINE MUCEDORUS BY SHAKESPEARE". These are two
-separate apocryphal plays, and Gutenberg holds them as two texts (1548 and 1545). Treating them
-separately would give 50 creations, not the 49 the book and the paper both specify.
-
-**Interim behaviour.** The two are concatenated into one creation, `locrine_mucedorus`, preserving
-N = 49. It is the only text in the corpus assembled from more than one file, and the manifest records
-both source identifiers.
-
-**Why it is worth raising.** A creation that is really two plays by possibly different hands has a
-mixed style by construction, so its per-creation mean is an average over two populations. It is also
-noteworthy that this entry is one of the few the reference paper's own methods disagreed about: cluster
-2 in their Table 4, but flagged by all three summarization methods in their Table 7. A merged text is a
-plausible explanation for that instability, and saying so is a genuine observation about the prior work.
-
 ## Q14. `temperature = 0` is specified, and several current models reject the parameter
 **Status:** open. **Needs:** supervisors, for the record. **Raised:** 2026-08-16, wiring the live providers.
 
@@ -512,11 +468,84 @@ present the `M` runs as a test of robustness to a foreign creation, which is wha
 Stage 2(a) with noise, and state that without noise it is exact. Whether `M` should then be larger, to
 sample more noise creations, is the supervisors' call.
 
+## Q25. "Calibrate the parameters": which parameters, and calibrated against what?
+**Status:** open. **Needs:** supervisors, one sentence. **Raised:** 2026-12-09, meeting 2.
+
+Asked for in those words at the meeting. The method's parameters are symbols with pilot defaults
+(S8): `P`, the chunk length (400 words); `M`, the number of runs (3); and since I42 the extraction
+budget (76,000 tokens). `alpha` belongs to the control experiment and `T_max` to the optional
+purification.
+
+**Our reading.** Stage 2 (M11) as the book specifies it: sweep `P` over 200 to 600, compare `M` = 3
+and 5, and keep the values at which the labels stop changing. The code is built and tested
+(`python -m mmlsa experiment sensitivity --config configs/sensitivity.yaml`, I40). It runs on the five
+proof-of-concept plays, because each `P` changes every chunk and so costs a run of its own.
+
+**Other readings.** (a) The validation check called calibration (100 chunks rewritten 5 times, their
+coefficient of variation): a check, not a tuning, and with this model at temperature 0 it measures a
+variation of zero (F-17, Q24). (b) Tuning the parameters until the consensus cases separate best: that
+would use known labels, which the unsupervised method avoids, and the same cases could then not also
+test it (success metric 3). (c) The threshold, which Otsu sets with no free parameter (I2).
+
+**Interim behaviour:** none; the sweep is ready and not run.
+
+**Recommendation.** Confirm our reading. If the sweep picks a `P` other than 400, the run of record is
+repeated at that `P`.
+
 ---
 
 ## Resolved
 
 *(Move entries here with the date and the resolution.)*
+
+## Q12. The reference paper gives titles, not Gutenberg identifiers
+**Status:** resolved 2026-12-09. **Resolution:** Prof. Volkovich gave us the paper's own files at meeting
+2, and the corpus is now read from them (`DECISIONS.md` I48, `RESULTS.md` F-18). They are not the 1500
+series: most come from Gutenberg's older complete-works file, and the corpus mixes modernized and
+old-spelling editions (King Henry VI Part I is a Folio text, The Two Noble Kinsmen the 1634 quarto).
+
+`docs/DATA.md` section 2 instructs us to take "the exact list of 49 titles and their Gutenberg
+identifiers from the reference paper". The paper's Table 4 lists all 49 titles. It gives **no
+identifiers**, only the statement that the texts come from Project Gutenberg.
+
+This matters because Gutenberg holds four largely parallel Shakespeare series (the 1100s, 1500s,
+1700s and 2200s) plus duplicates within them, and the editions differ in ways that change function
+words directly: modernized against original spelling, `you` against `thou`.
+
+**Interim behaviour.** The 1500 series was reconstructed as the source, on the evidence that it is the
+only one containing every unusual member of the paper's list: Pericles, The Rape of Lucrece, The Two
+Noble Kinsmen, Sir Thomas More, Locrine and Mucedorus. The other series are missing several of these.
+It supplies 39 of the 49; the remaining ten have a single Gutenberg edition each. Within the series,
+where Gutenberg holds a genuine duplicate, the entry whose format matches the rest of the series was
+taken, so that one original-spelling quarto is not mixed into a modernized corpus. Every identifier
+was checked against the Gutenberg catalogue, and the reasoning is written into
+`data/corpus_sources.yaml`.
+
+**Why this is a real risk.** Success metric 3 and the agreement report both compare our labels against
+theirs. If they used a different edition family, some part of any disagreement is editorial rather than
+methodological, and we would have no way to tell which.
+
+**Recommendation.** Ask the supervisors, who are the paper's authors, for the exact identifiers or the
+files themselves. This is a five-minute question that removes a permanent caveat from the report.
+
+## Q13. Locrine and Mucedorus are one creation in the paper and two on Gutenberg
+**Status:** resolved 2026-12-09. **Resolution:** the paper's own file holds the two plays as one text,
+`Locrine Mucedorus by Shakespeare.txt`, so the creation is read from it as one, as the paper did
+(`DECISIONS.md` I48). The observation below about a mixed creation still holds.
+
+The paper's Table 4 lists a single creation, "LOCRINE MUCEDORUS BY SHAKESPEARE". These are two
+separate apocryphal plays, and Gutenberg holds them as two texts (1548 and 1545). Treating them
+separately would give 50 creations, not the 49 the book and the paper both specify.
+
+**Interim behaviour.** The two are concatenated into one creation, `locrine_mucedorus`, preserving
+N = 49. It is the only text in the corpus assembled from more than one file, and the manifest records
+both source identifiers.
+
+**Why it is worth raising.** A creation that is really two plays by possibly different hands has a
+mixed style by construction, so its per-creation mean is an average over two populations. It is also
+noteworthy that this entry is one of the few the reference paper's own methods disagreed about: cluster
+2 in their Table 4, but flagged by all three summarization methods in their Table 7. A merged text is a
+plausible explanation for that instability, and saying so is a genuine observation about the prior work.
 
 Not yet moved: Q10, Q18, Q19, Q20 (first point), Q21 (points 1 to 3), Q22 (first point) and Q23 were
 decided by the team on 2026-12-04 (`DECISIONS.md` I42 to I47) and stay above, marked as decided,

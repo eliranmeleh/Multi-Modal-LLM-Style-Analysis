@@ -31,6 +31,7 @@ same request (F-17).
 
 | # | Item | Source | Why it needs them |
 |---|---|---|---|
+| Q | **Asked for at meeting 2, to make precise.** "Calibrate the parameters": our reading is Stage 2, the sweep of `P` over 200 to 600 and of `M` over 3 and 5 on the five proof-of-concept plays. | `docs/OPEN_QUESTIONS.md` Q25 | If the sweep picks another `P`, the run of record is repeated at it. |
 | P | At temperature 0 the model returned the same profile and the same 257 rewrites in all three runs without noise, six days apart. So the `M` runs differ only by the injected noise creation, and Stage 2(a) without noise and the calibration check measure a variation that is zero by construction. Proposal: say so in the book, present the `M` runs as a test of robustness to a foreign creation, and decide whether `M` should be larger. | `docs/RESULTS.md` F-17; `docs/OPEN_QUESTIONS.md` Q24 | S2 assumed the model varies from run to run; it does not. |
 | J | **Decided 2026-12-04, I42: smaller extraction bins. To confirm.** The M10 pilot: one extraction call over five plays returned a profile of A Yorkshire Tragedy alone, and every play was rewritten toward it. Proposal: smaller extraction bins, so the specified merge call keeps only what the plays share, tested on the PoC plays for about $1.40. Also the Henry VIII scenes by Fletcher, which changed less than Shakespeare's. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q18 | Changes `k`, which the specification sets; blocks M10. |
 | K | **Decided 2026-12-04, I45: noise as specified, the variant without it reported beside it; measured in F-17. To confirm.** Also from the pilot: run 1, with no injected noise creation, scored about half of runs 2 and 3 for every play. If one foreign play raises every delta, the noise step shifts all the scores. Proposal: once J is settled, the five PoC plays with noise off and on, about $1.40. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q19 | Bears on the noise injection of the main proposal, and on the variant without noise. |
@@ -45,7 +46,7 @@ same request (F-17).
 | E | Whether a second author's corpus is expected for the generalization goal. | Book section 2.3, goals | Scope. |
 | F | One sentence in the extraction prompt requiring a single unified profile. | `docs/OPEN_QUESTIONS.md` Q15 | `docs/PROMPTS.md` is frozen. |
 | G | **Decided 2026-12-04, I43: not added; the list stays as specified. To confirm.** *when, where, why, how* added to the function-word list as version 2. | `docs/OPEN_QUESTIONS.md` Q10 | Must be settled before any run of record. |
-| H | Their exact Gutenberg editions; Locrine and Mucedorus kept as one creation. | `docs/OPEN_QUESTIONS.md` Q12, Q13 | Removes a caveat from the agreement table. |
+| H | **Answered 2026-12-09: they gave us the paper's own files (I48).** Their exact Gutenberg editions; Locrine and Mucedorus kept as one creation. | `docs/OPEN_QUESTIONS.md` Q12, Q13 | Removes a caveat from the agreement table. |
 | I | Meeting cadence: every two weeks is proposed. | | |
 
 Carried over from before meeting 1, still unconfirmed:
@@ -72,6 +73,23 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 **Decided.** -> recorded as DECISIONS.md <id>
 **Actions.** who / what / by when
 ```
+
+---
+
+### 2026-12-09 — meeting 2 of Phase B
+
+**Present.** Prof. Zeev Volkovich and the team.
+**Raised and decided.**
+1. **The corpus.** Prof. Volkovich gave us the folder of texts the 2025 paper analysed, from his own
+   drive, and asked us to work on those files. -> `docs/DECISIONS.md` I48, `docs/RESULTS.md` F-18.
+   This answers agenda item H (Q12, Q13).
+2. **Calibrate the parameters.** Asked for in those words; what exactly is to be calibrated is not yet
+   clear to us. -> `docs/OPEN_QUESTIONS.md` Q25, with our reading.
+3. **Results on the whole corpus now.** The project should have results for everything first;
+   corrections, further experiments and anything else they ask for come after. -> I49.
+
+**Not recorded.** Whether I42 to I47 were confirmed or changed; they stand as team decisions.
+**Actions.** Team: switch to the supplied corpus (#56); confirm what item 2 means; the run of record.
 
 ---
 

@@ -30,7 +30,7 @@ not there.
 
 | # | Requirement | Module | Test |
 |---|-------------|--------|------|
-| F1 | Process the canonical 49-creation corpus from Project Gutenberg | `corpus/loader.py`, `corpus/gutenberg.py` | `data/test_corpus_integrity.py` |
+| F1 | Process the canonical 49-creation corpus from Project Gutenberg; since I48 from the reference paper's own files, `data/supplied/shakespeare/` | `corpus/loader.py` (`read_supplied`), `corpus/gutenberg.py`, `corpus/manifest.py` | `data/test_corpus_integrity.py`, `data/test_set_disjointness.py`, `integration/test_corpus_supplied.py` |
 | F2 | Extract a generic style profile from the full corpus, whole creations, no Shakespeare cue, split across calls if needed | `pipeline/profile.py` | `unit/test_prompt_neutrality.py` |
 | F3 | Partition every creation into consecutive same-size chunks, full coverage, no sampling | `chunking.py` | `unit/test_chunking.py` (round-trip property) |
 | F4 | `M` independent runs, noise from run 2, non-cumulative, scores averaged | `pipeline/orchestrator.py`, `pipeline/noise.py` | `unit/test_noise_selection.py` |
@@ -111,5 +111,5 @@ say so in the Phase B report rather than leaving a silent discrepancy between th
 | scikit-learn | `pipeline/classify.py` Gaussian-mixture fallback; comparison classifiers |
 | NumPy / Pandas | throughout |
 | Matplotlib / Seaborn | `reporting/plots.py` |
-| Project Gutenberg | `corpus/gutenberg.py`, `data/corpus_sources.yaml` |
+| Project Gutenberg | `corpus/gutenberg.py`, `data/corpus_sources.yaml`; the editions behind `data/supplied/shakespeare/` |
 | Git / GitHub | repository, releases, CI |
