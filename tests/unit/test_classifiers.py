@@ -5,6 +5,7 @@ See ``docs/designs/M16-distance-and-classifier-comparison.md`` section 5.
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from mmlsa.pipeline.classify import ThresholdError, isolation_forest, kmedoids_2
@@ -63,8 +64,25 @@ def test_isolation_forest_sets_tau_between_unflagged_and_flagged() -> None:
     result = isolation_forest(HIGH_OUTLIER, contamination=0.05, seed=0)
 
     assert result.diagnostics["n_flagged"] == 1
+    assert result.diagnostics["monotone"] is True
     assert result.tau == pytest.approx((0.17 + 0.90) / 2)
     assert result.between_class_variance is None
+
+
+def test_isolation_forest_threshold_separates_its_two_groups(monkeypatch) -> None:
+    """0.5 and 0.7 flagged, 0.6 not: tau falls below 0.5, so 0.6 is suspicious too."""
+    from sklearn.ensemble import IsolationForest
+
+    scores = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+    pattern = np.array([1, 1, 1, 1, -1, 1, -1])
+    monkeypatch.setattr(IsolationForest, "fit_predict", lambda self, features: pattern)
+
+    result = isolation_forest(scores)
+
+    assert result.tau == pytest.approx(0.45)
+    assert [s for s in scores if s > result.tau] == [0.5, 0.6, 0.7]
+    assert result.diagnostics["n_flagged"] == 2
+    assert result.diagnostics["monotone"] is False
 
 
 # -------------------------------------------------------------------------------------- too few

@@ -214,9 +214,11 @@ def isolation_forest(
     """An Isolation Forest over the scores, where only an outlier above the median is suspicious.
 
     An unusually low score means a text that barely changed, which is not evidence of another hand,
-    so a low outlier stays authentic. ``tau`` is the midpoint between the highest score not flagged
-    and the lowest score flagged above the median; if none is flagged, ``tau`` is the highest score
-    and nothing is suspicious. ``contamination="auto"`` sets no share in advance.
+    so a low outlier stays authentic. ``tau`` is the midpoint between the lowest score flagged above
+    the median and the highest score below it, so every score above ``tau`` is suspicious, even one
+    the forest left unflagged; ``diagnostics["monotone"]`` records whether the forest's flags were
+    already exactly those scores. If none is flagged, ``tau`` is the highest score and nothing is
+    suspicious. ``contamination="auto"`` sets no share in advance.
     See ``docs/designs/M16-distance-and-classifier-comparison.md`` section 5.
     """
     from sklearn.ensemble import IsolationForest
@@ -233,9 +235,11 @@ def isolation_forest(
     flagged = outlier & (values > median)
 
     if flagged.any():
-        tau = (float(values[~flagged].max()) + float(values[flagged].min())) / 2.0
+        lowest_flagged = float(values[flagged].min())
+        tau = (float(values[values < lowest_flagged].max()) + lowest_flagged) / 2.0
     else:
         tau = float(values.max())
+    monotone = bool(np.array_equal(flagged, values > tau))
 
     return ThresholdResult(
         tau=tau,
@@ -244,6 +248,7 @@ def isolation_forest(
             "n_scores": int(values.size),
             "n_flagged": int(flagged.sum()),
             "n_outliers_below_median": int((outlier & ~flagged).sum()),
+            "monotone": monotone,
             "median": median,
             "contamination": contamination,
             "seed": seed,
