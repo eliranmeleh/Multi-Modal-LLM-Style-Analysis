@@ -170,23 +170,34 @@ def test_a_text_with_two_sources_is_rejected(root: Path) -> None:
         load_sources(_declare(root, [entry]))
 
 
-@pytest.mark.parametrize("key", ["start_at", "cut_from", "notes_heading"])
-def test_a_cut_without_a_supplied_file_is_rejected(root: Path, key: str) -> None:
-    entry = {"id": "a", "title": "A", "gutenberg_id": 1, key: "ACT I"}
+CUTS = [
+    ("start_at", "ACT I"),
+    ("cut_from", "NOTES"),
+    ("notes_heading", "NOTES:"),
+    ("drop_lines", ["A line"]),
+    ("drop_blocks", [{"from": "NOTES", "to": "ACT"}]),
+]
+
+
+@pytest.mark.parametrize(("key", "value"), CUTS)
+@pytest.mark.parametrize("origin", [[1, 2], None], ids=["composite", "local"])
+def test_a_cut_on_a_text_not_read_from_one_file_is_rejected(
+    root: Path, key: str, value: object, origin: list | None
+) -> None:
+    """A composite creation has no one file for a line to belong to; a local text is final."""
+    entry = {"id": "a", "title": "A", "gutenberg_id": origin, key: value}
 
     with pytest.raises(CorpusError, match=f"sets {key}"):
         load_sources(_declare(root, [entry]))
 
 
-@pytest.mark.parametrize(
-    ("key", "value"),
-    [("drop_lines", ["A line"]), ("drop_blocks", [{"from": "NOTES", "to": "ACT"}])],
-)
-def test_a_drop_without_a_supplied_file_is_rejected(root: Path, key: str, value: list) -> None:
+@pytest.mark.parametrize(("key", "value"), CUTS)
+def test_a_cut_on_a_single_download_is_accepted(root: Path, key: str, value: object) -> None:
     entry = {"id": "a", "title": "A", "gutenberg_id": 1, key: value}
 
-    with pytest.raises(CorpusError, match=f"sets {key}"):
-        load_sources(_declare(root, [entry]))
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+
+    assert getattr(source, key)
 
 
 @pytest.mark.parametrize(
@@ -231,12 +242,8 @@ def test_the_text_runs_from_its_start_line_to_the_next_work(root: Path) -> None:
     assert "another work" not in text
     assert "1602" not in text
     assert "\r" not in text
-    assert report.notes[0] == (
-        "supplied file cut before 'THE SECOND WORK': 24 words of another work removed"
-    )
-    assert report.notes[1] == (
-        "supplied file starts at 'ACT I. SCENE 1': 10 words of front matter removed"
-    )
+    assert report.notes[0] == "cut before 'THE SECOND WORK': 24 words removed"
+    assert report.notes[1] == "starts at 'ACT I. SCENE 1': 10 words before it removed"
 
 
 def test_licence_notices_inside_the_text_are_removed(root: Path) -> None:
@@ -384,6 +391,54 @@ def test_a_missing_supplied_file_is_named(root: Path) -> None:
 
     with pytest.raises(CorpusError, match="gone: supplied file not found"):
         read_supplied(source, root)
+
+
+# ----------------------------------------------------------------------- a single download
+
+
+EDITION = """The Project Gutenberg eBook of A Play
+
+*** START OF THE PROJECT GUTENBERG EBOOK A PLAY ***
+
+INTRODUCTION
+
+The editor writes about the play and about the other author at length.
+
+ACT I.
+
+KING. If it be so, then let it be as it is.
+QUEEN. And so it was, my lord, and so it is.
+
+FINIS.
+
+NOTES
+
+I. i. 1. _so_: the quarto reads _sae_.
+
+*** END OF THE PROJECT GUTENBERG EBOOK A PLAY ***
+"""
+
+
+def test_a_download_is_cut_to_the_work_between_its_stripping_and_normalization(
+    root: Path,
+) -> None:
+    """An edition's introduction and notes are dropped from a cached download, with no network."""
+    (root / "data" / "_raw").mkdir(parents=True)
+    (root / "data" / "_raw" / "7.txt").write_text(EDITION, encoding="utf-8")
+    entry = {"id": "play", "title": "A Play", "gutenberg_id": 7, "start_at": "ACT I."}
+    entry["cut_from"] = "NOTES"
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+
+    text, report = fetch_text(source, root)
+
+    assert text.startswith("ACT I.")
+    assert text.rstrip().endswith("FINIS.")
+    assert "editor" not in text
+    assert "quarto" not in text
+    assert report.notes[:2] == [
+        "cut before 'NOTES': 9 words removed",
+        "starts at 'ACT I.': 14 words before it removed",
+    ]
 
 
 # ------------------------------------------------------------------------ manifest and verification

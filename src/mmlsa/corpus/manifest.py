@@ -104,19 +104,19 @@ def _entry(
     if source.is_supplied:
         entry["supplied_file"] = source.supplied_file
         entry["supplied_sha256"] = hash_file(str(root / source.supplied_file))
-        if source.start_at:
-            entry["start_at"] = source.start_at
-        if source.cut_from:
-            entry["cut_from"] = source.cut_from
-        if source.notes_heading:
-            entry["notes_heading"] = source.notes_heading
-        if source.drop_blocks:
-            entry["drop_blocks"] = [
-                {"from": start, "to": end} if end else {"from": start}
-                for start, end in source.drop_blocks
-            ]
-        if source.drop_lines:
-            entry["drop_lines"] = list(source.drop_lines)
+    if source.start_at:
+        entry["start_at"] = source.start_at
+    if source.cut_from:
+        entry["cut_from"] = source.cut_from
+    if source.notes_heading:
+        entry["notes_heading"] = source.notes_heading
+    if source.drop_blocks:
+        entry["drop_blocks"] = [
+            {"from": start, "to": end} if end else {"from": start}
+            for start, end in source.drop_blocks
+        ]
+    if source.drop_lines:
+        entry["drop_lines"] = list(source.drop_lines)
     if report is not None:
         entry["normalization"] = {
             "removed_transcriber_notes": report.removed_transcriber_notes,

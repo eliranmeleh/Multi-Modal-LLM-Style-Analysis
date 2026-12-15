@@ -65,11 +65,11 @@ class TextSource:
     supplied_file: str = ""
     """The supplied file this text is read from, relative to the repository root."""
     start_at: str = ""
-    """A line of the supplied file at which the work itself begins; what precedes it is dropped."""
+    """A line of the source file at which the work itself begins; what precedes it is dropped."""
     cut_from: str = ""
-    """A line of the supplied file at which another work begins; the text stops before it."""
+    """A line of the source file at which the work has ended; the text stops before it."""
     notes_heading: str = ""
-    """How an editor's notes block opens in the supplied file; every such block is dropped."""
+    """How an editor's notes block opens in the source file; every such block is dropped."""
     drop_lines: tuple[str, ...] = ()
     """Patterns for whole lines that are not the work's text, such as a by-line; each is dropped."""
     drop_blocks: tuple[tuple[str, str], ...] = ()
@@ -128,6 +128,11 @@ def _parse_entry(
 
     ``supplied_file`` names a file in ``supplied_dir`` instead. An entry may have a Gutenberg origin
     or a supplied file, never both, because the manifest must name exactly one source per text.
+
+    The steps before normalization (``start_at``, ``cut_from``, ``notes_heading``, ``drop_blocks``,
+    ``drop_lines``) apply to a text read from exactly one file: a supplied file or a single Gutenberg
+    download. A composite creation would leave unclear which of its parts a line belongs to, and a
+    locally authored text is stored already in its final form.
     """
     for required in ("id", "title"):
         if required not in raw:
@@ -157,9 +162,10 @@ def _parse_entry(
         ("drop_lines", drop_lines),
         ("drop_blocks", drop_blocks),
     ):
-        if value and not supplied:
+        if value and not (supplied or len(identifiers) == 1):
             raise CorpusError(
-                f"{set_name} entry '{raw['id']}' sets {key}, which applies only to a supplied file"
+                f"{set_name} entry '{raw['id']}' sets {key}, which applies only to a text read "
+                "from one file: a supplied file or a single Gutenberg text"
             )
 
     return TextSource(
@@ -337,6 +343,10 @@ def fetch_text(
     A composite creation is assembled by concatenating its parts in declared order, each stripped
     and normalized independently, separated by a blank line.
 
+    The steps declared for a single download (``start_at``, ``cut_from``, ``drop_blocks``,
+    ``drop_lines``) are applied between stripping and normalization, as for a supplied file: an
+    edition's introduction, notes and glossary are the editor's words, not the author's.
+
     A supplied file is read from the repository instead, with no network access; see
     ``read_supplied``.
     """
@@ -366,7 +376,9 @@ def fetch_text(
         except GutenbergError as exc:
             raise CorpusError(str(exc)) from exc
 
+        body, declared = _apply_declared_cuts(body, source)
         normalized, part_report = normalize(body)
+        part_report.notes = declared + part_report.notes
         parts.append(normalized)
 
         report.removed_transcriber_notes += part_report.removed_transcriber_notes
@@ -395,7 +407,7 @@ def _find_line(lines: list[str], marker: str, label: str, key: str) -> int:
     hits = [index for index, line in enumerate(lines) if line.rstrip() == marker]
     if len(hits) != 1:
         raise CorpusError(
-            f"{label}: {key} '{marker.strip()}' matches {len(hits)} lines of the supplied file, "
+            f"{label}: {key} '{marker.strip()}' matches {len(hits)} lines of the source file, "
             "expected exactly one"
         )
     return hits[0]
@@ -409,7 +421,11 @@ def _start_at(text: str, marker: str, label: str) -> tuple[str, int]:
 
 
 def _cut_before(text: str, marker: str, label: str) -> tuple[str, int]:
-    """Drop the work that begins at the line ``marker``, and the year line set above it."""
+    """Drop everything from the line ``marker`` on, and the year line set above it, if any.
+
+    In a supplied file the line is where another work begins; in a download, where an edition's
+    notes or glossary begin after the work has ended.
+    """
     lines = text.split("\n")
     cut = _find_line(lines, marker, label, "cut_from")
     above = cut - 1
@@ -447,7 +463,7 @@ def _drop_notes(text: str, heading: str, label: str) -> tuple[str, int, int]:
             kept.append(line)
     if blocks == 0:
         raise CorpusError(
-            f"{label}: notes_heading '{heading.strip()}' opens no block in the supplied file"
+            f"{label}: notes_heading '{heading.strip()}' opens no block in the source file"
         )
     return "\n".join(kept), blocks, len("\n".join(dropped).split())
 
@@ -465,7 +481,7 @@ def _drop_lines(text: str, pattern: str, label: str) -> tuple[str, int, int]:
     for line in text.split("\n"):
         (dropped if compiled.fullmatch(line.rstrip()) else kept).append(line)
     if not dropped:
-        raise CorpusError(f"{label}: drop_lines '{pattern}' matches no line of the supplied file")
+        raise CorpusError(f"{label}: drop_lines '{pattern}' matches no line of the source file")
     return "\n".join(kept), len(dropped), len("\n".join(dropped).split())
 
 
@@ -491,9 +507,45 @@ def _drop_blocks(text: str, start: str, end: str, label: str) -> tuple[str, int,
         dropped.append(text[opening.start() : stop])
         position = stop
     if not dropped:
-        raise CorpusError(f"{label}: drop_blocks '{start}' opens no block in the supplied file")
+        raise CorpusError(f"{label}: drop_blocks '{start}' opens no block in the source file")
     kept.append(text[position:])
     return "".join(kept), len(dropped), len("\n".join(dropped).split())
+
+
+def _apply_declared_cuts(text: str, source: TextSource) -> tuple[str, list[str]]:
+    """Apply the steps declared for a text before normalization, and describe each one.
+
+    In order: ``cut_from``, ``start_at``, ``notes_heading``, ``drop_blocks``, ``drop_lines``. Each
+    is applied only where declared, and each refuses a declaration that no longer fits the file.
+    """
+    notes: list[str] = []
+
+    if source.cut_from:
+        text, removed_words = _cut_before(text, source.cut_from, source.id)
+        notes.append(f"cut before '{source.cut_from.strip()}': {removed_words} words removed")
+
+    if source.start_at:
+        text, dropped_words = _start_at(text, source.start_at, source.id)
+        notes.append(
+            f"starts at '{source.start_at.strip()}': {dropped_words} words before it removed"
+        )
+
+    if source.notes_heading:
+        text, blocks, note_words = _drop_notes(text, source.notes_heading, source.id)
+        notes.append(
+            f"{blocks} editor's notes blocks opening '{source.notes_heading.strip()}' removed: "
+            f"{note_words} words"
+        )
+
+    for start, end in source.drop_blocks:
+        text, blocks, block_words = _drop_blocks(text, start, end, source.id)
+        notes.append(f"{blocks} blocks opening '{start}' removed: {block_words} words")
+
+    for pattern in source.drop_lines:
+        text, lines, line_words = _drop_lines(text, pattern, source.id)
+        notes.append(f"{lines} lines matching '{pattern}' removed: {line_words} words")
+
+    return text, notes
 
 
 def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationReport]:
@@ -528,36 +580,7 @@ def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationRep
         raise CorpusError(f"{source.id}: supplied file is not valid UTF-8 ({exc})") from exc
 
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
-    notes: list[str] = []
-
-    if source.cut_from:
-        text, removed_words = _cut_before(text, source.cut_from, source.id)
-        notes.append(
-            f"supplied file cut before '{source.cut_from}': {removed_words} words of another work "
-            "removed"
-        )
-
-    if source.start_at:
-        text, dropped_words = _start_at(text, source.start_at, source.id)
-        notes.append(
-            f"supplied file starts at '{source.start_at.strip()}': {dropped_words} words of front "
-            "matter removed"
-        )
-
-    if source.notes_heading:
-        text, blocks, note_words = _drop_notes(text, source.notes_heading, source.id)
-        notes.append(
-            f"{blocks} editor's notes blocks opening '{source.notes_heading.strip()}' removed: "
-            f"{note_words} words"
-        )
-
-    for start, end in source.drop_blocks:
-        text, blocks, block_words = _drop_blocks(text, start, end, source.id)
-        notes.append(f"{blocks} blocks opening '{start}' removed: {block_words} words")
-
-    for pattern in source.drop_lines:
-        text, lines, line_words = _drop_lines(text, pattern, source.id)
-        notes.append(f"{lines} lines matching '{pattern}' removed: {line_words} words")
+    text, notes = _apply_declared_cuts(text, source)
 
     text, notices = strip_licence_notices(text)
     if notices:
