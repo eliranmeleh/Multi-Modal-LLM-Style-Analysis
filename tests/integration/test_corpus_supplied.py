@@ -1,10 +1,11 @@
 """Texts read from supplied files: declaration, reading, the manifest record and verification.
 
 A supplied file is committed unchanged and normalized when the corpus is built. The steps that run
-before normalization (``start_at``, ``cut_from``, ``notes_heading``, licence notices, Gutenberg
-markers) are each exercised on a small file laid out like the real ones: a year line over every
-work, a cast list with no heading, a second work running on after the first, and an editor's notes
-block after a scene.
+before normalization (``start_at``, ``cut_from``, ``notes_heading``, ``drop_blocks``,
+``drop_lines``, licence notices, Gutenberg markers) are each exercised on a small file laid out like
+the real ones: a year line over every work, a cast list with no heading, a second work running on
+after the first, an editor's notes block after a scene, a poem with its author's by-line and
+signature, and a second cast list in the middle of a file.
 """
 
 from __future__ import annotations
@@ -65,6 +66,39 @@ _SCENE II. The Mart._
 _Mer._ Therefore give out you are of Epidamnum.
 """
 
+WITH_BYLINE = """1593
+
+A POEM
+
+by A. Author
+
+Fair is the morning, and the day is long,
+And sung by A. Author is the song.
+ACT_1|SC_1
+                                  Your servant in all duty,
+                                         A. AUTHOR.
+
+CAST.
+
+Four persons may play it.
+
+ONE, for one.
+TWO, for one.
+
+INDUCTION.
+
+Here the second part begins, and so it goes.
+
+I. i. 4. _Morning_; so A, B.
+I. i. 9. A note on the song.
+
+SCENE II
+
+The second scene, and its last line.
+
+II. i. 3. A last note, at the end of the file.
+"""
+
 WITH_MARKERS = """The Project Gutenberg eBook of Poems
 
 *** START OF THE PROJECT GUTENBERG EBOOK POEMS ***
@@ -85,6 +119,7 @@ def root(tmp_path: Path) -> Path:
     (folder / "TWO WORKS.txt").write_bytes(TWO_WORKS.replace("\n", "\r\n").encode("utf-8"))
     (folder / "poems.txt").write_bytes(b"\xef\xbb\xbf" + WITH_MARKERS.encode("utf-8"))
     (folder / "notes.txt").write_text(WITH_NOTES, encoding="utf-8")
+    (folder / "poem.txt").write_text(WITH_BYLINE, encoding="utf-8")
     (tmp_path / "data" / "function_words").mkdir(parents=True)
     (tmp_path / FUNCTION_WORDS).write_bytes((REPO_ROOT / FUNCTION_WORDS).read_bytes())
     return tmp_path
@@ -140,6 +175,37 @@ def test_a_cut_without_a_supplied_file_is_rejected(root: Path, key: str) -> None
     entry = {"id": "a", "title": "A", "gutenberg_id": 1, key: "ACT I"}
 
     with pytest.raises(CorpusError, match=f"sets {key}"):
+        load_sources(_declare(root, [entry]))
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [("drop_lines", ["A line"]), ("drop_blocks", [{"from": "NOTES", "to": "ACT"}])],
+)
+def test_a_drop_without_a_supplied_file_is_rejected(root: Path, key: str, value: list) -> None:
+    entry = {"id": "a", "title": "A", "gutenberg_id": 1, key: value}
+
+    with pytest.raises(CorpusError, match=f"sets {key}"):
+        load_sources(_declare(root, [entry]))
+
+
+@pytest.mark.parametrize(
+    ("key", "value", "message"),
+    [
+        ("drop_lines", ["(unclosed"], "not a valid regex"),
+        ("drop_lines", "by A. Author", "must be a list"),
+        ("drop_blocks", [{"from": "[unclosed"}], "not a valid regex"),
+        ("drop_blocks", [{"to": "ACT"}], "needs a 'from' pattern"),
+        ("drop_blocks", [{"from": "NOTES", "until": "ACT"}], "needs a 'from' pattern"),
+    ],
+)
+def test_a_malformed_drop_is_rejected_when_declared(
+    root: Path, key: str, value: object, message: str
+) -> None:
+    """A bad pattern is refused when the file is read, before any text is touched."""
+    entry = {"id": "poem", "title": "Poem", "supplied_file": "poem.txt", key: value}
+
+    with pytest.raises(CorpusError, match=message):
         load_sources(_declare(root, [entry]))
 
 
@@ -234,6 +300,67 @@ def test_a_notes_heading_that_opens_no_block_is_refused(root: Path) -> None:
         read_supplied(source, root)
 
 
+POEM = {
+    "id": "poem",
+    "title": "Poem",
+    "supplied_file": "poem.txt",
+    "drop_lines": ["1593", "by A. Author", r"\s*A\. AUTHOR\.", r"ACT_\d+\|SC_\d+"],
+    "drop_blocks": [
+        {"from": r"CAST\.\n\nFour persons may play it\.", "to": r"INDUCTION\."},
+        {"from": r"[IVX]+\. [ivx]+\. \d+\.", "to": r"SCENE [IVX]+[ \t]*$"},
+    ],
+}
+
+
+def test_declared_lines_are_dropped_and_a_line_that_only_contains_them_kept(root: Path) -> None:
+    """A pattern must match the whole line: the verse line that names the author stays."""
+    source = load_sources(_declare(root, [POEM])).sets["texts"][0]
+
+    text, report = read_supplied(source, root)
+
+    assert "1593" not in text
+    assert "A. AUTHOR." not in text
+    assert "ACT_1" not in text
+    assert "\nby A. Author\n" not in f"\n{text}"
+    assert "And sung by A. Author is the song." in text
+    assert "Your servant in all duty," in text
+    assert "1 lines matching 'by A. Author' removed: 3 words" in report.notes
+    assert "1 lines matching 'ACT_\\d+\\|SC_\\d+' removed: 1 words" in report.notes
+
+
+def test_declared_blocks_are_dropped_and_the_line_that_closes_them_kept(root: Path) -> None:
+    """A block runs to its closing line, which is kept; with no closing line, to the end."""
+    source = load_sources(_declare(root, [POEM])).sets["texts"][0]
+
+    text, report = read_supplied(source, root)
+
+    assert "Four persons" not in text
+    assert "for one" not in text
+    assert "INDUCTION." in text
+    assert "_Morning_" not in text
+    assert "A last note" not in text
+    assert "SCENE II" in text
+    assert text.rstrip().endswith("The second scene, and its last line.")
+    assert report.notes[1] == ("2 blocks opening '[IVX]+\\. [ivx]+\\. \\d+\\.' removed: 27 words")
+
+
+def test_a_block_opening_that_matches_nothing_is_refused(root: Path) -> None:
+    """An opening may span lines, and every one of them must match for a block to open."""
+    entry = {**POEM, "drop_blocks": [{"from": r"CAST\.\n\nThree persons", "to": "INDUCTION"}]}
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+
+    with pytest.raises(CorpusError, match="opens no block"):
+        read_supplied(source, root)
+
+
+def test_a_drop_line_that_matches_nothing_is_refused(root: Path) -> None:
+    entry = {**POEM, "drop_lines": ["by Another Author"]}
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+
+    with pytest.raises(CorpusError, match="matches no line"):
+        read_supplied(source, root)
+
+
 def test_a_cut_line_that_matches_twice_is_refused(root: Path) -> None:
     """The act heading opens both works, so a cut there could land in two places: a guess."""
     entry = {**FIRST_WORK, "cut_from": "                    ACT I. SCENE 1", "start_at": ""}
@@ -285,6 +412,20 @@ def test_the_manifest_records_the_file_its_checksum_and_the_cuts(root: Path) -> 
     assert entry["start_at"] == "                    ACT I. SCENE 1"
     assert entry["cut_from"] == "THE SECOND WORK"
     assert entry["gutenberg_ids"] == []
+
+
+def test_the_manifest_records_the_dropped_lines_and_blocks(root: Path) -> None:
+    sources = load_sources(_declare(root, [POEM]))
+    text, report = read_supplied(sources.sets["texts"][0], root)
+    manifest = build_manifest(
+        sources, root, {"poem": text}, {"poem": report}, function_words_path=FUNCTION_WORDS
+    )
+
+    entry = manifest["sets"]["texts"][0]
+
+    assert entry["drop_lines"] == POEM["drop_lines"]
+    assert entry["drop_blocks"] == POEM["drop_blocks"]
+    assert any("blocks opening" in note for note in entry["normalization"]["notes"])
 
 
 def test_verify_catches_a_replaced_supplied_file(root: Path) -> None:

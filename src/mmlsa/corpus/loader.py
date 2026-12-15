@@ -70,6 +70,10 @@ class TextSource:
     """A line of the supplied file at which another work begins; the text stops before it."""
     notes_heading: str = ""
     """How an editor's notes block opens in the supplied file; every such block is dropped."""
+    drop_lines: tuple[str, ...] = ()
+    """Patterns for whole lines that are not the work's text, such as a by-line; each is dropped."""
+    drop_blocks: tuple[tuple[str, str], ...] = ()
+    """``(from, to)`` patterns for passages that are not the work's text; each block is dropped."""
 
     @property
     def is_supplied(self) -> bool:
@@ -139,6 +143,8 @@ def _parse_entry(
     start_at = str(raw.get("start_at") or "")
     cut_from = str(raw.get("cut_from") or "")
     notes_heading = str(raw.get("notes_heading") or "")
+    drop_lines = _parse_drop_lines(raw.get("drop_lines"), f"{set_name} entry '{raw['id']}'")
+    drop_blocks = _parse_drop_blocks(raw.get("drop_blocks"), f"{set_name} entry '{raw['id']}'")
     if supplied and identifiers:
         raise CorpusError(
             f"{set_name} entry '{raw['id']}' names both a Gutenberg text and a supplied file; "
@@ -148,6 +154,8 @@ def _parse_entry(
         ("start_at", start_at),
         ("cut_from", cut_from),
         ("notes_heading", notes_heading),
+        ("drop_lines", drop_lines),
+        ("drop_blocks", drop_blocks),
     ):
         if value and not supplied:
             raise CorpusError(
@@ -168,7 +176,58 @@ def _parse_entry(
         start_at=start_at,
         cut_from=cut_from,
         notes_heading=notes_heading,
+        drop_lines=drop_lines,
+        drop_blocks=drop_blocks,
     )
+
+
+def _compile(pattern: str, label: str, key: str) -> re.Pattern[str]:
+    """Compile one declared pattern, naming the entry and the key if it is not a valid regex.
+
+    Patterns are compiled in multiline mode, so that ``^`` and ``$`` mark the start and end of a
+    line, which is how a block's opening and closing are written.
+    """
+    try:
+        return re.compile(pattern, re.MULTILINE)
+    except re.error as exc:
+        raise CorpusError(
+            f"{label}: {key} pattern '{pattern}' is not a valid regex ({exc})"
+        ) from exc
+
+
+def _parse_drop_lines(value: Any, label: str) -> tuple[str, ...]:
+    """Read ``drop_lines``: a list of regular expressions, each for one whole line."""
+    if value is None:
+        return ()
+    if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
+        raise CorpusError(f"{label}: drop_lines must be a list of non-empty patterns")
+    for pattern in value:
+        _compile(pattern, label, "drop_lines")
+    return tuple(value)
+
+
+def _parse_drop_blocks(value: Any, label: str) -> tuple[tuple[str, str], ...]:
+    """Read ``drop_blocks``: a list of ``{from, to}`` mappings of regular expressions.
+
+    ``to`` may be left out, and the block then runs to the end of the text.
+    """
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise CorpusError(f"{label}: drop_blocks must be a list of {{from, to}} mappings")
+    blocks: list[tuple[str, str]] = []
+    for item in value:
+        if not isinstance(item, dict) or not item.get("from") or set(item) - {"from", "to"}:
+            raise CorpusError(
+                f"{label}: each drop_blocks entry needs a 'from' pattern and at most a 'to' "
+                f"pattern, not {item}"
+            )
+        start, end = str(item["from"]), str(item.get("to") or "")
+        _compile(start, label, "drop_blocks")
+        if end:
+            _compile(end, label, "drop_blocks")
+        blocks.append((start, end))
+    return tuple(blocks)
 
 
 def load_sources(path: Path) -> CorpusSources:
@@ -393,10 +452,54 @@ def _drop_notes(text: str, heading: str, label: str) -> tuple[str, int, int]:
     return "\n".join(kept), blocks, len("\n".join(dropped).split())
 
 
+def _drop_lines(text: str, pattern: str, label: str) -> tuple[str, int, int]:
+    """Remove every line that ``pattern`` matches in full, and say how many lines and words.
+
+    The pattern is matched against the whole line, apart from trailing spaces, so that it cannot
+    take a line of the work that merely contains the same words. A pattern that matches no line no
+    longer fits the file and is refused.
+    """
+    compiled = _compile(pattern, label, "drop_lines")
+    kept: list[str] = []
+    dropped: list[str] = []
+    for line in text.split("\n"):
+        (dropped if compiled.fullmatch(line.rstrip()) else kept).append(line)
+    if not dropped:
+        raise CorpusError(f"{label}: drop_lines '{pattern}' matches no line of the supplied file")
+    return "\n".join(kept), len(dropped), len("\n".join(dropped).split())
+
+
+def _drop_blocks(text: str, start: str, end: str, label: str) -> tuple[str, int, int]:
+    """Remove every block from a ``start`` match to the next ``end`` match, and say how much.
+
+    Both patterns are matched from the start of a line and may span several lines (``\\n``). A
+    block runs up to the line where ``end`` matches, which is kept, since it is where the work
+    resumes; with no ``end`` pattern, or none after the block opens, it runs to the end of the
+    text. A ``start`` pattern that opens no block no longer fits the file and is refused.
+    """
+    opens = _compile(rf"^(?:{start})", label, "drop_blocks")
+    closes = _compile(rf"^(?:{end})", label, "drop_blocks") if end else None
+    kept: list[str] = []
+    dropped: list[str] = []
+    position = 0
+    while (opening := opens.search(text, position)) is not None:
+        if opening.end() == opening.start():
+            raise CorpusError(f"{label}: drop_blocks 'from' pattern '{start}' matches empty text")
+        closing = closes.search(text, opening.end()) if closes else None
+        stop = closing.start() if closing else len(text)
+        kept.append(text[position : opening.start()])
+        dropped.append(text[opening.start() : stop])
+        position = stop
+    if not dropped:
+        raise CorpusError(f"{label}: drop_blocks '{start}' opens no block in the supplied file")
+    kept.append(text[position:])
+    return "".join(kept), len(dropped), len("\n".join(dropped).split())
+
+
 def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationReport]:
     """Read one supplied file and normalize it as a downloaded text would be.
 
-    The file itself is never modified: it is the record of what the project was given. Five steps
+    The file itself is never modified: it is the record of what the project was given. Seven steps
     come before normalization, each only where the file needs it, and each is written into the
     report and so into the manifest:
 
@@ -407,6 +510,11 @@ def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationRep
       so the line where the work begins is declared instead of guessed.
     * ``notes_heading``: an edition sets its editor's textual notes inside the text, after each
       scene; those blocks are the editor's words, not the author's, and are dropped.
+    * ``drop_blocks``: other passages that are not the work's text, such as an editor's notes laid
+      out differently or a second cast list in the middle of the file, from a declared opening to
+      a declared closing line.
+    * ``drop_lines``: single lines that are not the work's text, such as the author's by-line, a
+      signature or a year line under the title, or a scene marker of the transcription.
     * licence notices set inside the text by an older Gutenberg edition are removed.
     * a file that still carries Gutenberg's start and end markers is stripped to the text between
       them, exactly as a download is.
@@ -442,6 +550,14 @@ def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationRep
             f"{blocks} editor's notes blocks opening '{source.notes_heading.strip()}' removed: "
             f"{note_words} words"
         )
+
+    for start, end in source.drop_blocks:
+        text, blocks, block_words = _drop_blocks(text, start, end, source.id)
+        notes.append(f"{blocks} blocks opening '{start}' removed: {block_words} words")
+
+    for pattern in source.drop_lines:
+        text, lines, line_words = _drop_lines(text, pattern, source.id)
+        notes.append(f"{lines} lines matching '{pattern}' removed: {line_words} words")
 
     text, notices = strip_licence_notices(text)
     if notices:

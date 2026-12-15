@@ -110,6 +110,13 @@ def _entry(
             entry["cut_from"] = source.cut_from
         if source.notes_heading:
             entry["notes_heading"] = source.notes_heading
+        if source.drop_blocks:
+            entry["drop_blocks"] = [
+                {"from": start, "to": end} if end else {"from": start}
+                for start, end in source.drop_blocks
+            ]
+        if source.drop_lines:
+            entry["drop_lines"] = list(source.drop_lines)
     if report is not None:
         entry["normalization"] = {
             "removed_transcriber_notes": report.removed_transcriber_notes,
