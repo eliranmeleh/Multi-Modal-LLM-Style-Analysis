@@ -1119,6 +1119,7 @@ def _build_manifest(
             "total": ledger.total,
             "live": ledger.live,
             "cached": ledger.cached,
+            "replayed": ledger.replayed,
             "failed": ledger.failed,
             "by_tag": ledger.by_tag,
             "input_tokens": ledger.input_tokens,
