@@ -164,3 +164,10 @@ experiment:
     min_stable_share: 0.9      # the spec's "large majority" of chunks with CV <= max_cv (Q21)
   heldout:
     dir: "data/heldout"
+  # The distance and classifier comparison (milestone M16, experiment E7) rescores a baseline's
+  # saved rewrites, with no model call. See docs/designs/M16-distance-and-classifier-comparison.md.
+  metrics:
+    distances: ["fwed", "fw_freq_cosine", "fw_freq_manhattan", "signal", "combined"]
+    classifiers: ["otsu", "gmm", "kmedoids", "isolation_forest", "isolation_forest_fixed"]
+    signal_window: 20          # tokens per window of the function-word density signal
+    contamination: 0.3         # the outlier share isolation_forest_fixed is told to expect

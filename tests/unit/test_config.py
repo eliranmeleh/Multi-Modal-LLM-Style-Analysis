@@ -242,6 +242,36 @@ def test_inverted_length_ratios_are_rejected(tmp_path: Path) -> None:
         load_config(path)
 
 
+def test_metrics_defaults() -> None:
+    """The metric comparison scores every distance under every classifier unless told otherwise."""
+    metrics = build_config(CONFIGS_DIR / "default.yaml").experiment.metrics
+
+    assert metrics.distances == [
+        "fwed",
+        "fw_freq_cosine",
+        "fw_freq_manhattan",
+        "signal",
+        "combined",
+    ]
+    assert metrics.classifiers == [
+        "otsu",
+        "gmm",
+        "kmedoids",
+        "isolation_forest",
+        "isolation_forest_fixed",
+    ]
+    assert metrics.signal_window == 20
+    assert metrics.contamination == 0.3
+
+
+def test_metrics_rejects_bad_window(tmp_path: Path) -> None:
+    """A window of one token has a function-word share of 0 or 1 only, so it is no signal."""
+    path = _write(tmp_path / "window.yaml", {"experiment": {"metrics": {"signal_window": 1}}})
+
+    with pytest.raises(ConfigError, match=r"experiment\.metrics\.signal_window"):
+        load_config(path)
+
+
 # ------------------------------------------------------------------------------------- precedence
 
 
