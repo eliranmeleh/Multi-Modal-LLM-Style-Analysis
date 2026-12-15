@@ -41,6 +41,24 @@
 #     threshold of the run of record rather than shifting that threshold itself.
 #   - Locrine and Mucedorus are one file there, as in Table 4, so the creation is not composite.
 #
+# AFTER REVIEW (2026-12-15, #57). Reading the cleaned texts found words that are not the works':
+#   - Three poems name their author: the by-line of A Lover's Complaint and The Rape of Lucrece, and
+#     the signature under the dedications of Lucrece and Venus and Adonis. Step 1 reads the whole
+#     corpus, so a name there tells the model whose style it describes. Those lines are dropped
+#     (`drop_lines`), and so is the edition's year line under the titles of A Lover's Complaint and
+#     Venus, the only two works where it survived.
+#   - "Arden of Feversham.txt" sets an editor's notes after each scene, 16 blocks and 1,609 words, two
+#     of which name the author. They have no heading, so each block is declared from its first note
+#     ("I. i. 4.") to the next act or scene heading (`drop_blocks`).
+#   - The Mucedorus half of "Locrine Mucedorus by Shakespeare.txt" opens with a cast list the
+#     front-matter rules cannot see in the middle of a file (`drop_blocks`); "A MIDSUMMER NIGHT_S
+#     DREAM.txt" kept the end of its cast list, so it starts at its first act heading (`start_at`);
+#     and "THE TRAGEDY OF ANTONY AND CLEOPATRA.txt" carries 31 scene markers such as "ACT_2|SC_7"
+#     (`drop_lines`).
+#   - King Henry VI Part I and The Two Noble Kinsmen are in old spelling ("haue", "vpon"), which the
+#     function-word list does not read. They are kept as given; the question is Q27 in
+#     docs/OPEN_QUESTIONS.md.
+#
 # LICENCE. All texts are public domain. Provenance per text is recorded in data/manifest.json.
 
 author_label: "Shakespeare"
@@ -58,6 +76,7 @@ texts:
     title: "A Lover's Complaint"
     paper_title: "A LOVERS COMPLAINT"
     supplied_file: "A LOVERS COMPLAINT.txt"
+    drop_lines: ['1609', 'by William Shakespeare']
     expected_words: 2100
 
   - id: a_midsummer_nights_dream
@@ -65,6 +84,7 @@ texts:
     paper_title: "A MIDSUMMER NIGHT'S DREAM"
     supplied_file: "A MIDSUMMER NIGHT_S DREAM.txt"
     cut_from: "KING RICHARD THE SECOND"
+    start_at: "                            ACT I. SCENE I."
     expected_words: 16000
 
   - id: a_yorkshire_tragedy
@@ -78,6 +98,9 @@ texts:
     title: "Arden of Feversham"
     paper_title: "ARDEN OF FEVERSHAM"
     supplied_file: "Arden of Feversham.txt"
+    drop_blocks:
+      - from: '[IVX]+\. [ivx]+\. \d+\.'
+        to: '(ACT|SCENE) [IVX]+[ \t]*$'
     expected_words: 21000
     apocryphal: true
 
@@ -170,6 +193,9 @@ texts:
     title: "Locrine / Mucedorus"
     paper_title: "LOCRINE MUCEDORUS BY SHAKESPEARE"
     supplied_file: "Locrine Mucedorus by Shakespeare.txt"
+    drop_blocks:
+      - from: 'DRAMATIS PERSONAE\.\n\nEight persons may easily play it\.'
+        to: 'INDUCTION\.'
     expected_words: 27000
     apocryphal: true
 
@@ -268,6 +294,7 @@ texts:
     title: "The Rape of Lucrece"
     paper_title: "THE RAPE OF LUCRECE"
     supplied_file: "THE RAPE OF LUCRECE.txt"
+    drop_lines: ['by William Shakespeare', '\s*WILLIAM SHAKESPEARE\.']
     expected_words: 13000
 
   - id: the_taming_of_the_shrew
@@ -292,6 +319,7 @@ texts:
     title: "Antony and Cleopatra"
     paper_title: "THE TRAGEDY OF ANTONY AND CLEOPATRA"
     supplied_file: "THE TRAGEDY OF ANTONY AND CLEOPATRA.txt"
+    drop_lines: ['ACT_\d+\|SC_\d+']
     expected_words: 25000
 
   - id: the_tragedy_of_coriolanus
@@ -366,6 +394,7 @@ texts:
     title: "Venus and Adonis"
     paper_title: "VENUS AND ADONIS"
     supplied_file: "Venus and Adonis.txt"
+    drop_lines: ['1593', '\s*William Shakespeare']
     expected_words: 9000
 
 # Foreign creations injected one per run from run 2 onward (docs/SPEC.md, Step 1).

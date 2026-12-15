@@ -749,6 +749,34 @@ Arden of Feversham, 1,115 fewer words.
 **Action.** Decision I48. The pilots F-15 to F-17 were run on the reconstruction; their findings about
 the method stand, their scores are not comparable with runs on this corpus.
 
+**After review, 2026-12-15 (#57).** Reading the cleaned texts line by line found words in seven
+creations that are not the works' own. Two new declared steps remove them (`drop_lines`, `drop_blocks`,
+`docs/DATA.md` section 4), and a test now fails if any creation contains the author's name.
+
+| Creation | What it held | Step | Words removed |
+|----------|--------------|------|---------------|
+| Arden of Feversham | an editor's notes after each scene, with no heading, two of them naming the author | `drop_blocks`, from the first note (`I. i. 4.`) to the next act or scene heading | 1,609, in 16 blocks |
+| Locrine / Mucedorus | Mucedorus's cast list, in the middle of the file | `drop_blocks` | 75 |
+| A Midsummer Night's Dream | the end of its cast list and the setting line | `start_at` the first act heading | 35 more than before |
+| Antony and Cleopatra | 31 scene markers of the transcription (`ACT_2\|SC_7`) | `drop_lines` | 31 |
+| The Rape of Lucrece | the author's by-line and his signature under the dedication | `drop_lines` | 5 |
+| A Lover's Complaint | the author's by-line and the year line | `drop_lines` | 4 |
+| Venus and Adonis | the signature under the dedication and the year line | `drop_lines` | 3 |
+
+The corpus is now **1,056,432 words**, 1,762 fewer; `corpus verify` passes its 71 checks. Arden's last
+chunk at `P` = 400 is now two words, "stuff. [_Exit._", with no function word; it is kept, as every last
+chunk is (I6), and recorded as degenerate.
+
+The review also found that two creations are in old spelling, which the function-word list cannot
+read: counting the words that become a function word when *u*/*v* and a final *e* are modernised
+(`haue`, `vpon`, `vnto`, `doe`, `wee`), **4.0 percent** of King Henry VI Part I's function words and
+**1.7 percent** of The Two Noble Kinsmen's are hidden, against a median of 0.02 percent for the 49 and at
+most 0.4 percent for any other. If the model modernises them in the rewrite, they appear as inserted
+function words and raise the delta of two works the prior study counts as collaborations, so the
+method would agree with it partly for a reason that is not style. Kept as given; Q27.
+
+**Action.** The run of record built on the corpus before this review must be run again on this one.
+
 ---
 
 ## Deviations from the specification

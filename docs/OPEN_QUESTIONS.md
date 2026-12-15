@@ -494,6 +494,31 @@ repeated at that `P`.
 
 ---
 
+## Q27. Two creations are in old spelling: keep them, modernise them, or normalise spelling?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-15, review of #57 (Miron Hanukaiev).
+
+The supplied King Henry VI Part I is the First Folio text ("Actus Primus. Scoena Prima") and The Two
+Noble Kinsmen Tucker Brooke's 1908 text of the 1634 quarto. The other 47 are in modern spelling. The
+function-word list is modern, so `haue`, `vpon`, `vnto`, `doe` and `wee` are not counted: 4.0 percent
+of Henry VI Part I's function words and 1.7 percent of Kinsmen's, against a median of 0.02 percent
+(`docs/RESULTS.md` F-18). A rewrite that modernises them inserts function words that were never
+removed, and raises the delta of exactly the two works the prior study counts as collaborations. The
+method could then agree with it partly because of spelling.
+
+**Options.** (a) Modern-spelling copies of the two plays: the cleanest measurement, but the corpus is no
+longer exactly the prior study's files (I48), and the agreement table compares unlike texts for two
+works. (b) A spelling table applied to both the original and the rewrite before Step 4 (`vpon` to
+`upon`): the files stay as given, but it adds a step to the distance the book does not have. (c) Keep
+the files, and report the effect: the two plays' deltas with and without (b), computed from the same
+rewrites, at no API cost.
+
+**Interim behaviour:** (c), the files as given.
+
+**Recommendation.** (c) in the run of record, with (b) reported beside it as a sensitivity check, since
+it needs no new call. If the supervisors prefer (a), the two plays are replaced and the run repeated.
+
+---
+
 ## Resolved
 
 *(Move entries here with the date and the resolution.)*
