@@ -19,34 +19,36 @@ finding you wish you had got.
 
 | Success metric | Target | Status | Evidence |
 |----------------|--------|--------|----------|
-| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | not measured | |
+| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | **pass** | F-05: 0 of 35 judged creations changed label, run of record `20261215T1019-3e835e18-s20260731-full` |
 | 2. Profile contribution | Mode A delta significantly lower than Mode B, paired t-test at `alpha = 0.05` | not measured | |
-| 3. Agreement with consensus | At least 4 of the 5 firmest cases classified correctly | not measured | |
+| 3. Agreement with consensus | At least 4 of the 5 firmest cases classified correctly | **fail** | F-05: 0 of 5; King Henry VIII nearest, rank 10 and borderline. Q26 |
 
 | Validation check | Pass condition | Status | Evidence |
 |------------------|----------------|--------|----------|
 | Calibration | Delta variance small across repeated rewrites | not measured | |
 | Synthetic mixture | Spliced creations flagged, delta peaks at splice positions | not measured | |
 | Held-out generalization | Reserved unseen texts classified correctly | not measured | |
-| Noise robustness | Authentic labels stable with and without injected noise | not measured | |
+| Noise robustness | Authentic labels stable with and without injected noise | not measured | F-05: both injected foreign creations scored above `tau`; the variant without noise is not yet run |
 
 ---
 
 ## Configuration of record
 
-Filled in once the pipeline model is chosen at M9. Everything published should come from this
-configuration unless explicitly noted.
+The configuration of the run of record, `20261215T1019-3e835e18-s20260731-full` (F-05). Everything
+published comes from it unless explicitly noted.
 
 | Item | Value |
 |------|-------|
-| Provider and model snapshot | |
-| `P` | |
-| `M` | |
-| Distance metric | |
-| Threshold method | |
-| Seed | |
-| Function-word list | |
-| Package version / commit | |
+| Provider and model snapshot | `gemini`, `gemini-3.1-flash-lite` (I44), temperature 0 |
+| `P` | 400 words |
+| `M` | 3, noise injected in runs 2 and 3 (The Fatal Dowry, James the Fourth) |
+| Distance metric | FWED |
+| Threshold method | exact Otsu (`otsu_exact`) |
+| Seed | 20260731 |
+| Function-word list | `data/function_words/en_core_v1.txt`, 127 words |
+| Profile extraction | at most 76,000 estimated tokens per call (I42): 20 calls and a merge per run |
+| Corpus | the supplied files (I48), 49 creations, 1,058,194 words |
+| Package version / commit | 0.1.0 / `2f3fe70` |
 
 ---
 
@@ -178,11 +180,117 @@ Note in the writeup that the sweep runs on a subset, and why.
 
 ---
 
-### F-05. Full corpus run
-**Milestone:** M12. **Status:** pending.
+### F-05. Full corpus run: the apocryphal plays rise to the top, the five consensus collaborations do not
 
-All 49 creations, `tau`, the suspicious set, the sorted scatter, per-creation confidence.
-Agreement table against the prior published findings, reporting **both** directions of disagreement.
+**Milestone:** M12, the run of record (I49, #58). **Status:** measured.
+**Run:** `20261215T1019-3e835e18-s20260731-full`, live, 2026-12-15, 10:19 to 11:23 UTC, code at `2f3fe70`
+(branch `eliran/56-supplied-corpus`, clean tree), on the supplied corpus (I48, F-18).
+`python -m mmlsa run --config configs/full.yaml --set llm.model_id=gemini-3.1-flash-lite`, with the
+cache and the run directory outside the repository and the paid-tier rate (`--set llm.concurrency=8
+--set llm.requests_per_minute=240`). `gemini-3.1-flash-lite` (`model_version` the same on every
+answer), temperature 0, `M = 3`, `P = 400`, I42's extraction budget, noise in runs 2 and 3. 8,371 calls:
+8,370 live, 1 from the cache; 14,140,669 input and 5,148,376 output tokens on the live calls, **$11.26**
+at F-13's prices. 65 calls failed during a 21-minute network outage on the first computer (62
+certificate errors, 3 "network unreachable"); the rewrite step's retry rounds sent each again and
+every one was answered. Separately, validation rejected four rewrites of corpus chunks, all as
+refusals, and all false: chunk 7 of King Richard III in each of the three runs and chunk 50 of Sir
+John Oldcastle in run 2. Each rewrite is a full rewrite whose opening 200 characters carry a line
+the model gave a character ("I cannot forgive", "I cannot make this gew-gaw stand"), a marker the
+passage itself does not hold, so I35's rule does not exempt it. They leave 1 of King Richard III's
+78 chunks and 1 of Sir John Oldcastle's 58 in one run; no creation is marked unreliable. Seven
+chunks of the two noise creations failed as well (four too short, three content lost). The report is
+`reports/20261215T1019-3e835e18-s20260731-full/report.md`; the run's small artifacts are committed under
+`runs/20261215T1019-3e835e18-s20260731-full/` (see the note on paths below).
+
+**The threshold.** `tau` = **0.0805**, exact Otsu; the bimodality check raised no flag (separability
+0.77, gap 0.0179 between King Henry VIII at 0.0716 and Thomas Lord Cromwell at 0.0894). The
+scikit-image cross-check gives the same partition. **9 suspicious, 40 authentic**; borderline (within
+0.01 of `tau`): King Henry VIII, Thomas Lord Cromwell, The Merry Devil of Edmonton.
+
+| Rank | Creation | Score | SD over runs | Label | Apocryphal in `corpus_sources.yaml` | Prior study |
+|------|----------|-------|--------------|-------|------|------|
+| 1 | The London Prodigal | 0.1319 | 0.0359 | suspicious | yes | suspicious |
+| 2 | The Puritan Widow | 0.1251 | 0.0153 | suspicious | yes | suspicious |
+| 3 | A Yorkshire Tragedy | 0.1178 | 0.0235 | suspicious | yes | suspicious |
+| 4 | The Two Noble Kinsmen | 0.1005 | 0.0141 | suspicious | yes | authentic |
+| 5 | Arden of Feversham | 0.0969 | 0.0219 | suspicious | yes | suspicious |
+| 6 | The Merry Wives of Windsor | 0.0940 | 0.0125 | suspicious | | suspicious |
+| 7 | Sir John Oldcastle | 0.0933 | 0.0259 | suspicious | yes | authentic |
+| 8 | The Merry Devil of Edmonton | 0.0897 | 0.0203 | suspicious, borderline | yes | authentic |
+| 9 | Thomas Lord Cromwell | 0.0894 | 0.0248 | suspicious, borderline | yes | authentic |
+| 10 | King Henry VIII | 0.0716 | 0.0158 | authentic, borderline | | authentic |
+| 11 | Sir Thomas More | 0.0667 | 0.0138 | authentic | yes | authentic |
+| 12 | Pericles | 0.0612 | 0.0189 | authentic | | authentic |
+
+All 49 are in the report's table and in `scores.csv`; the lowest are Titus Andronicus (0.0216) and
+Romeo and Juliet (0.0241).
+
+**Success metric 1, stable labels: pass.** Each run thresholded on its own scores: 0 of the 35 judged
+creations changed label (the consensus cases and any creation borderline in some run are exempt;
+`stability.csv`). Counted over all 49, 48 keep one label in the three runs; the one that does not,
+King Henry VIII, is exempt and borderline (suspicious in run 1 only). That is above Book A's bar of
+40 of 49 and the 43 its wording implies (Book B section 9). The three runs rank the creations alike (Spearman 0.936, 0.916 and 0.917 between
+pairs) and each run's nine highest are the same nine. Their levels differ: the mean score is 0.0637
+in run 1, 0.0599 in run 2 and 0.0408 in run 3, so most of the spread across runs is a shift of the
+whole run, not a reordering. Every merged profile passed the source check; run 3's is the longest
+(315 words against 254 and 241) and is the only one that opens on "a mix of blank verse ... and prose".
+That this is why its rewrites change less is a hypothesis, not tested.
+
+**Success metric 3, the five consensus cases: fail, 0 of 5** (at least 4 required).
+
+| Case | Co-author | Score | Rank of 49 | Label |
+|------|-----------|-------|------------|-------|
+| King Henry VIII | John Fletcher | 0.0716 | 10 | authentic, borderline |
+| King Henry VI Part 1 | Christopher Marlowe | 0.0516 | 21 | authentic |
+| Timon of Athens | Thomas Middleton | 0.0423 | 31 | authentic |
+| King Henry VI Part 2 | Christopher Marlowe | 0.0342 | 38 | authentic |
+| King Henry VI Part 3 | Christopher Marlowe | 0.0288 | 45 | authentic |
+
+**The injected noise: both foreign creations above `tau`.** The Fatal Dowry scored 0.2192 in run 2,
+the highest score of that run by far (the highest creation reached 0.1366). James the Fourth scored
+0.0874 in run 3, fourth of 50 in that run, the lowest-scoring run.
+
+**Agreement with the prior study** (Table 7's fifteen, I47): both suspicious 5, both authentic 30,
+only ours 4 (The Two Noble Kinsmen, Sir John Oldcastle, The Merry Devil of Edmonton, Thomas Lord
+Cromwell), only the prior study's 10 (A Lover's Complaint, A Midsummer Night's Dream, King Henry V, King
+Henry VI Parts 1 and 3, King John, Locrine / Mucedorus, The Comedy of Errors, Timon of Athens, Venus and
+Adonis). 35 of 49 agree; Cohen's kappa 0.243. Four of the prior study's ten are the four supplied files
+that needed a step in F-18 and are on its list (King John, A Midsummer Night's Dream, The Comedy of
+Errors, King Henry VI Part 1); all four are authentic here, ranked 42, 32, 17 and 21.
+
+**An observation that was not pre-registered.** `data/corpus_sources.yaml` marks 12 creations
+apocryphal. 8 of the 9 suspicious creations are among them; their scores are higher than the other 37
+creations' (Mann-Whitney U, one-sided, AUC 0.905, p = 1.5e-5). The four apocryphal creations below `tau`
+are Sir Thomas More, Fair Em, Locrine / Mucedorus and King Edward III (ranks 11, 14, 16 and 40). This is
+a description of the result, not a success metric, and the apocryphal list was not written to test it.
+
+**What it means.**
+
+1. **The method separates whole works by other hands.** The highest scores belong to plays Shakespeare
+   is not thought to have written, and both foreign creations land above `tau`, one of them far above
+   everything in the corpus.
+2. **It does not flag collaborations in which Shakespeare wrote much of the play.** All five consensus
+   cases fall below `tau`; King Henry VIII alone comes near it. A creation's score is the mean of its
+   chunks, so the passages of a second hand are averaged with Shakespeare's. The chunk deltas are
+   already recorded (`deltas/`), so whether the chunks of King Henry VIII that tradition gives to
+   Fletcher score higher than the rest can be measured without a call. That analysis is not part of
+   the specification and is put to the supervisors (Q26).
+3. **The labels are stable; the level of a run is not.** Success metric 1 passes, the order of the
+   creations hardly changes, and the run-to-run spread is mostly a level shift that follows the run's
+   profile and noise creation (F-17).
+4. **The agreement with the prior study is modest (kappa 0.243).** It is reported in both directions.
+   Whether the prior study read King John and A Midsummer Night's Dream with the play appended to them
+   (F-18) is a question for its authors; it bears on four of the ten creations only it flags.
+
+**Note on paths.** The run was given absolute paths for its cache and run directory (`llm.cache_dir`,
+`run.out_dir`), which name the first computer's user folder. In the committed copy of
+`config.snapshot.yaml` those two values are written as the defaults `cache` and `runs`; nothing else
+differs. The config hash in the run id (`3e835e18`) was computed with the absolute paths.
+
+**Action.** The report and the artifacts are committed (#58), and the run reproduces byte for byte from
+its archive (F-19); Part 7 of the notebook shows it in Colab. Q26 goes to the supervisors with the
+result. The experiments that follow (I49) use this run as their baseline: the control experiment, the
+validation checks and, once Q25 is answered, the Stage 2 sweep.
 
 ---
 
@@ -751,6 +859,38 @@ the method stand, their scores are not comparable with runs on this corpus.
 
 ---
 
+### F-19. The run of record reproduces byte for byte from its archive, with no key
+
+**Milestone:** M15, the acceptance test (#58). No LLM call.
+**Status:** measured; M15 accepted.
+**Archive:** `python -m mmlsa release --run-id 20261215T1019-3e835e18-s20260731-full` packed the run's
+directory and the 8,306 cache entries its ledger used into
+`20261215T1019-3e835e18-s20260731-full.tar.gz`, 50,122,728 bytes, SHA-256
+`a6e2f4d73b75cd538a0df92b1c2a0cae8fb2a4598bed6456fe9d9399da6dcc1d`. It is kept in the project's shared
+Drive folder (`MyDrive/mmlsa/release`), not in the repository.
+
+**The test, as `docs/PLAN.md` M15 words it.** The archive unpacked into an empty folder; a clean checkout
+of the run's commit `2f3fe70`; no API key in the environment and `MMLSA_ALLOW_LIVE=0`; then
+`python -m mmlsa reproduce --run-id 20261215T1019-3e835e18-s20260731-full` with `run.out_dir` and
+`llm.cache_dir` pointing into the unpacked archive. It printed `scores.csv identical`,
+`threshold.json identical` and **`REPRODUCED byte for byte`**, with `code_differs: false` in the
+reproduction record, in 29 seconds. The 65 calls that failed in the original run during the network
+outage were failed again from the run's ledger, as `release` intends, and no request was sent.
+
+**The same test in the notebook.** Part 7 of `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` reads the
+archive from Drive, checks its SHA-256, checks out the run's commit into a folder of its own, runs
+`reproduce` and then `report`, and draws the results. Run outside Colab on the first computer, it gave
+the same `REPRODUCED byte for byte`, "0 new, 8306 from saved copies", and a report identical to the
+committed one except one header line: a replay counts the 65 replayed failures as "live" calls
+(`65 live, 8,306 from the cache`), because the manifest counts every uncached ledger entry as live.
+The runner itself counts no live call. This is a labelling fault of replays only, recorded as an issue.
+
+**What it means.** Every number in F-05 can be regenerated by anyone with the repository and the
+archive, without a key and at no cost, from the model's recorded answers. The answers, not the
+requests, are what make the run reproducible (F-15).
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -772,7 +912,7 @@ anything discovered during implementation.
 | Uniform modernization inflating all deltas | **Checked at M9 and not observed.** Both models archaize toward the profile rather than modernize (F-11) | F-11 |
 | **A contrastive profile flattening the signal** | **Observed at M9 on real text, both models** (F-09 item 4, Q15). A profile that describes each creation separately invites Step 3 to rewrite a chunk toward its own creation's style, which shrinks every delta | Q15; tested at M10 by whether the known cases separate |
 | **A profile that describes only the first creation of a long input** | **Observed in the M10 pilot, all three runs** (F-15). One extraction call over five or six plays returned a profile of Creation 1 alone, and Step 3 rewrote every play toward it. The same request had covered all five plays in August. **With smaller extraction bins and the merge call, no merged profile quotes a one-play example** (F-16) | F-15, F-16, Q18 |
-| **The same request returning a different profile over time** | **Observed** (F-15): a byte-identical extraction request at `temperature = 0` gave a different profile in August and November | Reproduction replays the saved answers (agenda item D) |
+| **The same request returning a different profile over time** | **Observed** (F-15): a byte-identical extraction request at `temperature = 0` gave a different profile in August and November | Reproduction replays the saved answers: the run of record reproduces byte for byte from its archive (F-19) |
 | Editions differing from the prior study's | **Removed** (F-18): the corpus is the reference paper's own files, given to us by the supervisors | I48 |
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |

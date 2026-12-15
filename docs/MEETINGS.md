@@ -20,8 +20,9 @@ Two rules keep this file useful:
 
 **Date:** not yet scheduled.
 
-**Show first:** the pipeline running in Google Colab, `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`. The supervisors
-have not seen the implementation yet; meeting 1 asked for it to start.
+**Show first:** the run of record (`docs/RESULTS.md` F-05), in Part 7 of the Colab notebook,
+`notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`: all 49 creations replayed from the run's archive at
+no cost, the threshold, the chart of every creation, and success metrics 1 (pass) and 3 (fail, item R).
 
 **Then the team's decisions of 2026-12-04, for confirmation** (`docs/DECISIONS.md` I42 to I47). The run
 of record had waited on items J, K, L, M, N, O, B and G since 2026-11-26 with no meeting scheduled, so we
@@ -32,6 +33,7 @@ same request (F-17).
 | # | Item | Source | Why it needs them |
 |---|---|---|---|
 | Q | **Asked for at meeting 2, to make precise.** "Calibrate the parameters": our reading is Stage 2, the sweep of `P` over 200 to 600 and of `M` over 3 and 5 on the five proof-of-concept plays. | `docs/OPEN_QUESTIONS.md` Q25 | If the sweep picks another `P`, the run of record is repeated at it. |
+| R | **Success metric 3 failed** in the run of record: none of the five consensus cases is above `tau`, King Henry VIII nearest at rank 10. May the chunk-level comparison of the co-author's scenes be reported beside the metric, and how do they read the result? | `docs/OPEN_QUESTIONS.md` Q26; `docs/RESULTS.md` F-05 | It is the result the book's discussion turns on. |
 | P | At temperature 0 the model returned the same profile and the same 257 rewrites in all three runs without noise, six days apart. So the `M` runs differ only by the injected noise creation, and Stage 2(a) without noise and the calibration check measure a variation that is zero by construction. Proposal: say so in the book, present the `M` runs as a test of robustness to a foreign creation, and decide whether `M` should be larger. | `docs/RESULTS.md` F-17; `docs/OPEN_QUESTIONS.md` Q24 | S2 assumed the model varies from run to run; it does not. |
 | J | **Decided 2026-12-04, I42: smaller extraction bins. To confirm.** The M10 pilot: one extraction call over five plays returned a profile of A Yorkshire Tragedy alone, and every play was rewritten toward it. Proposal: smaller extraction bins, so the specified merge call keeps only what the plays share, tested on the PoC plays for about $1.40. Also the Henry VIII scenes by Fletcher, which changed less than Shakespeare's. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q18 | Changes `k`, which the specification sets; blocks M10. |
 | K | **Decided 2026-12-04, I45: noise as specified, the variant without it reported beside it; measured in F-17. To confirm.** Also from the pilot: run 1, with no injected noise creation, scored about half of runs 2 and 3 for every play. If one foreign play raises every delta, the noise step shifts all the scores. Proposal: once J is settled, the five PoC plays with noise off and on, about $1.40. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q19 | Bears on the noise injection of the main proposal, and on the variant without noise. |

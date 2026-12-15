@@ -492,6 +492,36 @@ test it (success metric 3). (c) The threshold, which Otsu sets with no free para
 **Recommendation.** Confirm our reading. If the sweep picks a `P` other than 400, the run of record is
 repeated at that `P`.
 
+## Q26. Success metric 3 failed: may the consensus cases be examined chunk by chunk?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-15, the run of record (`RESULTS.md` F-05).
+
+The run of record classifies none of the five consensus cases as suspicious: 0 of 5, where success
+metric 3 requires at least 4. King Henry VIII comes nearest, rank 10 of 49 and borderline (0.0716
+against `tau` = 0.0805); the three parts of King Henry VI rank 21, 38 and 45 and Timon of Athens 31.
+The same run puts 8 of the 12 apocryphal creations, and both injected foreign texts, above `tau`.
+So the method separates whole works by another hand, and does not separate plays in which
+Shakespeare wrote a large share.
+
+The specification scores a creation by the mean of its chunks (Step 5), so a co-author's chunks are
+averaged with Shakespeare's. The run's chunk deltas are committed (`runs/<run_id>/deltas/`), so
+whether the chunks in the scenes tradition gives to the co-author score higher than the rest can be
+measured with no model call. The pilots measured it (F-15, F-16) with scenes mapped after Spedding
+(1850) and Holdsworth and Jowett: Fletcher's chunks of King Henry VIII scored **below**
+Shakespeare's, and Middleton's chunks of Timon of Athens did not stand apart. Both pilots had a
+profile of one play, so the check has not yet been made with a profile of the whole corpus.
+
+**Two questions.** (a) May the chunk-level comparison be reported beside success metric 3, as an
+analysis the specification does not include, without changing how the metric is judged? (b) Is
+success metric 3, as the book words it, the measure the supervisors want for partial collaboration,
+or do they read the result as the method's limit at the level of a whole creation?
+
+**Interim behaviour:** success metric 3 is reported as failed, with the ranks above. Nothing is
+re-tuned to make it pass: tuning toward the consensus cases would use the labels the metric tests.
+
+**Recommendation.** (a) Yes: run the chunk-level comparison on the run of record, at no cost, and
+report it in a finding of its own. (b) Report the failure as it is, with the reading above, in the
+book's results and discussion.
+
 ---
 
 ## Resolved

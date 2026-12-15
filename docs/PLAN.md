@@ -293,13 +293,17 @@ requires.
 > tables, the chunk CVs and the `M` recommendation (I40). Exercised end to end on the mini corpus
 > (23 tests). Done only after the sweep has run on the PoC subset, which waits for M10 and for Q22.
 
-### [ ] M12. Stage 3, full corpus run
+### [x] M12. Stage 3, full corpus run
 
 All 49 creations, single round, `M` runs. Sorted scatter with `tau`, the suspicious set, per-creation
 confidence.
 
 **Accept:** the committed result artifacts, plus an agreement table against the prior published findings
 reporting both agreements and disagreements. Disagreement is an acceptable and reportable outcome.
+
+**Done 2026-12-15** (#58). Run `20261215T1019-3e835e18-s20260731-full`: its small artifacts under
+`runs/`, the report with the prior-study table under `reports/`, `docs/RESULTS.md` F-05. Success metric
+1 passes and success metric 3 fails (Q26).
 
 ### [ ] M13. Stage 5, control experiment
 
@@ -342,6 +346,12 @@ packs the run with exactly the cache entries it used; `reproduce --run-id R` rep
 acceptance test in miniature: a mini run released, unpacked into an empty folder and reproduced from
 the archive alone. Accepted only on the run of record, after M12. The prior list holds Table 7's fifteen
 (I47), so kappa is computed.
+
+**Acceptance test passed 2026-12-15** (#58, `docs/RESULTS.md` F-19): a clean checkout of the run's
+commit, the archive and `reproduce` printed `REPRODUCED byte for byte`, with no key. Part 7 of the
+notebook runs the same test in Colab. Still to do before the box is ticked: the results and the
+reproduction instructions in `README.md`, the archive published where an examiner can reach it, and
+the final `docs/OPEN_QUESTIONS.md` sweep.
 
 ---
 

@@ -21,6 +21,53 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-15 — The run of record on the whole corpus, its report, and its replay in Colab
+
+**Goal.** Meeting 2's third request (I49): results on all 49 creations. Run the run of record (M12),
+record it, and make it something the supervisors can watch in Colab without paying for it again.
+
+**Done.**
+- The run of record, approved by the team at about $12: `20261215T1019-3e835e18-s20260731-full`, live,
+  at `2f3fe70`, 10:19 to 11:23 UTC, 8,371 calls, $11.26. `report` wrote
+  `reports/20261215T1019-3e835e18-s20260731-full/`; its small artifacts are committed under
+  `runs/20261215T1019-3e835e18-s20260731-full/` with the two absolute paths in the configuration
+  snapshot written as `cache` and `runs`.
+- `release` packed it with the 8,306 answers it used (50 MB, kept in Drive, not in the repository), and
+  `reproduce` replayed it from a clean checkout of its commit: M15's acceptance test.
+- The notebook's new Part 7 unpacks that archive, checks it out at the run's commit, runs `reproduce`
+  and `report`, and shows the threshold, all 49 scores, a chart of every creation, success metrics 1
+  and 3, the noise texts, the agreement with the 2025 study and the apocrypha. The Drive check is
+  Part 8. No other cell changed, so the notebook does not collide with #51.
+- Recorded: F-05 and F-19, the status summary and the configuration of record in `RESULTS.md`; Q26 and
+  agenda item R; M12 done and M15's acceptance in `PLAN.md`; `STATUS.md`.
+
+**Verified.** The run's own report: stability pass, consensus fail 0 of 5, prior study 5/30/4/10.
+`reproduce` from a clean checkout at `2f3fe70` with no key and `MMLSA_ALLOW_LIVE=0`: `scores.csv
+identical`, `threshold.json identical`, `REPRODUCED byte for byte`, `code_differs: false`, 29 seconds.
+Part 7 run on the first computer: the same, "0 new, 8306 from saved copies", and every number it
+prints equal to F-05 (`tau` 0.0805, 0 of 35, Spearman 0.936/0.916/0.917, kappa 0.243, AUC 0.905).
+`ruff check` and `ruff format --check` clean on the notebook.
+
+**Decided.**
+- Part 7 replays with the code of the run's own commit, checked out into a folder of its own, not with
+  the newest code. Committing `runs/` and `reports/` counts as a code change to the reproduction check,
+  which excludes only docs, tests and notebooks, so a replay at the branch's head would warn.
+- The replay report's "65 live" (the replayed failures, counted as live by the manifest) is left as it
+  is for now and recorded as an issue: fixing it changes `src/` after the run's commit.
+- The archive goes to the project's Drive folder for the notebook. Publishing it for examiners is
+  M15's remaining step.
+
+**Surprised by.** A 21-minute network outage on the first computer during the run failed 65 calls with
+certificate errors; the rewrite step's retry rounds answered every one of them. Separately, the
+refusal check rejected four rewrites that were not refusals: the model gave a character a line opening
+with "I cannot", in a passage that did not hold the phrase, so I35's exemption did not apply. And the
+level of a run moved more than its order: run 3's mean score is 0.0408 against 0.0637 and 0.0599, while
+no label changed.
+
+**Next.** Miron reviews #57, then #58; then show the supervisors Part 7 and ask Q25 and Q26.
+
+---
+
 ## 2026-12-15 — Switch to the corpus the supervisors supplied at meeting 2
 
 **Goal.** Act on meeting 2 (2026-12-09): work on the corpus files Prof. Volkovich gave us, record what
