@@ -182,7 +182,11 @@ Note in the writeup that the sweep runs on a subset, and why.
 
 ### F-05. Full corpus run: the apocryphal plays rise to the top, the five consensus collaborations do not
 
-**Milestone:** M12, the run of record (I49, #58). **Status:** measured.
+**Milestone:** M12, the run of record (I49, #58). **Status:** measured; **to be repeated.** This run
+was made on the corpus before the review of #57 and the noise cleaning of #63 (F-18, F-20): the poems'
+by-lines went into every Step 1 request, Arden of Feversham (5th) still had its editor's notes, The Two
+Noble Kinsmen (4th) is in old spelling (Q27), and run 2's foreign text, The Fatal Dowry, was 59 percent
+an editor's prose. Its numbers below are the record of that run, not the result of the method.
 **Run:** `20261215T1019-3e835e18-s20260731-full`, live, 2026-12-15, 10:19 to 11:23 UTC, code at `2f3fe70`
 (branch `eliran/56-supplied-corpus`, clean tree), on the supplied corpus (I48, F-18).
 `python -m mmlsa run --config configs/full.yaml --set llm.model_id=gemini-3.1-flash-lite`, with the

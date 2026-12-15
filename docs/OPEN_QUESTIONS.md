@@ -515,6 +515,18 @@ analysis the specification does not include, without changing how the metric is 
 success metric 3, as the book words it, the measure the supervisors want for partial collaboration,
 or do they read the result as the method's limit at the level of a whole creation?
 
+**Is it the edition's layout rather than the author?** (Review of #60, Miron Hanukaiev.) Across the 49,
+the score follows the edition's layout: Spearman 0.56 with the share of lines that hold only a speaker's
+name, and 0.45 with the share of words in bracketed stage directions. The ten files of one edition
+series, which set both that way, are most of the apocrypha and score higher than the other 39, so
+across creations layout and authorship cannot be told apart. Within each play, where the author does
+not change, the effect is small: Spearman 0.15 between a chunk's delta and the share of its words in
+stage directions, headings or speaker labels (0.28 in the ten files), and those words are almost as
+common in both groups (9.1 against 8.1 percent). Removing the effect at that slope leaves the same
+nine creations on top. So layout does not explain the apocrypha's scores, though it raises deltas a
+little everywhere; a rescoring with speaker labels and stage directions removed from both sides, at no
+model cost, is planned with the comparison of distances (M16, #61).
+
 **Interim behaviour:** success metric 3 is reported as failed, with the ranks above. Nothing is
 re-tuned to make it pass: tuning toward the consensus cases would use the labels the metric tests.
 
