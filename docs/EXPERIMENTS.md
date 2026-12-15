@@ -173,6 +173,16 @@ the gap around `tau`, and label agreement with the consensus cases. Report which
 Whether to select one or combine several is left open by the specification and is decided by this
 experiment.
 
+```bash
+python -m mmlsa experiment metrics --config configs/full.yaml --baseline <RUN_ID>
+```
+
+It rescores the baseline's saved rewrites under `fwed`, `fw_freq_cosine`, `fw_freq_manhattan`,
+`signal` and their `combined` score, classifies each with `otsu`, `gmm`, `kmedoids` and two Isolation
+Forest variants, and writes `comparison.csv`, `scores.csv` and `summary.md` to a new run directory. No
+call, so no `--yes`. The definitions and the selection rule are `DECISIONS.md` I50 and
+`docs/designs/M16-distance-and-classifier-comparison.md`.
+
 ## Reporting standard
 
 Every experiment writes into the run report:

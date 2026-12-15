@@ -311,3 +311,47 @@ def test_configuration_errors_exit_cleanly(arguments: list[str]) -> None:
 
     assert result.exit_code == 2
     assert result.exception is None or isinstance(result.exception, SystemExit)
+
+
+# ----------------------------------------------------------------------- experiment metrics (M16)
+
+
+def test_experiment_metrics_needs_a_baseline() -> None:
+    """The comparison rescores a finished run, so it cannot start without one."""
+    result = runner.invoke(
+        app, ["experiment", "metrics", "--config", str(CONFIGS_DIR / "mini.yaml")]
+    )
+
+    assert result.exit_code != 0
+    assert "--baseline" in result.output
+
+
+def test_experiment_metrics_help_lists_no_yes() -> None:
+    """It makes no model call, so there is nothing to confirm and no provider to choose."""
+    result = runner.invoke(app, ["experiment", "metrics", "--help"])
+
+    assert result.exit_code == 0
+    assert "--baseline" in result.output
+    assert "--yes" not in result.output
+    assert "--provider" not in result.output
+
+
+def test_experiment_metrics_refuses_a_run_that_does_not_exist(tmp_path: Path) -> None:
+    """A CheckError is a clean exit 2 with its message, never a traceback."""
+    result = runner.invoke(
+        app,
+        [
+            "experiment",
+            "metrics",
+            "--config",
+            str(CONFIGS_DIR / "mini.yaml"),
+            "--baseline",
+            "never-ran",
+            "--set",
+            f"run.out_dir={(tmp_path / 'runs').as_posix()}",
+        ],
+    )
+
+    assert result.exit_code == 2
+    assert "no finished run" in result.output
+    assert not (tmp_path / "runs").exists()

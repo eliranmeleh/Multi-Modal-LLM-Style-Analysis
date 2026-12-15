@@ -46,7 +46,7 @@ the passage, its rhythm. FWED measures which words changed and where.
 
 **Combination.** For each distance, its 49 per-creation scores are min–max normalized to `[0, 1]`
 over the 49 creations only. The noise creations are mapped with the same transform, even where that
-puts them above 1, so that one noise text cannot set the scale. The combined score of a creation is the mean of its normalized scores.
+puts them above 1, so that one noise text cannot set the scale. A distance flat across the 49 maps every creation to 0, so it contributes 0 to the combination. The combined score of a creation is the mean of its normalized scores.
 It is computed per creation, not per chunk, because the distances have different scales.
 
 The three new distances are registered in `distance/registry.py`. A normal run can then select
@@ -107,7 +107,8 @@ python -m mmlsa experiment metrics --config configs/full.yaml --baseline <RUN_ID
 ```
 
 The command makes no call and needs no key, so it has no `--yes`. It writes a new run directory,
-`runs/<RUN_ID>-metrics-<config hash>/`, which is never overwritten (R9):
+`runs/<UTC date>T<HHMM>-<config hash>-s<seed>-metrics/`, named by `build_run_id` with the tag
+`metrics` like the validation checks, which is never overwritten (R9):
 
 - `comparison.csv`: the rows of section 6;
 - `scores.csv`: each creation's final score under every distance, including the combined one;
