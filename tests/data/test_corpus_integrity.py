@@ -190,9 +190,17 @@ def test_manifest_records_the_function_word_list_it_was_built_against(manifest) 
 
 
 def test_every_manifest_entry_carries_provenance(manifest) -> None:
-    """Each text must say where it came from, for the corpus to be reproducible by anyone else."""
+    """Each text must say where it came from, for the corpus to be reproducible by anyone else.
+
+    A downloaded text names its Gutenberg page; a supplied one names its file in the repository and
+    the sha256 of that file's bytes.
+    """
     for name, entries in manifest["sets"].items():
         for entry in entries:
-            assert entry["source_urls"], f"{name}/{entry['id']} has no source url"
+            if entry.get("supplied_file"):
+                assert (REPO_ROOT / entry["supplied_file"]).is_file(), entry["supplied_file"]
+                assert len(entry["supplied_sha256"]) == 64
+            else:
+                assert entry["source_urls"], f"{name}/{entry['id']} has no source url"
             assert len(entry["sha256"]) == 64
             assert entry["n_words"] > 0

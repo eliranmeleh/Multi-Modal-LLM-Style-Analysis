@@ -128,6 +128,17 @@ def test_paper_titles_are_unique(sources) -> None:
     assert not duplicates, f"duplicated paper titles: {duplicates}"
 
 
+def test_every_creation_is_read_from_the_supplied_folder(sources) -> None:
+    """The 49 are the reference paper's own files (decision I48), not a reconstruction."""
+    folder = REPO_ROOT / "data" / "supplied" / "shakespeare"
+    files = [s.supplied_file for s in sources.sets["texts"]]
+
+    assert all(f.startswith("data/supplied/shakespeare/") for f in files), files
+    assert all((REPO_ROOT / f).is_file() for f in files)
+    unused = sorted({p.name for p in folder.glob("*.txt")} - {Path(f).name for f in files})
+    assert unused == ["Taming of the Shrew.txt", "text to classify.txt"]
+
+
 # ------------------------------------------------------------------------------- loader failures
 
 
