@@ -1,20 +1,23 @@
 # M16 / E7: comparing style distances and classifiers on recorded rewrites
 
-Design for issue #59. Status: draft, for review by both of us before any code is written.
+Design for issue #59. Reviewed by both of us on 2026-12-15 (#61); the points of that review are folded in below.
 
 ## 1. Why
 
 Book A (section 4.6.3) and `docs/SPEC.md` present FWED and Otsu as one option among several:
 "one of a family" of distances (S6), and "one illustrated option, not the committed classifier" (S7).
-Phase B is to "compare them empirically and report which separates best" (`docs/PLAN.md` M16). The
-project's title, Multi-Modal, refers to this family of views of style.
+Phase B is to "compare them empirically and report which separates best" (`docs/PLAN.md` M16). Book A
+section 2.3 says the project "deliberately takes a multi-modal view of style", with the edit-distance
+metric "alongside frequency-vector and signal-based distances".
 
 The comparison makes **no model call**. A finished run already holds every chunk and every rewrite,
 so each distance is computed on the same texts, and each classifier is applied to the same scores.
 
 ## 2. Input
 
-One finished run, the baseline, given by its run id. From its directory the experiment reads:
+One finished run, the baseline, given by its run id. The comparison of record uses the run of record
+as repeated on the cleaned corpus (#57, #62); until it exists, the design is built and tested on the
+mini corpus and the F-16 pilot. From its directory the experiment reads:
 
 - `config.snapshot.yaml`: the function-word list, the borderline band, the seed, `M`, and the noise
   creations;
@@ -35,14 +38,15 @@ All of them must satisfy, and are tested for: `d(x, x) = 0`, `d(c, r) = d(r, c)`
 |---|---|
 | `fwed` | Exists. The edit distance between the function-word sequences, divided by the longer one. |
 | `fw_freq_cosine` | `1 - cos(n(c), n(r))`, where `n(x)` counts each of the 127 function words in `x`. If only one of the two vectors is zero, the distance is 1. |
-| `fw_freq_manhattan` | `0.5 * sum over w in FW of |f_c(w) - f_r(w)|`, where `f_x(w)` is `w`'s share of `x`'s function words. This is the total-variation distance, which lies in `[0, 1]`. It is related to Burrows's Delta, but it uses no z-scores over the corpus. |
-| `signal` | Our own definition, recorded as such (#59 point 1). Cut the tokens of `x` into consecutive windows of `w` tokens, with `signal.window: 20` by default, the last window possibly shorter. Each window gives one number, the share of its tokens that are function words, so `x` becomes the sequence `s(x)`. The distance is the dynamic-time-warping cost between `s(c)` and `s(r)`, with cost `|a - b|` per step, divided by the length of the warping path. A text with one window is a sequence of one value. |
+| `fw_freq_manhattan` | `0.5 * sum over w in FW of |f_c(w) - f_r(w)|`, where `f_x(w)` is `w`'s share of `x`'s function words. This is the total-variation distance, which lies in `[0, 1]`. If only one side has no function words, the distance is 1, as for the cosine. It is related to Burrows's Delta, but it uses no z-scores over the corpus. |
+| `signal` | Our own definition, recorded as such (#59 point 1). Cut the tokens of `x` into consecutive windows of `w` tokens, with `signal.window: 20` by default, the last window possibly shorter. Each window gives one number, the share of its tokens that are function words, so `x` becomes the sequence `s(x)`. The distance is the minimal dynamic-time-warping cost between `s(c)` and `s(r)`, with cost `|a - b|` per step, divided by `max(len(s(c)), len(s(r)))`. A monotone path of that length always exists and each step costs at most 1, so the value lies in `[0, 1]`; it is deterministic and symmetric. A text with one window is a sequence of one value. The last, shorter window is kept as it is, as I6 keeps the last chunk. |
 
 The two frequency distances ignore word order. `signal` measures how function words are spread along
 the passage, its rhythm. FWED measures which words changed and where.
 
 **Combination.** For each distance, its 49 per-creation scores are min–max normalized to `[0, 1]`
-over the creations of the run. The combined score of a creation is the mean of its normalized scores.
+over the 49 creations only. The noise creations are mapped with the same transform, even where that
+puts them above 1, so that one noise text cannot set the scale. The combined score of a creation is the mean of its normalized scores.
 It is computed per creation, not per chunk, because the distances have different scales.
 
 The three new distances are registered in `distance/registry.py`. A normal run can then select
@@ -57,14 +61,16 @@ The noise creations are scored but kept out of every threshold, as in the run.
 ## 5. The classifiers
 
 Each classifier takes the 49 final scores of one distance and returns `tau`. A score above `tau` is
-suspicious.
+suspicious. Every classifier returns a `tau`, so the borderline band and the comparison with the run's
+own threshold work the same way for all of them.
 
 | Name | Definition |
 |---|---|
 | `otsu` | Exists (`otsu_exact`). |
 | `gmm` | Exists (`gmm_2`), the fallback named in S7. |
 | `kmedoids` | Two clusters, solved exactly. Sort the scores. For every split into a lower and an upper group, the cost is the sum of absolute deviations of each group from its median. Take the split with the lowest cost, and set `tau` at the middle of its gap. No new dependency is needed. |
-| `isolation_forest` | `sklearn.ensemble.IsolationForest(contamination=c, random_state=seed)` on the scores. Only an outlier above the median is suspicious; an unusually low score is not. `c = experiment.metrics.contamination`, default 0.3: Book A expects about 30 per cent of the corpus to be suspicious. This is a parameter the method does not otherwise have, and the report says so. |
+| `isolation_forest` | `sklearn.ensemble.IsolationForest(contamination="auto", random_state=seed)` on the scores: the offset is −0.5, as in the original paper, so no share is set in advance. Only an outlier above the median is suspicious; an unusually low score is not. `tau` is the midpoint between the highest score not flagged and the lowest score flagged above the median; if nothing is flagged, `tau` is the highest score and nothing is suspicious. |
+| `isolation_forest_fixed` | The same with `contamination = experiment.metrics.contamination`, default 0.3, from Book A's "about 30 per cent". It is reported as a variant: it is told in advance how many creations to flag, so its `n_suspicious` cannot be compared with the others'. |
 
 The borderline band of the run (`classify.borderline_band`) is applied in the same way to every
 classifier.
@@ -87,9 +93,12 @@ The output has one row for each pair of distance and classifier, with these colu
 
 ## 7. Choosing the best
 
-Open in #59, point 2. It is decided before any result is read. The table is sorted by option (a)
+Decided in #61, before any result was read. The table is sorted by option (a)
 in every case: first `consensus`, then `separability`, then fewest `unstable`. `kappa` is reported
-but never used to sort. Only under option (a) does the summary also name a winner.
+but never used to sort. Option (a) was agreed in #61, so the summary also names the winner. Choosing it by `consensus` uses the
+five known cases, so the winner's success metric 3 is no longer an independent test (the argument of
+Q25 (b)). The summary says so, and success metric 3 remains the one measured on the specified method,
+`fwed` with `otsu`.
 
 ## 8. Command and output
 
@@ -106,7 +115,7 @@ The command makes no call and needs no key, so it has no `--yes`. It writes a ne
 - `config.snapshot.yaml` and `manifest.json`, as in every run.
 
 **Config** (`configs/default.yaml`, under `experiment.metrics`): `distances` (default all five,
-combined included), `classifiers` (default all four), `signal_window: 20`, `contamination: 0.3`.
+combined included), `classifiers` (default all five, the fixed Isolation Forest included), `signal_window: 20`, `contamination: 0.3`.
 
 ## 9. Tests
 
@@ -115,8 +124,9 @@ combined included), `classifiers` (default all four), `signal_window: 20`, `cont
   degenerate cases: both empty, one empty.
 - **Unit, properties** (hypothesis): identity, symmetry and range for every distance, over random
   token sequences drawn from the function-word list and from other words.
-- **Unit, classifiers.** `kmedoids` on small arrays whose best split is known; `isolation_forest`
-  gives the same `tau` twice for the same seed, and never marks a low outlier as suspicious.
+- **Unit, classifiers.** `kmedoids` on small arrays whose best split is known. `isolation_forest`
+  gives the same `tau` twice for the same seed, never marks a low outlier as suspicious, and sets `tau`
+  at the midpoint defined in section 5, including the case where nothing is flagged.
 - **Integration.** On the three-text mini corpus with the fake provider: a run, then `experiment
   metrics` on it. The table has one row for each distance and classifier. When the run's own
   threshold was exact Otsu, the `fwed`–`otsu` row reproduces its `tau` and labels exactly. A second
