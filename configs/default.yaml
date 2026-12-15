@@ -29,7 +29,11 @@ chunking:
 
 profile:
   structured_output: true      # six JSON keys; false gives the book's literal free-text form
-  context_budget_tokens: null  # null means 0.70 * provider context window
+  # Each extraction call holds at most this many estimated tokens, so every call sees one to three
+  # creations and the merge call keeps only what they share (DECISIONS.md I42, RESULTS.md F-16).
+  # Just above the largest creation that can enter Step 1, The Fatal Dowry in the noise pool at
+  # about 74,400; a creation is never split. null means 0.70 * the provider's context window.
+  context_budget_tokens: 76000
   tokens_per_word: 1.35        # fallback estimator when the provider offers no counting endpoint
   merge_when_multiple: true    # the consolidation call; see docs/OPEN_QUESTIONS.md Q1
   max_output_tokens: 4096

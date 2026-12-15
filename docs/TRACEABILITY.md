@@ -95,7 +95,7 @@ recorded. The mechanics, the replay included, are tested offline in
 | Run-to-run LLM variance | Averaging over `M` runs; pinned model version; logged seeds | `pipeline/orchestrator.py`, `manifest.json` |
 | Distribution not bimodal | Bimodality diagnostic; Gaussian-mixture fallback | `pipeline/classify.py` |
 | Contaminated profile (single round) | Stated limitation; optional Phase-B purification | `docs/SPEC.md` section 8 |
-| Disagreement with prior results | Reported as a finding, both directions | `reporting/report.py` `prior_agreement` against `data/prior_findings.yaml`, incomplete until Q23 (I41); `RESULTS.md` F-05 |
+| Disagreement with prior results | Reported as a finding, both directions | `reporting/report.py` `prior_agreement` against `data/prior_findings.yaml`, Table 7's fifteen (I41, I47); `RESULTS.md` F-05 |
 
 ## Tools table (book section 4.5)
 

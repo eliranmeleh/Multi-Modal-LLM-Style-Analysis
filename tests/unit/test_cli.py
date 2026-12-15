@@ -181,8 +181,17 @@ def test_the_dry_run_plans_against_the_configured_model_context_window() -> None
 
     A model with an eighth of the context needs several times as many extraction calls. Reporting
     the same figure for both would understate the cost of the smaller model before it is chosen.
+    The budget is left to the window here; the default configuration fixes it (DECISIONS.md I42).
     """
-    arguments = ["run", "--config", str(CONFIGS_DIR / "full.yaml"), "--dry-run", "--provider"]
+    budget = ["--set", "profile.context_budget_tokens=null"]
+    arguments = [
+        "run",
+        "--config",
+        str(CONFIGS_DIR / "full.yaml"),
+        "--dry-run",
+        *budget,
+        "--provider",
+    ]
 
     wide = runner.invoke(app, [*arguments, "gemini"])
     narrow = runner.invoke(app, [*arguments, "openai", "--set", "llm.model_id=gpt-4o"])

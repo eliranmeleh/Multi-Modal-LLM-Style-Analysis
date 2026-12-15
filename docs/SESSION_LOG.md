@@ -21,6 +21,46 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-04 — Merge the approved stack, decide the blocking questions, and test the noise.
+
+**Goal.** Stop waiting on the supervisors: merge what Miron approved, settle the questions the run of
+record waited on with the proposals already in the repository, and run the Q19 test without noise.
+
+**Done.**
+- #35, #39, #41, #43 and #45 merged into `main` bottom-up, each retargeted to `main` first; then #50,
+  after merging `main` into its branch (conflicts in `STATUS.md` and `SESSION_LOG.md`, both sides
+  kept).
+- #52: the team decisions I42 to I47 in `docs/DECISIONS.md` (I28 marked superseded by I44):
+  `profile.context_budget_tokens: 76000` in `configs/default.yaml`, the function-word list unchanged,
+  `gemini-3.1-flash-lite`, noise as specified with the variant without it beside it, the pass rules,
+  and Table 7's fifteen in `data/prior_findings.yaml`, now complete. Q10, Q18 to Q23 marked as decided
+  in `docs/OPEN_QUESTIONS.md`, Q24 added; the agenda in `docs/MEETINGS.md` now asks the supervisors to
+  confirm; the change of `k` recorded under Deviations in `docs/RESULTS.md`.
+- The Q19 test: the five PoC plays with noise off, `M = 3`, recorded as F-17. 520 live calls, $0.66.
+- `tests/unit/test_cli.py`: the dry-run test of the window-based budget now sets the budget to `null`
+  itself, since the default configuration fixes it.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest`: 861 passed, 4 skipped; `ruff check`, `ruff format --check`,
+`mypy src` clean. CI green on `main` at `58d7534`. In F-17's `calls.jsonl`, all 257 rewrites have the
+same `response_sha256` in all three runs under three different cache keys, and the three runs'
+`run_<i>_partials.json` and `run_<i>_merged.json` have the same checksums.
+
+**Decided.** The decisions are the team's, made because no meeting was scheduled, and each is marked
+as awaiting the supervisors' confirmation. Points the reviews raised that have no settled proposal yet
+stay open: Q20's failed chunks, Q21 points 4 and 5, Q22's rule for `M`. Antony and Cleopatra leaves
+the prior list: press coverage named it, but only two of Table 7's three methods flag it.
+
+**Surprised by.** Two things. At temperature 0 the model returned exactly the same answers to the
+same requests, six days apart, so the run-to-run variation S2 averages over does not exist for this
+model and the `M` runs differ only by their noise creation (F-17, Q24). And the run's `manifest.json`
+names the commit at the end of the run, not at the start: the checkout moved to `main` while it ran, so
+the manifest says `58d7534` while `code_version.json` says `8403f67`. The code is the same here, but
+the manifest should take the recorded commit.
+
+**Next.** Approve the cost of the run of record and start it from `main` with a dry run first.
+
+---
+
 ## 2026-11-28 (evening) — The profile fix measured on the five pilot plays.
 
 **Goal.** Test Q18's option 1, smaller extraction bins, on the five PoC plays before the supervisors'
