@@ -174,6 +174,83 @@ def gmm_2(scores: Sequence[float], *, seed: int = 0) -> ThresholdResult:
     )
 
 
+def kmedoids_2(scores: Sequence[float]) -> ThresholdResult:
+    """Two-cluster K-medoids in one dimension, solved exactly over the ``N - 1`` splits.
+
+    Sort the scores. For each split ``k`` in ``1 .. N-1`` the cost is the sum of absolute
+    deviations of ``s_1 .. s_k`` from their median plus the same for ``s_{k+1} .. s_N``. The
+    median minimizes absolute deviation, so this is the optimal medoid cost. Choose the cheapest
+    split, the first on a tie, and set ``tau`` at the middle of its gap.
+    See ``docs/designs/M16-distance-and-classifier-comparison.md`` section 5.
+    """
+    ordered = sorted(float(s) for s in scores)
+    n = len(ordered)
+    if n < 2:
+        raise ThresholdError(f"a threshold needs at least 2 scores, got {n}")
+
+    def deviation(group: list[float]) -> float:
+        centre = statistics.median(group)
+        return sum(abs(value - centre) for value in group)
+
+    costs = [deviation(ordered[:k]) + deviation(ordered[k:]) for k in range(1, n)]
+    best_k = 1 + costs.index(min(costs))
+
+    return ThresholdResult(
+        tau=(ordered[best_k - 1] + ordered[best_k]) / 2.0,
+        method="kmedoids",
+        diagnostics={
+            "n_scores": n,
+            "split_index": best_k,
+            "split_lower": ordered[best_k - 1],
+            "split_upper": ordered[best_k],
+            "cost": costs[best_k - 1],
+        },
+    )
+
+
+def isolation_forest(
+    scores: Sequence[float], *, contamination: float | str = "auto", seed: int = 0
+) -> ThresholdResult:
+    """An Isolation Forest over the scores, where only an outlier above the median is suspicious.
+
+    An unusually low score means a text that barely changed, which is not evidence of another hand,
+    so a low outlier stays authentic. ``tau`` is the midpoint between the highest score not flagged
+    and the lowest score flagged above the median; if none is flagged, ``tau`` is the highest score
+    and nothing is suspicious. ``contamination="auto"`` sets no share in advance.
+    See ``docs/designs/M16-distance-and-classifier-comparison.md`` section 5.
+    """
+    from sklearn.ensemble import IsolationForest
+
+    values = np.asarray([float(s) for s in scores], dtype=float)
+    if values.size < 2:
+        raise ThresholdError(f"a threshold needs at least 2 scores, got {values.size}")
+
+    predicted = IsolationForest(contamination=contamination, random_state=seed).fit_predict(
+        values.reshape(-1, 1)
+    )
+    median = float(np.median(values))
+    outlier = predicted == -1
+    flagged = outlier & (values > median)
+
+    if flagged.any():
+        tau = (float(values[~flagged].max()) + float(values[flagged].min())) / 2.0
+    else:
+        tau = float(values.max())
+
+    return ThresholdResult(
+        tau=tau,
+        method="isolation_forest",
+        diagnostics={
+            "n_scores": int(values.size),
+            "n_flagged": int(flagged.sum()),
+            "n_outliers_below_median": int((outlier & ~flagged).sum()),
+            "median": median,
+            "contamination": contamination,
+            "seed": seed,
+        },
+    )
+
+
 # ------------------------------------------------------------------------------------ selection
 
 
