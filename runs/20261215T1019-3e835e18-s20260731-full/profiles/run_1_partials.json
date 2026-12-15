@@ -1,0 +1,242 @@
+[
+  {
+    "fields": {
+      "other": "Creation 1 is defined by its prose-heavy, character-driven dialogue that emphasizes social friction and humor. Creation 2 is defined by its poetic structure, utilizing blank verse and soliloquies to explore existential themes and psychological depth.",
+      "pronouns": "Creation 1 exhibits a mix of formal 'you' and informal 'thou/thee' based on social hierarchy and intimacy, with frequent use of 'I' and 'my' in self-centered, boastful, or conspiratorial dialogue. Creation 2 employs a more consistent use of 'thou/thee' for intimate or condescending address and 'you' for formal or plural address, with a higher density of first-person singular pronouns in soliloquies reflecting internal conflict.",
+      "punctuation": "Creation 1 uses punctuation to dictate rhythm and pauses for comedic effect, including frequent use of dashes and exclamation points. Creation 2 utilizes punctuation to manage the flow of iambic pentameter, with heavy use of commas and semicolons to delineate logical progression within long, complex thoughts.",
+      "sentence_structure": "Creation 1 relies on short, punchy, and often fragmented sentences, reflecting rapid-fire dialogue and comedic pacing. Creation 2 features long, periodic sentences with multiple subordinate clauses, enjambment, and complex syntactic inversions typical of blank verse.",
+      "verb_forms": "Creation 1 contains frequent non-standard conjugations (e.g., 'hath done't', 'is make') and imperative forms reflecting the characters' social status and regional dialects. Creation 2 uses standard Early Modern English verb inflections, with a high frequency of subjunctive moods and complex auxiliary verb structures to express hypothetical or internal states.",
+      "vocabulary": "Creation 1 (Merry Wives of Windsor) features a high frequency of colloquialisms, dialect-specific markers (e.g., 'Got' for God, 'fery' for very), and specialized jargon related to legal, social, and domestic life. Creation 2 (Hamlet) utilizes a more elevated, philosophical, and metaphorical lexicon, characterized by abstract nouns, classical allusions, and complex imagery."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "Both creations are heavily structured by stage directions and character labels. Creation 1 includes more elaborate descriptions of processions and courtly ritual. Creation 2 is distinguished by its frequent use of soliloquies and asides, which serve as a primary vehicle for character development and exposition of the protagonist's internal machinations.",
+      "pronouns": "Both texts utilize the distinction between 'thou/thee/thy' (informal/intimate/inferior) and 'you/ye/your' (formal/plural/superior). Creation 1 shows a higher frequency of 'ye' and 'your Grace' reflecting the formal, hierarchical nature of the court. Creation 2 uses 'thou' more aggressively to express contempt, intimacy, or social dominance, particularly in the exchanges between Richard and Anne.",
+      "punctuation": "Punctuation is used to guide the rhythm of the verse, with frequent use of commas and semicolons to denote caesurae and pauses within the iambic line. Both texts use dashes to indicate interruptions or asides, and question marks are used both for interrogatives and to denote rhetorical emphasis.",
+      "sentence_structure": "Both creations rely on blank verse (iambic pentameter) with frequent enjambment. Creation 1 features longer, more complex, and periodic sentences, often involving subordinate clauses that reflect the rhetorical deliberation of the characters. Creation 2 utilizes more varied sentence lengths, including short, punchy, and exclamatory sentences that heighten dramatic tension and reflect Richard's psychological volatility.",
+      "verb_forms": "Both texts employ standard Early Modern English conjugations, including the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast', 'thou didst'). Creation 2 features a higher density of imperative verbs, reflecting the urgent, plot-driven nature of the soliloquies and battle scenes.",
+      "vocabulary": "Both creations exhibit a high-register, Early Modern English vocabulary characterized by Latinate roots, archaic terminology (e.g., 'certes', 'ague', 'clinquant', 'sennet'), and a penchant for metaphorical, often classical, imagery. Creation 1 (Henry VIII) leans toward courtly, diplomatic, and theological discourse, while Creation 2 (Richard III) utilizes more visceral, aggressive, and animalistic metaphors (e.g., 'bottled spider', 'hell-hound', 'boar')."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing style is defined by its performative nature, utilizing 'dumb shows' and prologues to frame the narrative. It exhibits a strong reliance on blank verse (unrhymed iambic pentameter) for noble characters, contrasted with prose for lower-class characters like the clown or cobbler. The text is saturated with dramatic irony and soliloquies that serve to externalize the internal psychological states of the characters.",
+      "pronouns": "Pronoun usage is characterized by the frequent use of the second-person singular 'thou', 'thee', and 'thy', which is standard for the period. There is a clear distinction between the formal 'you'/'your' used for address to superiors or in public discourse and the intimate 'thou'/'thee' used for family, close friends, or subordinates. The usage is consistent with Early Modern English conventions, emphasizing social hierarchy and intimacy.",
+      "punctuation": "Punctuation is sparse and functional, often serving to mark rhetorical pauses rather than modern grammatical boundaries. Commas are used liberally to separate clauses and emphasize the cadence of the speech. The use of colons and semicolons is frequent, acting as structural markers for the complex, multi-part sentences typical of the era's dramatic writing.",
+      "sentence_structure": "Sentences are generally long, complex, and periodic, often featuring multiple subordinate clauses and inverted word order (anastrophe) to suit the requirements of blank verse or elevated prose. There is a strong tendency toward parallelism and antithesis, with many sentences structured around balanced rhetorical figures. The syntax is highly formal, prioritizing rhythmic flow and dramatic weight over conversational brevity.",
+      "verb_forms": "Verb forms frequently employ the '-eth' suffix for the third-person singular (e.g., 'scareth', 'doth', 'hath') and the '-est' suffix for the second-person singular (e.g., 'thou art', 'thou knowest'). There is a high frequency of auxiliary verb usage, particularly 'do' and 'did' for emphasis or to maintain metrical rhythm, and a preference for the subjunctive mood in conditional or hypothetical statements.",
+      "vocabulary": "The vocabulary is highly elevated, archaic, and heavily influenced by classical mythology and Latinate structures. It features frequent use of compound adjectives (e.g., 'blood-thirsty', 'hard-hearted', 'arm-strong') and a preference for formal, rhetorical, and often hyperbolic language. There is a distinct reliance on classical allusions (Jove, Mars, Tartarus, Elysian fields) and a tendency toward grandiloquent, verbose phrasing, particularly in the speeches of kings and noble characters."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is primarily composed in blank verse (unrhymed iambic pentameter), with occasional shifts to prose for lower-class characters or comedic relief. The style is highly rhetorical, relying on classical allusions, imagery of the human body as a metaphor for the state, and a consistent focus on the tension between individual pride and public duty.",
+      "pronouns": "Pronoun usage is highly stratified by social status. The distinction between 'thou/thee' (informal/intimate/inferior) and 'you/ye' (formal/plural/superior) is strictly maintained. First-person plural 'we' is frequently used by characters in positions of authority to represent the state or collective, while 'I' is used for individual assertion and internal conflict.",
+      "punctuation": "Punctuation is used to guide the cadence of the verse, with frequent use of commas to indicate caesurae and pauses for rhetorical effect. Colons and semicolons are employed to link related clauses within a single line of verse, and dashes are used to denote interruptions or shifts in thought during heated dialogue.",
+      "sentence_structure": "The structure is dominated by complex, multi-clausal sentences that often utilize inversion and hyperbaton to emphasize specific rhetorical points. There is a frequent use of antithesis and parallel structure, particularly in speeches debating political or moral dilemmas. Sentence length varies significantly, from short, punchy exclamations in crowd scenes to long, periodic sentences in formal orations.",
+      "verb_forms": "The text employs a mix of standard Elizabethan verb inflections (e.g., -eth, -est) and frequent use of the subjunctive mood to express hypothetical or desired states. There is a high frequency of imperative verbs in scenes of conflict and command, and a notable use of archaic contractions (e.g., 'tis, o' th', i' th') to maintain the iambic pentameter rhythm.",
+      "vocabulary": "The vocabulary is characterized by a high density of Latinate and formal terminology, reflecting the political and military themes. There is a frequent use of compound adjectives and metaphorical language related to the body politic, nature, and warfare. The lexicon is elevated, utilizing archaic and formal diction consistent with Shakespearean tragedy."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is predominantly in blank verse (unrhymed iambic pentameter) with occasional shifts into prose for lower-class characters or comedic relief. There is a pervasive use of rhetorical devices such as antithesis, chiasmus, and metaphor, which serve to heighten the dramatic tension and intellectual depth of the characters' arguments.",
+      "pronouns": "The usage reflects Early Modern English conventions, with a clear distinction between 'thou/thee/thy' (informal, intimate, or condescending) and 'you/ye/your' (formal, plural, or respectful). There is a high density of personal pronouns used to establish power dynamics and emotional distance, with frequent use of the second-person singular to emphasize either affection or contempt.",
+      "punctuation": "Punctuation is used primarily to indicate rhetorical pauses and breath groups rather than strict grammatical structure. There is a heavy reliance on commas to separate clauses within long, flowing sentences, and frequent use of dashes to indicate interruptions, asides, or shifts in thought. Colons and semicolons are used to link related independent clauses, reflecting the logical, argumentative nature of the dialogue.",
+      "sentence_structure": "The syntax is complex and highly paratactic, often employing long, periodic sentences with multiple subordinate clauses. There is a frequent use of inversion (anastrophe) for poetic rhythm and emphasis. Sentence length varies significantly, ranging from short, punchy stichomythic exchanges to expansive, oratorical monologues that span several lines of blank verse.",
+      "verb_forms": "The text features a high frequency of archaic third-person singular endings ('-eth' and '-s' variants, e.g., 'doth', 'hath', 'makes'). There is a notable use of the subjunctive mood for hypothetical or future-oriented statements and a preference for active, transitive verbs that drive the narrative forward. Infinitives are often used in a condensed, elliptical manner.",
+      "vocabulary": "The vocabulary is highly elevated, archaic, and dense, characterized by a mix of Latinate abstractions (e.g., 'concomitant', 'oppugnancy', 'deracinate') and vivid, often visceral, imagery. There is a high frequency of compound adjectives and neologisms typical of Shakespeare's later style. The language is marked by a philosophical and cynical tone, particularly in the Troilus and Cressida excerpt, which utilizes specialized terminology related to war, politics, and anatomy."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The text features a distinct contrast between high-register verse and low-register prose, often used to delineate character status or mental state (e.g., the Fool's prose vs. Lear's verse). There is also a pervasive use of rhetorical figures such as apostrophe, antithesis, and hyperbole.",
+      "pronouns": "Usage follows the Early Modern distinction between formal/plural 'you'/'your' and informal/singular 'thou'/'thee'/'thy'. The usage is highly functional, signaling social hierarchy, intimacy, or contempt (e.g., Lear shifting from 'you' to 'thou' when addressing Cordelia in anger).",
+      "punctuation": "Punctuation is used to dictate dramatic pacing and rhetorical emphasis rather than strictly modern grammatical rules. There is a heavy reliance on commas for caesurae, colons for logical progression, and dashes to indicate interruptions or shifts in thought.",
+      "sentence_structure": "The structure is dominated by blank verse (iambic pentameter), resulting in a mix of complex, multi-clause periodic sentences and sharp, staccato exchanges. There is a high degree of syntactic inversion (anastrophe) to maintain rhythm, and frequent use of asyndeton and polysyndeton.",
+      "verb_forms": "Frequent use of archaic second-person singular endings (-st, -est) and third-person singular endings (-th, -eth). There is a high frequency of imperative verbs and subjunctive moods, reflecting the authoritative and often desperate nature of the characters' speech.",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a high density of Latinate and classical allusions (e.g., 'Hecate', 'Apollo', 'Scythian', 'Phoebus') alongside earthy, visceral, and often derogatory Anglo-Saxon terms. There is a notable preference for compound adjectives and metaphorical imagery related to nature, disease, and the body."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The dominant linguistic feature is the strict adherence to iambic pentameter, which dictates word choice and syntax. The text also features frequent use of apostrophes to signal elision for metrical purposes, and a high degree of rhetorical figures such as anaphora, chiasmus, and antithesis to heighten the dramatic intensity.",
+      "pronouns": "Pronoun usage is marked by the frequent use of the second-person singular 'thou/thee/thy' in intimate or dramatic address, contrasting with the formal 'you/ye' used in public or respectful discourse. There is a notable reliance on possessive pronouns to emphasize personal agency and emotional ownership within the dramatic monologues.",
+      "punctuation": "Punctuation is used primarily to guide the cadence of the verse rather than strictly following modern grammatical rules. There is a heavy reliance on commas to indicate caesuras (pauses) within lines, and frequent use of colons and semicolons to connect related independent clauses within a single thought unit.",
+      "sentence_structure": "Sentence structure is highly complex, often utilizing enjambment and hyperbaton (inverted word order) to sustain long, flowing thoughts across multiple lines. Sentences are frequently periodic, delaying the main clause until the end of a long, descriptive sequence, with an average length of 15-25 words per sentence.",
+      "verb_forms": "The text exhibits a high frequency of archaic third-person singular endings ('-eth' and '-th'), such as 'reworded' (past) vs 'doth' or 'hath' (present). There is a consistent use of the subjunctive mood and frequent elision of syllables (e.g., 't'attend,' 'th'orbed,' 'gan') to maintain the rhythmic integrity of the iambic pentameter.",
+      "vocabulary": "The vocabulary is characterized by a high density of archaic, Latinate, and compound words (e.g., 'concave,' 'sist'ring,' 'unapproved,' 'encrimsoned,' 'invised'). There is a strong preference for sensory-rich, metaphorical language, particularly involving nature, alchemy, and classical mythology, with a high frequency of unique, Shakespearean-coined, or rare adjectival compounds."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is defined by a constant oscillation between verse (iambic pentameter) and prose. Distinctive features include the use of puns, wordplay, and 'quips and quiddities,' particularly in the scenes involving Falstaff. There is also a heavy reliance on rhetorical devices such as antithesis, hyperbole, and apostrophe to heighten the dramatic tension.",
+      "pronouns": "Pronoun usage follows Early Modern English conventions, with a clear distinction between the formal/plural 'you'/'your' and the informal/singular 'thou'/'thee'/'thy'/'thine'. The choice of pronoun is highly sensitive to social hierarchy and emotional intimacy; for instance, the King uses 'we' (royal plural) to assert authority, while Falstaff uses 'thou' to establish camaraderie or mock the Prince.",
+      "punctuation": "Punctuation is sparse and functional, primarily serving to indicate pauses and rhetorical emphasis rather than strict grammatical correctness. The use of dashes, commas, and semicolons is frequent to manage the cadence of speech, reflecting the oral nature of the dramatic text.",
+      "sentence_structure": "Sentence structure is highly varied, ranging from long, complex, periodic sentences in formal speeches—often featuring multiple subordinate clauses and inverted syntax—to short, punchy, staccato exchanges in dialogue. The use of enjambment in verse passages creates a fluid, rhythmic flow, while prose sections are marked by rapid-fire repartee and lists of epithets.",
+      "verb_forms": "The text employs Early Modern English verb conjugations, including the '-est' and '-eth' suffixes (e.g., 'sayest', 'doth', 'hath'). There is a frequent use of the subjunctive mood for hypothetical or future-oriented statements, and a high frequency of auxiliary verbs to construct complex tense and mood structures.",
+      "vocabulary": "The vocabulary is characterized by a high density of archaic, elevated, and metaphorical language. It features frequent use of classical allusions (e.g., 'Phoebus', 'Titan', 'Hercules'), military terminology ('artillery', 'culverin', 'palisadoes'), and vivid, often grotesque, imagery ('gib-cat', 'lugg'd bear', 'tallow-catch'). There is a distinct contrast between the formal, blank-verse rhetoric of the nobility and the colloquial, bawdy, and idiomatic prose of the commoners and Falstaff."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The dominant feature is the use of iambic pentameter (blank verse) for elevated speech, contrasted with prose for commoners. The text is heavily reliant on wordplay, puns, and double entendres, particularly in the opening scenes, which serve to establish character wit and thematic tension.",
+      "pronouns": "The text exhibits a clear distinction between the informal 'thou/thee/thy/thine' (used for intimates, servants, or social inferiors) and the formal 'you/your' (used for superiors or in polite address). The usage is consistent with 16th-century social hierarchies, with characters shifting pronouns to signal changes in emotional distance or power dynamics.",
+      "punctuation": "Punctuation is functional and rhythmic, utilizing commas to mark caesuras within lines of verse. Colons and semicolons are used to connect related independent clauses, reflecting the logical flow of Elizabethan rhetoric. Dashes are occasionally used to indicate interruptions or asides.",
+      "sentence_structure": "The structure is highly varied, alternating between short, punchy prose exchanges in lower-class scenes and complex, multi-clause blank verse in noble or soliloquy passages. There is a frequent use of inversion (hyperbaton) to accommodate the meter, and a high density of rhetorical devices such as antithesis, parallelism, and chiasmus.",
+      "verb_forms": "The text frequently employs archaic verb endings, specifically the second-person singular '-st' (e.g., 'runn'st,' 'art,' 'hast') and the third-person singular '-th' (e.g., 'doth,' 'hath,' 'makes'). Contractions are used extensively to maintain iambic pentameter (e.g., 'cank'red,' 'stinted,' 'o'er').",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a mix of elevated, poetic diction (e.g., 'pernicious,' 'mistempered,' 'profaners') and earthy, colloquial, or bawdy slang (e.g., 'colliers,' 'maidenheads,' 'poor-John'). There is a high frequency of classical allusions (Aurora, Cupid, Dian) and nature-based metaphors (sycamore, worm, bud)."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is defined by its adherence to blank verse (unrhymed iambic pentameter) in the dramatic sections and rhymed stanzas in the narrative poem. It features extensive use of rhetorical devices such as chiasmus, metaphor, personification, and alliteration, serving to elevate the tone and emphasize the gravity of the political and romantic themes.",
+      "pronouns": "The usage follows Early Modern English conventions, with a clear distinction between the formal/plural 'you'/'your' and the informal/singular 'thou'/'thee'/'thy'/'thine'. 'Thou' is used to express intimacy, social superiority, or intense emotional states (anger, contempt), while 'you' is reserved for formal address or plural subjects.",
+      "punctuation": "Punctuation is used to guide the rhythmic delivery of verse, with frequent use of commas to mark caesuras and semicolons to separate balanced clauses. Exclamation points are used to emphasize high-stakes emotional outbursts, and dashes are employed to indicate interruptions or shifts in thought.",
+      "sentence_structure": "The structure is dominated by iambic pentameter, often resulting in complex, inverted syntax (anastrophe) to accommodate the rhythm. Sentences are frequently long and periodic, utilizing heavy subordination, parallelism, and antithesis. There is a high frequency of rhetorical questions and exclamatory structures.",
+      "verb_forms": "The text utilizes Early Modern English inflectional endings, specifically the second-person singular '-st' (e.g., 'say'st', 'dost') and the third-person singular '-th' (e.g., 'doth', 'hath'). There is a frequent use of the subjunctive mood and occasional elision of syllables to maintain metrical consistency.",
+      "vocabulary": "The vocabulary is characterized by a high density of archaic, formal, and elevated diction. It features frequent use of Latinate terms (e.g., 'appellant', 'habiliments', 'recreant') alongside specialized legal and feudal terminology ('gage', 'livery', 'sceptre', 'tenement'). There is a strong preference for compound adjectives and metaphorical imagery drawn from nature, heraldry, and classical mythology."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The linguistic style is heavily performative, designed for oral delivery. Distinctive features include the use of 'l'envoy' and other meta-theatrical devices, frequent stage directions embedded in the dialogue, and a high density of figurative language, including puns, malapropisms, and elaborate conceits that serve to characterize the speakers' social status and intellectual pretensions.",
+      "pronouns": "Pronoun usage follows Early Modern English conventions, with a clear distinction between the formal 'you'/'your' and the informal 'thou'/'thee'/'thy'. The usage is highly functional, signaling social hierarchy, intimacy, or contempt, with frequent shifts between these forms to reflect changing power dynamics or emotional states within a scene.",
+      "punctuation": "Punctuation is sparse and functional, typical of the period, often serving to indicate breath pauses or rhetorical emphasis rather than strict grammatical correctness. There is a frequent use of colons and semicolons to connect independent clauses, and dashes are occasionally used to denote interruptions or shifts in thought.",
+      "sentence_structure": "Sentence structure varies significantly between prose and verse. Prose passages are often rapid, fragmented, and conversational, mirroring natural speech patterns. Verse passages, particularly in the Shakespearean text, utilize iambic pentameter with complex syntax, frequent enjambment, and elaborate rhetorical structures like antithesis, parallelism, and chiasmus.",
+      "verb_forms": "The texts exhibit standard Early Modern English verb conjugations, including the use of the '-eth' and '-est' suffixes (e.g., 'doth', 'hast', 'thou art'). There is a notable frequency of imperative forms and subjunctive moods, reflecting the dramatic nature of the dialogue and the characters' frequent appeals, commands, and hypothetical musings.",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a mix of high-register, Latinate, and rhetorical language alongside coarse, colloquial, and bawdy slang. There is a heavy reliance on classical allusions, complex metaphors, and wordplay, particularly in the Shakespearean text, while the domestic tragedies utilize more direct, visceral, and emotionally charged terminology related to poverty, debt, and violence."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "Both creations are written in a mix of prose and blank verse (iambic pentameter). The verse sections are marked by elevated, rhythmic language, while the prose sections are more colloquial and idiomatic. Both texts demonstrate a high degree of self-reflexivity regarding language, with characters frequently commenting on the nature of speech, wit, and rhetoric.",
+      "pronouns": "Both texts maintain a consistent distinction between the formal 'you' (used for superiors or in public address) and the informal 'thou/thee/thy' (used for intimates, inferiors, or in emotional outbursts). Creation 1 shows a high frequency of 'thou' in the dialogue between Orlando and Adam, and between the lovers. Creation 2 uses 'you' predominantly in the formal administrative scenes, shifting to 'thou' during intense moral confrontations.",
+      "punctuation": "Punctuation is used to mark rhetorical pauses and cadence rather than strictly grammatical boundaries. Semicolons and colons are frequent, serving to connect related independent clauses or to introduce lists and explanations. Commas are used liberally to separate parenthetical phrases and appositives.",
+      "sentence_structure": "The syntax is complex and periodic, featuring frequent use of subordination, inversion, and parallelism. Sentences are often long, with multiple clauses linked by conjunctions or semicolons. Creation 2, in particular, employs dense, argumentative structures in the legal and moral debates between Angelo and Isabella.",
+      "verb_forms": "The texts utilize standard Early Modern English conjugations, including the third-person singular '-th' (e.g., 'hath,' 'doth,' 'speaks') and the second-person singular '-st' (e.g., 'thou art,' 'thou hast'). Subjunctive moods are frequent, particularly in conditional clauses ('were I,' 'had I').",
+      "vocabulary": "Both creations exhibit a high-register, Early Modern English lexicon characterized by Latinate and archaic terms (e.g., 'bequeathed,' 'gentility,' 'anatomize,' 'purlieus,' 'votarists,' 'vastidity'). Creation 1 features pastoral and courtly imagery ('orchard,' 'wrestling,' 'banished Duke'), while Creation 2 utilizes legalistic and theological terminology ('commission,' 'statutes,' 'fornicatress,' 'penitent'). Both texts rely heavily on metaphor and rhetorical figures."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is defined by a high degree of rhetorical artifice, including frequent use of stichomythia (rapid-fire dialogue), puns, and wordplay. The distinction between the elevated, poetic language of the nobility and the malapropistic, circular logic of the lower-class characters is a primary linguistic marker.",
+      "pronouns": "The usage reflects the transition from 'thou/thee' (intimate or inferior) to 'you/ye' (formal or plural). 'Thou' is used frequently in emotional or confrontational exchanges, while 'you' is standard for polite discourse. First-person singular 'I' is highly dominant, reflecting the introspective and self-centered nature of the characters' monologues.",
+      "punctuation": "Punctuation is used to guide rhetorical delivery rather than strictly grammatical structure. Frequent use of commas and semicolons creates a rhythmic, cadenced flow. Dashes are used to indicate interruptions or shifts in thought, while colons often introduce lists or explanations.",
+      "sentence_structure": "The structure is a blend of blank verse (unrhymed iambic pentameter) and prose. Sentences are often long, complex, and periodic, utilizing heavy subordination, inversion, and parallelism. Prose sections, particularly those involving lower-class characters like Launcelot or Dogberry, feature more fragmented, repetitive, and malapropistic syntax.",
+      "verb_forms": "The text employs archaic third-person singular endings ('-th' as in 'hath,' 'doth,' 'bechanc'd') and frequent elisions (e.g., 'o'er,' 'th',' 'i' th'') to maintain iambic pentameter. Subjunctive moods are common in conditional clauses.",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a mix of elevated, poetic diction (e.g., 'argosies,' 'signiors,' 'ducats') and colloquial, earthy expressions (e.g., 'neat's tongue,' 'gudgeon,' 'patch'). There is a high frequency of metaphorical language related to commerce, nature, and classical mythology."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is heavily structured in blank verse (unrhymed iambic pentameter) with occasional rhyming couplets at the end of scenes to signal closure. There is a distinctive use of 'stichomythia'—rapid-fire, one-line exchanges—which heightens dramatic tension during arguments.",
+      "pronouns": "Pronoun usage reflects a strict social hierarchy and intimacy levels. The distinction between 'thou/thee/thy' (used for subordinates, family, or intense emotional address) and 'you/your' (used for superiors, formal address, or plural groups) is consistent. First-person singular 'I' and 'me' are used frequently to assert individual agency and personal resolve.",
+      "punctuation": "Punctuation is functional and rhythmic, utilizing commas to mark caesuras within lines of verse. Colons and semicolons are used frequently to separate independent clauses or to list items in a series, reflecting the logical, argumentative nature of the dialogue.",
+      "sentence_structure": "Sentences are predominantly complex and periodic, often featuring parallel structures and rhetorical questions. Length varies from short, punchy exclamations (e.g., 'A Rope, a Rope.') to long, flowing blank verse lines that span multiple clauses, often employing enjambment to connect thoughts across lines.",
+      "verb_forms": "The text utilizes a high density of imperative verbs to drive action (e.g., 'Cease', 'Open', 'Stand', 'Remember'). There is a notable use of the archaic '-est' and '-eth' endings for second and third-person singular present tense, and frequent use of contractions (e.g., 'wee'le', 'Ile', 'tis') to maintain the iambic rhythm.",
+      "vocabulary": "The vocabulary is characterized by a mix of elevated, formal, and archaic English, featuring Latinate terms (e.g., 'exequies', 'sequestration', 'contumeliously') alongside vivid, visceral imagery related to war, nature, and domestic life. There is a high frequency of compound adjectives (e.g., 'subtle-witted', 'faint-hearted', 'mad-brain'd') and classical allusions (e.g., 'Mars', 'Adonis', 'Hercules')."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The text is heavily stylized as a dramatic script, featuring stage directions in brackets. It exhibits a high degree of rhetorical artifice, including apostrophes, exclamations, and formal soliloquies that serve to advance the plot while maintaining a poetic, elevated tone.",
+      "pronouns": "Usage follows standard Early Modern English conventions, with a clear distinction between formal/plural 'you'/'your' and informal/singular 'thou'/'thy'/'thee'. The usage is consistent with social hierarchy, where superiors use 'thou' to inferiors, and inferiors use 'you' to superiors.",
+      "punctuation": "Punctuation is sparse and functional, often serving to mark rhetorical pauses rather than strict grammatical boundaries. Commas are used liberally to separate clauses within the long, complex sentences, and colons are frequently used to introduce explanations or lists.",
+      "sentence_structure": "Sentences are generally long, complex, and often periodic, utilizing heavy subordination and inversion. There is a strong reliance on blank verse (iambic pentameter) structure, leading to balanced clauses and frequent use of parallelism.",
+      "verb_forms": "The text employs archaic third-person singular endings in '-th' (e.g., 'beseemd', 'perceives', 'sits') and '-st' for the second-person singular (e.g., 'thou honourest', 'thou maist'). There is frequent use of the subjunctive mood and auxiliary verbs typical of the period.",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a mix of Latinate terms (e.g., 'solemnise', 'precedent', 'counterfeit') and archaic or dialectal expressions (e.g., 'earst', 'beseemd', 'gryste', 'wamenting'). There is a high frequency of abstract nouns related to emotion and state (e.g., 'fantasies', 'conceits', 'thralled dumps')."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The dominant linguistic feature is the use of blank verse, which dictates the pacing and word order. The text also employs 'stichomythia' (rapid, alternating lines of dialogue) during moments of high tension. There is a notable use of alliteration and internal rhyme, which serves to heighten the emotional intensity and memorability of the speeches.",
+      "pronouns": "Pronoun usage follows Early Modern English conventions, with a clear distinction between the formal/plural 'you' and the informal/singular 'thou/thee/thy'. 'Thou/thee' is used to express intimacy, condescension, or divine address, while 'you' is used for social distance, respect, or plural address. The usage is consistent with the social hierarchy of the characters, with kings and nobles frequently employing the 'royal we' to denote authority.",
+      "punctuation": "Punctuation is sparse and functional, typical of early printed texts. It relies heavily on commas to mark rhythmic pauses within the verse lines and colons/semicolons to separate independent clauses. Dashes are used to indicate interruptions or shifts in thought, and question marks are used for both interrogatives and rhetorical exclamations.",
+      "sentence_structure": "The sentence structure is predominantly complex and paratactic, often organized into blank verse (iambic pentameter). Sentences are frequently long, containing multiple subordinate clauses and inversions (anastrophe) to fit the rhythmic requirements. There is a high frequency of rhetorical questions and exclamatory statements, reflecting the dramatic and oratorical nature of the dialogue.",
+      "verb_forms": "The text utilizes archaic verb conjugations, specifically the third-person singular ending in '-th' (e.g., 'doth', 'hath', 'mounteth') and the second-person singular ending in '-st' (e.g., 'thou art', 'thou hast'). There is a frequent use of the subjunctive mood and auxiliary verbs to express obligation or future intent. Participles are often used in a condensed, poetic manner to maintain meter.",
+      "vocabulary": "The vocabulary is characterized by a blend of Early Modern English, courtly rhetoric, and archaic terminology. It features frequent use of classical allusions (Caesar, Nightingale, Hellespont), Latinate phrasing, and specialized lexicon related to feudalism, warfare, and heraldry (e.g., 'Seigniorie', 'vizard', 'fealty', 'vaward'). There is a high density of metaphorical language, particularly nature-based imagery (flowers, sun, storms, animals) used to describe political and romantic states."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The text features a distinct shift between high-register blank verse for noble characters and low-register, idiomatic prose for commoners. There is a recurring use of 'aside' stage directions and choral interludes to bridge temporal gaps and provide moral commentary.",
+      "pronouns": "The text exhibits a consistent use of the second-person singular 'thou/thee/thy' in intimate or hierarchical address, contrasting with the 'you/your' used for formal or plural address. There is a notable frequency of the first-person singular 'I' and 'my' in soliloquies, emphasizing the internal moral conflicts of the protagonist.",
+      "punctuation": "Punctuation is sparse and functional, typical of the period, with heavy reliance on commas to mark rhythmic pauses rather than strict grammatical boundaries. Colons and semicolons are frequently used to separate independent clauses within a single line of verse.",
+      "sentence_structure": "The structure varies between iambic pentameter in formal speeches and soliloquies, and prose for lower-class characters or comedic relief. Sentences are often complex, utilizing subordination and periodic structures in formal rhetoric, while prose sections feature shorter, more paratactic, and colloquial phrasing.",
+      "verb_forms": "The text utilizes Early Modern English verb inflections, such as the third-person singular '-th' (e.g., 'doth', 'hath', 'seems') and the occasional use of the subjunctive mood. There is a high density of imperative verbs in dialogue, reflecting the power dynamics between masters, servants, and conspirators.",
+      "vocabulary": "The vocabulary is characterized by a mix of Early Modern English, including archaic terms like 'quile', 'gramarcies', 'birlady', and 'portague', alongside standard Elizabethan dramatic diction. There is a high frequency of mercantile and legal terminology ('bills of debt', 'ledger', 'petition', 'broker') reflecting the play's focus on trade and social mobility."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The text is defined by a dramatic, performative quality. It employs frequent rhetorical devices such as apostrophe, antithesis, and parallelism. The shift between verse (for noble or emotional speech) and prose (for commoners or comedic relief) is a primary structural feature.",
+      "pronouns": "The text exhibits a clear distinction between the formal 'you/your' (used for social superiors or in public address) and the intimate 'thou/thee/thy' (used for lovers, family, or subordinates). The usage is consistent with Early Modern English, with 'thou' appearing frequently in emotional or confrontational exchanges.",
+      "punctuation": "Punctuation is used to guide the rhythm and cadence of speech rather than strictly following modern grammatical rules. It relies heavily on commas to mark caesuras and pauses within lines, with frequent use of colons and semicolons to connect related clauses in complex rhetorical arguments.",
+      "sentence_structure": "The structure is predominantly iambic pentameter in verse sections, often featuring enjambment and complex syntax. Sentences are frequently long and periodic, utilizing inversion and rhetorical balance. Prose sections are more varied, ranging from short, punchy questions to long, rambling, and repetitive lists.",
+      "verb_forms": "The writing utilizes a mix of standard and archaic verb conjugations, including the '-est' and '-eth' endings (e.g., 'doth', 'hath', 'speak'st'). There is a high frequency of imperative forms and subjunctive moods, particularly in expressions of desire or command.",
+      "vocabulary": "The vocabulary is characterized by a high density of archaic, elevated, and poetic diction. It features frequent use of classical allusions (e.g., 'Diana', 'Cupid', 'Hyperion'), nature-based metaphors, and compound adjectives (e.g., 'hoary-headed', 'milk-white'). There is a notable preference for Latinate and formal terminology alongside earthy, idiomatic expressions in the prose sections."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The dominant linguistic feature is the consistent use of blank verse (unrhymed iambic pentameter) as the structural foundation. There is a notable use of 'aside' markers and stage directions integrated into the text, and a high frequency of rhetorical devices such as antithesis, metaphor, and personification.",
+      "pronouns": "Pronoun usage follows the Early Modern English distinction between 'thou/thee/thy' (informal/intimate/inferior) and 'you/ye/your' (formal/plural/superior). Quantitative patterns show 'thou' is used frequently in intimate or aggressive exchanges (e.g., Prospero to Caliban, Witches to Macbeth), while 'you' is reserved for social hierarchy or polite address.",
+      "punctuation": "Punctuation is sparse and functional, primarily serving to indicate pauses for breath or rhetorical emphasis rather than modern grammatical strictness. The use of commas and semicolons is frequent to manage the flow of long, complex sentences, and apostrophes are used extensively to signal elided syllables for metrical consistency.",
+      "sentence_structure": "The structure is predominantly iambic pentameter, often utilizing blank verse. Sentences are frequently complex, employing heavy enjambment, inversion (hyperbaton), and periodic structures where the main verb is delayed. Average sentence length is high, often spanning multiple lines of verse through clauses and parenthetical asides.",
+      "verb_forms": "The texts exhibit frequent use of the second-person singular '-st' and '-t' endings (e.g., 'hast', 'wast', 'didst', 'know'st'). There is a high frequency of elision in verb forms to maintain iambic pentameter (e.g., 'liv'd', 'lov'd', 'turn'd'), and the use of the subjunctive mood is common in conditional clauses.",
+      "vocabulary": "The vocabulary is characterized by Early Modern English, featuring a high density of archaic terms (e.g., 'yarely', 'welkin', 'teen', 'furlongs', 'beseech', 'prithee', 'chirurgeonly'). There is a strong reliance on nautical terminology in the first creation, courtly and romantic lexicon in the third, and supernatural/dark imagery in the second. Quantitative patterns show a preference for Latinate roots mixed with Germanic monosyllables, creating a rhythmic, elevated tone."
+    },
+    "free_text": "",
+    "structured": true
+  },
+  {
+    "fields": {
+      "other": "The writing is defined by its 'rhetorical self-consciousness.' Characters frequently engage in wordplay, puns, and elaborate conceits. The texts exhibit a high degree of 'stichomythia' (rapid-fire dialogue) and a consistent use of rhyming couplets to signal the end of scenes or significant emotional realizations.",
+      "pronouns": "The usage follows Early Modern English conventions, with a clear distinction between the formal/plural 'you' and the informal/singular 'thou/thee/thy'. 'Thou' is used to express intimacy, condescension, or emotional intensity, while 'you' is used for social distance or respect. First-person pronouns ('I', 'my', 'me') are highly frequent, reflecting the soliloquistic and confessional nature of the texts.",
+      "punctuation": "Punctuation is used to denote rhetorical pauses and dramatic delivery rather than strictly grammatical structure. There is a heavy reliance on colons and semicolons to separate independent clauses within a single thought, and frequent use of commas to mark caesuras in the verse lines.",
+      "sentence_structure": "The structure is predominantly iambic pentameter in the dramatic works, leading to a rhythmic, balanced syntax. Sentences often feature inversion (anastrophe) to maintain meter. There is a high degree of parallelism and antithesis, particularly in the speeches of characters like Adriana and Lucrece, where balanced clauses emphasize emotional conflict.",
+      "verb_forms": "The text features frequent use of the '-st' and '-th' inflectional endings (e.g., 'departed'st', 'doth', 'hath'). There is a notable use of the subjunctive mood for hypothetical or conditional statements. Verb usage is highly active, often employing transitive verbs to drive the narrative forward, with a tendency toward archaic contractions (e.g., 'tis', 'o'er').",
+      "vocabulary": "The vocabulary is characterized by a mix of Early Modern English, legalistic terminology, and classical allusions. There is a high frequency of compound adjectives (e.g., 'well-dealing', 'always-wind-obeying', 'sinking-ripe') and a preference for Latinate terms related to law and status (e.g., 'confiscate', 'disannul', 'advocate'). The language is highly metaphorical, utilizing imagery of nature, commerce, and anatomy."
+    },
+    "free_text": "",
+    "structured": true
+  }
+]

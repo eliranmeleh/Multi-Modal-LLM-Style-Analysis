@@ -1,0 +1,54 @@
+{
+  "M": 3,
+  "P": 400,
+  "calls": {
+    "by_tag": {
+      "profile": 62,
+      "profile_merge": 3,
+      "rewrite": 8306
+    },
+    "cached": 1,
+    "failed": 65,
+    "input_tokens": 14240714,
+    "live": 8370,
+    "output_tokens": 5148948,
+    "total": 8371
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "3e835e1865910a61e8899d62ecc1849fa0e72db7e2d635f7cd379dbc60396ade",
+  "counts": {
+    "n_chunks_failed": 4,
+    "n_chunks_retried": 76,
+    "n_creations": 49,
+    "n_scored": 49,
+    "n_unreliable": 0,
+    "unreliable_creations": []
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-15T11:23:12Z",
+  "git_commit": "2f3fe70580bdb0ecea4254d200eead99e3103df9",
+  "llm_mode": "live",
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {
+      "2": "noise_fatal_dowry",
+      "3": "noise_james_the_fourth"
+    },
+    "enabled": true,
+    "injected": [
+      "noise_fatal_dowry",
+      "noise_james_the_fourth"
+    ]
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "run_id": "20261215T1019-3e835e18-s20260731-full",
+  "seed": 20260731,
+  "started_utc": "2026-12-15T10:19:36Z",
+  "threshold": {
+    "flagged": false,
+    "method": "otsu_exact",
+    "tau": 0.08051937034809631
+  }
+}
