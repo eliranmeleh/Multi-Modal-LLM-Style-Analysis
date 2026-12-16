@@ -6,6 +6,7 @@ it without touching data or issuing a request.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,17 @@ from mmlsa.cli import app
 from tests.conftest import CONFIGS_DIR
 
 runner = CliRunner()
+
+_STYLE = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def plain(output: str) -> str:
+    """The output without style codes.
+
+    On CI the help and usage text is styled, and a style code inside ``--name`` splits the option's
+    name, so a test that looks for one must read the plain text.
+    """
+    return _STYLE.sub("", output)
 
 
 def test_help_lists_the_registered_commands() -> None:
@@ -323,17 +335,18 @@ def test_experiment_metrics_needs_a_baseline() -> None:
     )
 
     assert result.exit_code != 0
-    assert "--baseline" in result.output
+    assert "--baseline" in plain(result.output)
 
 
 def test_experiment_metrics_help_lists_no_yes() -> None:
     """It makes no model call, so there is nothing to confirm and no provider to choose."""
     result = runner.invoke(app, ["experiment", "metrics", "--help"])
 
+    text = plain(result.output)
     assert result.exit_code == 0
-    assert "--baseline" in result.output
-    assert "--yes" not in result.output
-    assert "--provider" not in result.output
+    assert "--baseline" in text
+    assert "--yes" not in text
+    assert "--provider" not in text
 
 
 def test_experiment_metrics_refuses_a_run_that_does_not_exist(tmp_path: Path) -> None:
