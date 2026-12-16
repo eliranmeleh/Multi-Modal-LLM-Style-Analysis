@@ -414,23 +414,36 @@ texts:
 # Every entry below is a single work between roughly 15,000 and 60,000 words, enforced by
 # tests/data/test_set_disjointness.py. No such constraint applies to the held-out or mixture sets,
 # which are scored rather than profiled.
+#
+# ONLY THE WORK ITSELF (2026-12-15, #62). The downloads are scholarly editions, and the rules for
+# Gutenberg files keep an edition's own matter. Each work is therefore cut to its first line
+# (`start_at`) and before its editor's notes (`cut_from`), as a supplied file is. The Fatal Dowry
+# was more than half introduction, notes and glossary, Satiro-Mastix half German commentary, and
+# both named the target author. A test fails if any noise text names it. All for Love needed
+# nothing: its editor's note goes with the front matter, and the notes are not in the file.
 noise_pool:
   - id: noise_duchess_of_malfi
     title: "The Duchess of Malfi"
     author: "John Webster"
     gutenberg_id: 2232
+    cut_from: "FOOTNOTES:"
   - id: noise_defence_of_poesie
     title: "A Defence of Poesie and Poems"
     author: "Philip Sidney"
     gutenberg_id: 1962
+    start_at: "AN APOLOGIE FOR POETRIE."
+    cut_from: "FOOTNOTES."
   - id: noise_noble_spanish_soldier
     title: "The Noble Spanish Soldier"
     author: "Thomas Dekker"
     gutenberg_id: 16753
+    cut_from: "ENDNOTES TO THE TEXT"
   - id: noise_satiro_mastix
     title: "Satiro-Mastix; or, the Vntrussing of the Humorous Poet"
     author: "Thomas Dekker"
     gutenberg_id: 49636
+    start_at: "                            Ad Detractorem."
+    cut_from: "TEXT-NOTEN."
   - id: noise_all_for_love
     title: "All for Love; Or, The World Well Lost"
     author: "John Dryden"
@@ -439,18 +452,24 @@ noise_pool:
     title: "The Scottish History of James the Fourth"
     author: "Robert Greene"
     gutenberg_id: 43668
+    start_at: "THE SCOTTISH"
   - id: noise_utopia
     title: "Utopia"
     author: "Thomas More"
     gutenberg_id: 2130
+    start_at: "DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH"
   - id: noise_lady_of_pleasure
     title: "The Lady of Pleasure"
     author: "James Shirley"
     gutenberg_id: 45050
+    start_at: "TO"
+    cut_from: "Transcriber's note:"
   - id: noise_fatal_dowry
     title: "The Fatal Dowry"
     author: "Philip Massinger"
     gutenberg_id: 44015
+    start_at: "_Act. primus._"
+    cut_from: "NOTES"
 
 # Reserved before the pipeline is finalized and not inspected during development
 # (docs/DATA.md section 1.1, rule 2). Mixed on purpose: creations by the target author that the

@@ -105,6 +105,22 @@ def test_no_creation_names_its_author(sources, corpus_texts) -> None:
     assert not offenders, f"the author's name is still in: {offenders}"
 
 
+def test_no_noise_creation_names_the_target_author(sources) -> None:
+    """A noise text joins the corpus in Step 1, so it must not say whose style the corpus is.
+
+    The noise downloads are scholarly editions, and an editor's introduction or notes discuss the
+    target author; each is cut to the work itself (``docs/RESULTS.md`` F-20).
+    """
+    label = sources.author_label.lower()
+    offenders = [
+        source.id
+        for source in sources.sets["noise_pool"]
+        if label in load_text(source, REPO_ROOT).lower()
+    ]
+
+    assert not offenders, f"the target author is named in the noise texts: {offenders}"
+
+
 def test_every_creation_is_stored_where_the_manifest_says(sources) -> None:
     """The path convention the rest of the pipeline relies on."""
     for source in sources.sets["texts"]:

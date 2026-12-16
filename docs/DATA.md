@@ -141,6 +141,13 @@ manifest's `normalization.notes` for that text:
 
 The supplied file itself is never changed: it is the record of what the project was given.
 
+**A single Gutenberg download** may declare the same steps (`start_at`, `cut_from`, `notes_heading`,
+`drop_blocks`, `drop_lines`). They are applied after the header and footer are stripped and before
+normalization, and recorded in the manifest in the same way. The noise pool uses them, because its
+downloads are scholarly editions whose introductions, textual notes and glossaries are the editors'
+words (`docs/RESULTS.md` F-20). A composite creation cannot declare them, since a line would not
+belong to one file.
+
 **A word**, for chunking and for length statistics, is a maximal run of non-whitespace characters in the
 normalized text.
 
