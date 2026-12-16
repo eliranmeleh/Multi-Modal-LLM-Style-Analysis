@@ -219,7 +219,13 @@ class Runner:
             error, error_class = self.recorded_failures[key]
             self._count(failed=True, error_class=error_class)
             self._record(
-                job, key, cached=False, status="failed", error=error, error_class=error_class
+                job,
+                key,
+                cached=False,
+                status="failed",
+                attempt=0,
+                error=error,
+                error_class=error_class,
             )
             return JobResult(
                 job=job,
@@ -237,7 +243,13 @@ class Runner:
             )
             self._count(failed=True, error_class="CacheMissError")
             self._record(
-                job, key, cached=False, status="failed", error=message, error_class="CacheMissError"
+                job,
+                key,
+                cached=False,
+                status="failed",
+                attempt=0,
+                error=message,
+                error_class="CacheMissError",
             )
             raise CacheMissError(message)
 
