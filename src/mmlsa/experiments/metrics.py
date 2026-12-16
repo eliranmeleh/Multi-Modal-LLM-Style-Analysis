@@ -377,11 +377,11 @@ def render_summary(
     run_id: str,
     baseline: str,
     rows: list[dict[str, Any]],
+    winner: dict[str, Any] | None,
     n_cases: int,
     skipped: list[str],
 ) -> str:
     """The sorted table and how to read it, as markdown."""
-    winner = pick_winner(rows)
     specified = next(
         (r for r in rows if (r["distance"], r["classifier"]) == ("fwed", "otsu")), None
     )
@@ -479,11 +479,11 @@ def run_metrics(config: Config, baseline_id: str) -> Path:
             for n in corpus + noise
         ],
     )
+    winner = pick_winner(rows)
     summary = render_summary(
-        session.run_id, baseline_id, rows, len(cases.get("cases", [])), skipped
+        session.run_id, baseline_id, rows, winner, len(cases.get("cases", [])), skipped
     )
     (session.run_dir / "summary.md").write_text(summary, encoding="utf-8", newline="\n")
-    winner = pick_winner(rows)
     _dump(
         session.run_dir / "manifest.json",
         {

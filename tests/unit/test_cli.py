@@ -355,3 +355,32 @@ def test_experiment_metrics_refuses_a_run_that_does_not_exist(tmp_path: Path) ->
     assert result.exit_code == 2
     assert "no finished run" in result.output
     assert not (tmp_path / "runs").exists()
+
+
+def test_experiment_metrics_prints_the_winner_the_summary_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """One rule names the winner everywhere: the fixed-share forest sorts first here, and loses."""
+    import csv
+
+    from mmlsa.experiments import metrics
+
+    rows = [
+        {"distance": "fwed", "classifier": "isolation_forest_fixed", "consensus": 2},
+        {"distance": "fwed", "classifier": "otsu", "consensus": 1},
+    ]
+    for row in rows:
+        row.update(separability=0.8, unstable=0, error="")
+    with (tmp_path / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    monkeypatch.setattr(metrics, "run_metrics", lambda config, baseline: tmp_path)
+
+    result = runner.invoke(
+        app,
+        ["experiment", "metrics", "--config", str(CONFIGS_DIR / "mini.yaml"), "--baseline", "any"],
+    )
+
+    assert result.exit_code == 0, result.output
+    assert "winner          fwed with otsu" in result.output

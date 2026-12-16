@@ -1018,7 +1018,7 @@ def experiment_metrics(
     import csv
 
     from mmlsa.experiments import validation
-    from mmlsa.experiments.metrics import run_metrics
+    from mmlsa.experiments.metrics import pick_winner, run_metrics
 
     configure_logging(verbose=verbose)
     resolved = _load(config, None, None, None, set_options)
@@ -1030,7 +1030,7 @@ def experiment_metrics(
 
     with (run_dir / "comparison.csv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    winner = next((row for row in rows if not row["error"]), None)
+    winner = pick_winner(rows)
     typer.echo("")
     typer.secho(f"run {run_dir.name}", bold=True)
     typer.echo(f"artifacts       {run_dir}")
