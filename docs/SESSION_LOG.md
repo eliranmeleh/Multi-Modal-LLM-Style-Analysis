@@ -21,6 +21,40 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-16 — The noise check, from the run of record without noise
+
+**Goal.** Run the no-added-noise variant of the run of record, after the team's OK on its dry-run cost
+(5,344 new calls, about $7.40), and record the noise check of M14 from it.
+
+**Done.**
+- The variant: `20261216T1943-8a6766d3-s20260731-full`, `--set noise.enabled=false`, from the same clean
+  checkout of `b5defab` as the run of record, with the generated `reports/` folder moved out first so the
+  run records `dirty: false` (#73). 8,060 calls, 2,712 from the cache, 5,348 live, none failed, $6.87.
+- The check: `experiment noise`, run `20261216T2008-167df6c8-s20260731-noise`, no model calls. F-08
+  written; F-17 given a dated note; the summary table, the book (Sections 7.5, 7.6, 7.8 and 9), Q28,
+  agenda item U, `docs/STATUS.md` and `docs/PLAN.md` (M14) brought up to it.
+- Both directories' small files committed with `git add -f`; the check's `noise.json` holds a relative
+  `run_dir`, as its `CHANGES.md` says.
+
+**Verified.** The check printed `verdict pass: Authentic labels are stable under noise injection.` and
+`0 of 34 non-borderline creations changed label (15 borderline left out)`. The ledger's live rows sum to
+7,446,483 input and 3,337,601 output tokens.
+
+**Decided.** The variant is compared as the specification states (borderline creations of either run
+left out). The three creations that turn suspicious without noise are reported by name beside the
+verdict, since all three were borderline in the run of record.
+
+**Surprised by.** The runs without noise are not copies, as F-17 led us to expect. Runs 2 and 3 sent
+identical rewrite prompts eleven minutes apart and got identical answers for 85.7 percent of chunks; and
+extraction bin 15, an identical prompt, got a different answer at 19:44 than at 17:57, so run 1 (from the
+cache) has a different profile from runs 2 and 3. Even so, the spread between runs falls to a sixth of
+what it is with noise, which settles the explanation offered in Q28.
+
+**Next.** Fill in Appendix 1 with the run of record's id, archive checksum and expected output, and ask
+the team before publishing the archive as a GitHub release.
+
+---
+
 ## 2026-12-16 — The run of record repeated on the corrected corpus, and the first experiments on it
 
 **Goal.** Merge the approved fixes, repeat the run of record on the corrected corpus, and run the

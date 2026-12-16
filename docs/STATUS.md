@@ -13,7 +13,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 |---|---|
 | **Last updated** | 2026-12-16 |
 | **Phase** | B — implementation |
-| **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), and the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28). Left: the no-noise variant (cost to be approved), M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
+| **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
 | **Quality gates** | `ruff check`, `ruff format --check`, `mypy src` all clean; the test suite passes with 4 skipped, on Python 3.11 (branch `eliran/58-run-of-record` on `main` at `b5defab`, 2026-12-16) |
 | **CI** | **green at `b5defab`** (`main` after #67, #68, #57, #63 and #66, merged 2026-12-16). The check job runs on Python 3.11 and 3.13 |
@@ -21,7 +21,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 | **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). It is the provider default in `gemini.py` and pinned in the run configs since #67 (2026-12-16); `gemini-3.5-flash`, chosen in I28, no longer exists (`RESULTS.md` F-13). Swapping is one config key |
 | **API key present** | **yes**, Gemini, project `mmlsa-phase-b`: in `.env` on the first computer and in Colab Secrets as `GEMINI_API_KEY`; none on the second computer. **Billing is set up since 2026-11-24**: paid Tier 1, prepay with auto-reload off, so the key stops rather than charging when the balance runs out. Google Cloud credit claimed on the billing account covers the measured cost of the remaining project |
 | **Quota** | **paid Tier 1** since 2026-11-24, about 4,000 requests a minute and 4 million input tokens a minute for `gemini-3.1-flash-lite` (F-13). The free-tier figures it replaces are in F-12 and F-13. `configs/default.yaml` still asks for 4 per minute at concurrency 1; the notebook's `TIER = "paid"` raises that to 240 and 8. The offline backends are not throttled at all (`DECISIONS.md` I29) |
-| **Blocked on** | **Nothing technical.** The no-noise variant waits for the team's OK on its cost; M16 waits for #61's documentation conflict; the held-out and mixture checks wait for #69. The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
+| **Blocked on** | **Nothing technical.** M16 waits for #61's documentation conflict; the held-out and mixture checks wait for #69. The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
 
 ## Milestone board
 
@@ -43,7 +43,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M11 | Stage 2, reproducibility and sensitivity | **measured 2026-12-16, acceptance waits for Q28.** Sweep `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12: no label moves across five runs or across `P` from 200 to 600 (F-03, F-04), but 87.5 percent of chunks exceed the CV bound, which by Book A's rule means raise `M`; the variation comes from the runs' profiles (F-22), so we recommend `M` = 3 |
 | M12 | Stage 3, full corpus run | **done 2026-12-16.** Run `20261216T1757-ff6f0132-s20260731-full` on the corrected corpus, $11.29: `tau` 0.0487 (flagged, GMM agrees), 9 suspicious, metric 1 pass, metric 3 fail 1 of 5 (Q26), kappa 0.135 against the 2025 study (F-21, #60). The first run of 2026-12-15 (F-05) stays recorded, superseded |
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
-| M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). Mixture and held-out wait for #69; the noise check waits for the no-noise run's cost. The replayed bundles (#46) are not yet recorded |
+| M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). Mixture and held-out wait for #69. The replayed bundles (#46) are not yet recorded |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7. Left: the results in `README.md`, the archive published for examiners, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
 | M16 | Distance-metric comparison (optional) | **in review** (#61, Miron): tested merged with `main` (gate clean) and on the first run of record, where its `fwed`-Otsu row reproduces F-05; waits for a conflict in two documentation files. Then run on the run of record, no API calls |
 | M17 | Iterative purification (optional) | not started |
@@ -92,9 +92,10 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Mark #60 ready** and ask Miron to review it: the repeated run of record, the control experiment,
-   the calibration check and the Stage 2 sweep.
-2. **The no-noise variant:** a dry run for its exact cost, then the team's OK before it runs.
+1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
+   calibration check, the Stage 2 sweep and the noise check.
+2. **Appendix 1 and the release:** the run of record's id, archive checksum and expected output in
+   `docs/REPRODUCIBILITY_GUIDE.md`; publish the archive as a GitHub release once the team agrees.
 3. **M16 (#61):** Miron resolves the conflict; approve, merge, run it on the run of record ($0).
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
@@ -110,12 +111,12 @@ In order. Keep this list short; three to five items.
 | **Whether the extraction prompt should require a single unified profile** | next meeting; `docs/OPEN_QUESTIONS.md` Q15. `docs/PROMPTS.md` is frozen, so this needs their word rather than an edit | 2026-08-29 |
 | ~~Billing on the API project~~ | **done 2026-11-24**: Tier 1, prepay, auto-reload off. What the college reimburses is still agenda item C | 2026-08-29 |
 | **How Step 1 is run, so that the profile describes the whole corpus** | next meeting; `docs/OPEN_QUESTIONS.md` Q18, agenda item J. Blocks M10: the pilot's profile described one play (F-15) | 2026-11-26 |
-| **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15) | 2026-11-26 |
+| **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15); on the full corpus 43 of 49 creations score lower without noise, median ratio 0.85 (F-08) | 2026-11-26 |
 | **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q26, agenda item R | 2026-12-15 |
 | ~~The repeated run of record~~ | **done 2026-12-16** (F-21) | 2026-12-15 |
 | **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
 | **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |
-| **The no-noise variant** | the team's OK on its cost: 5,344 new calls by the dry run, about $7.40 | 2026-12-16 |
+| ~~The no-noise variant~~ | **done 2026-12-16** (F-08, $6.87; the noise check passes) | 2026-12-16 |
 | **M16 (#61)** | a conflict in `docs/DECISIONS.md` and `docs/SESSION_LOG.md`, then approval | 2026-12-16 |
 | **The held-out and mixture checks** | #69, the texts cut to the works (Miron) | 2026-12-16 |
 | **Two creations in old spelling: keep, modernise, or normalise** | next meeting; `docs/OPEN_QUESTIONS.md` Q27, agenda item S. Interim: kept as given (lands with #57) | 2026-12-15 |

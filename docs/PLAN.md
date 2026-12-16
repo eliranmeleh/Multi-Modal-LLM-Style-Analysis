@@ -352,6 +352,12 @@ the verification with a single command, so this must genuinely be one command.
 > checks wait for #69; the noise check needs the no-noise run, which waits for its cost to be approved.
 > No bundle is recorded yet.
 
+> **Noise measured 2026-12-16** (`docs/RESULTS.md` F-08): the no-added-noise variant
+> `20261216T1943-8a6766d3-s20260731-full` against the run of record, check run
+> `20261216T2008-167df6c8-s20260731-noise`: 0 of 34 non-borderline creations change label, pass.
+> Two of the four checks are measured; mixture and held-out wait for #69, and the box stays open until
+> all four bundles are recorded.
+
 ### [ ] M15. Reporting and repository finalization
 
 Run report generator, all figures, `README.md` with results and reproduction instructions, artifact

@@ -599,6 +599,12 @@ rewrites under one profile, which is F-22's, and passes.
 **Recommendation.** (a), with (c) as its justification: the rule's purpose, averaging away the model's
 own randomness, is met because that randomness is almost absent at temperature 0.
 
+**Update, 2026-12-16: the run without noise (F-08) measures the explanation.** With the foreign texts
+removed, the median spread of a creation's score over the three runs falls from 0.0111 to 0.0019,
+about a sixth, and no non-borderline label changes. The variation the rule reacts to is mostly the noise
+injection, as stated above. The model's own share is small but not zero: 85.7 percent of identical
+rewrite prompts got identical answers. The recommendation stands.
+
 ---
 
 ## Resolved

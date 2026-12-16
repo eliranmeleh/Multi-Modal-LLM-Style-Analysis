@@ -28,7 +28,7 @@ finding you wish you had got.
 | Calibration | Delta variance small across repeated rewrites | **pass** | F-22: 99 of 100 chunks have CV at most 0.15; 90 of the 100 got the same text five times |
 | Synthetic mixture | Spliced creations flagged, delta peaks at splice positions | not measured | waits for the mixture sources to be cut to the works (#69) |
 | Held-out generalization | Reserved unseen texts classified correctly | not measured | waits for the held-out texts to be cut to the works (#69) |
-| Noise robustness | Authentic labels stable with and without injected noise | not measured | F-21: both injected foreign creations scored above `tau`; the variant without noise is not yet run |
+| Noise robustness | Authentic labels stable with and without injected noise | **pass** | F-08: 0 of 34 non-borderline creations change label without noise; both injected foreign creations scored above `tau` (F-21) |
 
 ---
 
@@ -416,11 +416,58 @@ known splice positions.
 
 ---
 
-### F-08. Noise robustness
-**Milestone:** M14. **Status:** pending.
+### F-08. Noise robustness: no clear label moves without the foreign texts, and they cause most of the spread between runs
 
-With-noise versus without-noise variants compared. Also report where each injected foreign creation
-landed relative to `tau`.
+**Milestone:** M14. **Status:** measured; **the noise check passes.**
+**Runs:** without noise `20261216T1943-8a6766d3-s20260731-full`, live, 2026-12-16, at `b5defab`
+(`dirty: false`), the run of record's configuration with `--set noise.enabled=false` (and
+`--set llm.requests_per_minute=240`, which changes no request). 8,060 calls: 2,712 from the cache (run 1,
+whose requests are the run of record's run 1, and the extraction bins the foreign texts had not
+changed), 5,348 live; none failed. 7,446,483 input and 3,337,601 output tokens, $6.87, 24 minutes.
+The check: `python -m mmlsa experiment noise --config configs/full.yaml --with-noise
+20261216T1757-ff6f0132-s20260731-full --without-noise 20261216T1943-8a6766d3-s20260731-full`, run
+`20261216T2008-167df6c8-s20260731-noise`, no model calls. Both run directories' small files are
+committed; the check's `CHANGES.md` lists the one field changed in the copy.
+
+**The check.** `docs/SPEC.md` section 7: no creation outside the borderline band of either run may
+change label. **0 of 34 changed; 15 borderline creations are left out.** Pass.
+
+| | With noise (F-21) | Without noise |
+|---|---|---|
+| `tau` | 0.0487 | 0.0424 |
+| suspicious | 9 | 12: the same 9, plus King Henry V, King Henry VI Part 1 and Locrine / Mucedorus |
+| bimodality flag | raised | raised (gap 0.42 SD at the split, against 0.5) |
+| median SD of a creation's score over the 3 runs | 0.0111 | 0.0019 |
+
+The three creations that join the suspicious set were all borderline in the run of record (ranks 12 to
+14, within 0.0062 of its `tau`). The two runs' scores correlate at Pearson 0.957 and Spearman 0.945.
+43 of 49 creations score lower without noise (median ratio 0.85): the runs with a foreign text in the
+profile move every score up as well as apart. Without noise the run of record's nine suspicious creations
+are nine of the ten highest; the tenth is King Henry V, which rises from rank 13 to 6. The seven
+apocryphal plays of F-21's suspicious set stay suspicious.
+
+**Where the foreign texts landed** (from the run of record's `noise_diagnostics.csv`): The Fatal Dowry
+0.1162 in run 2, rank 2 of 50; The Scottish History of James the Fourth 0.0740 in run 3, rank 3 of 50.
+Both are above `tau`, as F-21 reports.
+
+**The spread between runs comes mostly from the noise.** Without noise the median spread of a
+creation's score over the three runs falls from 0.0111 to 0.0019, about a sixth. What is left has two
+sources, both measured here:
+
+- Runs 2 and 3 sent the same 2,663 rewrite prompts, about eleven minutes apart, each under its own
+  cache key (I32). 2,281 answers (85.7 percent) came back byte for byte the same; the largest difference
+  between a creation's `s_2` and `s_3` is 0.0040. This matches the calibration check (F-22: 90 of 100
+  chunks gave the same text five times).
+- Of the 20 extraction bins, 19 got the same answer as in the run of record. Bin 15 sent the same
+  prompt (`prompt_sha256` equal) and got a different answer at 19:44 than at 17:57; asked again at 19:55
+  it gave the 19:44 answer. That changed the merged profile of runs 2 and 3, so run 1 (from the cache)
+  differs from them: median `|s_1 - s_2|` 0.0030, largest 0.0233.
+
+This answers the question F-21 left open for Q28: the chunk-level variation the sweep found (F-03) is
+mostly the foreign text in each run's profile, not the model. More runs would add more foreign
+profiles, not less spread. It also qualifies F-17: at temperature 0 the model answers an identical
+request identically most of the time, not always; at this scale about one rewrite in seven, and one
+long extraction request in twenty, came back different.
 
 ### F-09. The first real calls, and the model of record
 
@@ -918,6 +965,11 @@ plays.
 
 **Action.** Recorded with the team's decisions of 2026-12-04 (I42 to I47). For the supervisors: Q24,
 what the `M` runs are for when the model does not vary.
+
+**Update, 2026-12-16 (F-08).** On the full corpus the answers were not always identical: of 2,663
+identical rewrite prompts sent twice eleven minutes apart, 2,281 (85.7 percent) came back the same, and
+one of 20 extraction requests changed its answer within two hours. The runs without noise are close,
+not copies.
 
 ### F-18. The corpus is now the reference paper's own files, and they differ from our reconstruction mostly in edition
 

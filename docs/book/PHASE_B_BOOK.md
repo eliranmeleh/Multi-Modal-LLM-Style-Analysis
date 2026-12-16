@@ -173,7 +173,7 @@ down before every run, and every reported number comes from a saved run director
 | 3. Full corpus, all 49 | E4 | M12 | Which creations are suspicious? | Success metric 3; agreement with the prior study | Not started |
 | 4. Purification (optional) | | M17 | Only if `tau` is unstable | | Not started |
 | 5. Control: profile prompt against "in the author's style", about 300 chunks | E5 | M13 | Does the profile matter, or only the model's memory? | Success metric 2 | Code built, not run |
-| Validation checks (Book A 4.9) | E6 | M14 | Calibration, synthetic mixture, held-out texts, noise against no noise | The conditions of Book A 4.9 | Code built, not run |
+| Validation checks (Book A 4.9) | E6 | M14 | Calibration, synthetic mixture, held-out texts, noise against no noise | The conditions of Book A 4.9 | Calibration **pass** (F-22), noise **pass** (F-08); mixture and held-out not yet run |
 | Comparisons | E7 | M16 | Which distance and classifier separate best? | Reported side by side | Not started |
 
 Book A presents FWED and Otsu's method as one option among several, the "multi-modal" view of style in
@@ -370,7 +370,7 @@ acceptance criterion and counts as done only when it passes, in CI as well as lo
 | M11 | Stage 2, stability and `P` sweep | Measured; the rule for `M` waits for the supervisors (Q28) |
 | M12 | Stage 3, full corpus | Not started |
 | M13 | Stage 5, control experiment | Code built, not run |
-| M14 | The four validation checks | Code built, not recorded |
+| M14 | The four validation checks | Calibration and noise measured, both pass; mixture and held-out wait for #69 |
 | M15 | Report, release, reproduce | Code built; accepted only on the run of record |
 | M16, M17 | Distance and classifier comparison; purification (only if `tau` is unstable) | Not started |
 
@@ -734,7 +734,8 @@ same 257 rewrites, byte for byte, and run 1's answers were six days older than t
 temperature 0 this model adds no variation of its own: without noise the `M` runs are copies, and in
 the main proposal they differ only by their noise creation, which moved the mean of the five plays from
 0.0558 without noise to 0.0848 with The Fatal Dowry and 0.0440 with James the Fourth. F-15's halving
-without noise did not recur (Q19), and the variant without noise is simply run 1 (I45, Q24).
+without noise did not recur (Q19), and the variant without noise is simply run 1 (I45, Q24). On the
+whole corpus the copies turned out close but not exact (F-08, Section 7.6).
 
 ### 7.6 Results of the run of record
 
@@ -824,8 +825,18 @@ creation. More runs would not shrink it. We keep `M` = 3 and have put the rule t
 a clean checkout of `b5defab`, with no key, `reproduce` regenerated `scores.csv` and `threshold.json`
 byte for byte (F-19), which is the acceptance test of M15.
 
+**Noise (F-08).** The run of record was repeated with noise injection off; run 1 and the unchanged
+extraction bins came from the cache, and the rest cost $6.87. No creation outside the borderline band
+changed label (0 of 34; 15 borderline left out), so the noise check passes. Without noise `tau` is
+0.0424 and 12 creations are suspicious: the nine of the run of record and three of its borderline
+creations, King Henry V, King Henry VI Part 1 and Locrine / Mucedorus. The median spread of a
+creation's score over the three runs falls from 0.0111 to 0.0019. The noise is therefore the main
+source of the variation between runs, which supports keeping `M` = 3 (Q28). What remains is the
+model: two identical sets of 2,663 rewrite prompts, sent eleven minutes apart, got the same answer for
+85.7 percent of the chunks, and one of the 20 extraction requests changed its answer within two hours.
+
 - <TBD: the chunk-level comparison of the co-authors' scenes, if the supervisors agree (Q26).>
-- <TBD: the held-out, mixture and noise checks, each measured value beside its condition.>
+- <TBD: the held-out and mixture checks, each measured value beside its condition (#69).>
 - <TBD: scores split by genre, plays against poems (Q5), and the distance and classifier comparison
   (E7, #61).>
 
@@ -857,9 +868,11 @@ byte for byte (F-19), which is the acceptance test of M15.
 4. Hosted models change behind the same name: two models we configured became unavailable, and a
    byte-identical request gave a different profile three months apart. Reproducibility must rest on
    recorded answers, which is how the project is built.
-5. Within a week, at temperature 0, the model answered identical requests identically (F-17). The
-   averaging over `M` runs therefore averages over injected noise creations, not over the model's own
-   variation, and the variant without noise costs a single run.
+5. At temperature 0 the model answers identical requests identically most of the time, not always:
+   on five plays all 257 rewrites held for a week (F-17); on the whole corpus 85.7 percent of the
+   rewrites and 19 of the 20 extraction requests did (F-08). The averaging over `M` runs is therefore
+   mostly over the injected noise creations, which is where most of the spread between runs comes
+   from.
 6. The run of record separates whole works by other hands: the highest scores belong to apocryphal
    plays, both injected foreign texts land above `tau`, and correcting the corpus left the order almost
    unchanged. It flags only one of the five collaborations in which Shakespeare wrote much of the play,
@@ -870,7 +883,8 @@ byte for byte (F-19), which is the acceptance test of M15.
 7. The profile matters: the control experiment shows that the distance the method measures is to the
    corpus as the profile describes it, not to the model's memorized picture of the author (F-06).
    The labels hold across five runs and across chunk lengths from 200 to 600 words (F-03, F-04).
-   <TBD: whether the injected noise matters (M14).>
+   Without the foreign texts no clear label moves, and the spread between runs falls to a sixth: the
+   noise check passes, and most of the variation between runs is the noise, not the model (F-08).
 
 ## 8. Lessons learned
 
@@ -915,9 +929,10 @@ Book A states metric 1 as "at least 40 of 49". If only the six named borderline 
 the bar it implies is 43; we keep Book A's number as the metric and report the result against both.
 The run of record meets both: 44 of 49.
 
-Of the four validation checks of Book A 4.9, calibration is measured and passes (F-22: 99 of 100
-chunks at a coefficient of variation of at most 0.15, against 90 required); the other three are built
-but not yet measured. The numbers behind their
+Of the four validation checks of Book A 4.9, two are measured and pass: calibration (F-22: 99 of 100
+chunks at a coefficient of variation of at most 0.15, against 90 required) and noise robustness (F-08:
+0 of 34 non-borderline creations change label without noise). The held-out and mixture checks are
+built but not yet measured. The numbers behind their
 worded conditions were fixed on 4 December (I46), before any check is recorded, so that no threshold is
 chosen after seeing its result; two of the checks still need changing before they can say anything
 (Q21 points 4 and 5). <TBD: the verdict of each check, from Section 7.6.>
