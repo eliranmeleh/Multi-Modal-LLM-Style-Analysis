@@ -1,0 +1,59 @@
+{
+  "M": 5,
+  "P": 600,
+  "calls": {
+    "by_tag": {
+      "profile": 14,
+      "profile_merge": 5,
+      "rewrite": 1000
+    },
+    "cached": 49,
+    "failed": 0,
+    "input_tokens": 2289430,
+    "live": 970,
+    "output_tokens": 919281,
+    "replayed": 0,
+    "total": 1019
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "b7ba32f41db9078770f4fc3f2dbc5a9c5384b6854a91969d228296a1486b2ce9",
+  "counts": {
+    "n_chunks_failed": 0,
+    "n_chunks_retried": 2,
+    "n_creations": 5,
+    "n_scored": 5,
+    "n_unreliable": 0,
+    "unreliable_creations": []
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-16T19:25:36Z",
+  "git_commit": "b5defab1cee56123c116ed2f9c87475873872d73",
+  "llm_mode": "live",
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {
+      "2": "noise_fatal_dowry",
+      "3": "noise_james_the_fourth",
+      "4": "noise_lady_of_pleasure",
+      "5": "noise_noble_spanish_soldier"
+    },
+    "enabled": true,
+    "injected": [
+      "noise_fatal_dowry",
+      "noise_james_the_fourth",
+      "noise_lady_of_pleasure",
+      "noise_noble_spanish_soldier"
+    ]
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "run_id": "20261216T1848-c53f0f1b-s20260731-sensitivity-P600",
+  "seed": 20260731,
+  "started_utc": "2026-12-16T19:19:39Z",
+  "threshold": {
+    "flagged": false,
+    "method": "otsu_exact",
+    "tau": 0.045726457030226715
+  }
+}

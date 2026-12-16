@@ -19,7 +19,7 @@ finding you wish you had got.
 
 | Success metric | Target | Status | Evidence |
 |----------------|--------|--------|----------|
-| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | **pass** | F-21: 0 of 30 judged creations changed label; 44 of 49 keep one label. Run of record `20261216T1757-ff6f0132-s20260731-full` |
+| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | **pass** | F-21: 0 of 30 judged creations changed label; 44 of 49 keep one label. Run of record `20261216T1757-ff6f0132-s20260731-full`. Stage 2 (F-03, F-04): no label moves in five runs or across `P` from 200 to 600 |
 | 2. Profile contribution | Mode A delta significantly lower than Mode B, paired t-test at `alpha = 0.05` | **pass** | F-06: 300 pairs, mean difference -0.0458, two-sided p = 6.3e-15, `d_z` -0.47 |
 | 3. Agreement with consensus | At least 4 of the 5 firmest cases classified correctly | **fail** | F-21: 1 of 5, King Henry VIII, suspicious and borderline. Q26 |
 
@@ -166,19 +166,84 @@ with no overlap.
 
 ---
 
-### F-03. Run-to-run stability
-**Milestone:** M11. **Status:** pending.
+### F-03. Run-to-run stability: no label moves in five runs, but most chunks do, because each run has its own profile
 
-Per-creation mean, standard deviation, coefficient of variation, and whether the label moved across
-the `M` runs. Recommendation for `M`.
+**Milestone:** M11, Stage 2 (`docs/EXPERIMENTS.md`). **Status:** measured; **(a) passes**; the `M`
+recommendation goes to the supervisors (Q28).
+**Run:** sweep `20261216T1848-c53f0f1b-s20260731-sensitivity`, live, 2026-12-16, 18:48 to 19:25 UTC, code at `b5defab`:
+`python -m mmlsa experiment sensitivity --config configs/sensitivity.yaml --set llm.requests_per_minute=240 --set llm.concurrency=8 --yes`.
+The five proof-of-concept creations (A Yorkshire Tragedy, King Henry VIII, Timon of Athens, Hamlet,
+Macbeth), `M` = 5 at each `P`, noise in runs 2 to 5 (The Fatal Dowry, James the Fourth, The Lady of
+Pleasure, The Noble Spanish Soldier). The stability table is read at `P` = 400. 8,328 live calls over the
+five values of `P`, none failed, plus 231 from a first start of the same sweep stopped after a few
+minutes because `configs/sensitivity.yaml` inherits a concurrency of 1 (sweep
+`20261216T1843-eccab6c6-s20260731-sensitivity`, abandoned; its answers were reused from the cache).
+In all 8,559 live calls, 9,038,334 input and 4,572,353 output tokens, **$9.12**. Every run's
+`code_version.json` reads `dirty: true`: the checkout held the run of record's generated report,
+untracked, and the check counts any untracked file outside `docs` and `tests` (#73). No code differed
+from `b5defab`. The sweep's tables and each run's scores and threshold are committed under `runs/`.
+
+**Result, at `P` = 400.**
+
+| Creation | Runs 1 to 5 | Mean | SD | CV | Labels |
+|----------|-------------|------|----|----|--------|
+| A Yorkshire Tragedy | 0.0962, 0.0956, 0.0726, 0.0922, 0.0875 | 0.0888 | 0.0097 | 0.109 | s s s s s |
+| King Henry VIII (exempt) | 0.0636, 0.0695, 0.0518, 0.0685, 0.0625 | 0.0632 | 0.0070 | 0.111 | s s s s s |
+| Timon of Athens (exempt) | 0.0345, 0.0420, 0.0285, 0.0398, 0.0305 | 0.0351 | 0.0058 | 0.165 | a a a a a |
+| Macbeth | 0.0320, 0.0303, 0.0289, 0.0296, 0.0372 | 0.0316 | 0.0034 | 0.106 | a a a a a |
+| Hamlet | 0.0317, 0.0318, 0.0218, 0.0369, 0.0262 | 0.0297 | 0.0058 | 0.196 | a a a a a |
+
+Each run is thresholded on its own scores (`tau` 0.0490, 0.0557, 0.0404, 0.0542 and 0.0499). **No
+creation changes label in five runs**; the condition counts three, since King Henry VIII and Timon of
+Athens are consensus cases and exempt, so on this subset it is a weak test, and the full corpus's 0 of
+30 (F-21) is the stronger one. The labels of the first three runs equal those of all five
+(`m_check.csv`).
+
+**The chunks are another matter.** Of the 255 chunks, 223 (87.5 percent) have a coefficient of
+variation across the five runs above 0.15, the calibration bound; the median is 0.44, and 10 chunks have
+0. Book A's rule is to raise `M` and repeat when that share is non-trivial, and the sweep's verdict says
+so ("raise M above 5 ... repeat the sweep"). We have not repeated it, for a reason the calibration check
+gives (F-22): under one profile the model returns the same rewrite almost every time. The variation
+between runs therefore comes from the runs' different profiles, each extracted with a different foreign
+creation in the corpus, not from sampling; more runs would add more profiles, and the CV of a chunk would
+not fall. Creation scores, which average all of a creation's chunks, vary far less (CV 0.11 to 0.20), and no label
+moves.
+
+**What it means.** Stage 2's first condition passes, here and on the full corpus. The rule for `M` was
+written for a model whose repeated answers differ; this one's do not, and the variation it would average
+away is the variation the noise step puts in on purpose. `M` = 3 stays, and the question goes to the
+supervisors (Q28): whether to keep `M` = 3 with this reading, or to raise `M` as the rule says.
 
 ---
 
-### F-04. Chunk-length sensitivity
-**Milestone:** M11. **Status:** pending.
+### F-04. Chunk-length sensitivity: the labels hold from 200 to 600 words; the scores fall as chunks grow
 
-Labels as a function of `P` over 200, 300, 400, 500, 600, on the proof-of-concept subset.
-Note in the writeup that the sweep runs on a subset, and why.
+**Milestone:** M11, Stage 2. **Status:** measured; **(b) passes.**
+**Run:** the sweep of F-03, `20261216T1848-c53f0f1b-s20260731-sensitivity`: one run of `M` = 5 at each `P`, the five proof-of-concept
+creations. The sweep runs on that subset, not the 49, because each `P` is a full set of `M` runs and
+re-chunks every creation: scaled from these calls, the sweep would cost about $100 on the 49, against
+$9.12 on these five.
+
+| Creation | `P` = 200 | 300 | 400 | 500 | 600 | Label at every `P` |
+|----------|-----------|-----|-----|-----|-----|--------------------|
+| A Yorkshire Tragedy | 0.1069 | 0.0930 | 0.0888 | 0.0896 | 0.0797 | suspicious |
+| King Henry VIII (exempt) | 0.0851 | 0.0724 | 0.0632 | 0.0607 | 0.0588 | suspicious |
+| Timon of Athens (exempt) | 0.0489 | 0.0449 | 0.0351 | 0.0333 | 0.0326 | authentic |
+| Hamlet | 0.0517 | 0.0361 | 0.0297 | 0.0274 | 0.0250 | authentic |
+| Macbeth | 0.0487 | 0.0335 | 0.0316 | 0.0279 | 0.0256 | authentic |
+| `tau` | 0.0684 | 0.0587 | 0.0491 | 0.0470 | 0.0457 | |
+| live calls | 2,763 | 1,959 | 1,463 | 1,173 | 970 | |
+
+**No creation changes label across the five lengths.** The order is the same from 300 to 600 words:
+A Yorkshire Tragedy, King Henry VIII, Timon of Athens, then the two tragedies. At 200 words Hamlet moves
+from last to third, just above Timon (0.0517 against 0.0489), still below `tau`. The scores fall as
+the chunk grows (A Yorkshire Tragedy alone rises slightly, from 400 to 500): by 28 to 43 percent for the
+three authentic plays between 200 and 400 words, by 7 to 19 percent between 400 and 600. A short chunk is
+rewritten more, in proportion, than a long one.
+
+**What it means.** The result does not depend on `P` = 400, Book A's choice: the labels hold from 200
+to 600, and the order holds from 300. Scores are comparable only at one `P`. 400 stays, as specified;
+it is also where most of the fall with `P` is over, at about half the calls of 200.
 
 ---
 
@@ -316,7 +381,8 @@ the configuration of the run of record (F-21). A stratified sample of 300 of the
 rewritten under the run's profile (Mode A) and under the generic instruction naming the author
 (Mode B, I38). Step 1 and the 300 Mode A rewrites are the run of record's own requests and came from
 the cache (321 calls); the 307 Mode B calls were live, 7 of them retries after validation. 191,303
-input and 192,238 output tokens, **$0.34**. No pair was lost.
+input and 192,238 output tokens, **$0.34**. No pair was lost. Its `code_version.json` reads `dirty: true` only
+because the checkout held the run of record's generated report, untracked (#73); no code differed.
 
 | | |
 |---|---|
@@ -1153,7 +1219,8 @@ the run of record (F-21):
 A stratified sample of 100 chunks from 48 creations, each rewritten five times under run 1's profile,
 all else constant. Repeat 1 is the run of record's own answer, from the cache; repeats 2 to 5 are new
 samples of the same request under their own cache keys (I32). 400 live calls, none failed; 450,228
-input and 249,858 output tokens, **$0.49**.
+input and 249,858 output tokens, **$0.49**. `dirty: true` in its `code_version.json` has the cause
+stated in F-06 (#73).
 
 **Result.** 99 of the 100 chunks have a coefficient of variation of the delta at most 0.15; the check
 requires 90 (Q21). 97 have a CV of exactly 0, and the largest is 0.37. The reason is plain in the

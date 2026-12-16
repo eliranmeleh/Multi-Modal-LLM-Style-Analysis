@@ -1,0 +1,37 @@
+{
+  "between_class_variance": 0.0004135418190014361,
+  "borderline": [],
+  "diagnostics": {
+    "bimodal": true,
+    "candidate_variances": [
+      9.377132238122105e-05,
+      0.00024183933164767876,
+      0.0004135418190014361,
+      0.0003120753677725579
+    ],
+    "flags": [],
+    "gap": 0.02620053619336596,
+    "gap_ratio": 1.2160485868380766,
+    "n_candidate_splits": 4,
+    "n_scores": 5,
+    "separability": 0.8908425040394876,
+    "skimage_difference": 0.013162563208415266,
+    "skimage_outside_gap": 6.229511173228702e-05,
+    "skimage_same_gap": true,
+    "skimage_same_partition": false,
+    "skimage_tau": 0.03256389382181145,
+    "split_index": 3,
+    "split_lower": 0.032626188933543736,
+    "split_upper": 0.058826725126909694,
+    "total_variance": 0.00046421428830152156
+  },
+  "flagged": false,
+  "method": "otsu_exact",
+  "n_authentic": 3,
+  "n_suspicious": 2,
+  "suspicious": [
+    "a_yorkshire_tragedy",
+    "king_henry_viii"
+  ],
+  "tau": 0.045726457030226715
+}

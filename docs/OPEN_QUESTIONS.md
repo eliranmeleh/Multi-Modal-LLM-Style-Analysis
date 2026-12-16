@@ -576,6 +576,31 @@ it needs no new call. If the supervisors prefer (a), the two plays are replaced 
 
 ---
 
+## Q28. Most chunks vary between runs: raise `M`, as Book A's rule says, or keep `M` = 3?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-16, Stage 2 sweep (`docs/RESULTS.md` F-03).
+
+Book A's Stage 2 says that if the coefficient of variation is large on a non-trivial fraction of chunks,
+`M` is raised and the sweep repeated. In the sweep, 87.5 percent of the chunks at `P` = 400 have a CV
+above 0.15 across five runs, so the rule says raise `M`. But the calibration check (F-22) shows that
+under one profile the model returns the same rewrite almost every time: 90 of 100 chunks got the same
+text five times. The variation between runs comes from each run's profile, extracted with a different
+foreign creation in the corpus. More runs add more profiles; a chunk's CV would not fall. Meanwhile no
+creation's label moves, in three runs on the full corpus (F-21) or in five on the subset (F-03), and the
+first three runs give the same labels as all five.
+
+**Options.** (a) Keep `M` = 3 and report the chunk CV with this explanation. (b) Raise `M` to 5 or more
+on the full corpus, as the rule reads: about $3.80 per added run, $7.50 for `M` = 5, and the CV is
+not expected to change.
+(c) Measure the rule against the variation it was written for: the CV of a chunk across repeated
+rewrites under one profile, which is F-22's, and passes.
+
+**Interim behaviour:** (a). The run of record stays at `M` = 3.
+
+**Recommendation.** (a), with (c) as its justification: the rule's purpose, averaging away the model's
+own randomness, is met because that randomness is almost absent at temperature 0.
+
+---
+
 ## Resolved
 
 *(Move entries here with the date and the resolution.)*
