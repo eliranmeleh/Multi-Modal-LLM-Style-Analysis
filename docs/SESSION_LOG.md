@@ -34,7 +34,7 @@ distances and classifiers, with no model call, and name the pair that separates 
 - `src/mmlsa/pipeline/classify.py`: `kmedoids_2` and `isolation_forest`.
 - `src/mmlsa/experiments/metrics.py` and `python -m mmlsa experiment metrics --baseline R`:
   `comparison.csv`, `scores.csv`, `summary.md`, `manifest.json` in a new run directory.
-- `docs/DECISIONS.md` I50; the design's sections 3, 5 and 8 corrected to the code.
+- `docs/DECISIONS.md` I51; the design's sections 3, 5 and 8 corrected to the code.
 
 **Verified.** The changed test files only: `unit/test_config.py`, `test_distances.py`,
 `test_fwed.py`, `test_classifiers.py`, `test_otsu.py`, `test_metrics.py`, `test_cli.py`,
@@ -45,7 +45,7 @@ clean on the changed files. On the mini corpus the `fwed`–`otsu` row reproduce
 **Decided.** The Isolation Forest's `tau` sits below the lowest outlier above the median, so the
 suspicious set is closed upward even where the forest skipped a score; `monotone` records when it
 did. A span within floating error counts as flat in `combined`. Each run of `combined` is normalized
-on its own for the `unstable` count. All recorded in I50.
+on its own for the `unstable` count. All recorded in I51.
 
 **Surprised by.** Two things. The rule written in the design, the midpoint between the highest
 unflagged score and the lowest flagged one, can fail to separate the two groups: the forest may flag a

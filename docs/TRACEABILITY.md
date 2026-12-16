@@ -19,9 +19,9 @@ not there.
 | 1. Style-profile extraction | 4.6.1 Step 1 | `pipeline/profile.py`, `pipeline/profile_sources.py` (the one-creation check, I37) | `unit/test_prompt_neutrality.py`, `unit/test_profile_sources.py`, `integration/test_pipeline_end_to_end.py`, `integration/test_orchestrator.py` |
 | 2. Full-text chunking | 4.6.1 Step 2 | `chunking.py` | `unit/test_chunking.py` |
 | 3. LLM rewriting | 4.6.1 Step 3 | `pipeline/rewrite.py` | `unit/test_rewrite_validation.py` |
-| 4. Function-Word Edit Distance | 4.6.1 Step 4, 4.6.3 | `distance/fwed.py`, `distance/tokenize.py`; the M16 alternatives `distance/frequency.py`, `distance/signal.py` (I50) | `unit/test_fwed.py`, `unit/test_tokenize.py`, `unit/test_function_words.py`, `unit/test_distances.py` |
+| 4. Function-Word Edit Distance | 4.6.1 Step 4, 4.6.3 | `distance/fwed.py`, `distance/tokenize.py`; the M16 alternatives `distance/frequency.py`, `distance/signal.py` (I51) | `unit/test_fwed.py`, `unit/test_tokenize.py`, `unit/test_function_words.py`, `unit/test_distances.py` |
 | 5. Per-creation aggregation | 4.6.1 Step 5 | `pipeline/score.py` | `unit/test_aggregate.py` |
-| 6. Threshold classification | 4.6.1 Step 6 | `pipeline/classify.py`; `kmedoids_2` and `isolation_forest` for M16 (I50) | `unit/test_otsu.py`, `unit/test_classifiers.py` |
+| 6. Threshold classification | 4.6.1 Step 6 | `pipeline/classify.py`; `kmedoids_2` and `isolation_forest` for M16 (I51) | `unit/test_otsu.py`, `unit/test_classifiers.py` |
 | `M` independent runs, noise injection | 4.6.1, 4.9 | `pipeline/orchestrator.py`, `pipeline/noise.py` | `unit/test_noise_selection.py`, `integration/test_pipeline_end_to_end.py` |
 | Pseudocode (Figure 2) | 4.6.2 | `pipeline/orchestrator.py` | `integration/test_pipeline_end_to_end.py` |
 | Optional purification | 4.6.1, 4.3 Stage 4 | `experiments/purification.py` | deferred, Phase B optional |
@@ -86,7 +86,7 @@ recorded. The mechanics, the replay included, are tested offline in
 | 3. Full corpus run | `configs/full.yaml` | M12 | F-05 |
 | 4. Optional refinement | `configs/purification.yaml` | M17 | conditional |
 | 5. Control experiment and comparison | `configs/control.yaml` | M13 | F-06 |
-| Distance and classifier comparison (I50) | any finished run, `experiment metrics` | M16 | `experiments/metrics.py`; `unit/test_metrics.py`, `integration/test_metric_comparison.py`, `unit/test_cli.py` |
+| Distance and classifier comparison (I51) | any finished run, `experiment metrics` | M16 | `experiments/metrics.py`; `unit/test_metrics.py`, `integration/test_metric_comparison.py`, `unit/test_cli.py` |
 
 ## Risks (book section 4.10)
 

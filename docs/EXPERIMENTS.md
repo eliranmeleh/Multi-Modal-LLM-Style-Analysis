@@ -180,7 +180,7 @@ python -m mmlsa experiment metrics --config configs/full.yaml --baseline <RUN_ID
 It rescores the baseline's saved rewrites under `fwed`, `fw_freq_cosine`, `fw_freq_manhattan`,
 `signal` and their `combined` score, classifies each with `otsu`, `gmm`, `kmedoids` and two Isolation
 Forest variants, and writes `comparison.csv`, `scores.csv` and `summary.md` to a new run directory. No
-call, so no `--yes`. The definitions and the selection rule are `DECISIONS.md` I50 and
+call, so no `--yes`. The definitions and the selection rule are `DECISIONS.md` I51 and
 `docs/designs/M16-distance-and-classifier-comparison.md`.
 
 ## Reporting standard
