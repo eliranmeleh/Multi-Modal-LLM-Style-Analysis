@@ -169,7 +169,7 @@ down before every run, and every reported number comes from a saved run director
 |---|---|---|---|---|---|
 | 1. Proof of concept: Macbeth, Hamlet, Henry VIII, Timon of Athens, A Yorkshire Tragedy | E1 | M10 | Do the scores separate known cases? | The prediction in `configs/poc.yaml` | Pilot run (F-15); run of record waits for the supervisors |
 | 2a. Run-to-run stability | E2 | M11 | Do labels hold across runs? | Success metric 1 | Code built, not run |
-| 2b. Chunk length, `P` from 200 to 600 | E3 | M11 | Do labels hold across `P`? | Labels stable over `P` | Code built, not run |
+| 2b. Chunk length, `P` from 200 to 600 | E3 | M11 | Do labels hold across `P`? | Labels stable over `P` | **Pass**: no label moves from 200 to 600 (F-04) |
 | 3. Full corpus, all 49 | E4 | M12 | Which creations are suspicious? | Success metric 3; agreement with the prior study | Not started |
 | 4. Purification (optional) | | M17 | Only if `tau` is unstable | | Not started |
 | 5. Control: profile prompt against "in the author's style", about 300 chunks | E5 | M13 | Does the profile matter, or only the model's memory? | Success metric 2 | Code built, not run |
@@ -367,7 +367,7 @@ acceptance criterion and counts as done only when it passes, in CI as well as lo
 | M5 to M8 | Provider protocol, cache, ledger, runner; Steps 1 and 3; orchestrator, `M` runs, noise | Done: the pipeline is complete |
 | M9 | First real calls; model comparison | Done, 29 August 2026 (F-09 to F-11) |
 | M10 | Stage 1, proof of concept | Pilot run on 24 November (F-15); run of record waits for Q18 and Q10 |
-| M11 | Stage 2, stability and `P` sweep | Code built, not run |
+| M11 | Stage 2, stability and `P` sweep | Measured; the rule for `M` waits for the supervisors (Q28) |
 | M12 | Stage 3, full corpus | Not started |
 | M13 | Stage 5, control experiment | Code built, not run |
 | M14 | The four validation checks | Code built, not recorded |
@@ -811,13 +811,21 @@ carries over.
 variation of at most 0.15 (the check requires 90), so the check passes. For 90 of the 100 the five
 answers are the same text: at temperature 0 the model is close to deterministic (F-17).
 
+**Stage 2 (F-03, F-04).** On the five proof-of-concept creations, `M` = 5 at each `P` from 200 to 600
+($9.12): no creation changes label across the five runs, and none across the five chunk lengths. The
+order holds from 300 to 600 words; at 200 Hamlet rises past Timon of Athens, still below `tau`. Scores
+fall as chunks grow, so scores compare only at one `P`. The chunks vary more than the creations: 87.5
+percent have a coefficient of variation above 0.15 across the five runs, which by Book A's rule means
+raising `M`. The calibration check shows why: under one profile the model repeats itself, so the
+variation between runs is the variation between their profiles, each extracted with a different foreign
+creation. More runs would not shrink it. We keep `M` = 3 and have put the rule to the supervisors (Q28).
+
 **Reproduction.** The run's directory and the 8,179 answers it used were packed into an archive. From
 a clean checkout of `b5defab`, with no key, `reproduce` regenerated `scores.csv` and `threshold.json`
 byte for byte (F-19), which is the acceptance test of M15.
 
 - <TBD: the chunk-level comparison of the co-authors' scenes, if the supervisors agree (Q26).>
-- <TBD: Stage 2 stability table, `P` sweep and recommended `M`; the held-out, mixture and noise
-  checks, each measured value beside its condition.>
+- <TBD: the held-out, mixture and noise checks, each measured value beside its condition.>
 - <TBD: scores split by genre, plays against poems (Q5), and the distance and classifier comparison
   (E7, #61).>
 
@@ -828,7 +836,7 @@ byte for byte (F-19), which is the acceptance test of M15.
 | Profile contamination: the profile is drawn from a corpus that may contain the texts sought | Stated limitation of the single-round method (Book A) |
 | Memorization of the corpus by the model | The model names the plays it is shown (F-14); measured by the control experiment |
 | Run-to-run stochasticity, even at `temperature = 0` | Not observed within a week: identical requests got identical answers six days apart (F-17), so the `M` runs differ only by their noise creation. Between August and November a byte-identical request did change its answer (F-15), so results are reproduced from recorded answers |
-| Long-context rewrite fidelity | `P` kept in the faithful range; the `P` sweep of Stage 2 quantifies it |
+| Long-context rewrite fidelity | `P` kept in the faithful range. The Stage 2 sweep finds the labels unchanged from 200 to 600 words (F-04) |
 | Uniform modernization inflating every delta | Checked at M9, not observed: the models archaize (F-11) |
 | A profile that enumerates the creations or describes one of them | Observed (F-09, F-15); checked before Step 3 (I37); smaller extraction bins removed it in the pilot (F-16, I42) |
 | Genre (plays against poems), or editions differing from the prior study's | Genre split to be reported (Q5); editions removed as a cause: the corpus is the prior study's own files (F-18, I48) |
@@ -861,7 +869,8 @@ byte for byte (F-19), which is the acceptance test of M15.
    top group. The agreement with the prior study is low.
 7. The profile matters: the control experiment shows that the distance the method measures is to the
    corpus as the profile describes it, not to the model's memorized picture of the author (F-06).
-   <TBD: whether the injected noise matters (M14), and the Stage 2 sweep.>
+   The labels hold across five runs and across chunk lengths from 200 to 600 words (F-03, F-04).
+   <TBD: whether the injected noise matters (M14).>
 
 ## 8. Lessons learned
 
@@ -898,7 +907,7 @@ byte for byte (F-19), which is the acceptance test of M15.
 
 | Success metric (Book A 4.8) | How it is measured | Status, 16 Dec 2026 | Final verdict |
 |---|---|---|---|
-| **1. Reproducibility.** Labels stable across the `M` runs for every non-borderline creation; only the six named borderline creations may vary, so at least 40 of 49 | Each of the `M` runs of the run of record thresholded on its own scores (`report`); Stage 2 adds the sweep over `P` | Measured on the run of record (F-21): 0 of 30 judged creations changed label; 44 of 49 keep one label, the five others all borderline. Judged with noise injection (I45) | **Pass** |
+| **1. Reproducibility.** Labels stable across the `M` runs for every non-borderline creation; only the six named borderline creations may vary, so at least 40 of 49 | Each of the `M` runs of the run of record thresholded on its own scores (`report`); Stage 2 adds the sweep over `P` | Measured on the run of record (F-21): 0 of 30 judged creations changed label; 44 of 49 keep one label, the five others all borderline. Judged with noise injection (I45). Stage 2: no label moves across five runs or `P` from 200 to 600 (F-03, F-04) | **Pass** |
 | **2. Profile contribution.** Mode A delta significantly lower than Mode B delta, paired t-test by chunk at `alpha = 0.05` | `experiment control`: about 300 stratified chunks; paired t-test, confidence interval, Cohen's `d_z`, Wilcoxon, achieved power | Measured (F-06): 300 pairs, none lost; mean difference -0.0458, 95% CI -0.0567 to -0.0348, two-sided p = 6.3e-15, `d_z` -0.47 (I46: two-sided) | **Pass** |
 | **3. Agreement with consensus.** At least 4 of Henry VIII, Henry VI Parts 1 to 3 and Timon of Athens classified suspicious | `report` against `data/consensus_cases.yaml`, which the pipeline never reads | Measured on the run of record (F-21): 1 of 5, King Henry VIII, rank 9 of 49 and borderline; the others rank 12 to 42. The first run (F-05) gave 0 of 5 | **Fail**; the reading is put to the supervisors (Q26) |
 

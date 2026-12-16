@@ -21,6 +21,62 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-16 — The run of record repeated on the corrected corpus, and the first experiments on it
+
+**Goal.** Merge the approved fixes, repeat the run of record on the corrected corpus, and run the
+control experiment, the calibration check and the Stage 2 sweep on it, each after the team's OK on its
+cost.
+
+**Done.**
+- Merged to `main` after Miron's approvals, CI green each time: #67 (the model of record as the Gemini
+  default), #68 (the replay's header), #57 (the supplied corpus), then #63 (noise texts) and #66 (I50,
+  refusals) retargeted to `main`. `main` is `b5defab`. #60 retargeted to `main`.
+- The run of record, repeated: `20261216T1757-ff6f0132-s20260731-full`, 8,179 calls, none failed,
+  $11.29, from a clean checkout of `b5defab` outside the synced folder. F-21; F-05 marked superseded. Its
+  archive (48,949,581 bytes) reproduces byte for byte from a clean checkout with no key (F-19) and is on
+  Drive; Part 7 of the notebook points at it.
+- The control experiment, `20261216T1839-ff6f0132-s20260731-full`, $0.34: success metric 2 passes (F-06).
+- The calibration check, `20261216T1841-ff6f0132-s20260731-calibration`, $0.49: passes (F-22).
+- The Stage 2 sweep, `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12: F-03, F-04, Q28, agenda U.
+- The report regenerated with the control and calibration runs included; the book (abstract, 4.8, 7.6,
+  7.7, 7.8, 9), `PLAN.md`, `STATUS.md`, Q9, Q26, Q27 and `MEETINGS.md` (items R, T, U) updated.
+- Reviewed #61 (M16) merged locally with `main`; comment posted. Issues #72 (`gmm_2` weights out of
+  order) and #73 (a generated report marks later runs dirty) opened.
+
+**Verified.**
+- `reproduce` from a clean `b5defab` checkout and the unpacked archive: `REPRODUCED byte for byte`.
+- The run of record's `code_version.json`: `b5defab`, `dirty: false`.
+- Quality gate on the branch: `MMLSA_ALLOW_LIVE=0 pytest -q` exit 0 (4 skipped), `ruff check .`,
+  `ruff format --check .` and `mypy src` clean. `corpus verify`: 71 checks passed.
+- Costs from the ledgers' live calls at F-13's prices, entered in the team's cost sheet.
+
+**Decided.**
+- The order of the paid experiments: the control experiment and the calibration check first, the sweep
+  only after the main results were read, the no-noise variant after a dry run gives its price.
+- The sweep was restarted with `--set llm.concurrency=8` after its first start ran at about 45 calls a
+  minute: `configs/sensitivity.yaml` inherits `poc.yaml`'s concurrency of 1. The first start's 231
+  answers were reused from the cache; its directory is abandoned, not committed.
+- `M` stays 3 although the sweep's rule says raise it (Q28): the variation it measures is the profiles',
+  not the model's.
+
+**Surprised by.**
+1. **The boundary got softer with cleaner texts.** The same nine creations are suspicious and the order
+   barely moved (Spearman 0.949 against F-05), but Otsu's split no longer sits in a gap: the bimodality
+   flag is raised and ten creations are borderline. The Gaussian mixture agrees on the nine.
+2. **Calibration passes for a reason that limits what it says.** 90 of 100 chunks got the same text five
+   times. The check cannot show that averaging `M` runs removes the model's randomness, because there is
+   almost none; what varies between runs is the profile. The same fact makes the sweep's own rule for
+   `M` misfire (87.5 percent of chunks above the bound).
+3. **A generated report made every later run "dirty".** The dirty check counts untracked files outside
+   `docs` and `tests`, and `report` writes CSV and PNG files under `reports/` (#73). Run a report from a
+   different checkout than the runs, or fix #73 first.
+
+**Next.** Mark #60 ready and ask Miron to review it. Then, if the team approves about $7.40, the no-noise
+variant (`run --config configs/full.yaml --set noise.enabled=false`, 5,344 new calls by the dry run) and
+the noise check against the run of record.
+
+---
+
 ## 2026-12-15 (later) — Act on Miron's reviews: the corpus and the noise texts cleaned, the run to be repeated
 
 **Goal.** Answer Miron's reviews of #57 and #60, and review his #51 and #61.
