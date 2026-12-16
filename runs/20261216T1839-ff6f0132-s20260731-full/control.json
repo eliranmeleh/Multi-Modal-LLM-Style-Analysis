@@ -1,0 +1,33 @@
+{
+  "author_label": "Shakespeare",
+  "n_creations": 49,
+  "n_failed_a": 0,
+  "n_failed_b": 0,
+  "n_paired": 300,
+  "n_sample": 300,
+  "run_id": "20261216T1839-ff6f0132-s20260731-full",
+  "seed": 20260731,
+  "statistics": {
+    "alpha": 0.05,
+    "alternative": "two-sided",
+    "ci_high": -0.03481410736858992,
+    "ci_low": -0.05673133030272788,
+    "cohens_d": -0.4745698310557199,
+    "df": 299,
+    "mean_a": 0.02921453655317972,
+    "mean_b": 0.07498725538883862,
+    "mean_difference": -0.0457727188356589,
+    "n": 300,
+    "p_less": 3.1335384041040366e-15,
+    "p_two_sided": 6.267076808208073e-15,
+    "power": 0.9999999997715538,
+    "reason": "Mode A is significantly lower (two-sided p = 6.27e-15 < 0.05)",
+    "sd_difference": 0.09645096641274835,
+    "t_statistic": -8.219790591278855,
+    "verdict": "pass",
+    "wilcoxon_p_less": 1.6157130520988372e-20,
+    "wilcoxon_p_two_sided": 3.2314261041976745e-20,
+    "wilcoxon_statistic": 6119.5
+  },
+  "stratify": true
+}

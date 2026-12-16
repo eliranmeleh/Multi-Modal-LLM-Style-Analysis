@@ -1,0 +1,22 @@
+{
+  "baseline": "20261216T1757-ff6f0132-s20260731-full",
+  "check": "calibration",
+  "condition": "at least 90% of chunks have CV <= 0.15",
+  "details": {
+    "max_cv": 0.15,
+    "max_observed_cv": 0.37267799624996495,
+    "median_cv": 0.0,
+    "min_stable_share": 0.9,
+    "n_measured": 100,
+    "n_sample": 100,
+    "n_stable": 99,
+    "n_unmeasured": 0,
+    "repeats": 5,
+    "stable_share": 0.99
+  },
+  "measured": "99 of 100 chunks (99.0%) have CV <= 0.15",
+  "reason": "The deltas are stable across repeats on the large majority of chunks.",
+  "run_dir": "C:\\Users\\emelihov\\mmlsa\\wt-record\\runs\\20261216T1841-ff6f0132-s20260731-calibration",
+  "run_id": "20261216T1841-ff6f0132-s20260731-calibration",
+  "verdict": "pass"
+}

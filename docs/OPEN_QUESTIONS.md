@@ -113,6 +113,14 @@ It does not define what to do when it does not.
 the Gaussian-mixture threshold alongside. Do not silently substitute one for the other; report both and
 say which was used and why.
 
+**It happened, 2026-12-16.** The run of record on the corrected corpus (`RESULTS.md` F-21) raised the
+flag: the gap at Otsu's split is 0.34 standard deviations, under the 0.5 of I17, and ten creations are
+borderline. Otsu gives `tau` = 0.0487, the Gaussian mixture 0.0503, and **both give the same nine
+suspicious creations**; the scikit-image cross-check would add Troilus and Cressida. The labels are
+reported as Otsu's, the specified method, with the mixture's beside them. **Question for the
+supervisors:** is that the reading they want when the two agree, and which do they want reported when
+they do not?
+
 ## Q10. The function-word list has no wh-adverbs and no elided forms
 **Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I43: the list stays as specified**, sent to the supervisors for confirmation. **Affects every number, and is expensive to change later.**
 
@@ -495,6 +503,11 @@ repeated at that `P`.
 ## Q26. Success metric 3 failed: may the consensus cases be examined chunk by chunk?
 **Status:** open. **Needs:** supervisors. **Raised:** 2026-12-15, the run of record (`RESULTS.md` F-05).
 
+**Update, 2026-12-16: the repeated run of record (F-21) gives 1 of 5.** King Henry VIII is now above
+`tau`, rank 9 and borderline (0.0518 against `tau` = 0.0487); King Henry VI Part 1 is rank 12 and
+borderline, Timon of Athens 22, King Henry VI Parts 2 and 3 rank 37 and 42. The metric still fails, and
+the reading below still holds. The text below describes the first run.
+
 The run of record classifies none of the five consensus cases as suspicious: 0 of 5, where success
 metric 3 requires at least 4. King Henry VIII comes nearest, rank 10 of 49 and borderline (0.0716
 against `tau` = 0.0805); the three parts of King Henry VI rank 21, 38 and 45 and Timon of Athens 31.
@@ -554,7 +567,9 @@ works. (b) A spelling table applied to both the original and the rewrite before 
 the files, and report the effect: the two plays' deltas with and without (b), computed from the same
 rewrites, at no API cost.
 
-**Interim behaviour:** (c), the files as given.
+**Interim behaviour:** (c), the files as given. The team agreed on (c) in the review of #57
+(2026-12-16), and extended it to the four noise texts in old spelling (review of #63); the run of
+record (F-21) was made that way.
 
 **Recommendation.** (c) in the run of record, with (b) reported beside it as a sensitivity check, since
 it needs no new call. If the supervisors prefer (a), the two plays are replaced and the run repeated.
