@@ -8,3 +8,7 @@
 *.pdf binary
 *.docx binary
 *.pptx binary
+
+# The files the supervisors supplied are kept byte for byte as received, line endings included:
+# the manifest records the sha256 of each one as it is on disk.
+data/supplied/** -text

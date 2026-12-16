@@ -28,6 +28,31 @@ validity of the experiments.
 
 ## 2. Building the target corpus
 
+> **Since 2026-12-09 the 49 are the prior study's own files** (`docs/DECISIONS.md` I48). At meeting 2
+> Prof. Volkovich gave us the folder the 2025 paper analysed. It is committed unchanged as
+> `data/supplied/shakespeare/`, and each creation names its file with `supplied_file` instead of a
+> Gutenberg identifier. The reconstruction this section originally asked for, from Gutenberg
+> identifiers, is what the corpus was until then (`docs/OPEN_QUESTIONS.md` Q12, resolved). The noise
+> pool, the held-out set and the mixture sources are still Gutenberg downloads, apart from The Sonnets,
+> which came with the folder as "text to classify" and is in the held-out set.
+>
+> ```yaml
+> supplied_dir: "data/supplied/shakespeare"   # the folder every supplied_file is read from
+> texts:
+>   - id: king_john
+>     title: "King John"
+>     paper_title: "KING JOHN"
+>     supplied_file: "KING JOHN.txt"
+>     start_at: "                    ACT I. SCENE 1"   # optional: the line where the work begins
+>     cut_from: "THE MERCHANT OF VENICE"                # optional: the line where another work begins
+>     expected_words: 20000
+> ```
+>
+> `start_at`, `cut_from`, `notes_heading`, `drop_blocks` and `drop_lines` (section 4) are declared only
+> for the files that need them. `start_at` and `cut_from` must match their line exactly once, as
+> written, and every other declaration must match at least once, or the build stops.
+> `data/corpus_sources.yaml` says, file by file, why each one is there.
+
 **Source:** Project Gutenberg, the same 49 texts used by the prior study on this corpus, so that results
 are directly comparable.
 
@@ -91,6 +116,30 @@ and distance all operate on normalized text, so the pipeline is deterministic fr
 
 Lowercasing and punctuation stripping happen only inside the distance tokenizer (section 5), never in
 the stored corpus.
+
+**A supplied file** (section 2) goes through the same steps, after up to six of its own, each applied
+only where `data/corpus_sources.yaml` declares it or the file needs it, and each written into the
+manifest's `normalization.notes` for that text:
+
+1. `cut_from`: the file runs on into another work, which has a file of its own. The text stops before
+   that work's title line, and before the year line set above it in the older complete-works file.
+2. `start_at`: the opening apparatus is laid out in a way the rules of step 3 do not recognise (a cast
+   list with no heading, a Latin act heading, an editor's note), so the first line of the work is
+   declared.
+3. `notes_heading`: an edition sets its editor's textual notes after each scene. Each block runs from
+   its heading to the next line flush left, where the work resumes, and is dropped.
+4. `drop_blocks`: other passages that are not the work's text, each declared as a `from` pattern and a
+   `to` pattern (regular expressions, matched from the start of a line, which may span lines). A block
+   runs from a `from` match up to the next `to` match, which is kept because the work resumes there,
+   or to the end of the text when no `to` follows. Used for an edition's notes laid out without a
+   heading (Arden of Feversham) and for a second cast list inside a file (Mucedorus).
+5. `drop_lines`: single lines that are not the work's text, each a regular expression that must match
+   the whole line: the author's by-line, the signature under a dedication, a year line under a title,
+   a transcriber's scene marker. A line that only contains the same words is kept.
+6. Licence notices set inside the text between double angle brackets are removed from every supplied
+   file, and a file that still has the Gutenberg start and end markers is cut to them as in step 2.
+
+The supplied file itself is never changed: it is the record of what the project was given.
 
 **A word**, for chunking and for length statistics, is a maximal run of non-whitespace characters in the
 normalized text.
@@ -223,6 +272,12 @@ and is cross-checked against the fast path on randomly generated sequences with 
 `corpus verify` checks: every file decodes, every checksum matches, the corpus has the expected count,
 no Gutenberg marker survives in any normalized file, no text id appears in two sets, and every word
 count falls inside its declared sanity band.
+
+A text read from a supplied file records `supplied_file`, `supplied_sha256` (the sha256 of the file's
+bytes as committed) and any `start_at`, `cut_from`, `notes_heading`, `drop_blocks` or `drop_lines` in
+place of `gutenberg_ids` and `source_urls`, and `corpus verify` also fails if that file is missing or
+its bytes have changed.
+`.gitattributes` keeps `data/supplied/` byte for byte, line endings included.
 
 ## 7. Token budgeting
 

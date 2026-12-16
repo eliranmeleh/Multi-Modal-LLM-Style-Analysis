@@ -693,6 +693,90 @@ plays.
 **Action.** Recorded with the team's decisions of 2026-12-04 (I42 to I47). For the supervisors: Q24,
 what the `M` runs are for when the model does not vary.
 
+### F-18. The corpus is now the reference paper's own files, and they differ from our reconstruction mostly in edition
+
+**Milestone:** M2, redone (I48, #56). No LLM call.
+**Status:** measured.
+**Input:** the folder Prof. Volkovich gave us at the meeting of 2026-12-09, committed unchanged as
+`data/supplied/shakespeare/` (51 files). `python -m mmlsa corpus fetch`, then `corpus verify`: **71 checks
+passed** (the 70 before, plus The Sonnets in the held-out set).
+
+**What the folder held.** All 49 creations of Table 4, one file each, most from Gutenberg's older
+complete-works file (each work opens with its year), the apocryphal plays from their own editions. Five
+files needed a step before normalization, each declared in `data/corpus_sources.yaml` and recorded per
+text in `data/manifest.json`:
+
+| File | What it held | Step | Words removed |
+|------|--------------|------|---------------|
+| `KING JOHN.txt` | the whole of The Merchant of Venice after King John | `cut_from`, and `start_at` past a cast list with no heading | 22,250 and 142 |
+| `A MIDSUMMER NIGHT_S DREAM.txt` | the whole of King Richard II after the play | `cut_from` | 23,293 |
+| `The Comedy of Errors.txt` | a critical edition's textual notes after every scene (`F1. _Salinus_ F2 F3 F4.`) | `notes_heading` | 3,058, in 10 blocks |
+| `The Two Noble Kinsmen by Shakespeare.txt` | an editor's note and the 1634 title page before the cast list | `start_at` | 185 |
+| `KING HENRY VI part I.txt` | a title line over the Latin act heading | `start_at` | 7 |
+
+`King Henry IV, Part 1.txt` and `Love_s Labour_s Lost.txt` also carried five licence notices each
+between the acts, removed from every supplied file by rule. Two files hold The Taming of the Shrew;
+they differ in seven words, and the one that corrects two misprints is used. `text to classify.txt`
+is The Sonnets, not one of the 49; it joins the held-out set (expected: authentic).
+
+**Against the reconstruction it replaces** (the Gutenberg 1500 series, `main` at `9f70faa`):
+
+| | Reconstruction | Supplied files |
+|---|---|---|
+| Words, 49 creations | 1,065,092 | **1,058,194** |
+| Estimated tokens (`estimate_tokens`, 1.35 a word) | 1,437,851 | 1,428,534 |
+| Median change in a creation's share of function words | | 0.09 points |
+| Creations whose share moved by more than 0.5 points | | 5 |
+
+The five, largest first: The Comedy of Errors (49.61 to 47.49 percent; the critical edition abbreviates
+its speech prefixes, `_Ant. S._` for `ANTIPHOLUS OF SYRACUSE`, so the prefixes carry 329 fewer *of*),
+King Henry VI Part I (46.15 to 44.69; a First Folio text in old spelling, "Actus Primus. Scoena Prima"),
+Arden of Feversham (46.27 to 47.31), The Two Noble Kinsmen (46.97 to 46.24; Tucker Brooke's 1908 text
+of the 1634 quarto, the old-spelling edition the reconstruction had deliberately avoided), and The Rape
+of Lucrece (44.81 to 44.14). Word counts moved by less than 5 percent everywhere; the largest change is
+Arden of Feversham, 1,115 fewer words.
+
+**What it means.**
+
+1. **Q12 and Q13 are answered by the supervisors' own files.** The agreement table (I47) now compares
+   our labels with labels computed on the same texts, so a disagreement can no longer be an edition
+   difference.
+2. **The paper's corpus mixes editions,** modernized and old spelling. Using the files as given keeps
+   the comparison exact; the mixture is a property of the prior study's data, reported as such.
+3. **Every saved answer for the 49 is now stale.** The chunks change, so the cache cannot serve the
+   pilots' rewrites. The run of record pays for all of its calls, as it would have anyway.
+
+**Action.** Decision I48. The pilots F-15 to F-17 were run on the reconstruction; their findings about
+the method stand, their scores are not comparable with runs on this corpus.
+
+**After review, 2026-12-15 (#57).** Reading the cleaned texts line by line found words in seven
+creations that are not the works' own. Two new declared steps remove them (`drop_lines`, `drop_blocks`,
+`docs/DATA.md` section 4), and a test now fails if any creation contains the author's name.
+
+| Creation | What it held | Step | Words removed |
+|----------|--------------|------|---------------|
+| Arden of Feversham | an editor's notes after each scene, with no heading, two of them naming the author | `drop_blocks`, from the first note (`I. i. 4.`) to the next act or scene heading | 1,609, in 16 blocks |
+| Locrine / Mucedorus | Mucedorus's cast list, in the middle of the file | `drop_blocks` | 75 |
+| A Midsummer Night's Dream | the end of its cast list and the setting line | `start_at` the first act heading | 35 more than before |
+| Antony and Cleopatra | 31 scene markers of the transcription (`ACT_2\|SC_7`) | `drop_lines` | 31 |
+| The Rape of Lucrece | the author's by-line and his signature under the dedication | `drop_lines` | 5 |
+| A Lover's Complaint | the author's by-line and the year line | `drop_lines` | 4 |
+| Venus and Adonis | the signature under the dedication and the year line | `drop_lines` | 3 |
+
+The corpus is now **1,056,432 words**, 1,762 fewer; `corpus verify` passes its 71 checks. Arden's last
+chunk at `P` = 400 is now two words, "stuff. [_Exit._", with no function word; it is kept, as every last
+chunk is (I6), and recorded as degenerate.
+
+The review also found that two creations are in old spelling, which the function-word list cannot
+read: counting the words that become a function word when *u*/*v* and a final *e* are modernised
+(`haue`, `vpon`, `vnto`, `doe`, `wee`), **4.0 percent** of King Henry VI Part I's function words and
+**1.7 percent** of The Two Noble Kinsmen's are hidden, against a median of 0.02 percent for the 49 and at
+most 0.4 percent for any other. If the model modernises them in the rewrite, they appear as inserted
+function words and raise the delta of two works the prior study counts as collaborations, so the
+method would agree with it partly for a reason that is not style. Kept as given; Q27.
+
+**Action.** The run of record built on the corpus before this review must be run again on this one.
+
 ---
 
 ## Deviations from the specification
@@ -717,5 +801,6 @@ anything discovered during implementation.
 | **A contrastive profile flattening the signal** | **Observed at M9 on real text, both models** (F-09 item 4, Q15). A profile that describes each creation separately invites Step 3 to rewrite a chunk toward its own creation's style, which shrinks every delta | Q15; tested at M10 by whether the known cases separate |
 | **A profile that describes only the first creation of a long input** | **Observed in the M10 pilot, all three runs** (F-15). One extraction call over five or six plays returned a profile of Creation 1 alone, and Step 3 rewrote every play toward it. The same request had covered all five plays in August. **With smaller extraction bins and the merge call, no merged profile quotes a one-play example** (F-16) | F-15, F-16, Q18 |
 | **The same request returning a different profile over time** | **Observed** (F-15): a byte-identical extraction request at `temperature = 0` gave a different profile in August and November | Reproduction replays the saved answers (agenda item D) |
+| Editions differing from the prior study's | **Removed** (F-18): the corpus is the reference paper's own files, given to us by the supervisors | I48 |
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |

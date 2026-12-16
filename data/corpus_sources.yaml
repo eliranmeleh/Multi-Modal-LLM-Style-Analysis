@@ -4,347 +4,397 @@
 # "Comprehension of the Shakespeare authorship question through deep impostors approach",
 # Digital Scholarship in the Humanities 40(1), 308-328. Their Table 4 lists all forty-nine by name.
 # Using the same corpus is what makes the agreement report in Phase B meaningful, so this file is
-# not a convenient set of texts: it is a reconstruction of theirs, and any deviation is recorded.
+# not a convenient set of texts: it is theirs, and any deviation from their files is recorded.
 #
-# THE PAPER GIVES TITLES, NOT IDENTIFIERS. It states only that the texts come from Project
-# Gutenberg. The mapping from title to identifier below was therefore reconstructed, and the
-# reasoning is worth stating because it is the weakest link in the comparison:
+# THE TEXTS ARE THE PAPER'S OWN FILES. At the meeting of 2026-12-09 Prof. Volkovich gave us the
+# folder the paper analysed, from his own drive, and asked us to work on it. It is committed
+# unchanged under data/supplied/shakespeare/ (51 files) and every creation below is read from it.
+# This settles Q12 and Q13 in docs/OPEN_QUESTIONS.md and is decision I48 in docs/DECISIONS.md.
 #
-#   The Gutenberg catalogue holds four largely parallel Shakespeare series (the 1100s, 1500s,
-#   1700s and 2200s). Only the 1500 series contains every unusual member of the paper's list -
-#   Pericles, The Rape of Lucrece, The Two Noble Kinsmen, Sir Thomas More, Locrine and Mucedorus.
-#   The others are missing several. The 1500 series is therefore the family the paper used, and it
-#   supplies 39 of the 49. The remaining ten are works with no 1500-series entry: Venus and Adonis
-#   and the nine apocryphal plays, each of which has a single Gutenberg edition.
+# Until then the corpus was our reconstruction from the Project Gutenberg 1500 series, because the
+# paper names titles and no identifiers. That declaration is in the history of this file, up to
+# commit 9f70faa. The supplied files come from a different edition: most open with the year line of
+# Gutenberg's older complete-works file, and the apocryphal plays from their own single editions.
 #
-# Recorded as an open question, not a settled fact. See docs/OPEN_QUESTIONS.md Q12.
+# WHAT THE FOLDER NEEDED, file by file. Nothing in data/supplied/ is edited; each step below is
+# applied when the corpus is built, and recorded per text in data/manifest.json.
+#   - "KING JOHN.txt" runs on into the whole of The Merchant of Venice, and "A MIDSUMMER NIGHT_S
+#     DREAM.txt" into the whole of King Richard II. Both plays have their own file as well, so each
+#     of these two is cut where the second play begins (`cut_from`), or that play would be counted
+#     twice and the first one would carry a second play's style.
+#   - Two files hold The Taming of the Shrew. They differ in seven words; "THE TAMING OF THE
+#     SHREW.txt" is used because it corrects two misprints of the other ("bunting", "worins").
+#     "Taming of the Shrew.txt" is left unused.
+#   - "King Henry IV, Part 1.txt" and "Love_s Labour_s Lost.txt" carry five licence notices each
+#     between the acts; every supplied file is cleared of such notices.
+#   - "The Comedy of Errors.txt" is from a critical edition that sets its textual notes after each
+#     scene ("F1. _Salinus_ F2 F3 F4.", "Pope", "Rowe", "conj."). Those blocks are the editors' words
+#     and hold function words of their own, so they are dropped (`notes_heading`). The line numbers
+#     it prints at the end of every fifth line stay, as they do in Arden of Feversham: a number is
+#     not a function word, so the distance never sees one.
+#   - Three files open in a way the front-matter rules do not recognise: King John has a cast list
+#     with no heading, King Henry VI Part I a title line over a Latin act heading, and The Two Noble
+#     Kinsmen an editor's note, a title page and a "PROLOGVE". The line where each work begins is
+#     declared (`start_at`) instead.
+#   - "text to classify.txt" is The Sonnets (Gutenberg 1041 with its header and footer). It is not
+#     one of the 49. It is declared in the held-out set below, so that it is classified against the
+#     threshold of the run of record rather than shifting that threshold itself.
+#   - Locrine and Mucedorus are one file there, as in Table 4, so the creation is not composite.
 #
-# EDITION CONSISTENCY. Gutenberg holds genuine duplicates within the 1500 series. Where a duplicate
-# exists the entry matching the series' modernized format is used, because mixing an original-quarto
-# text into a modernized corpus would change function-word usage for editorial rather than authorial
-# reasons, and function words are the entire measurement:
-#   - The Two Noble Kinsmen: 1506 (modernized) rather than 1542 (Tucker Brooke's 1908 edition of
-#     the 1634 quarto, original spelling).
-#   - Much Ado about Nothing: 1519 (modernized) rather than 1520 (an older edition).
+# AFTER REVIEW (2026-12-15, #57). Reading the cleaned texts found words that are not the works':
+#   - Three poems name their author: the by-line of A Lover's Complaint and The Rape of Lucrece, and
+#     the signature under the dedications of Lucrece and Venus and Adonis. Step 1 reads the whole
+#     corpus, so a name there tells the model whose style it describes. Those lines are dropped
+#     (`drop_lines`), and so is the edition's year line under the titles of A Lover's Complaint and
+#     Venus, the only two works where it survived.
+#   - "Arden of Feversham.txt" sets an editor's notes after each scene, 16 blocks and 1,609 words, two
+#     of which name the author. They have no heading, so each block is declared from its first note
+#     ("I. i. 4.") to the next act or scene heading (`drop_blocks`).
+#   - The Mucedorus half of "Locrine Mucedorus by Shakespeare.txt" opens with a cast list the
+#     front-matter rules cannot see in the middle of a file (`drop_blocks`); "A MIDSUMMER NIGHT_S
+#     DREAM.txt" kept the end of its cast list, so it starts at its first act heading (`start_at`);
+#     and "THE TRAGEDY OF ANTONY AND CLEOPATRA.txt" carries 31 scene markers such as "ACT_2|SC_7"
+#     (`drop_lines`).
+#   - King Henry VI Part I and The Two Noble Kinsmen are in old spelling ("haue", "vpon"), which the
+#     function-word list does not read. They are kept as given; the question is Q27 in
+#     docs/OPEN_QUESTIONS.md.
 #
 # LICENCE. All texts are public domain. Provenance per text is recorded in data/manifest.json.
 
 author_label: "Shakespeare"
 
+# The folder every `supplied_file` below is read from.
+supplied_dir: "data/supplied/shakespeare"
+
 # The 49 creations under analysis.
 #
 # `paper_title` is reproduced exactly as it appears in the reference paper's Table 4, so that the
 # agreement report can be built by matching on it rather than by eye.
-# `expected_words` is a sanity band, not a specification: it catches a truncated or wrong download.
+# `expected_words` is a sanity band, not a specification: it catches a truncated or wrong file.
 texts:
   - id: a_lovers_complaint
     title: "A Lover's Complaint"
     paper_title: "A LOVERS COMPLAINT"
-    gutenberg_id: 1543
+    supplied_file: "A LOVERS COMPLAINT.txt"
+    drop_lines: ['1609', 'by William Shakespeare']
     expected_words: 2100
 
   - id: a_midsummer_nights_dream
     title: "A Midsummer Night's Dream"
     paper_title: "A MIDSUMMER NIGHT'S DREAM"
-    gutenberg_id: 1514
+    supplied_file: "A MIDSUMMER NIGHT_S DREAM.txt"
+    cut_from: "KING RICHARD THE SECOND"
+    start_at: "                            ACT I. SCENE I."
     expected_words: 16000
 
   - id: a_yorkshire_tragedy
     title: "A Yorkshire Tragedy"
     paper_title: "A YORKSHIRE TRAGEDY BY SHAKESPEARE"
-    gutenberg_id: 4255
+    supplied_file: "A Yorkshire Tragedy by Shakespeare.txt"
     expected_words: 7000
     apocryphal: true
 
   - id: arden_of_feversham
     title: "Arden of Feversham"
     paper_title: "ARDEN OF FEVERSHAM"
-    gutenberg_id: 43440
+    supplied_file: "Arden of Feversham.txt"
+    drop_blocks:
+      - from: '[IVX]+\. [ivx]+\. \d+\.'
+        to: '(ACT|SCENE) [IVX]+[ \t]*$'
     expected_words: 21000
     apocryphal: true
 
   - id: as_you_like_it
     title: "As You Like It"
     paper_title: "AS YOU LIKE IT"
-    gutenberg_id: 1523
+    supplied_file: "AS YOU LIKE IT.txt"
     expected_words: 21000
 
   - id: cymbeline
     title: "Cymbeline"
     paper_title: "CYMBELINE"
-    gutenberg_id: 1538
+    supplied_file: "CYMBELINE.txt"
     expected_words: 27000
 
   - id: fair_em
     title: "Fair Em"
     paper_title: "FAIR EM BY SHAKESPEARE"
-    gutenberg_id: 5137
+    supplied_file: "Fair Em by Shakespeare.txt"
     expected_words: 14000
     apocryphal: true
 
   - id: king_edward_iii
     title: "King Edward III"
     paper_title: "KING EDWARD III BY SHAKESPEARE"
-    gutenberg_id: 1770
+    supplied_file: "KING EDWARD III by Shakespeare.txt"
     expected_words: 20000
     apocryphal: true
 
   - id: king_henry_iv_part_1
     title: "King Henry IV, Part 1"
     paper_title: "KING HENRY IV, PART 1"
-    gutenberg_id: 1516
+    supplied_file: "King Henry IV, Part 1.txt"
     expected_words: 24000
 
   - id: king_henry_v
     title: "King Henry V"
     paper_title: "KING HENRY V"
-    gutenberg_id: 1521
+    supplied_file: "KING HENRY V.txt"
     expected_words: 26000
 
   - id: king_henry_vi_part_1
     title: "King Henry VI, Part 1"
     paper_title: "KING HENRY VI PART I"
-    gutenberg_id: 1500
+    supplied_file: "KING HENRY VI part I.txt"
+    start_at: "Actus Primus. Scoena Prima."
     expected_words: 22000
 
   - id: king_henry_vi_part_2
     title: "King Henry VI, Part 2"
     paper_title: "KING HENRY VI PART II"
-    gutenberg_id: 1501
+    supplied_file: "KING HENRY VI Part II.txt"
     expected_words: 25000
 
   - id: king_henry_vi_part_3
     title: "King Henry VI, Part 3"
     paper_title: "KING HENRY VI Part III"
-    gutenberg_id: 1502
+    supplied_file: "KING HENRY VI Part III.txt"
     expected_words: 24000
 
   - id: king_henry_viii
     title: "King Henry VIII"
     paper_title: "KING HENRY VIII"
-    gutenberg_id: 1541
+    supplied_file: "KING HENRY VIII.txt"
     expected_words: 22000
 
   - id: king_john
     title: "King John"
     paper_title: "KING JOHN"
-    gutenberg_id: 1511
+    supplied_file: "KING JOHN.txt"
+    start_at: "                    ACT I. SCENE 1"
+    cut_from: "THE MERCHANT OF VENICE"
     expected_words: 20000
 
   - id: king_richard_ii
     title: "King Richard II"
     paper_title: "KING RICHARD II"
-    gutenberg_id: 1512
+    supplied_file: "KING RICHARD II.txt"
     expected_words: 21000
 
   - id: king_richard_iii
     title: "King Richard III"
     paper_title: "KING RICHARD III"
-    gutenberg_id: 1503
+    supplied_file: "KING RICHARD III.txt"
     expected_words: 29000
 
-  # The paper lists Locrine and Mucedorus as a single creation. Gutenberg holds them separately,
-  # so the two are concatenated into one creation to preserve N = 49 and keep the comparison
-  # aligned. This is the one text in the corpus that is not a single Gutenberg file.
-  # See docs/OPEN_QUESTIONS.md Q13.
+  # Two apocryphal plays held as one creation, as the paper's Table 4 and its supplied file hold
+  # them. See docs/OPEN_QUESTIONS.md Q13.
   - id: locrine_mucedorus
     title: "Locrine / Mucedorus"
     paper_title: "LOCRINE MUCEDORUS BY SHAKESPEARE"
-    gutenberg_id: [1548, 1545]
+    supplied_file: "Locrine Mucedorus by Shakespeare.txt"
+    drop_blocks:
+      - from: 'DRAMATIS PERSONAE\.\n\nEight persons may easily play it\.'
+        to: 'INDUCTION\.'
     expected_words: 27000
     apocryphal: true
 
   - id: loves_labours_lost
     title: "Love's Labour's Lost"
     paper_title: "LOVE_S LABOUR_S LOST"
-    gutenberg_id: 1510
+    supplied_file: "Love_s Labour_s Lost.txt"
     expected_words: 21000
 
   - id: measure_for_measure
     title: "Measure for Measure"
     paper_title: "MEASURE FOR MEASURE"
-    gutenberg_id: 1530
+    supplied_file: "MEASURE FOR MEASURE.txt"
     expected_words: 21000
 
   - id: merchant_of_venice
     title: "The Merchant of Venice"
     paper_title: "MERCHANT OF VENICE"
-    gutenberg_id: 1515
+    supplied_file: "Merchant of Venice.txt"
     expected_words: 21000
 
   - id: much_ado_about_nothing
     title: "Much Ado about Nothing"
     paper_title: "MUCH ADO ABOUT NOTHING"
-    gutenberg_id: 1519
+    supplied_file: "MUCH ADO ABOUT NOTHING.txt"
     expected_words: 21000
 
   - id: pericles
     title: "Pericles, Prince of Tyre"
     paper_title: "PERICLES PRINCE OF TYRE"
-    gutenberg_id: 1537
+    supplied_file: "PERICLES PRINCE OF TYRE.txt"
     expected_words: 18000
 
   - id: sir_john_oldcastle
     title: "Sir John Oldcastle"
     paper_title: "SIR JOHN OLDCASTLE BY SHAKESPEARE"
-    gutenberg_id: 1788
+    supplied_file: "Sir John Oldcastle by Shakespeare.txt"
     expected_words: 19000
     apocryphal: true
 
   - id: sir_thomas_more
     title: "Sir Thomas More"
     paper_title: "SIR THOMAS MORE BY SHAKESPEARE"
-    gutenberg_id: 1547
+    supplied_file: "Sir Thomas More by Shakespeare.txt"
     expected_words: 18000
     apocryphal: true
 
   - id: the_comedy_of_errors
     title: "The Comedy of Errors"
     paper_title: "THE COMEDY OF ERRORS"
-    gutenberg_id: 1504
+    supplied_file: "The Comedy of Errors.txt"
+    notes_heading: "  NOTES:"
     expected_words: 15000
 
   - id: the_life_and_death_of_lord_cromwell
     title: "Thomas Lord Cromwell"
     paper_title: "THE LIFE AND DEATH OF THE LORD CROMWELL BY SHAKESPEARE"
-    gutenberg_id: 1736
+    supplied_file: "The Life and Death of the Lord Cromwell by Shakespeare.txt"
     expected_words: 15000
     apocryphal: true
 
   - id: the_merry_devil_of_edmonton
     title: "The Merry Devil of Edmonton"
     paper_title: "THE MERRY DEVIL OF EDMONTON BY SHAKESPEARE"
-    gutenberg_id: 4774
+    supplied_file: "The Merry Devill of Edmonton by Shakespeare.txt"
     expected_words: 12000
     apocryphal: true
 
   - id: the_merry_wives_of_windsor
     title: "The Merry Wives of Windsor"
     paper_title: "THE MERRY WIVES OF WINDSOR"
-    gutenberg_id: 1517
+    supplied_file: "THE MERRY WIVES OF WINDSOR.txt"
     expected_words: 22000
 
   - id: the_history_of_troilus_and_cressida
     title: "Troilus and Cressida"
     paper_title: "THE HISTORY OF TROILUS AND CRESSIDA"
-    gutenberg_id: 1528
+    supplied_file: "THE HISTORY OF TROILUS AND CRESSIDA.txt"
     expected_words: 26000
 
   - id: the_london_prodigal
     title: "The London Prodigal"
     paper_title: "THE LONDON PRODIGAL"
-    gutenberg_id: 4031
+    supplied_file: "The London Prodigal.txt"
     expected_words: 16000
     apocryphal: true
 
   - id: the_puritan_widow
     title: "The Puritan Widow"
     paper_title: "THE PURITAINE WINDOW BY SHAKESPEARE"
-    gutenberg_id: 4214
+    supplied_file: "The Puritaine Widdow by Shakespeare.txt"
     expected_words: 16000
     apocryphal: true
 
   - id: the_rape_of_lucrece
     title: "The Rape of Lucrece"
     paper_title: "THE RAPE OF LUCRECE"
-    gutenberg_id: 1505
+    supplied_file: "THE RAPE OF LUCRECE.txt"
+    drop_lines: ['by William Shakespeare', '\s*WILLIAM SHAKESPEARE\.']
     expected_words: 13000
 
   - id: the_taming_of_the_shrew
     title: "The Taming of the Shrew"
     paper_title: "THE TAMING OF THE SHREW"
-    gutenberg_id: 1508
+    supplied_file: "THE TAMING OF THE SHREW.txt"
     expected_words: 21000
 
   - id: the_tempest
     title: "The Tempest"
     paper_title: "THE TEMPEST"
-    gutenberg_id: 1540
+    supplied_file: "THE TEMPEST.txt"
     expected_words: 16000
 
   - id: the_life_of_timon_of_athens
     title: "Timon of Athens"
     paper_title: "THE LIFE OF TIMON OF ATHENS"
-    gutenberg_id: 1536
+    supplied_file: "THE LIFE OF TIMON OF ATHENS.txt"
     expected_words: 18000
 
   - id: the_tragedy_of_antony_and_cleopatra
     title: "Antony and Cleopatra"
     paper_title: "THE TRAGEDY OF ANTONY AND CLEOPATRA"
-    gutenberg_id: 1534
+    supplied_file: "THE TRAGEDY OF ANTONY AND CLEOPATRA.txt"
+    drop_lines: ['ACT_\d+\|SC_\d+']
     expected_words: 25000
 
   - id: the_tragedy_of_coriolanus
     title: "Coriolanus"
     paper_title: "THE TRAGEDY OF CORIOLANUS"
-    gutenberg_id: 1535
+    supplied_file: "THE TRAGEDY OF CORIOLANUS.txt"
     expected_words: 28000
 
   - id: the_tragedy_of_hamlet
     title: "Hamlet"
     paper_title: "THE TRAGEDY OF HAMLET PRINCE OF DENMARK"
-    gutenberg_id: 1524
+    supplied_file: "THE TRAGEDY OF HAMLET PRINCE OF DENMARK.txt"
     expected_words: 30000
 
   - id: the_tragedy_of_julius_caesar
     title: "Julius Caesar"
     paper_title: "THE TRAGEDY OF JULIUS CAESAR"
-    gutenberg_id: 1522
+    supplied_file: "THE TRAGEDY OF JULIUS CAESAR.txt"
     expected_words: 19000
 
   - id: the_tragedy_of_king_lear
     title: "King Lear"
     paper_title: "THE TRAGEDY OF KING LEAR"
-    gutenberg_id: 1532
+    supplied_file: "THE TRAGEDY OF KING LEAR.txt"
     expected_words: 26000
 
   - id: the_tragedy_of_macbeth
     title: "Macbeth"
     paper_title: "THE TRAGEDY OF MACBETH"
-    gutenberg_id: 1533
+    supplied_file: "THE TRAGEDY OF MACBETH.txt"
     expected_words: 17000
 
   - id: the_tragedy_of_othello
     title: "Othello"
     paper_title: "THE TRAGEDY OF OTHELLO MOOR OF VENICE"
-    gutenberg_id: 1531
+    supplied_file: "THE TRAGEDY OF OTHELLO MOOR OF VENICE.txt"
     expected_words: 26000
 
   - id: the_tragedy_of_romeo_and_juliet
     title: "Romeo and Juliet"
     paper_title: "THE TRAGEDY OF ROMEO AND JULIET"
-    gutenberg_id: 1513
+    supplied_file: "THE TRAGEDY OF ROMEO AND JULIET.txt"
     expected_words: 24000
 
   - id: the_tragedy_of_titus_andronicus
     title: "Titus Andronicus"
     paper_title: "THE TRAGEDY OF TITUS ANDRONICUS"
-    gutenberg_id: 1507
+    supplied_file: "THE TRAGEDY OF TITUS ANDRONICUS.txt"
     expected_words: 20000
 
   - id: the_two_gentlemen_of_verona
     title: "The Two Gentlemen of Verona"
     paper_title: "THE TWO GENTLEMEN OF VERONA"
-    gutenberg_id: 1509
+    supplied_file: "THE TWO GENTLEMEN OF VERONA.txt"
     expected_words: 17000
 
   - id: the_two_noble_kinsmen
     title: "The Two Noble Kinsmen"
     paper_title: "THE TWO NOBLE KINSMEN BY SHAKESPEARE"
-    gutenberg_id: 1506
+    supplied_file: "The Two Noble Kinsmen by Shakespeare.txt"
+    start_at: "PROLOGVE."
     expected_words: 25000
     apocryphal: true
 
   - id: the_winters_tale
     title: "The Winter's Tale"
     paper_title: "THE WINTERS TALE"
-    gutenberg_id: 1539
+    supplied_file: "THE WINTERS TALE.txt"
     expected_words: 25000
 
   - id: venus_and_adonis
     title: "Venus and Adonis"
     paper_title: "VENUS AND ADONIS"
-    gutenberg_id: 1045
+    supplied_file: "Venus and Adonis.txt"
+    drop_lines: ['1593', '\s*William Shakespeare']
     expected_words: 9000
 
 # Foreign creations injected one per run from run 2 onward (docs/SPEC.md, Step 1).
@@ -442,6 +492,12 @@ heldout:
     author: "Christopher Marlowe"
     gutenberg_id: 901
     expected_label: suspicious
+  # Supplied with the corpus as "text to classify", the one text given to us to classify.
+  - id: heldout_the_sonnets
+    title: "The Sonnets"
+    author: "William Shakespeare"
+    supplied_file: "text to classify.txt"
+    expected_label: authentic
 
 # Passages spliced into pure creations at known positions for the synthetic mixture test
 # (docs/SPEC.md section 7). The book names Marlowe, whose plays are the closest available match in

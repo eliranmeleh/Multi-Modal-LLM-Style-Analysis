@@ -93,6 +93,18 @@ def test_no_gutenberg_boilerplate_survives(corpus_texts) -> None:
     assert not offenders, f"Project Gutenberg boilerplate found in: {offenders}"
 
 
+def test_no_creation_names_its_author(sources, corpus_texts) -> None:
+    """A by-line, a signature or an editor's note that names the author is not the work's text.
+
+    Step 1 reads the whole corpus, so one name left in one creation tells the model whose style it
+    is describing. The supplied files had five, in three poems and in the notes of an edition.
+    """
+    label = sources.author_label.lower()
+    offenders = [text_id for text_id, text in corpus_texts.items() if label in text.lower()]
+
+    assert not offenders, f"the author's name is still in: {offenders}"
+
+
 def test_every_creation_is_stored_where_the_manifest_says(sources) -> None:
     """The path convention the rest of the pipeline relies on."""
     for source in sources.sets["texts"]:
@@ -148,19 +160,26 @@ def test_real_chunks_contain_function_words(corpus_texts) -> None:
     """A corpus whose chunks were mostly degenerate would silently measure nothing.
 
     A 400-word passage of English with no function words at all is essentially impossible, so a
-    non-trivial degenerate rate here would mean the tokenizer or the word list is broken.
+    degenerate full chunk would mean the tokenizer or the word list is broken. A creation's last
+    chunk is kept however short it is (``docs/DECISIONS.md`` I6) and may hold no function word:
+    Arden of Feversham ends on a two-word chunk, "stuff. [_Exit._". Those are counted, not refused.
     """
     delta = FunctionWordEditDistance(FUNCTION_WORDS)
-    total = degenerate = 0
+    total = degenerate = degenerate_tails = 0
 
     for text_id, text in corpus_texts.items():
-        for chunk in chunk_text(text, 400, creation_id=text_id):
+        chunks = chunk_text(text, 400, creation_id=text_id)
+        for chunk in chunks:
             total += 1
             if delta(chunk.text, chunk.text).degenerate:
-                degenerate += 1
+                if chunk is chunks[-1]:
+                    degenerate_tails += 1
+                else:
+                    degenerate += 1
 
     assert total > 2_000, f"only {total} chunks; the corpus looks too small"
-    assert degenerate == 0, f"{degenerate} of {total} chunks contain no function words"
+    assert degenerate == 0, f"{degenerate} of {total} full chunks contain no function words"
+    assert degenerate_tails <= 2, f"{degenerate_tails} last chunks contain no function words"
 
 
 def test_the_expected_chunk_count_matches_the_specification(corpus_texts) -> None:
@@ -190,9 +209,17 @@ def test_manifest_records_the_function_word_list_it_was_built_against(manifest) 
 
 
 def test_every_manifest_entry_carries_provenance(manifest) -> None:
-    """Each text must say where it came from, for the corpus to be reproducible by anyone else."""
+    """Each text must say where it came from, for the corpus to be reproducible by anyone else.
+
+    A downloaded text names its Gutenberg page; a supplied one names its file in the repository and
+    the sha256 of that file's bytes.
+    """
     for name, entries in manifest["sets"].items():
         for entry in entries:
-            assert entry["source_urls"], f"{name}/{entry['id']} has no source url"
+            if entry.get("supplied_file"):
+                assert (REPO_ROOT / entry["supplied_file"]).is_file(), entry["supplied_file"]
+                assert len(entry["supplied_sha256"]) == 64
+            else:
+                assert entry["source_urls"], f"{name}/{entry['id']} has no source url"
             assert len(entry["sha256"]) == 64
             assert entry["n_words"] > 0
