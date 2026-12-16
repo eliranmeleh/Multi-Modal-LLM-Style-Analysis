@@ -6,6 +6,7 @@ it without touching data or issuing a request.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,17 @@ from mmlsa.cli import app
 from tests.conftest import CONFIGS_DIR
 
 runner = CliRunner()
+
+_STYLE = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def plain(output: str) -> str:
+    """The output without style codes.
+
+    On CI the help and usage text is styled, and a style code inside ``--name`` splits the option's
+    name, so a test that looks for one must read the plain text.
+    """
+    return _STYLE.sub("", output)
 
 
 def test_help_lists_the_registered_commands() -> None:
@@ -311,3 +323,77 @@ def test_configuration_errors_exit_cleanly(arguments: list[str]) -> None:
 
     assert result.exit_code == 2
     assert result.exception is None or isinstance(result.exception, SystemExit)
+
+
+# ----------------------------------------------------------------------- experiment metrics (M16)
+
+
+def test_experiment_metrics_needs_a_baseline() -> None:
+    """The comparison rescores a finished run, so it cannot start without one."""
+    result = runner.invoke(
+        app, ["experiment", "metrics", "--config", str(CONFIGS_DIR / "mini.yaml")]
+    )
+
+    assert result.exit_code != 0
+    assert "--baseline" in plain(result.output)
+
+
+def test_experiment_metrics_help_lists_no_yes() -> None:
+    """It makes no model call, so there is nothing to confirm and no provider to choose."""
+    result = runner.invoke(app, ["experiment", "metrics", "--help"])
+
+    text = plain(result.output)
+    assert result.exit_code == 0
+    assert "--baseline" in text
+    assert "--yes" not in text
+    assert "--provider" not in text
+
+
+def test_experiment_metrics_refuses_a_run_that_does_not_exist(tmp_path: Path) -> None:
+    """A CheckError is a clean exit 2 with its message, never a traceback."""
+    result = runner.invoke(
+        app,
+        [
+            "experiment",
+            "metrics",
+            "--config",
+            str(CONFIGS_DIR / "mini.yaml"),
+            "--baseline",
+            "never-ran",
+            "--set",
+            f"run.out_dir={(tmp_path / 'runs').as_posix()}",
+        ],
+    )
+
+    assert result.exit_code == 2
+    assert "no finished run" in result.output
+    assert not (tmp_path / "runs").exists()
+
+
+def test_experiment_metrics_prints_the_winner_the_summary_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """One rule names the winner everywhere: the fixed-share forest sorts first here, and loses."""
+    import csv
+
+    from mmlsa.experiments import metrics
+
+    rows = [
+        {"distance": "fwed", "classifier": "isolation_forest_fixed", "consensus": 2},
+        {"distance": "fwed", "classifier": "otsu", "consensus": 1},
+    ]
+    for row in rows:
+        row.update(separability=0.8, unstable=0, error="")
+    with (tmp_path / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    monkeypatch.setattr(metrics, "run_metrics", lambda config, baseline: tmp_path)
+
+    result = runner.invoke(
+        app,
+        ["experiment", "metrics", "--config", str(CONFIGS_DIR / "mini.yaml"), "--baseline", "any"],
+    )
+
+    assert result.exit_code == 0, result.output
+    assert "winner          fwed with otsu" in result.output

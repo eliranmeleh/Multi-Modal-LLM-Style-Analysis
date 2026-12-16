@@ -21,6 +21,41 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-15 — Build the distance and classifier comparison (M16, #59).
+
+**Goal.** Implement the design agreed in #61: rescore a finished run's rewrites under several
+distances and classifiers, with no model call, and name the pair that separates best.
+
+**Done.**
+- `src/mmlsa/config.py`, `configs/default.yaml`: `experiment.metrics` (distances, classifiers,
+  `signal_window`, `contamination`).
+- `src/mmlsa/distance/frequency.py`, `distance/signal.py`: `fw_freq_cosine`, `fw_freq_manhattan` and
+  `signal`, registered beside FWED; `build_distance` forwards options such as `window`.
+- `src/mmlsa/pipeline/classify.py`: `kmedoids_2` and `isolation_forest`.
+- `src/mmlsa/experiments/metrics.py` and `python -m mmlsa experiment metrics --baseline R`:
+  `comparison.csv`, `scores.csv`, `summary.md`, `manifest.json` in a new run directory.
+- `docs/DECISIONS.md` I51; the design's sections 3, 5 and 8 corrected to the code.
+
+**Verified.** The changed test files only: `unit/test_config.py`, `test_distances.py`,
+`test_fwed.py`, `test_classifiers.py`, `test_otsu.py`, `test_metrics.py`, `test_cli.py`,
+`integration/test_metric_comparison.py`, all passing; `ruff check`, `ruff format --check` and `mypy`
+clean on the changed files. On the mini corpus the `fwed`–`otsu` row reproduces the run's own `tau` to
+1e-12 and its suspicious set.
+
+**Decided.** The Isolation Forest's `tau` sits below the lowest outlier above the median, so the
+suspicious set is closed upward even where the forest skipped a score; `monotone` records when it
+did. A span within floating error counts as flat in `combined`. Each run of `combined` is normalized
+on its own for the `unstable` count. All recorded in I51.
+
+**Surprised by.** Two things. The rule written in the design, the midpoint between the highest
+unflagged score and the lowest flagged one, can fail to separate the two groups: the forest may flag a
+score and leave a higher one unflagged, and then that midpoint puts a flagged score below `tau`. And
+on the mini corpus `fwed` and `fw_freq_manhattan` give identical scores: the fake provider only swaps
+function words one for one, and for such rewrites both distances equal the share swapped.
+
+**Next.** Run `experiment metrics` on the F-16 pilot and read `summary.md` by hand, then on the
+repeated run of record once it exists.
+
 ## 2026-12-04 — Merge the approved stack, decide the blocking questions, and test the noise.
 
 **Goal.** Stop waiting on the supervisors: merge what Miron approved, settle the questions the run of

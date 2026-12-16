@@ -347,6 +347,9 @@ the archive alone. Accepted only on the run of record, after M12. The prior list
 Implement `fw_freq_cosine` and `signal`. Score the **same recorded rewrites** with every metric, so no
 additional LLM calls are needed. Compare separation quality.
 
+The code exists (`experiment metrics`, I51); the comparison of record waits for the repeated run of
+record.
+
 ### [ ] M17. Iterative purification
 
 Only if M11 or M12 shows the single-round threshold to be unstable. Implement the bounded loop from
