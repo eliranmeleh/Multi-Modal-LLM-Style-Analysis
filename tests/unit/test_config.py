@@ -77,6 +77,36 @@ def test_purification_chain_enables_only_what_it_declares() -> None:
     assert purification.chunking.P == full.chunking.P
 
 
+@pytest.mark.parametrize("name", ["full.yaml", "poc.yaml", "sensitivity.yaml", "purification.yaml"])
+def test_the_run_configurations_pin_the_model_of_record(name: str) -> None:
+    """A run of record names its provider and model, so neither a provider default nor a flag
+    remembered on the command line decides what it ran on (DECISIONS.md I44, #9)."""
+    config = build_config(CONFIGS_DIR / name)
+
+    assert (config.llm.provider, config.llm.model_id) == ("gemini", "gemini-3.1-flash-lite")
+
+
+def test_the_gemini_default_is_the_model_of_record() -> None:
+    """#9: the default was a model the service no longer serves (F-13), so any command that left
+    the model to it failed. It now matches what the run configurations pin."""
+    from mmlsa.llm.providers import default_model
+
+    assert default_model("gemini") == build_config(CONFIGS_DIR / "full.yaml").llm.model_id
+
+
+def test_another_provider_on_the_command_line_drops_the_pinned_model() -> None:
+    """``--provider openai`` on full.yaml must not send OpenAI the Gemini model full.yaml pins; the
+    same provider keeps the pin, and ``--set llm.model_id`` still names a model for the new one."""
+    full = CONFIGS_DIR / "full.yaml"
+
+    assert build_config(full, provider="gemini").llm.model_id == "gemini-3.1-flash-lite"
+    assert build_config(full, provider="openai").llm.model_id is None
+    assert (
+        build_config(full, provider="openai", set_options=["llm.model_id=gpt-4o"]).llm.model_id
+        == "gpt-4o"
+    )
+
+
 # --------------------------------------------------------------------------------- merge semantics
 
 

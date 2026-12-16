@@ -527,7 +527,12 @@ check to the opening of the response (I27) was not enough, because a rewrite ope
 in the pilot every rejected rewrite was the passage's own words, and Macbeth lost chunks in every run.
 *Decision:* a marker counts only when the original passage does not contain it (I35). *Reason:* chunks
 were discarded according to their content, which biases a creation's sample. As F-10 notes, 612
-offline tests could not catch this, because we had written the test refusals ourselves.
+offline tests could not catch this, because we had written the test refusals ourselves. The first run
+of record found a third form: a chunk that opens mid-line with "cannot forgive", whose rewrite restored
+the "I" (#64). *Decision:* a marker counts only when the task follows it closely in the same sentence,
+"I cannot rewrite this passage" (I50). *Reason:* measured on every stored rewrite of that run and every
+sentence of the corpus that holds a marker, the rule rejects no dialogue and still catches every
+refusal form we know.
 
 **6.7 An em dash that hid a function word.** *Problem:* the original "There - on my conscience" came
 back as "There—on my conscience"; splitting on whitespace kept "There—on" as one token, so `on` left

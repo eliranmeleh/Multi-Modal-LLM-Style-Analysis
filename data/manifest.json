@@ -4,7 +4,7 @@
     "file": "en_core_v1.txt",
     "sha256": "5c824dd40bf41feae9ceffe6c5e6d7e3799a5f242d0e923525e9635cadcdbcd2"
   },
-  "generated_utc": "2026-12-15T10:05:19Z",
+  "generated_utc": "2026-12-15T12:30:35Z",
   "normalization_version": 1,
   "sets": {
     "heldout": [
@@ -273,21 +273,24 @@
     "noise_pool": [
       {
         "author": "John Webster",
+        "cut_from": "FOOTNOTES:",
         "gutenberg_ids": [
           2232
         ],
         "id": "noise_duchess_of_malfi",
-        "n_chars": 168962,
-        "n_words": 26132,
+        "n_chars": 163047,
+        "n_words": 25268,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'FOOTNOTES:': 866 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 391,
           "removed_persons": true,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "98dbe3b3b238075159d9642e348e57e37ac017b5a838a6b8af1a82b08b0bea4b",
+        "sha256": "7cab595baf6538491ed4b7cc7f85814b6f8dc4fcef9c259fdbab54305ce401c3",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2232"
         ],
@@ -295,15 +298,18 @@
       },
       {
         "author": "Philip Sidney",
+        "cut_from": "FOOTNOTES.",
         "gutenberg_ids": [
           1962
         ],
         "id": "noise_defence_of_poesie",
-        "n_chars": 187824,
-        "n_words": 31701,
+        "n_chars": 157793,
+        "n_words": 26760,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'FOOTNOTES.': 2602 words removed",
+            "starts at 'AN APOLOGIE FOR POETRIE.': 2305 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -311,29 +317,33 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "fb55a3044cf5d1490ee4b091b1c1394e5f947162faee70615589ec4becd750f4",
+        "sha256": "f0a3b8917e0731cbedd7de7bdb56fc56fb088e3e30c0a002c23563fa49d53bdb",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/1962"
         ],
+        "start_at": "AN APOLOGIE FOR POETRIE.",
         "title": "A Defence of Poesie and Poems"
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "ENDNOTES TO THE TEXT",
         "gutenberg_ids": [
           16753
         ],
         "id": "noise_noble_spanish_soldier",
-        "n_chars": 89697,
-        "n_words": 15862,
+        "n_chars": 85232,
+        "n_words": 15082,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'ENDNOTES TO THE TEXT': 780 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 3724,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "630a4598f8c351f4eb74c7798d12e00e93f1f58058144958e5855db8c19871a7",
+        "sha256": "0ab3d4390297e54945f992e7e172a1f29b557ca4e34138c67d430f1fcfdf2367",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/16753"
         ],
@@ -341,15 +351,18 @@
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "TEXT-NOTEN.",
         "gutenberg_ids": [
           49636
         ],
         "id": "noise_satiro_mastix",
-        "n_chars": 297531,
-        "n_words": 48040,
+        "n_chars": 146045,
+        "n_words": 24803,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'TEXT-NOTEN.': 19183 words removed",
+            "starts at 'Ad Detractorem.': 4054 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -357,10 +370,11 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "6bad08551e1aca6d4ec1c9c89cff9a3a65a86081b25362ef9cceb66dad4c5d25",
+        "sha256": "08fe7c864b47f4839488d03396f6dfb3f76df974da8d7570c423eed4ee51330b",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/49636"
         ],
+        "start_at": "                            Ad Detractorem.",
         "title": "Satiro-Mastix; or, the Vntrussing of the Humorous Poet"
       },
       {
@@ -391,22 +405,24 @@
           43668
         ],
         "id": "noise_james_the_fourth",
-        "n_chars": 140990,
-        "n_words": 23821,
+        "n_chars": 128403,
+        "n_words": 21913,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'THE SCOTTISH': 1910 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "b2552df18cfa5caba0863fe189d1382a4bfbb99734dfcf6ed2cb822c3e6beec9",
+        "sha256": "1f13b546c7043acac1ad7c9d232457c953a9845776985eacb6df9e1a9a62e82d",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/43668"
         ],
+        "start_at": "THE SCOTTISH",
         "title": "The Scottish History of James the Fourth"
       },
       {
@@ -415,11 +431,12 @@
           2130
         ],
         "id": "noise_utopia",
-        "n_chars": 240761,
-        "n_words": 43619,
+        "n_chars": 232759,
+        "n_words": 42235,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1368 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -427,71 +444,86 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "e83367f98dc4be8fa3c961d2bd2c823991c08fa570aa398165e5c5bae0cdbcae",
+        "sha256": "9b1a180ef9e9e3b778d12df770fa4d3e2942591ee3071aae47e47869933e6bcc",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2130"
         ],
+        "start_at": "DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH",
         "title": "Utopia"
       },
       {
         "author": "James Shirley",
+        "cut_from": "Transcriber's note:",
         "gutenberg_ids": [
           45050
         ],
         "id": "noise_lady_of_pleasure",
-        "n_chars": 123430,
-        "n_words": 21940,
+        "n_chars": 121499,
+        "n_words": 21663,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'Transcriber's note:': 167 words removed",
+            "starts at 'TO': 112 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "7062318189ae202a1b16cc63cb5cd336492f5c61fb125dd54bcc7cab28b89dbe",
+        "sha256": "434c82ef5a35da5253cbe0bc75582af34641525493ebf8fcc8bbca59cf8474be",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/45050"
         ],
+        "start_at": "TO",
         "title": "The Lady of Pleasure"
       },
       {
         "author": "Philip Massinger",
+        "cut_from": "NOTES",
         "gutenberg_ids": [
           44015
         ],
         "id": "noise_fatal_dowry",
-        "n_chars": 347346,
-        "n_words": 55088,
+        "n_chars": 151202,
+        "n_words": 22519,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'NOTES': 14754 words removed",
+            "starts at '_Act. primus._': 17821 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 2
+          "removed_transcriber_notes": 0
         },
-        "sha256": "0b97a907257968f63302e6c0dff71203c8830a7203286274a643e5a496cd5360",
+        "sha256": "b43e5af49b2989f1b251ab8a079ace5ebcc1e46c57f2b58b75d5000223455b26",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/44015"
         ],
+        "start_at": "_Act. primus._",
         "title": "The Fatal Dowry"
       }
     ],
     "texts": [
       {
+        "drop_lines": [
+          "1609",
+          "by William Shakespeare"
+        ],
         "expected_words": 2100,
         "gutenberg_ids": [],
         "id": "a_lovers_complaint",
-        "n_chars": 15034,
-        "n_words": 2568,
+        "n_chars": 15004,
+        "n_words": 2564,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching '1609' removed: 1 words",
+            "1 lines matching 'by William Shakespeare' removed: 3 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -500,7 +532,7 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "A LOVERS COMPLAINT",
-        "sha256": "f2346b4cd78fa0d57fabf5c46ac732d89f4b1961e0c9f9f7a5d7858d7c4e07e3",
+        "sha256": "4b83bb8898698f72ade15638dfffef47cca89ec49e7547cdfebc031ebe661d3e",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/A LOVERS COMPLAINT.txt",
         "supplied_sha256": "07604455472c529d160c2432bb1cee3ebdc497c10c4114491ecb93263f05720f",
@@ -511,21 +543,24 @@
         "expected_words": 16000,
         "gutenberg_ids": [],
         "id": "a_midsummer_nights_dream",
-        "n_chars": 106377,
-        "n_words": 17135,
+        "n_chars": 106052,
+        "n_words": 17100,
         "normalization": {
-          "front_matter_rule": "after_cast_list",
+          "front_matter_rule": "none",
           "notes": [
-            "supplied file cut before 'KING RICHARD THE SECOND': 23293 words of another work removed"
+            "cut before 'KING RICHARD THE SECOND': 23293 words removed",
+            "starts at 'ACT I. SCENE I.': 128 words before it removed",
+            "no cast list and no repeated heading; front matter left untouched"
           ],
           "removed_contents": false,
-          "removed_front_matter_words": 93,
-          "removed_persons": true,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
           "removed_transcriber_notes": 0
         },
         "paper_title": "A MIDSUMMER NIGHT'S DREAM",
-        "sha256": "c2eda1bec4d57332488fc0711cc9523bfad84df9526a31637cb200d0dce42bb8",
+        "sha256": "4312faf30ee2123b188cbf90b33cbca55e8dcb7a578f8ba7295364dba964a0d7",
         "source_urls": [],
+        "start_at": "                            ACT I. SCENE I.",
         "supplied_file": "data/supplied/shakespeare/A MIDSUMMER NIGHT_S DREAM.txt",
         "supplied_sha256": "486435571b274ba1b9b00af5283f5f54bc0aca3abaabcd364ebd2a6519f9e5d8",
         "title": "A Midsummer Night's Dream"
@@ -554,21 +589,29 @@
       },
       {
         "apocryphal": true,
+        "drop_blocks": [
+          {
+            "from": "[IVX]+\\. [ivx]+\\. \\d+\\.",
+            "to": "(ACT|SCENE) [IVX]+[ \\t]*$"
+          }
+        ],
         "expected_words": 21000,
         "gutenberg_ids": [],
         "id": "arden_of_feversham",
-        "n_chars": 127462,
-        "n_words": 22811,
+        "n_chars": 118225,
+        "n_words": 21202,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "16 blocks opening '[IVX]+\\. [ivx]+\\. \\d+\\.' removed: 1609 words"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 63,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "ARDEN OF FEVERSHAM",
-        "sha256": "c8ca2e13aa477c8900ed28fc9b1c6091a1f77a5036c9fbfcc0e8cfeb8c7f3648",
+        "sha256": "251ce3ab8b1160bcb39308afa3aa7950179616b168dd8b17b1c46b3f2d7fd5db",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/Arden of Feversham.txt",
         "supplied_sha256": "d9c43b9c3346c71e84eb913915d1633ff1e995d0e53a207f5dee007416ada150",
@@ -713,7 +756,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file starts at 'Actus Primus. Scoena Prima.': 7 words of front matter removed",
+            "starts at 'Actus Primus. Scoena Prima.': 7 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -802,8 +845,8 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file cut before 'THE MERCHANT OF VENICE': 22250 words of another work removed",
-            "supplied file starts at 'ACT I. SCENE 1': 142 words of front matter removed",
+            "cut before 'THE MERCHANT OF VENICE': 22250 words removed",
+            "starts at 'ACT I. SCENE 1': 142 words before it removed",
             "no cast list and no repeated heading; front matter left untouched"
           ],
           "removed_contents": false,
@@ -863,21 +906,29 @@
       },
       {
         "apocryphal": true,
+        "drop_blocks": [
+          {
+            "from": "DRAMATIS PERSONAE\\.\\n\\nEight persons may easily play it\\.",
+            "to": "INDUCTION\\."
+          }
+        ],
         "expected_words": 27000,
         "gutenberg_ids": [],
         "id": "locrine_mucedorus",
-        "n_chars": 170665,
-        "n_words": 30199,
+        "n_chars": 170226,
+        "n_words": 30124,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "1 blocks opening 'DRAMATIS PERSONAE\\.\\n\\nEight persons may easily play it\\.' removed: 75 words"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 111,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "LOCRINE MUCEDORUS BY SHAKESPEARE",
-        "sha256": "edc03a16f25c3f04e0796ebd8aaede4cc6406c1aa0d6b522c1ecdd7bbf739b81",
+        "sha256": "a8c8794458ec3055b07beb338ab79244aaa397fdd6402d915fb06d417c2a7c5f",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/Locrine Mucedorus by Shakespeare.txt",
         "supplied_sha256": "f8a3719e3c9c8427b7bd5e23b568a59986c31fb03fe259b349ff598c773bdc84",
@@ -1189,14 +1240,20 @@
         "title": "The Puritan Widow"
       },
       {
+        "drop_lines": [
+          "by William Shakespeare",
+          "\\s*WILLIAM SHAKESPEARE\\."
+        ],
         "expected_words": 13000,
         "gutenberg_ids": [],
         "id": "the_rape_of_lucrece",
-        "n_chars": 86098,
-        "n_words": 15025,
+        "n_chars": 86024,
+        "n_words": 15020,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching 'by William Shakespeare' removed: 3 words",
+            "1 lines matching '\\s*WILLIAM SHAKESPEARE\\.' removed: 2 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1205,7 +1262,7 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE RAPE OF LUCRECE",
-        "sha256": "fe175aec13cf96c31970f3f4918cbb14daa403b607b7f11676ebc1ad5e08bcfd",
+        "sha256": "cb9c1e32254c741b0ab263d40d8dbbed515279fd14fe8db1e2bfea4b812ba36a",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/THE RAPE OF LUCRECE.txt",
         "supplied_sha256": "dc0d01f2f76fc8b7ea9eda82d5579e84914533d9ea9cc0e03066d0082312ed25",
@@ -1275,21 +1332,26 @@
         "title": "Timon of Athens"
       },
       {
+        "drop_lines": [
+          "ACT_\\d+\\|SC_\\d+"
+        ],
         "expected_words": 25000,
         "gutenberg_ids": [],
         "id": "the_tragedy_of_antony_and_cleopatra",
-        "n_chars": 165746,
-        "n_words": 26300,
+        "n_chars": 165395,
+        "n_words": 26269,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "31 lines matching 'ACT_\\d+\\|SC_\\d+' removed: 31 words"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 162,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF ANTONY AND CLEOPATRA",
-        "sha256": "c27869c77b5ccbed872934cdda8574d7b3c79c7aec1144630b5abafc7f4d25ac",
+        "sha256": "fa1c05126239602bb1435dd585a00d498651f6aad6f352372b3fdbf642611e41",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF ANTONY AND CLEOPATRA.txt",
         "supplied_sha256": "dfe8a629443327247da86981d3d86acea3902f36c52d5118d3ed5f6bcb0f20cf",
@@ -1494,7 +1556,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "supplied file starts at 'PROLOGVE.': 185 words of front matter removed",
+            "starts at 'PROLOGVE.': 185 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1532,14 +1594,20 @@
         "title": "The Winter's Tale"
       },
       {
+        "drop_lines": [
+          "1593",
+          "\\s*William Shakespeare"
+        ],
         "expected_words": 9000,
         "gutenberg_ids": [],
         "id": "venus_and_adonis",
-        "n_chars": 57660,
-        "n_words": 9886,
+        "n_chars": 57592,
+        "n_words": 9883,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching '1593' removed: 1 words",
+            "1 lines matching '\\s*William Shakespeare' removed: 2 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1548,7 +1616,7 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "VENUS AND ADONIS",
-        "sha256": "356ae5053e365ac6ac6e081a6e3e4da777637acb4cc1a9886914f4afa51223a8",
+        "sha256": "531ca3cf85df92eb12d65ed59448f5afe2ece0091090c7bdbba52c3cd3a005ce",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/Venus and Adonis.txt",
         "supplied_sha256": "cf28f94f0dcd918b47cd26cef83749035cc0002cb08405d4b86b0401b37d8fe4",
@@ -1559,8 +1627,8 @@
   "speaker_prefixes": "kept",
   "stage_directions": "kept",
   "totals": {
-    "n_chars": 6265545,
+    "n_chars": 6255021,
     "n_texts": 49,
-    "n_words": 1058194
+    "n_words": 1056432
   }
 }

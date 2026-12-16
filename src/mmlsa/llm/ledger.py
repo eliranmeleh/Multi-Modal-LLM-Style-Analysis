@@ -58,6 +58,8 @@ class LedgerEntry:
     cached: bool
     status: str
     attempt: int
+    """Which try at the provider this was. 0 means nothing was sent: a replay that repeated a
+    recorded failure, or refused a request with no recorded answer (#65)."""
 
     prompt: str
     prompt_sha256: str
@@ -217,6 +219,8 @@ class LedgerSummary:
     total: int = 0
     cached: int = 0
     live: int = 0
+    replayed: int = 0
+    """Recorded failures a replay repeated without a call. Neither live nor from the cache."""
     failed: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
@@ -231,6 +235,8 @@ def summarize(entries: list[dict[str, Any]]) -> LedgerSummary:
             summary.failed += 1
         if entry.get("cached"):
             summary.cached += 1
+        elif entry.get("attempt") == 0:
+            summary.replayed += 1
         else:
             summary.live += 1
         summary.input_tokens += entry.get("input_tokens", 0)

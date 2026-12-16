@@ -8,6 +8,7 @@ unpacked into an empty folder with no other cache, and replaying the run from it
 from __future__ import annotations
 
 import csv
+import json
 import tarfile
 from pathlib import Path
 
@@ -207,6 +208,18 @@ def test_a_run_with_a_failed_call_reproduces_from_the_archive(
     assert outcome.identical, outcome.matches
     replayed = read_ledger(outcome.replay_dir / "calls.jsonl")
     assert sum(1 for entry in replayed if entry.get("error")) == len(failed)
+
+    # #65: the report rebuilt from the replay says that nothing was sent.
+    calls = json.loads((outcome.replay_dir / "manifest.json").read_text(encoding="utf-8"))["calls"]
+    assert (calls["live"], calls["replayed"]) == (0, len(failed))
+    built = build_report(
+        mini(outcome.replay_dir.parent, clean / "cache"), run.run_id, out_dir=tmp_path / "report"
+    )
+    header = (built.out_dir / "report.md").read_text(encoding="utf-8")
+    replay_line = (
+        f"0 live, {calls['cached']:,} from the cache, {len(failed)} recorded failures replayed"
+    )
+    assert replay_line in header
 
 
 def test_the_cli_reports_a_missing_answer_without_a_traceback(tmp_path: Path, run_id) -> None:

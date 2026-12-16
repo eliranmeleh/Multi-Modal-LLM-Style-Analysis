@@ -48,8 +48,9 @@ validity of the experiments.
 >     expected_words: 20000
 > ```
 >
-> `start_at`, `cut_from` and `notes_heading` (an editor's notes block, section 4) are declared only for
-> the files that need them, and each must match its line exactly once, as written, or the build stops.
+> `start_at`, `cut_from`, `notes_heading`, `drop_blocks` and `drop_lines` (section 4) are declared only
+> for the files that need them. `start_at` and `cut_from` must match their line exactly once, as
+> written, and every other declaration must match at least once, or the build stops.
 > `data/corpus_sources.yaml` says, file by file, why each one is there.
 
 **Source:** Project Gutenberg, the same 49 texts used by the prior study on this corpus, so that results
@@ -116,7 +117,7 @@ and distance all operate on normalized text, so the pipeline is deterministic fr
 Lowercasing and punctuation stripping happen only inside the distance tokenizer (section 5), never in
 the stored corpus.
 
-**A supplied file** (section 2) goes through the same steps, after up to four of its own, each applied
+**A supplied file** (section 2) goes through the same steps, after up to six of its own, each applied
 only where `data/corpus_sources.yaml` declares it or the file needs it, and each written into the
 manifest's `normalization.notes` for that text:
 
@@ -127,10 +128,25 @@ manifest's `normalization.notes` for that text:
    declared.
 3. `notes_heading`: an edition sets its editor's textual notes after each scene. Each block runs from
    its heading to the next line flush left, where the work resumes, and is dropped.
-4. Licence notices set inside the text between double angle brackets are removed from every supplied
+4. `drop_blocks`: other passages that are not the work's text, each declared as a `from` pattern and a
+   `to` pattern (regular expressions, matched from the start of a line, which may span lines). A block
+   runs from a `from` match up to the next `to` match, which is kept because the work resumes there,
+   or to the end of the text when no `to` follows. Used for an edition's notes laid out without a
+   heading (Arden of Feversham) and for a second cast list inside a file (Mucedorus).
+5. `drop_lines`: single lines that are not the work's text, each a regular expression that must match
+   the whole line: the author's by-line, the signature under a dedication, a year line under a title,
+   a transcriber's scene marker. A line that only contains the same words is kept.
+6. Licence notices set inside the text between double angle brackets are removed from every supplied
    file, and a file that still has the Gutenberg start and end markers is cut to them as in step 2.
 
 The supplied file itself is never changed: it is the record of what the project was given.
+
+**A single Gutenberg download** may declare the same steps (`start_at`, `cut_from`, `notes_heading`,
+`drop_blocks`, `drop_lines`). They are applied after the header and footer are stripped and before
+normalization, and recorded in the manifest in the same way. The noise pool uses them, because its
+downloads are scholarly editions whose introductions, textual notes and glossaries are the editors'
+words (`docs/RESULTS.md` F-20). A composite creation cannot declare them, since a line would not
+belong to one file.
 
 **A word**, for chunking and for length statistics, is a maximal run of non-whitespace characters in the
 normalized text.
@@ -265,8 +281,9 @@ no Gutenberg marker survives in any normalized file, no text id appears in two s
 count falls inside its declared sanity band.
 
 A text read from a supplied file records `supplied_file`, `supplied_sha256` (the sha256 of the file's
-bytes as committed) and any `start_at`, `cut_from` or `notes_heading` in place of `gutenberg_ids` and
-`source_urls`, and `corpus verify` also fails if that file is missing or its bytes have changed.
+bytes as committed) and any `start_at`, `cut_from`, `notes_heading`, `drop_blocks` or `drop_lines` in
+place of `gutenberg_ids` and `source_urls`, and `corpus verify` also fails if that file is missing or
+its bytes have changed.
 `.gitattributes` keeps `data/supplied/` byte for byte, line endings included.
 
 ## 7. Token budgeting

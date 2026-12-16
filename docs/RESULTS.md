@@ -448,6 +448,22 @@ pathological responses were all written by us, and we wrote refusals that look l
 one real creation's dialogue to expose it. Regression tests now cover the three markers most likely to
 appear in dramatic speech.
 
+**A third form, found in the first run of record (2026-12-15, #64).** Four chunks failed as refusals
+and none was one. King Richard III's chunk 7 opens mid-line, "cannot forgive, Lo here I lend thee this
+sharp-pointed sword", because the chunk boundary fell after the "I"; the rewrite restored it, the
+passage itself lacks "I cannot", and the chunk failed in all three runs. Sir John Oldcastle's chunk 50
+failed in run 2 on "I cannot make this gew-gaw stand". A marker now counts only when the task follows
+it within eight words of the same sentence, or when it is "as an AI" (`DECISIONS.md` I50). Measured
+before the change, with no call:
+
+| What was re-validated | Old rule flags | New rule flags |
+|---|---:|---:|
+| The run's 8,199 stored rewrites, against their chunks | 4 (the four above) | 0 |
+| The 730 sentences of the 49 creations and 9 noise texts that hold a marker, each read as a rewrite's opening | 730 | 0 |
+| The refusal forms in `tests/unit/test_rewrite_validation.py` | all | all |
+
+The repeated run of record uses the new rule, so these chunks are no longer rejected for what a character says.
+
 ### F-12. The free tier caps input tokens per minute, and a retried profile call can exhaust it
 
 **Milestone:** none; the Colab notebook asked for at meeting 1. **Status:** measured.
@@ -860,6 +876,77 @@ Arden of Feversham, 1,115 fewer words.
 
 **Action.** Decision I48. The pilots F-15 to F-17 were run on the reconstruction; their findings about
 the method stand, their scores are not comparable with runs on this corpus.
+
+**After review, 2026-12-15 (#57).** Reading the cleaned texts line by line found words in seven
+creations that are not the works' own. Two new declared steps remove them (`drop_lines`, `drop_blocks`,
+`docs/DATA.md` section 4), and a test now fails if any creation contains the author's name.
+
+| Creation | What it held | Step | Words removed |
+|----------|--------------|------|---------------|
+| Arden of Feversham | an editor's notes after each scene, with no heading, two of them naming the author | `drop_blocks`, from the first note (`I. i. 4.`) to the next act or scene heading | 1,609, in 16 blocks |
+| Locrine / Mucedorus | Mucedorus's cast list, in the middle of the file | `drop_blocks` | 75 |
+| A Midsummer Night's Dream | the end of its cast list and the setting line | `start_at` the first act heading | 35 more than before |
+| Antony and Cleopatra | 31 scene markers of the transcription (`ACT_2\|SC_7`) | `drop_lines` | 31 |
+| The Rape of Lucrece | the author's by-line and his signature under the dedication | `drop_lines` | 5 |
+| A Lover's Complaint | the author's by-line and the year line | `drop_lines` | 4 |
+| Venus and Adonis | the signature under the dedication and the year line | `drop_lines` | 3 |
+
+The corpus is now **1,056,432 words**, 1,762 fewer; `corpus verify` passes its 71 checks. Arden's last
+chunk at `P` = 400 is now two words, "stuff. [_Exit._", with no function word; it is kept, as every last
+chunk is (I6), and recorded as degenerate.
+
+The review also found that two creations are in old spelling, which the function-word list cannot
+read: counting the words that become a function word when *u*/*v* and a final *e* are modernised
+(`haue`, `vpon`, `vnto`, `doe`, `wee`), **4.0 percent** of King Henry VI Part I's function words and
+**1.7 percent** of The Two Noble Kinsmen's are hidden, against a median of 0.02 percent for the 49 and at
+most 0.4 percent for any other. If the model modernises them in the rewrite, they appear as inserted
+function words and raise the delta of two works the prior study counts as collaborations, so the
+method would agree with it partly for a reason that is not style. Kept as given; Q27.
+
+**Action.** The run of record built on the corpus before this review must be run again on this one.
+
+---
+
+### F-20. The noise texts were up to half editors' matter, and two of them named the target author
+
+**Milestone:** M2, data (#62). No LLM call.
+**Status:** measured.
+**Input:** the nine noise downloads, read line by line after the review of #57 found editorial matter
+in the 49. `python -m mmlsa corpus fetch`, then `corpus verify`.
+
+**What they held.** The noise pool is scholarly editions, and the rules for Gutenberg files keep an
+edition's own matter unless it sits before a cast list. Each text is now cut to the work itself, with
+the steps the supplied files use (`start_at`, `cut_from`), declared in `data/corpus_sources.yaml`:
+
+| Noise text | What was removed | Words before | Words after |
+|------------|------------------|-------------:|------------:|
+| The Fatal Dowry | preface, introduction, critical estimate, note on the text, the 1632 title page and cast list; notes, glossary, footnotes | 55,088 | **22,519** |
+| Satiro-Mastix | a German introduction and contents; German textual notes, commentary and index | 48,040 | **24,803** |
+| A Defence of Poesie | the 1891 edition's title page and introduction; footnotes | 31,701 | 26,760 |
+| James the Fourth | a transcriber's note, a list of irregular readings, a list of characters and a note on them, the title page | 23,821 | 21,913 |
+| Utopia | the editor's introduction and contents | 43,619 | 42,235 |
+| The Duchess of Malfi | footnotes and the transcriber's comments | 26,132 | 25,268 |
+| The Noble Spanish Soldier | the editor's endnotes | 15,862 | 15,082 |
+| The Lady of Pleasure | a note on page images, the title page, the cast list; a transcriber's list of corrections | 21,940 | 21,663 |
+| All for Love | nothing: the editor's note goes with the front matter | 22,053 | 22,053 |
+
+In all, **65,960 words** were not the works'. The Fatal Dowry was 59 percent editorial matter and named
+Shakespeare 22 times; Satiro-Mastix 48 percent, 21 times. No noise text names the target author now,
+and a test fails if one does. Every text stays inside the 10,000 to 60,000 words the pool requires.
+
+**What it means.**
+
+1. **The noise results of the run of record are confounded.** Run 2 injected The Fatal Dowry, so its
+   profile was extracted from a corpus that included a modern essay about Massinger and Shakespeare,
+   and its rewritten chunks were mostly an editor's prose. Its delta, the highest of the 50, measured
+   that prose as much as Massinger's verse. The run is repeated on the cleaned texts.
+2. **Old spelling is in the noise pool too.** Measured as in F-18, the share of function words hidden
+   by old spelling is 4.4 percent in The Fatal Dowry (the 1632 quarto), 4.3 in Satiro-Mastix, 3.2 in
+   James the Fourth and 1.5 in The Lady of Pleasure, and 0 in the other five. A noise text is meant to
+   be foreign, so this does not break the test it serves. But a high noise delta can come partly from
+   spelling, and the report says so when it reads the noise ranks (Q27).
+
+**Action.** The run of record is repeated once #57 and this change are merged.
 
 ---
 

@@ -339,6 +339,14 @@ def _figure(value: Any, digits: int = 4) -> str:
         return str(value)
 
 
+def _calls(calls: dict[str, Any]) -> str:
+    """The header's call count. A replay's repeated failures are named apart, never as live (#65)."""
+    parts = [f"{calls.get('live', 0):,} live", f"{calls.get('cached', 0):,} from the cache"]
+    if calls.get("replayed"):
+        parts.append(f"{calls['replayed']:,} recorded failures replayed")
+    return f"{calls.get('total', 0):,} ({', '.join(parts)})"
+
+
 def render(
     facts: RunFacts,
     consensus: ConsensusResult,
@@ -365,7 +373,7 @@ def render(
         f"| seed | {manifest.get('seed', '')} |",
         f"| noise injection | {'on: ' + ', '.join(noise.get('injected', [])) if noise.get('enabled') else 'off'} |",
         f"| code | `{str(manifest.get('git_commit', ''))[:12]}` |",
-        f"| calls | {calls.get('total', 0):,} ({calls.get('live', 0):,} live, {calls.get('cached', 0):,} from the cache) |",
+        f"| calls | {_calls(calls)} |",
         f"| tokens | {calls.get('input_tokens', 0):,} in, {calls.get('output_tokens', 0):,} out |",
         "",
         "## The threshold",

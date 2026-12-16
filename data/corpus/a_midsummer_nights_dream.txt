@@ -1,13 +1,4 @@
-PROLOGUE, PYRAMUS, THISBY, WALL, MOONSHINE, LION are presented by:
-    QUINCE, BOTTOM, FLUTE, SNOUT, STARVELING, AND SNUG
-
-  Other Fairies attending their King and Queen
-  Attendants on Theseus and Hippolyta
-
-                                SCENE:
-                      Athens and a wood near it
-
-                            ACT I. SCENE I.
+ACT I. SCENE I.
                      Athens. The palace of THESEUS
 
         Enter THESEUS, HIPPOLYTA, PHILOSTRATE, and ATTENDANTS
