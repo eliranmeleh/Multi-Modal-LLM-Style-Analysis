@@ -37,7 +37,10 @@ class GeminiProvider(LiveProvider):
     env_var = "GEMINI_API_KEY"
     extra = "gemini"
     sdk_module = "google.genai"
-    default_model_id = "gemini-3.5-flash"
+    default_model_id = "gemini-3.1-flash-lite"
+    """The model of record (``docs/DECISIONS.md`` I44). It was ``gemini-3.5-flash`` until that model
+    stopped being served (``docs/RESULTS.md`` F-13), when every command that left the model to the
+    default failed."""
 
     # Every ``reasoning`` value below was measured against the service on 2026-08-29, not read off
     # documentation: each model was sent a one-word prompt with ``thinking_budget`` at 0 and at 128,
@@ -51,6 +54,7 @@ class GeminiProvider(LiveProvider):
     models: ClassVar[dict[str, ModelSpec]] = {
         "gemini-3.7-flash": ModelSpec(CONTEXT_1M, reasoning="disable"),
         "gemini-3.6-flash": ModelSpec(CONTEXT_1M, reasoning="minimum", min_reasoning_tokens=128),
+        # No longer served (F-13); kept so the records of M9 still resolve to what was measured.
         "gemini-3.5-flash": ModelSpec(CONTEXT_1M, reasoning="disable"),
         "gemini-3.5-flash-lite": ModelSpec(
             CONTEXT_1M, reasoning="minimum", min_reasoning_tokens=128

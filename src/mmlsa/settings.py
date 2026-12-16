@@ -135,12 +135,18 @@ def build_config(
 
     Named CLI flags and ``--set`` are both CLI-level; ``--set`` is applied last so that it can reach
     keys that have no dedicated flag.
+
+    A ``provider`` other than the configured one also clears ``llm.model_id``, because a model pinned
+    for one provider means nothing to another: the run then uses the new provider's default, unless
+    ``--set llm.model_id=...`` names a model (#9).
     """
     overrides = env_overrides(environ)
 
     cli: dict[str, Any] = {}
     if provider is not None:
         _assign(cli, ["llm", "provider"], provider)
+        if provider != load_config(config_path, overrides).llm.provider:
+            _assign(cli, ["llm", "model_id"], None)
     if mode is not None:
         _assign(cli, ["llm", "mode"], mode)
     if seed is not None:
