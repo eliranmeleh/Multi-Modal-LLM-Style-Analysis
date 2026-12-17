@@ -21,6 +21,39 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-17 — Appendix 1 filled in, and two small fixes while #60 waits for review
+
+**Goal.** Move on without spending, while Miron reviews #60: give Appendix 1 the run of record's real
+values, and fix the small issues that are ours.
+
+**Done.**
+- `docs/REPRODUCIBILITY_GUIDE.md`: a table of the run of record (id, commit `b5defab`, Python, model,
+  calls, result, archive size and SHA-256); the commands of sections 2, 4 and 5 now use the real id,
+  commit and model; section 5 gives the exact commands and request rate the run was made with; section 7
+  describes Part 7 of the notebook; section 8 maps every book result to its command, run id and finding.
+  `<RELEASE_URL>` is the one value left. `docs/STATUS.md` next actions updated.
+- #73 (a report in the checkout marked later runs dirty): `reports` joins `NON_CODE_PATHSPECS`, with two
+  tests and I36 updated. PR #74, branch `eliran/73-reports-not-dirty`.
+- #70 (`corpus fetch --only` emptied the other sets): the sets not fetched keep their entries from the
+  existing manifest; two tests on the mini corpus. PR #75, branch `eliran/70-fetch-only-manifest`.
+- #72 left for Miron: it changes `gmm_2` like #71, which he took, so one PR avoids a conflict.
+
+**Verified.** #75: the full suite passes (4 skipped), `ruff check`, `ruff format --check` and `mypy src`
+clean; its two new tests fail on `main`. #74: `tests/unit/test_code_version.py` passes and the gates are
+clean. Every value added to the guide was read from the run's `manifest.json`, `code_version.json`,
+`config.snapshot.yaml`, the archive's `.sha256` file or `docs/RESULTS.md`.
+
+**Decided.** The guide writes the run id out in every command rather than keep `<RUN_ID>`: an examiner
+copies commands, and the id will not change.
+
+**Surprised by.** The guide's section 8 named `configs/control.yaml` for the control experiment; the
+control of record ran on `configs/full.yaml`, the run of record's own configuration.
+
+**Next.** With the team's OK, publish the archive as a GitHub release and put its URL in the guide; then
+#61 and #69 as Miron finishes them.
+
+---
+
 ## 2026-12-16 — The noise check, from the run of record without noise
 
 **Goal.** Run the no-added-noise variant of the run of record, after the team's OK on its dry-run cost

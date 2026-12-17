@@ -11,7 +11,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-16 |
+| **Last updated** | 2026-12-17 |
 | **Phase** | B — implementation |
 | **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
@@ -94,12 +94,14 @@ In order. Keep this list short; three to five items.
 
 1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
    calibration check, the Stage 2 sweep and the noise check.
-2. **Appendix 1 and the release:** the run of record's id, archive checksum and expected output in
-   `docs/REPRODUCIBILITY_GUIDE.md`; publish the archive as a GitHub release once the team agrees.
+2. **The release:** Appendix 1 (`docs/REPRODUCIBILITY_GUIDE.md`) now gives the run of record's id,
+   commit, model, archive checksum, exact commands and expected output, and maps every experiment
+   to its run. One value is left, `<RELEASE_URL>`: publish the archive as a GitHub release once the
+   team agrees.
 3. **M16 (#61):** Miron resolves the conflict; approve, merge, run it on the run of record ($0).
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
-   items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #70 to #73.
+   items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
 
 ## Blocked / waiting on
 
