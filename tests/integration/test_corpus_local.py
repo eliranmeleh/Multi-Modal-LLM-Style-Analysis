@@ -131,3 +131,30 @@ def test_fetch_reports_a_local_text_that_is_not_utf8(workspace: Path) -> None:
     assert outcome.exit_code == 1, outcome.output
     assert "mini_gamma: not valid UTF-8" in outcome.output
     assert not (workspace / "manifest.json").exists()
+
+
+def test_fetching_one_set_keeps_the_others_in_the_manifest(workspace: Path) -> None:
+    """#70: ``--only texts`` used to write the other three sets empty, and verify then failed."""
+    invoke("fetch", workspace)
+    before = json.loads((workspace / "manifest.json").read_text(encoding="utf-8"))
+
+    outcome = invoke("fetch", workspace, "--only", "texts")
+
+    assert outcome.exit_code == 0, outcome.output
+    after = json.loads((workspace / "manifest.json").read_text(encoding="utf-8"))
+    assert after["sets"] == before["sets"]
+    assert after["totals"] == before["totals"]
+    assert invoke("verify", workspace).exit_code == 0
+
+
+def test_fetching_one_set_records_only_that_set_anew(workspace: Path) -> None:
+    """The set asked for is read again; an edited text in it is refused as before."""
+    invoke("fetch", workspace)
+    text = workspace / "mini_noise" / "mini_noise_one.txt"
+    text.write_text(text.read_text(encoding="utf-8") + "\nAn added line.\n", encoding="utf-8")
+
+    outcome = invoke("fetch", workspace, "--only", "noise_pool", "--force")
+
+    assert outcome.exit_code == 0, outcome.output
+    assert outcome.output.count("local ") == 1
+    assert invoke("verify", workspace).exit_code == 0
