@@ -95,8 +95,8 @@ In order. Keep this list short; three to five items.
 1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
    calibration check, the Stage 2 sweep and the noise check.
 2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
-   `run-of-record-2026-12-16`, 2026-12-17). Part 7 of the notebook still reads the archive only from the
-   account's own Drive; letting it fetch the release would let an examiner run it with nothing set up.
+   `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
+   account's Drive has none (#76), so an examiner can run it with nothing set up.
 3. **M16 (#61):** Miron resolves the conflict; approve, merge, run it on the run of record ($0).
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
