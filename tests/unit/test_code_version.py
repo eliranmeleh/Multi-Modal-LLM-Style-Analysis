@@ -89,6 +89,21 @@ def test_local_edits_outside_the_code_leave_the_tree_clean(repo: Path) -> None:
     assert not _git_dirty(repo)
 
 
+def test_a_report_left_in_the_checkout_leaves_the_tree_clean(repo: Path) -> None:
+    """#73: ``report`` writes an untracked folder; the runs after it must not be marked dirty."""
+    (repo / "reports" / "run-1").mkdir(parents=True)
+    (repo / "reports" / "run-1" / "scores.csv").write_text("creation,score\n", encoding="utf-8")
+
+    assert not _git_dirty(repo)
+
+
+def test_a_committed_report_is_not_a_code_change(repo: Path) -> None:
+    then = _git_commit(repo)
+    now = commit(repo, "reports/run-1/scores.csv", "creation,score\n")
+
+    assert not _code_differs(repo, then, now)
+
+
 def test_ignored_files_leave_the_tree_clean(repo: Path) -> None:
     commit(repo, ".gitignore", "runs/\ncache/\n")
     (repo / "runs").mkdir()
