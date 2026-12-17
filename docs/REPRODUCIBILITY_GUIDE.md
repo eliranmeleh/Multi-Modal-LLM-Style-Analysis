@@ -29,12 +29,12 @@ experiments built on it (section 8). It was made on 2026-12-16 (`docs/RESULTS.md
 | Calls | 8,179, all live, none failed: 65 for the style profile, 8,114 rewrites |
 | Result | `tau` = 0.0487 (`otsu_exact`, bimodality flagged); 9 of the 49 creations suspicious |
 | Archive | `20261216T1757-ff6f0132-s20260731-full.tar.gz`, 48,949,581 bytes, SHA-256 `d568d8ca9ffa114cb5afdb73c5bdd21df327794f5ece46fe14dd3b5a056eb7da` |
+| Release | [`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16), tagged at `b5defab`: the archive and its `.sha256` |
 
-**Status.** The run of record and its experiments are made, and every value in this guide is exact
-except one: `<RELEASE_URL>`, the GitHub release that will hold the archive. Until it is published,
-the archive is in the project's shared Drive folder (`MyDrive/mmlsa/release`), and the team sends it
-on request. The replay of section 4 was tested from that archive on a clean checkout with no key
-(F-19).
+**Status.** The run of record and its experiments are made, and every value in this guide is exact.
+The archive is published as a GitHub release (2026-12-17), and a copy downloaded from it without
+signing in has the SHA-256 above. The replay of section 4 was tested from the same archive on a clean
+checkout with no key (F-19).
 
 ---
 
@@ -101,8 +101,8 @@ fixed, so a different value means the installation differs from the one the proj
 
 ### 4.1 Get the release
 
-From `<RELEASE_URL>`, download the archive and its checksum file into the repository root, then
-check the archive and unpack it. Below, `RUN_ID` is the run of record's id:
+From the release [`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16), download the archive and its checksum
+file into the repository root, then check the archive and unpack it. Below, `RUN_ID` is the run of record's id:
 
 ```bash
 RUN_ID=20261216T1757-ff6f0132-s20260731-full
