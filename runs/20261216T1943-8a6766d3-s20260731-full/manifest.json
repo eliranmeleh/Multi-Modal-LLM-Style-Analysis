@@ -1,0 +1,49 @@
+{
+  "M": 3,
+  "P": 400,
+  "calls": {
+    "by_tag": {
+      "profile": 60,
+      "profile_merge": 3,
+      "rewrite": 7997
+    },
+    "cached": 2712,
+    "failed": 0,
+    "input_tokens": 14396077,
+    "live": 5348,
+    "output_tokens": 5006994,
+    "replayed": 0,
+    "total": 8060
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "8a6766d31e9ce58e78bf956cda17f531b4ed305f2d44caba99880ce23b3ac702",
+  "counts": {
+    "n_chunks_failed": 0,
+    "n_chunks_retried": 8,
+    "n_creations": 49,
+    "n_scored": 49,
+    "n_unreliable": 0,
+    "unreliable_creations": []
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-16T20:07:30Z",
+  "git_commit": "b5defab1cee56123c116ed2f9c87475873872d73",
+  "llm_mode": "live",
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {},
+    "enabled": false,
+    "injected": []
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "run_id": "20261216T1943-8a6766d3-s20260731-full",
+  "seed": 20260731,
+  "started_utc": "2026-12-16T19:43:50Z",
+  "threshold": {
+    "flagged": true,
+    "method": "otsu_exact",
+    "tau": 0.04241653248527945
+  }
+}

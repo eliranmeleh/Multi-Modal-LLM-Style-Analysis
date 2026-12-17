@@ -1,0 +1,61 @@
+{
+  "M": 5,
+  "P": 200,
+  "calls": {
+    "by_tag": {
+      "profile": 14,
+      "profile_merge": 5,
+      "rewrite": 2975
+    },
+    "cached": 231,
+    "failed": 0,
+    "input_tokens": 3187045,
+    "live": 2763,
+    "output_tokens": 945165,
+    "replayed": 0,
+    "total": 2994
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "7d57ade3621988fe6504a8d8968f79d3efe061a10eb2c6caad908d48ee4fcab3",
+  "counts": {
+    "n_chunks_failed": 7,
+    "n_chunks_retried": 17,
+    "n_creations": 5,
+    "n_scored": 5,
+    "n_unreliable": 1,
+    "unreliable_creations": [
+      "the_tragedy_of_macbeth"
+    ]
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-16T18:59:40Z",
+  "git_commit": "b5defab1cee56123c116ed2f9c87475873872d73",
+  "llm_mode": "live",
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {
+      "2": "noise_fatal_dowry",
+      "3": "noise_james_the_fourth",
+      "4": "noise_lady_of_pleasure",
+      "5": "noise_noble_spanish_soldier"
+    },
+    "enabled": true,
+    "injected": [
+      "noise_fatal_dowry",
+      "noise_james_the_fourth",
+      "noise_lady_of_pleasure",
+      "noise_noble_spanish_soldier"
+    ]
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "run_id": "20261216T1848-c53f0f1b-s20260731-sensitivity-P200",
+  "seed": 20260731,
+  "started_utc": "2026-12-16T18:49:07Z",
+  "threshold": {
+    "flagged": false,
+    "method": "otsu_exact",
+    "tau": 0.06840109261139618
+  }
+}

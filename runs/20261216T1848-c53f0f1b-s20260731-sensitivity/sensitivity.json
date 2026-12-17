@@ -1,0 +1,67 @@
+{
+  "details": {
+    "M": 5,
+    "changed_across_P": [],
+    "changed_across_runs": [],
+    "chunk_cv_max": 2.23606797749979,
+    "chunk_cv_median": 0.43854503371938613,
+    "chunks_measured": 255,
+    "cv_bound": 0.15,
+    "exempt": [
+      "king_henry_vi_part_1",
+      "king_henry_vi_part_2",
+      "king_henry_vi_part_3",
+      "king_henry_viii",
+      "pericles",
+      "the_life_of_timon_of_athens"
+    ],
+    "m_check": [
+      {
+        "M": 3,
+        "agrees": true,
+        "changed": "",
+        "n_changed": 0,
+        "n_compared": 3,
+        "of_M": 5
+      },
+      {
+        "M": 5,
+        "agrees": true,
+        "changed": "",
+        "n_changed": 0,
+        "n_compared": 3,
+        "of_M": 5
+      }
+    ],
+    "noise_enabled": true,
+    "per_run_tau": [
+      0.0490346562721634,
+      0.05573192037311324,
+      0.04037282497104035,
+      0.05415482135652409,
+      0.049857828789302006
+    ],
+    "reference_P": 400,
+    "runs": {
+      "200": "20261216T1848-c53f0f1b-s20260731-sensitivity-P200",
+      "300": "20261216T1848-c53f0f1b-s20260731-sensitivity-P300",
+      "400": "20261216T1848-c53f0f1b-s20260731-sensitivity-P400",
+      "500": "20261216T1848-c53f0f1b-s20260731-sensitivity-P500",
+      "600": "20261216T1848-c53f0f1b-s20260731-sensitivity-P600"
+    },
+    "tau_by_P": {
+      "200": 0.06840109261139618,
+      "300": 0.05866920651849177,
+      "400": 0.04911972771940941,
+      "500": 0.046993113192570504,
+      "600": 0.045726457030226715
+    },
+    "unstable_chunk_share": 0.8745098039215686
+  },
+  "p_sweep": "pass: 0 of 3 judged creations changed label across P = 200, 300, 400, 500, 600",
+  "recommendation": "raise M above 5: 87.5% of chunks vary across runs by more than the calibration bound, above the 10% the book tolerates; repeat the sweep",
+  "stability": "pass: 0 of 3 judged creations changed label across the 5 runs at P = 400",
+  "sweep_dir": "runs\\20261216T1848-c53f0f1b-s20260731-sensitivity",
+  "sweep_id": "20261216T1848-c53f0f1b-s20260731-sensitivity",
+  "verdict": "pass"
+}

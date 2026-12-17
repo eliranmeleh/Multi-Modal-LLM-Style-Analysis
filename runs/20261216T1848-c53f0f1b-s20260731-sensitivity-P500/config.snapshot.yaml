@@ -1,0 +1,126 @@
+aggregate:
+  chunk_reduce: mean
+  report_length_weighted: true
+  run_reduce: mean
+  std_ddof: 1
+chunking:
+  P: 500
+  merge_short_tail: false
+  min_chunk_words: 1
+classify:
+  bimodality_min_gap_ratio: 0.5
+  bimodality_min_separability: 0.5
+  borderline_band: 0.01
+  cross_check_skimage: true
+  manual_tau: null
+  method: otsu_exact
+  otsu_agreement_tol: 0.005
+corpus:
+  author_label: Shakespeare
+  dir: data/corpus
+  exclude_ids: []
+  expected_count: 49
+  include_ids:
+  - the_tragedy_of_macbeth
+  - the_tragedy_of_hamlet
+  - king_henry_viii
+  - the_life_of_timon_of_athens
+  - a_yorkshire_tragedy
+  manifest: data/manifest.json
+  sources: data/corpus_sources.yaml
+distance:
+  function_words: data/function_words/en_core_v1.txt
+  metric: fwed
+  store_edit_detail_sample: 200
+experiment:
+  calibration:
+    max_cv: 0.15
+    min_stable_share: 0.9
+    repeats: 5
+    sample_chunks: 100
+  control:
+    alpha: 0.05
+    alternative: two-sided
+    report_power: true
+    sample_chunks: 300
+    stratify: true
+  heldout:
+    dir: data/heldout
+  mixture:
+    dir: data/mixture_sources
+    n_splices: 3
+    splice_words: 800
+    targets: null
+    tolerance_chunks: 1
+  sensitivity:
+    M_values:
+    - 3
+    - 5
+    P_values:
+    - 200
+    - 300
+    - 400
+    - 500
+    - 600
+    exempt:
+    - king_henry_viii
+    - pericles
+    - king_henry_vi_part_1
+    - king_henry_vi_part_2
+    - king_henry_vi_part_3
+    - the_life_of_timon_of_athens
+llm:
+  cache_dir: cache
+  concurrency: 8
+  max_transient_retries: 5
+  mode: live
+  model_id: gemini-3.1-flash-lite
+  provider: gemini
+  requests_per_minute: 240
+  temperature: 0.0
+  timeout_seconds: 120
+  tokens_per_minute: 1000000
+noise:
+  cumulative: false
+  enabled: true
+  first_run_plain: true
+  pool_dir: data/noise_pool
+  score_injected_text: true
+profile:
+  context_budget_tokens: 76000
+  max_output_tokens: 4096
+  merge_when_multiple: true
+  source_check:
+    min_examples: 3
+    min_share: 0.75
+    on_one_source: stop
+  structured_output: true
+  tokens_per_word: 1.35
+purification:
+  T_max: 5
+  enabled: false
+  report_set_differences: true
+  stop_when_unchanged_for: 1
+report:
+  compare_to_prior: data/prior_findings.yaml
+  consensus_cases: data/consensus_cases.yaml
+  figures: true
+  formats:
+  - csv
+  - md
+rewrite:
+  max_failed_fraction: 0.02
+  max_output_tokens: 2048
+  max_retries: 2
+  validation:
+    max_length_ratio: 1.6
+    min_content_retention: 0.5
+    min_length_ratio: 0.6
+    refusal_scan_chars: 200
+    strip_code_fences: true
+    strip_preamble: true
+run:
+  M: 5
+  out_dir: runs
+  seed: 20260731
+  tag: sensitivity

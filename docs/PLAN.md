@@ -293,7 +293,14 @@ requires.
 > tables, the chunk CVs and the `M` recommendation (I40). Exercised end to end on the mini corpus
 > (23 tests). Done only after the sweep has run on the PoC subset, which waits for M10 and for Q22.
 
-### [ ] M12. Stage 3, full corpus run
+> **Measured 2026-12-16** (`docs/RESULTS.md` F-03, F-04): sweep
+> `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12. Both tables are in, and no label moves across
+> five runs or across `P` from 200 to 600. But 87.5 percent of chunks exceed the CV bound, so the rule
+> above says raise `M` and repeat. The calibration check shows that variation comes from the runs'
+> different profiles, not from the model, so we recommend `M` = 3 and have asked the supervisors (Q28).
+> The box stays open until they answer.
+
+### [x] M12. Stage 3, full corpus run
 
 All 49 creations, single round, `M` runs. Sorted scatter with `tau`, the suspicious set, per-creation
 confidence.
@@ -301,7 +308,16 @@ confidence.
 **Accept:** the committed result artifacts, plus an agreement table against the prior published findings
 reporting both agreements and disagreements. Disagreement is an acceptable and reportable outcome.
 
-### [ ] M13. Stage 5, control experiment
+**Done 2026-12-15** (#58). Run `20261215T1019-3e835e18-s20260731-full`: its small artifacts under
+`runs/`, the report with the prior-study table under `reports/`, `docs/RESULTS.md` F-05. Success metric
+1 passes and success metric 3 fails (Q26).
+
+**Repeated 2026-12-16 on the corrected corpus** (#58, after #57 and #63). Run
+`20261216T1757-ff6f0132-s20260731-full` is now the run of record: `docs/RESULTS.md` F-21, its artifacts
+under `runs/` and its report, with the control experiment and the calibration check, under `reports/`.
+Success metric 1 passes and success metric 3 fails, 1 of 5. F-05 stays recorded, superseded.
+
+### [x] M13. Stage 5, control experiment
 
 Mode A versus Mode B on a sampled chunk set, paired by chunk. Paired t-test at `alpha = 0.05`, Cohen's
 `d`, Wilcoxon signed-rank as backup.
@@ -309,6 +325,10 @@ Mode A versus Mode B on a sampled chunk set, paired by chunk. Paired t-test at `
 **Accept:** the reported statistics and a clear verdict on success metric 2. If the profile does not
 contribute significantly, that finding is reported, not buried: it would mean the method is riding on the
 model's memorized prior, and the book's stated fallback is a held-out non-canonical corpus.
+
+**Done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs from the run of record:
+Mode A's mean delta 0.0292 against Mode B's 0.0750, paired t two-sided p = 6.3e-15, Wilcoxon
+p = 3.2e-20. **Success metric 2 passes** (`docs/RESULTS.md` F-06).
 
 ### [ ] M14. Validation test suite
 
@@ -326,6 +346,18 @@ the verification with a single command, so this must genuinely be one command.
 > exercised offline on the mini corpus, the replay of a bundle included (38 tests). Done only when
 > the four bundles are recorded from the run of record, which waits for M12 and for Q21.
 
+> **Calibration measured 2026-12-16** (`docs/RESULTS.md` F-22): run
+> `20261216T1841-ff6f0132-s20260731-calibration` against the run of record, 99 of 100 chunks within
+> the CV bound, a pass, mostly because the five rewrites were the same text. The mixture and held-out
+> checks wait for #69; the noise check needs the no-noise run, which waits for its cost to be approved.
+> No bundle is recorded yet.
+
+> **Noise measured 2026-12-16** (`docs/RESULTS.md` F-08): the no-added-noise variant
+> `20261216T1943-8a6766d3-s20260731-full` against the run of record, check run
+> `20261216T2008-167df6c8-s20260731-noise`: 0 of 34 non-borderline creations change label, pass.
+> Two of the four checks are measured; mixture and held-out wait for #69, and the box stays open until
+> all four bundles are recorded.
+
 ### [ ] M15. Reporting and repository finalization
 
 Run report generator, all figures, `README.md` with results and reproduction instructions, artifact
@@ -342,6 +374,15 @@ packs the run with exactly the cache entries it used; `reproduce --run-id R` rep
 acceptance test in miniature: a mini run released, unpacked into an empty folder and reproduced from
 the archive alone. Accepted only on the run of record, after M12. The prior list holds Table 7's fifteen
 (I47), so kappa is computed.
+
+**Acceptance test passed 2026-12-15** (#58, `docs/RESULTS.md` F-19): a clean checkout of the run's
+commit, the archive and `reproduce` printed `REPRODUCED byte for byte`, with no key. Part 7 of the
+notebook runs the same test in Colab. Still to do before the box is ticked: the results and the
+reproduction instructions in `README.md`, the archive published where an examiner can reach it, and
+the final `docs/OPEN_QUESTIONS.md` sweep.
+
+**Passed again 2026-12-16** on the repeated run of record (F-19): a clean checkout of `b5defab` and the
+new archive, no key, `REPRODUCED byte for byte`. Part 7 of the notebook now points at that run.
 
 ---
 

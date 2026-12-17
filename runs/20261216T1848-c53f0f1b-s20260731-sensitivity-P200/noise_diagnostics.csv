@@ -1,0 +1,5 @@
+creation_id,title,run_index,n_chunks,score,above_tau
+noise_fatal_dowry,The Fatal Dowry,2,113,0.127034,1
+noise_james_the_fourth,The Scottish History of James the Fourth,3,110,0.072025,1
+noise_lady_of_pleasure,The Lady of Pleasure,4,109,0.148016,1
+noise_noble_spanish_soldier,The Noble Spanish Soldier,5,76,0.080303,1

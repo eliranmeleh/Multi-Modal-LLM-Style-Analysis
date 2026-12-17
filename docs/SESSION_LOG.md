@@ -21,6 +21,224 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-17 — Appendix 1 filled in, the run of record published, and two small fixes
+
+**Goal.** Move on without spending, while Miron reviews #60: give Appendix 1 the run of record's real
+values, and fix the small issues that are ours.
+
+**Done.**
+- `docs/REPRODUCIBILITY_GUIDE.md`: a table of the run of record (id, commit `b5defab`, Python, model,
+  calls, result, archive size and SHA-256); the commands of sections 2, 4 and 5 now use the real id,
+  commit and model; section 5 gives the exact commands and request rate the run was made with; section 7
+  describes Part 7 of the notebook; section 8 maps every book result to its command, run id and finding.
+  `docs/STATUS.md` next actions updated.
+- The run of record published, as `docs/RUNBOOK.md` "Publishing a run" asks: GitHub release
+  `run-of-record-2026-12-16`, a tag at `b5defab`, with the archive and its `.sha256`. Its link went into
+  Appendix 1, F-19, `README.md` and `docs/STATUS.md`. Before publishing, every file in the archive was
+  scanned for an API key and for local paths: none.
+- #73 (a report in the checkout marked later runs dirty): `reports` joins `NON_CODE_PATHSPECS`, with two
+  tests and I36 updated. PR #74, branch `eliran/73-reports-not-dirty`.
+- #70 (`corpus fetch --only` emptied the other sets): the sets not fetched keep their entries from the
+  existing manifest; two tests on the mini corpus. PR #75, branch `eliran/70-fetch-only-manifest`.
+- #72 left for Miron: it changes `gmm_2` like #71, which he took, so one PR avoids a conflict.
+
+**Verified.** #75: the full suite passes (4 skipped), `ruff check`, `ruff format --check` and `mypy src`
+clean; its two new tests fail on `main`. #74: `tests/unit/test_code_version.py` passes and the gates are
+clean. Every value added to the guide was read from the run's `manifest.json`, `code_version.json`,
+`config.snapshot.yaml`, the archive's `.sha256` file or `docs/RESULTS.md`. The release: both files
+downloaded with `curl` and no credentials; the archive is 48,949,581 bytes and its SHA-256 is
+`d568d8ca…eb7da`, the archive F-19 replayed; `git ls-remote` shows the tag at `b5defab1`.
+
+**Decided.** The guide writes the run id out in every command rather than keep `<RUN_ID>`: an examiner
+copies commands, and the id will not change.
+
+**Surprised by.** The guide's section 8 named `configs/control.yaml` for the control experiment; the
+control of record ran on `configs/full.yaml`, the run of record's own configuration.
+
+**Next.** Let Part 7 of the notebook fetch the archive from the release when the account's Drive has
+none, so an examiner can run it with nothing set up; then #61 and #69 as Miron finishes them.
+
+---
+
+## 2026-12-16 — The noise check, from the run of record without noise
+
+**Goal.** Run the no-added-noise variant of the run of record, after the team's OK on its dry-run cost
+(5,344 new calls, about $7.40), and record the noise check of M14 from it.
+
+**Done.**
+- The variant: `20261216T1943-8a6766d3-s20260731-full`, `--set noise.enabled=false`, from the same clean
+  checkout of `b5defab` as the run of record, with the generated `reports/` folder moved out first so the
+  run records `dirty: false` (#73). 8,060 calls, 2,712 from the cache, 5,348 live, none failed, $6.87.
+- The check: `experiment noise`, run `20261216T2008-167df6c8-s20260731-noise`, no model calls. F-08
+  written; F-17 given a dated note; the summary table, the book (Sections 7.5, 7.6, 7.8 and 9), Q28,
+  agenda item U, `docs/STATUS.md` and `docs/PLAN.md` (M14) brought up to it.
+- Both directories' small files committed with `git add -f`; the check's `noise.json` holds a relative
+  `run_dir`, as its `CHANGES.md` says.
+
+**Verified.** The check printed `verdict pass: Authentic labels are stable under noise injection.` and
+`0 of 34 non-borderline creations changed label (15 borderline left out)`. The ledger's live rows sum to
+7,446,483 input and 3,337,601 output tokens.
+
+**Decided.** The variant is compared as the specification states (borderline creations of either run
+left out). The three creations that turn suspicious without noise are reported by name beside the
+verdict, since all three were borderline in the run of record.
+
+**Surprised by.** The runs without noise are not copies, as F-17 led us to expect. Runs 2 and 3 sent
+identical rewrite prompts eleven minutes apart and got identical answers for 85.7 percent of chunks; and
+extraction bin 15, an identical prompt, got a different answer at 19:44 than at 17:57, so run 1 (from the
+cache) has a different profile from runs 2 and 3. Even so, the spread between runs falls to a sixth of
+what it is with noise, which settles the explanation offered in Q28.
+
+**Next.** Fill in Appendix 1 with the run of record's id, archive checksum and expected output, and ask
+the team before publishing the archive as a GitHub release.
+
+---
+
+## 2026-12-16 — The run of record repeated on the corrected corpus, and the first experiments on it
+
+**Goal.** Merge the approved fixes, repeat the run of record on the corrected corpus, and run the
+control experiment, the calibration check and the Stage 2 sweep on it, each after the team's OK on its
+cost.
+
+**Done.**
+- Merged to `main` after Miron's approvals, CI green each time: #67 (the model of record as the Gemini
+  default), #68 (the replay's header), #57 (the supplied corpus), then #63 (noise texts) and #66 (I50,
+  refusals) retargeted to `main`. `main` is `b5defab`. #60 retargeted to `main`.
+- The run of record, repeated: `20261216T1757-ff6f0132-s20260731-full`, 8,179 calls, none failed,
+  $11.29, from a clean checkout of `b5defab` outside the synced folder. F-21; F-05 marked superseded. Its
+  archive (48,949,581 bytes) reproduces byte for byte from a clean checkout with no key (F-19) and is on
+  Drive; Part 7 of the notebook points at it.
+- The control experiment, `20261216T1839-ff6f0132-s20260731-full`, $0.34: success metric 2 passes (F-06).
+- The calibration check, `20261216T1841-ff6f0132-s20260731-calibration`, $0.49: passes (F-22).
+- The Stage 2 sweep, `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12: F-03, F-04, Q28, agenda U.
+- The report regenerated with the control and calibration runs included; the book (abstract, 4.8, 7.6,
+  7.7, 7.8, 9), `PLAN.md`, `STATUS.md`, Q9, Q26, Q27 and `MEETINGS.md` (items R, T, U) updated.
+- Reviewed #61 (M16) merged locally with `main`; comment posted. Issues #72 (`gmm_2` weights out of
+  order) and #73 (a generated report marks later runs dirty) opened.
+
+**Verified.**
+- `reproduce` from a clean `b5defab` checkout and the unpacked archive: `REPRODUCED byte for byte`.
+- The run of record's `code_version.json`: `b5defab`, `dirty: false`.
+- Quality gate on the branch: `MMLSA_ALLOW_LIVE=0 pytest -q` exit 0 (4 skipped), `ruff check .`,
+  `ruff format --check .` and `mypy src` clean. `corpus verify`: 71 checks passed.
+- Costs from the ledgers' live calls at F-13's prices, entered in the team's cost sheet.
+
+**Decided.**
+- The order of the paid experiments: the control experiment and the calibration check first, the sweep
+  only after the main results were read, the no-noise variant after a dry run gives its price.
+- The sweep was restarted with `--set llm.concurrency=8` after its first start ran at about 45 calls a
+  minute: `configs/sensitivity.yaml` inherits `poc.yaml`'s concurrency of 1. The first start's 231
+  answers were reused from the cache; its directory is abandoned, not committed.
+- `M` stays 3 although the sweep's rule says raise it (Q28): the variation it measures is the profiles',
+  not the model's.
+
+**Surprised by.**
+1. **The boundary got softer with cleaner texts.** The same nine creations are suspicious and the order
+   barely moved (Spearman 0.949 against F-05), but Otsu's split no longer sits in a gap: the bimodality
+   flag is raised and ten creations are borderline. The Gaussian mixture agrees on the nine.
+2. **Calibration passes for a reason that limits what it says.** 90 of 100 chunks got the same text five
+   times. The check cannot show that averaging `M` runs removes the model's randomness, because there is
+   almost none; what varies between runs is the profile. The same fact makes the sweep's own rule for
+   `M` misfire (87.5 percent of chunks above the bound).
+3. **A generated report made every later run "dirty".** The dirty check counts untracked files outside
+   `docs` and `tests`, and `report` writes CSV and PNG files under `reports/` (#73). Run a report from a
+   different checkout than the runs, or fix #73 first.
+
+**Next.** Mark #60 ready and ask Miron to review it. Then, if the team approves about $7.40, the no-noise
+variant (`run --config configs/full.yaml --set noise.enabled=false`, 5,344 new calls by the dry run) and
+the noise check against the run of record.
+
+---
+
+## 2026-12-15 (later) — Act on Miron's reviews: the corpus and the noise texts cleaned, the run to be repeated
+
+**Goal.** Answer Miron's reviews of #57 and #60, and review his #51 and #61.
+
+**Done.**
+- #57: two new declared steps, `drop_lines` and `drop_blocks` (`src/mmlsa/corpus/loader.py`, recorded in
+  the manifest), and their declarations in `data/corpus_sources.yaml`: the poems' by-lines, signatures
+  and year lines, Arden of Feversham's 16 notes blocks (1,609 words), the Mucedorus cast list, the end
+  of A Midsummer Night's Dream's cast list (`start_at`) and Antony and Cleopatra's 31 scene markers. A
+  corpus test fails if a creation names its author. F-18 extended; Q27 (old spelling) and agenda item S.
+- #63 (issue #62), stacked on #57: the declared steps now apply to a single Gutenberg download, and
+  eight of the nine noise texts are cut to the work itself, 65,960 words in all. F-20.
+- #60: back to draft. F-05 marked for repetition; `runs/<id>/CHANGES.md` notes the two rewritten
+  paths of the snapshot; Q26 records Miron's layout check. Issues #64 (false refusals) and #65 (the
+  replay's report header) opened.
+- Reviews: #51 approved (Miron merged it); #61, the M16 design, answered on its three questions
+  (`signal` normalised by the longer sequence, selection rule (a) with its caveat, Isolation Forest
+  with `contamination="auto"`), and #59 answered to match.
+
+**Verified.** On `eliran/56-supplied-corpus`: `corpus verify`, 71 checks passed; `MMLSA_ALLOW_LIVE=0
+pytest -q`, all pass, 4 skipped; `ruff check`, `ruff format --check`, `mypy src` clean. The same on
+`eliran/62-clean-noise-texts`. Corpus 1,056,432 words.
+
+**Decided.**
+- The run of record is repeated on the corrected corpus; the first run stays committed as the record
+  of that run (F-05). The rerun uses repo-relative `cache` and `runs`, so its snapshot needs no edit
+  and its archive holds no local path.
+- The two old-spelling creations are kept as given, with a no-cost sensitivity check proposed (Q27).
+- Arden's last chunk is now two words with no function word; it is kept (I6), and the corpus test
+  counts degenerate last chunks apart from full ones.
+
+**Surprised by.** The noise texts were worse than the 49: The Fatal Dowry was 59 percent an editor's
+introduction, notes and glossary, and Satiro-Mastix half a German commentary, both naming the target
+author. So run 2's foreign text, the highest delta of the 50, was measured mostly on an editor's prose.
+And the paid run went ahead of the review that would have caught both; Miron asked that a run of record
+wait for the review, and it will.
+
+**Next.** Miron approves #57 and #63; decide #64; then the repeated run of record, after the OK on its
+cost.
+
+---
+
+## 2026-12-15 — The run of record on the whole corpus, its report, and its replay in Colab
+
+**Goal.** Meeting 2's third request (I49): results on all 49 creations. Run the run of record (M12),
+record it, and make it something the supervisors can watch in Colab without paying for it again.
+
+**Done.**
+- The run of record, approved by the team at about $12: `20261215T1019-3e835e18-s20260731-full`, live,
+  at `2f3fe70`, 10:19 to 11:23 UTC, 8,371 calls, $11.26. `report` wrote
+  `reports/20261215T1019-3e835e18-s20260731-full/`; its small artifacts are committed under
+  `runs/20261215T1019-3e835e18-s20260731-full/` with the two absolute paths in the configuration
+  snapshot written as `cache` and `runs`.
+- `release` packed it with the 8,306 answers it used (50 MB, kept in Drive, not in the repository), and
+  `reproduce` replayed it from a clean checkout of its commit: M15's acceptance test.
+- The notebook's new Part 7 unpacks that archive, checks it out at the run's commit, runs `reproduce`
+  and `report`, and shows the threshold, all 49 scores, a chart of every creation, success metrics 1
+  and 3, the noise texts, the agreement with the 2025 study and the apocrypha. The Drive check is
+  Part 8. No other cell changed, so the notebook does not collide with #51.
+- Recorded: F-05 and F-19, the status summary and the configuration of record in `RESULTS.md`; Q26 and
+  agenda item R; M12 done and M15's acceptance in `PLAN.md`; `STATUS.md`.
+
+**Verified.** The run's own report: stability pass, consensus fail 0 of 5, prior study 5/30/4/10.
+`reproduce` from a clean checkout at `2f3fe70` with no key and `MMLSA_ALLOW_LIVE=0`: `scores.csv
+identical`, `threshold.json identical`, `REPRODUCED byte for byte`, `code_differs: false`, 29 seconds.
+Part 7 run on the first computer: the same, "0 new, 8306 from saved copies", and every number it
+prints equal to F-05 (`tau` 0.0805, 0 of 35, Spearman 0.936/0.916/0.917, kappa 0.243, AUC 0.905).
+`ruff check` and `ruff format --check` clean on the notebook.
+
+**Decided.**
+- Part 7 replays with the code of the run's own commit, checked out into a folder of its own, not with
+  the newest code. Committing `runs/` and `reports/` counts as a code change to the reproduction check,
+  which excludes only docs, tests and notebooks, so a replay at the branch's head would warn.
+- The replay report's "65 live" (the replayed failures, counted as live by the manifest) is left as it
+  is for now and recorded as an issue: fixing it changes `src/` after the run's commit.
+- The archive goes to the project's Drive folder for the notebook. Publishing it for examiners is
+  M15's remaining step.
+
+**Surprised by.** A 21-minute network outage on the first computer during the run failed 65 calls with
+certificate errors; the rewrite step's retry rounds answered every one of them. Separately, the
+refusal check rejected four rewrites that were not refusals: the model gave a character a line opening
+with "I cannot", in a passage that did not hold the phrase, so I35's exemption did not apply. And the
+level of a run moved more than its order: run 3's mean score is 0.0408 against 0.0637 and 0.0599, while
+no label changed.
+
+**Next.** Miron reviews #57, then #58; then show the supervisors Part 7 and ask Q25 and Q26.
+
+---
+
 ## 2026-12-15 — Switch to the corpus the supervisors supplied at meeting 2
 
 **Goal.** Act on meeting 2 (2026-12-09): work on the corpus files Prof. Volkovich gave us, record what
