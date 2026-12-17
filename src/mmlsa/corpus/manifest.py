@@ -136,8 +136,13 @@ def build_manifest(
     reports: dict[str, NormalizationReport] | None = None,
     *,
     function_words_path: str = "data/function_words/en_core_v1.txt",
+    carried: Mapping[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Assemble the manifest from the texts currently on disk.
+
+    ``carried`` holds, per set name, the entries of a set that was not fetched this time
+    (``corpus fetch --only``): they are copied from the previous manifest as they are, so fetching
+    one set no longer empties the others (#70). ``verify`` still checks those texts against them.
 
     ``speaker_prefixes`` is recorded explicitly because ``docs/DATA.md`` requires the choice to be
     stated rather than implied, and because it is the single normalization decision most likely to
@@ -160,7 +165,11 @@ def build_manifest(
         "sets": {},
     }
 
+    carried = carried or {}
     for name in SET_NAMES:
+        if name in carried:
+            manifest["sets"][name] = [dict(entry) for entry in carried[name]]
+            continue
         entries = []
         for source in sources.sets.get(name, []):
             if source.id not in texts:

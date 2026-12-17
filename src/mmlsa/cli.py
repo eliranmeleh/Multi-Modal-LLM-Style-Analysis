@@ -194,6 +194,7 @@ def corpus_fetch(
     directories = directories_from_config(resolved)
     manifest_path = resolved.path(resolved.corpus.manifest)
     recorded: dict[str, str] = {}
+    previous: dict[str, Any] = {}
     if manifest_path.is_file():
         try:
             previous = read_manifest(manifest_path)
@@ -266,8 +267,17 @@ def corpus_fetch(
             typer.secho(f"  {failure}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=1)
 
+    # The sets not fetched this time keep their entries from the manifest already there (#70).
+    carried = {
+        name: previous.get("sets", {}).get(name, []) for name in SET_NAMES if name not in wanted
+    }
     manifest = build_manifest(
-        sources, resolved.root, texts, reports, function_words_path=resolved.distance.function_words
+        sources,
+        resolved.root,
+        texts,
+        reports,
+        function_words_path=resolved.distance.function_words,
+        carried=carried,
     )
     path = write_manifest(manifest, manifest_path)
     typer.echo(f"\nmanifest written to {path}")
