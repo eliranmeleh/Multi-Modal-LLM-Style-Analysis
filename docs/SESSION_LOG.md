@@ -21,6 +21,39 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-19 (later) — Part 7 of the notebook shows the experiments on the run
+
+**Goal.** Part 7 showed the run of record and nothing measured on it afterwards: success metric 2, the
+noise check, the Stage 2 sweep and the calibration check were in `runs/` and in `docs/RESULTS.md`
+only, so a reader of the notebook saw part of the results (#80).
+
+**Done.** `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`: sections 7.8 to 7.11, one per experiment,
+each a short explanation and a cell that reads the committed directory (`control.json` and
+`pairs.csv`; `noise.json`, `noise.csv` and both variants' `scores.csv`; `sensitivity.json` and
+`p_sweep.csv`; `calibration.json` and `calibration.csv`) and prints the verdict and its numbers. The
+summary became 7.12 and names the four. A version of the repository without the directories prints
+that they are missing and goes on. `docs/REPRODUCIBILITY_GUIDE.md` and the book's section 3.7 say
+these sections are a display of committed results, not a reproduction.
+
+**Verified.** The four new cells run against the committed directories and print: control pass,
+0.0292 against 0.0750, p 6.27e-15, Mode A lower in 191 of 300 passages; noise pass, 0 of 34 clear
+creations moved, the three that moved all borderline, median SD 0.0111 against 0.0019; sweep pass,
+0 of 3 judged plays moved across `P` = 200 to 600, the first 3 of 5 runs agree with all 5; calibration
+pass, 99 of 100, 97 with the same delta all five times. Pointed at a folder without them, each cell
+prints the missing directory. `MMLSA_ALLOW_LIVE=0 pytest -q` passes; `ruff check .` and
+`ruff format --check .` are clean.
+
+**Decided.** The sections read `REPO_DIR / "runs"`, not the archive: the archive holds the run of
+record alone. In Colab, Part 1 checks out `main`, so they show results once #60 is merged.
+
+**Surprised by.** `ruff format` on the notebook reorders the keys of every code cell, which turned a
+230-line change into a 415-line one; the cells were written already formatted instead. And
+`calibration.json` records its `run_dir` as an absolute path on the machine that made it.
+
+**Next.** Miron reviews #60, #77, #79 and this PR, in that order.
+
+---
+
 ## 2026-12-19 — Readable figures for the report, the notebook and the book
 
 **Goal.** The three run figures could not be read: in `sorted_scatter.png` only the ten highest
