@@ -44,7 +44,7 @@ from typing import Any
 import yaml
 
 from mmlsa.config import Config
-from mmlsa.experiments.validation import coefficient_of_variation
+from mmlsa.experiments.validation import coefficient_of_variation, recorded_path
 from mmlsa.pipeline.classify import AUTHENTIC, SUSPICIOUS, compute_threshold
 from mmlsa.pipeline.orchestrator import (
     DryRunPlan,
@@ -503,7 +503,7 @@ def analyse_sweep(config: Config, sweep_id: str, run_dirs: dict[int, Path]) -> S
         },
     )
     payload = asdict(result)
-    payload["sweep_dir"] = str(sweep_dir)
+    payload["sweep_dir"] = recorded_path(sweep_dir)
     _dump(sweep_dir / "sensitivity.json", payload)
     (sweep_dir / "summary.md").write_text(render_summary(result), encoding="utf-8", newline="\n")
     _dump(

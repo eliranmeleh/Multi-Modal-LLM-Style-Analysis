@@ -11,6 +11,7 @@ from mmlsa.chunking import chunk_text
 from mmlsa.experiments.validation import (
     Baseline,
     CheckError,
+    CheckResult,
     calibration_verdict,
     choose_targets,
     coefficient_of_variation,
@@ -19,6 +20,7 @@ from mmlsa.experiments.validation import (
     mean_by_chunk,
     method_differences,
     peak_chunk,
+    recorded_path,
     splice_text,
 )
 
@@ -213,3 +215,31 @@ def test_method_keys_may_not() -> None:
     after = {"chunking": {"P": 200}, "noise": {"enabled": False}}
     assert method_differences(before, after) == ["chunking.P", "noise.enabled"]
     assert method_differences(before, after, also_free=("noise",)) == ["chunking.P"]
+
+
+def test_a_result_records_its_run_directory_relative_to_the_working_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    run_dir = tmp_path / "runs" / "20261216T1841-abc-s1-calibration"
+    result = CheckResult(
+        check="calibration",
+        run_id=run_dir.name,
+        run_dir=run_dir,
+        baseline="base",
+        verdict="pass",
+        measured="m",
+        condition="c",
+        reason="r",
+    )
+    assert result.to_dict()["run_dir"] == "runs/20261216T1841-abc-s1-calibration"
+
+
+def test_a_run_directory_outside_the_working_directory_keeps_only_its_last_two_parts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "here").mkdir()
+    monkeypatch.chdir(tmp_path / "here")
+    elsewhere = tmp_path / "elsewhere" / "runs" / "20261216T1841-abc-s1-noise"
+    assert recorded_path(elsewhere) == "runs/20261216T1841-abc-s1-noise"
+    assert str(tmp_path.name) not in recorded_path(elsewhere)

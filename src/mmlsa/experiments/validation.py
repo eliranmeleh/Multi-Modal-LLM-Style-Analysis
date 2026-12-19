@@ -205,6 +205,19 @@ def label_for(score: float | None, tau: float, band: float) -> tuple[str, bool]:
 # ------------------------------------------------------------------------------------ the result
 
 
+def recorded_path(path: Path) -> str:
+    """``path`` as a result file records it: relative and with forward slashes.
+
+    Relative to the working directory when it lies inside it, and otherwise its last two parts,
+    the output folder and the run id. Never absolute: an absolute path would put the machine's
+    folders, and its user name, into results that are committed to a public repository.
+    """
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return Path(path.parent.name, path.name).as_posix()
+
+
 @dataclass
 class CheckResult:
     """One check's outcome, as written to ``<check>.json``."""
@@ -224,7 +237,7 @@ class CheckResult:
     def to_dict(self) -> dict[str, Any]:
         """The result as JSON-ready values, without the per-row table."""
         payload = asdict(self)
-        payload["run_dir"] = str(self.run_dir)
+        payload["run_dir"] = recorded_path(self.run_dir)
         payload.pop("rows")
         return payload
 
