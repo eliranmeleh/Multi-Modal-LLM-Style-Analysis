@@ -858,12 +858,11 @@ def execute_run(
     _write_noise_diagnostics(run_dir, noise_scores, threshold.tau)
 
     if config.report.figures and len(scores) >= 2:
-        plots.sorted_scatter(ids, scores, threshold, run_dir / "figures" / "sorted_scatter.png")
-        plots.histogram(scores, threshold, run_dir / "figures" / "histogram.png")
-        plots.run_variance(
-            [c.creation_id for c in creations],
-            [c.per_run for c in creations],
-            run_dir / "figures" / "run_variance.png",
+        plots.draw_figures(
+            frame,
+            threshold,
+            run_dir / "figures",
+            borderline_band=config.classify.borderline_band,
         )
 
     manifest = _build_manifest(
