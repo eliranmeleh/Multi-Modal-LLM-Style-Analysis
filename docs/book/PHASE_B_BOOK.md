@@ -308,7 +308,7 @@ key and no network.
 A run directory, named `<UTC date>T<HHMM>-<config hash>-s<seed>`, holds the resolved configuration, the
 code version it started from, the profiles and their source check, chunks, rewrites, per-chunk deltas,
 `scores.csv`, `threshold.json`, the noise diagnostics, three figures and the ledger. A finished run is
-never overwritten, and an interrupted one resumes only under the configuration and code it started
+never overwritten (the report redraws its figures from the tables into `reports/`), and an interrupted one resumes only under the configuration and code it started
 with (Section 6.11).
 
 ### 3.6 Experiment and reporting code
@@ -766,8 +766,9 @@ The Merry Wives of Windsor (0.0634), The Merry Devil of Edmonton (0.0562) and Ki
 the last two borderline. The lowest score is Romeo and Juliet's (0.0157). The table of all 49, with each
 run's score, is in the report and in Part 7 of the notebook.
 
-<FIGURE: every creation's score with the range of its three runs and `tau`, drawn by Part 7 of the
-notebook; or the sorted scatter, `runs/20261216T1757-ff6f0132-s20260731-full/figures/sorted_scatter.png`.>
+<FIGURE: every creation's score with the range of its three runs and `tau`,
+`reports/20261216T1757-ff6f0132-s20260731-full/figures/sorted_scatter.png`, also drawn by Part 7 of
+the notebook.>
 
 **The injected texts.** The Fatal Dowry scored 0.1162, second of the 50 creations of run 2, and James
 the Fourth 0.0740, third of 50 in run 3. Both are above `tau`.
