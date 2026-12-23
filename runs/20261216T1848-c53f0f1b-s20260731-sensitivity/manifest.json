@@ -1,0 +1,18 @@
+{
+  "config_hash": "c53f0f1b6d9b73eda1dc843d3b5daf24af959a97c79be94c8d52776a7f993f6d",
+  "dirty": true,
+  "ended_utc": "2026-12-16T19:25:36.980730+00:00",
+  "experiment": "sensitivity",
+  "git_commit": "b5defab1cee56123c116ed2f9c87475873872d73",
+  "members": {
+    "200": "20261216T1848-c53f0f1b-s20260731-sensitivity-P200",
+    "300": "20261216T1848-c53f0f1b-s20260731-sensitivity-P300",
+    "400": "20261216T1848-c53f0f1b-s20260731-sensitivity-P400",
+    "500": "20261216T1848-c53f0f1b-s20260731-sensitivity-P500",
+    "600": "20261216T1848-c53f0f1b-s20260731-sensitivity-P600"
+  },
+  "run_id": "20261216T1848-c53f0f1b-s20260731-sensitivity",
+  "seed": 20260731,
+  "started_utc": "2026-12-16T19:25:36.345418+00:00",
+  "verdict": "pass"
+}

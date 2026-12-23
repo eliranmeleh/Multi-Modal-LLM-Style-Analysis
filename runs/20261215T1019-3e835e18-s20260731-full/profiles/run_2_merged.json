@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by its performative nature, characterized by a consistent oscillation between verse and prose, the use of soliloquies and asides, and a high degree of rhetorical artifice, including antithesis, parallelism, stichomythia, and wordplay.",
+    "pronouns": "The text maintains a strict distinction between the formal/plural 'you'/'your' and the informal/singular 'thou'/'thee'/'thy'/'thine'. This usage is highly functional, signaling social hierarchy, intimacy, contempt, or emotional intensity, with characters often shifting between these forms to reflect changing power dynamics.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, primarily serving to guide rhetorical delivery, caesurae, and breath pauses. Commas, colons, and semicolons are used extensively to connect related clauses and manage the cadence of the verse.",
+    "sentence_structure": "The structure is dominated by blank verse (iambic pentameter), resulting in complex, periodic sentences that often utilize inversion (anastrophe), enjambment, and heavy subordination. While verse passages are rhythmic and balanced, prose sections are often more fragmented, colloquial, and rapid-fire.",
+    "verb_forms": "The text employs standard Early Modern English verb inflections, notably the third-person singular '-th' (e.g., 'doth', 'hath') and the second-person singular '-st' (e.g., 'hast', 'art'). The subjunctive mood is frequently used for hypothetical or conditional statements, and archaic contractions are common to maintain metrical rhythm.",
+    "vocabulary": "The vocabulary is consistently Early Modern English, characterized by a high density of Latinate and archaic terms, classical allusions, and compound adjectives. It frequently blends elevated, poetic, or courtly diction with visceral, colloquial, or bawdy slang, often depending on the social status of the speaker."
+  },
+  "free_text": "",
+  "structured": true
+}

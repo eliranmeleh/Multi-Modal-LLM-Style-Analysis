@@ -113,6 +113,14 @@ It does not define what to do when it does not.
 the Gaussian-mixture threshold alongside. Do not silently substitute one for the other; report both and
 say which was used and why.
 
+**It happened, 2026-12-16.** The run of record on the corrected corpus (`RESULTS.md` F-21) raised the
+flag: the gap at Otsu's split is 0.34 standard deviations, under the 0.5 of I17, and ten creations are
+borderline. Otsu gives `tau` = 0.0487, the Gaussian mixture 0.0503, and **both give the same nine
+suspicious creations**; the scikit-image cross-check would add Troilus and Cressida. The labels are
+reported as Otsu's, the specified method, with the mixture's beside them. **Question for the
+supervisors:** is that the reading they want when the two agree, and which do they want reported when
+they do not?
+
 ## Q10. The function-word list has no wh-adverbs and no elided forms
 **Status:** decided by the team on 2026-12-04, **`DECISIONS.md` I43: the list stays as specified**, sent to the supervisors for confirmation. **Affects every number, and is expensive to change later.**
 
@@ -495,6 +503,61 @@ test it (success metric 3). (c) The threshold, which Otsu sets with no free para
 **Recommendation.** Confirm our reading. If the sweep picks a `P` other than 400, the run of record is
 repeated at that `P`.
 
+## Q26. Success metric 3 failed: may the consensus cases be examined chunk by chunk?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-15, the run of record (`RESULTS.md` F-05).
+
+**Update, 2026-12-16: the repeated run of record (F-21) gives 1 of 5.** King Henry VIII is now above
+`tau`, rank 9 and borderline (0.0518 against `tau` = 0.0487); King Henry VI Part 1 is rank 12 and
+borderline, Timon of Athens 22, King Henry VI Parts 2 and 3 rank 37 and 42. The metric still fails, and
+the text below describes the first run.
+
+**Update, 2026-12-23: averaging is not what hides three of the five.** Five aggregates of the chunk
+deltas were compared on the repeated run (#85): the mean, the median, the upper quartile, the 90th
+percentile and the share of chunks above a chunk-level threshold. None passes the metric; the best
+gives 2 of 5, adding King Henry VI Part 1. Timon of Athens and King Henry VI Parts 2 and 3 stay
+between ranks 20 and 43 under all of them, so they hold few high chunks. The mean is kept: choosing an
+aggregate because it gains a consensus case would use the labels the metric tests. What is left of (a)
+is the check by scene.
+
+The run of record classifies none of the five consensus cases as suspicious: 0 of 5, where success
+metric 3 requires at least 4. King Henry VIII comes nearest, rank 10 of 49 and borderline (0.0716
+against `tau` = 0.0805); the three parts of King Henry VI rank 21, 38 and 45 and Timon of Athens 31.
+The same run puts 8 of the 12 apocryphal creations, and both injected foreign texts, above `tau`.
+So the method separates whole works by another hand, and does not separate plays in which
+Shakespeare wrote a large share.
+
+The specification scores a creation by the mean of its chunks (Step 5), so a co-author's chunks are
+averaged with Shakespeare's. The run's chunk deltas are committed (`runs/<run_id>/deltas/`), so
+whether the chunks in the scenes tradition gives to the co-author score higher than the rest can be
+measured with no model call. The pilots measured it (F-15, F-16) with scenes mapped after Spedding
+(1850) and Holdsworth and Jowett: Fletcher's chunks of King Henry VIII scored **below**
+Shakespeare's, and Middleton's chunks of Timon of Athens did not stand apart. Both pilots had a
+profile of one play, so the check has not yet been made with a profile of the whole corpus.
+
+**Two questions.** (a) May the chunk-level comparison be reported beside success metric 3, as an
+analysis the specification does not include, without changing how the metric is judged? (b) Is
+success metric 3, as the book words it, the measure the supervisors want for partial collaboration,
+or do they read the result as the method's limit at the level of a whole creation?
+
+**Is it the edition's layout rather than the author?** (Review of #60, Miron Hanukaiev.) Across the 49,
+the score follows the edition's layout: Spearman 0.56 with the share of lines that hold only a speaker's
+name, and 0.45 with the share of words in bracketed stage directions. The ten files of one edition
+series, which set both that way, are most of the apocrypha and score higher than the other 39, so
+across creations layout and authorship cannot be told apart. Within each play, where the author does
+not change, the effect is small: Spearman 0.15 between a chunk's delta and the share of its words in
+stage directions, headings or speaker labels (0.28 in the ten files), and those words are almost as
+common in both groups (9.1 against 8.1 percent). Removing the effect at that slope leaves the same
+nine creations on top. So layout does not explain the apocrypha's scores, though it raises deltas a
+little everywhere; a rescoring with speaker labels and stage directions removed from both sides, at no
+model cost, is planned with the comparison of distances (M16, #61).
+
+**Interim behaviour:** success metric 3 is reported as failed, with the ranks above. Nothing is
+re-tuned to make it pass: tuning toward the consensus cases would use the labels the metric tests.
+
+**Recommendation.** (a) Yes: run the chunk-level comparison on the run of record, at no cost, and
+report it in a finding of its own. (b) Report the failure as it is, with the reading above, in the
+book's results and discussion.
+
 ---
 
 ## Q27. Two creations are in old spelling: keep them, modernise them, or normalise spelling?
@@ -515,10 +578,43 @@ works. (b) A spelling table applied to both the original and the rewrite before 
 the files, and report the effect: the two plays' deltas with and without (b), computed from the same
 rewrites, at no API cost.
 
-**Interim behaviour:** (c), the files as given.
+**Interim behaviour:** (c), the files as given. The team agreed on (c) in the review of #57
+(2026-12-16), and extended it to the four noise texts in old spelling (review of #63); the run of
+record (F-21) was made that way.
 
 **Recommendation.** (c) in the run of record, with (b) reported beside it as a sensitivity check, since
 it needs no new call. If the supervisors prefer (a), the two plays are replaced and the run repeated.
+
+---
+
+## Q28. Most chunks vary between runs: raise `M`, as Book A's rule says, or keep `M` = 3?
+**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-16, Stage 2 sweep (`docs/RESULTS.md` F-03).
+
+Book A's Stage 2 says that if the coefficient of variation is large on a non-trivial fraction of chunks,
+`M` is raised and the sweep repeated. In the sweep, 87.5 percent of the chunks at `P` = 400 have a CV
+above 0.15 across five runs, so the rule says raise `M`. But the calibration check (F-22) shows that
+under one profile the model returns the same rewrite almost every time: 90 of 100 chunks got the same
+text five times. The variation between runs comes from each run's profile, extracted with a different
+foreign creation in the corpus. More runs add more profiles; a chunk's CV would not fall. Meanwhile no
+creation's label moves, in three runs on the full corpus (F-21) or in five on the subset (F-03), and the
+first three runs give the same labels as all five.
+
+**Options.** (a) Keep `M` = 3 and report the chunk CV with this explanation. (b) Raise `M` to 5 or more
+on the full corpus, as the rule reads: about $3.80 per added run, $7.50 for `M` = 5, and the CV is
+not expected to change.
+(c) Measure the rule against the variation it was written for: the CV of a chunk across repeated
+rewrites under one profile, which is F-22's, and passes.
+
+**Interim behaviour:** (a). The run of record stays at `M` = 3.
+
+**Recommendation.** (a), with (c) as its justification: the rule's purpose, averaging away the model's
+own randomness, is met because that randomness is almost absent at temperature 0.
+
+**Update, 2026-12-16: the run without noise (F-08) measures the explanation.** With the foreign texts
+removed, the median spread of a creation's score over the three runs falls from 0.0111 to 0.0019,
+about a sixth, and no non-borderline label changes. The variation the rule reacts to is mostly the noise
+injection, as stated above. The model's own share is small but not zero: 85.7 percent of identical
+rewrite prompts got identical answers. The recommendation stands.
 
 ---
 

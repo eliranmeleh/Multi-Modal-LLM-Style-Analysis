@@ -1,0 +1,6 @@
+creation_id,score_P200,label_P200,score_P300,label_P300,score_P400,label_P400,score_P500,label_P500,score_P600,label_P600,label_changed,borderline,exempt
+a_yorkshire_tragedy,0.10686940434354157,suspicious,0.09300162610309921,suspicious,0.08881202813090153,suspicious,0.08957061414598792,suspicious,0.07967718897455153,suspicious,False,False,False
+king_henry_viii,0.08513913000576721,suspicious,0.07242264925803146,suspicious,0.0631764131763063,suspicious,0.0607199334243612,suspicious,0.058826725126909694,suspicious,False,False,True
+the_life_of_timon_of_athens,0.048904607678046885,authentic,0.04491576377895208,authentic,0.035063042262512514,authentic,0.033266292960779806,authentic,0.032626188933543736,authentic,False,False,True
+the_tragedy_of_hamlet,0.05166305521702513,authentic,0.03609785530018638,authentic,0.029672883638112796,authentic,0.02735640062527242,authentic,0.024978760135089123,authentic,False,False,False
+the_tragedy_of_macbeth,0.04868024757574742,authentic,0.033525221713881656,authentic,0.031615959833564626,authentic,0.027865049079412108,authentic,0.02562053136485188,authentic,False,False,False

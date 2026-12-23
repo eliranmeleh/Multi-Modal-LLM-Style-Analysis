@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by its performative nature, featuring a consistent oscillation between verse and prose, the use of soliloquies and asides for psychological depth, and a high density of rhetorical devices such as antithesis, chiasmus, metaphor, and wordplay.",
+    "pronouns": "The usage strictly adheres to Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/singular 'thou/thee/thy/thine'. The choice of pronoun is highly functional, signaling shifts in social hierarchy, emotional intimacy, or power dynamics between characters.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, primarily serving to indicate caesurae, breath groups, and rhetorical pauses. Commas, colons, and semicolons are used liberally to connect independent clauses and manage the cadence of long, complex thoughts.",
+    "sentence_structure": "The structure is dominated by blank verse (iambic pentameter), resulting in complex, periodic sentences that often utilize inversion (anastrophe), hyperbaton, and heavy subordination. While verse passages are rhythmic and balanced, prose sections are typically more fragmented, rapid, and conversational.",
+    "verb_forms": "The texts consistently employ archaic third-person singular endings ('-eth', '-th') and second-person singular endings ('-st', '-est'). There is a frequent use of the subjunctive mood for hypothetical or conditional statements and a reliance on auxiliary verbs to maintain metrical rhythm and emphasis.",
+    "vocabulary": "The lexicon is consistently elevated, archaic, and Early Modern, characterized by a high density of Latinate roots, classical allusions, and specialized terminology related to law, politics, nature, and warfare. There is a pervasive use of compound adjectives and a distinct contrast between high-register, poetic diction and earthy, colloquial, or bawdy slang used to delineate social status."
+  },
+  "free_text": "",
+  "structured": true
+}

@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative, characterized by a consistent oscillation between high-register verse and low-register prose. It relies heavily on soliloquies, asides, and stage directions to externalize internal psychological states and manage dramatic tension. Wordplay, puns, and double entendres are frequent, particularly in comedic or lower-class dialogue.",
+    "pronouns": "The usage strictly follows Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you'/'your' (used for social superiors, strangers, or public address) and the informal/singular 'thou'/'thee'/'thy'/'thine' (used for intimates, inferiors, or to express intense emotion, contempt, or affection). Shifts between these forms are frequently used to signal changes in power dynamics or emotional distance.",
+    "punctuation": "Punctuation is sparse and functional, primarily serving to guide rhetorical delivery, breath groups, and the cadence of the verse rather than modern grammatical strictness. Commas are used liberally to mark caesurae, while colons and semicolons are employed to link related independent clauses and emphasize logical or rhetorical balance.",
+    "sentence_structure": "The structure is dominated by a mix of blank verse (unrhymed iambic pentameter) and prose. Verse passages typically feature complex, multi-clause periodic sentences with frequent inversion (anastrophe) and enjambment. Prose passages are generally more direct, elliptical, and conversational. Rhetorical devices such as antithesis, parallelism, and chiasmus are pervasive across both forms.",
+    "verb_forms": "The text employs standard Early Modern English inflections, most notably the third-person singular '-eth' or '-th' (e.g., 'doth', 'hath') and the second-person singular '-st' or '-est' (e.g., 'thou art', 'thou hast'). The subjunctive mood is frequently used for hypothetical or conditional statements, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The vocabulary is consistently elevated, archaic, and heavily influenced by Early Modern English. It features a high density of Latinate roots, classical allusions, and specialized terminology related to law, politics, nature, and the body. There is a persistent contrast between high-register, metaphorical, and rhetorical language used by noble characters and earthy, colloquial, or bawdy slang used by lower-class characters."
+  },
+  "free_text": "",
+  "structured": true
+}

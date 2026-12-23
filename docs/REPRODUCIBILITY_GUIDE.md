@@ -11,21 +11,30 @@ There are two ways to reproduce the results:
 | Path | What it does | Needs | Time | Cost |
 |---|---|---|---|---|
 | **A. Replay** (recommended) | Re-runs every step of the method from the model answers recorded in the original run, and checks that the scores come out byte for byte the same | Python, the repository, the release archive | minutes | none |
-| **B. Live re-run** | Sends every request to the model again | Python, the repository, a paid API key | about 1 to 2 hours for the full corpus on a paid key; a free key's daily limit is far below a full run | a few dollars |
+| **B. Live re-run** | Sends every request to the model again | Python, the repository, a paid API key | about 40 minutes for the full corpus on a paid key (the run of record took 36); a free key's daily limit is far below a full run | about $11 at the December 2026 prices |
 
 Path A reproduces the reported numbers exactly. Path B reproduces the method: a language model at
 temperature 0 is close to deterministic but not exactly so, so a live re-run gives scores close to,
 not identical with, the reported ones. Section 6 explains why that is expected.
 
-**Placeholders.** `<RUN_ID>` stands for the run of record, whose id is given in the project book
-and in `docs/RESULTS.md`; `<RELEASE_URL>` for the GitHub release that holds its archive; `<commit>`
-for the commit that run was made at, and `<model_id>` for its model, both in the run's
-`manifest.json` (fields `git_commit` and `model_id`) and in the archive's `RELEASE.md`. Every other
-value in this guide is exact.
+**The run of record.** Every number in the book's results chapter comes from this run, or from the
+experiments built on it (section 8). It was made on 2026-12-16 (`docs/RESULTS.md` F-21).
 
-**Status.** This guide describes the procedure. The run of record and its validation checks are made
-after the supervisors settle the open questions of `docs/OPEN_QUESTIONS.md`; until then the
-placeholders have no value, and the results that section 8 points to do not yet exist.
+| | |
+|---|---|
+| Run id | `20261216T1757-ff6f0132-s20260731-full` |
+| Code | commit `b5defab1cee56123c116ed2f9c87475873872d73`, clean tree (`dirty: false`) |
+| Python | 3.11.15, package version 0.1.0 |
+| Model | provider `gemini`, model `gemini-3.1-flash-lite`, temperature 0 |
+| Calls | 8,179, all live, none failed: 65 for the style profile, 8,114 rewrites |
+| Result | `tau` = 0.0487 (`otsu_exact`, bimodality flagged); 9 of the 49 creations suspicious |
+| Archive | `20261216T1757-ff6f0132-s20260731-full.tar.gz`, 48,949,581 bytes, SHA-256 `d568d8ca9ffa114cb5afdb73c5bdd21df327794f5ece46fe14dd3b5a056eb7da` |
+| Release | [`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16), tagged at `b5defab`: the archive and its `.sha256` |
+
+**Status.** The run of record and its experiments are made, and every value in this guide is exact.
+The archive is published as a GitHub release (2026-12-17), and a copy downloaded from it without
+signing in has the SHA-256 above. The replay of section 4 was tested from the same archive on a clean
+checkout with no key (F-19).
 
 ---
 
@@ -53,7 +62,7 @@ pip install -e ".[dev]"
 ```
 
 **Check out the run's commit.** To reproduce with the exact source code of the reported run, check
-out the commit it was made at before installing: `git checkout <commit>`. `reproduce` (section 4)
+out the commit it was made at before installing: `git checkout b5defab`. `reproduce` (section 4)
 warns when the code checked out is not that commit.
 
 **Check the installation.** Both commands must succeed:
@@ -92,16 +101,18 @@ fixed, so a different value means the installation differs from the one the proj
 
 ### 4.1 Get the release
 
-From `<RELEASE_URL>`, download `<RUN_ID>.tar.gz` and `<RUN_ID>.tar.gz.sha256` into the repository
-root, then check the archive and unpack it:
+From the release [`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16), download the archive and its checksum
+file into the repository root, then check the archive and unpack it. Below, `RUN_ID` is the run of record's id:
 
 ```bash
-sha256sum -c <RUN_ID>.tar.gz.sha256         # must print: <RUN_ID>.tar.gz: OK
-tar -xzf <RUN_ID>.tar.gz                    # creates runs/<RUN_ID>/ and cache/
+RUN_ID=20261216T1757-ff6f0132-s20260731-full
+sha256sum -c $RUN_ID.tar.gz.sha256          # must print: 20261216T1757-ff6f0132-s20260731-full.tar.gz: OK
+tar -xzf $RUN_ID.tar.gz                     # creates runs/$RUN_ID/ and cache/
 ```
 
-(Windows PowerShell: `Get-FileHash <RUN_ID>.tar.gz -Algorithm SHA256` and compare with the file;
-`tar` is built into Windows 10 and later.)
+(Windows PowerShell: `Get-FileHash 20261216T1757-ff6f0132-s20260731-full.tar.gz -Algorithm SHA256`
+must print `D568D8CA9FFA114CB5AFDB73C5BDD21DF327794F5ECE46FE14DD3B5A056EB7DA`; `tar` is built into
+Windows 10 and later.)
 
 The archive holds the finished run directory and exactly the recorded model answers that run used,
 one file per request, named by a SHA-256 hash of the request.
@@ -109,10 +120,10 @@ one file per request, named by a SHA-256 hash of the request.
 ### 4.2 Reproduce
 
 ```bash
-python -m mmlsa reproduce --run-id <RUN_ID>
+python -m mmlsa reproduce --run-id 20261216T1757-ff6f0132-s20260731-full
 ```
 
-This reads the run's own configuration from `runs/<RUN_ID>/config.snapshot.yaml`, re-runs all six
+This reads the run's own configuration from `runs/<run id>/config.snapshot.yaml`, re-runs all six
 steps of the method in **replay mode** into a temporary folder, and compares the result with the
 released run. Replay mode never contacts a model: every request is answered from `cache/`, and an
 answer that is missing is an error (exit code 2), not a request. No API key is needed. A request that
@@ -122,10 +133,10 @@ allowed failure reproduces too.
 **Expected output** (the replay folder differs per machine):
 
 ```
-replayed run    <temporary folder>/<RUN_ID>
+replayed run    <temporary folder>/20261216T1757-ff6f0132-s20260731-full
   scores.csv       identical
   threshold.json   identical
-record          <temporary folder>/<RUN_ID>.reproduction.json
+record          <temporary folder>/20261216T1757-ff6f0132-s20260731-full.reproduction.json
 REPRODUCED      byte for byte
 ```
 
@@ -137,17 +148,19 @@ The same replay without the comparison, writing a normal run directory, is below
 the cache is keyed by it, and the default in the code may differ from the model of the run.
 
 ```bash
-python -m mmlsa run --config configs/full.yaml --set llm.model_id=<model_id> --mode replay
+python -m mmlsa run --config configs/full.yaml --set llm.model_id=gemini-3.1-flash-lite --mode replay
 ```
 
 ### 4.3 Regenerate the report
 
 ```bash
-python -m mmlsa report --run-id <RUN_ID> --config configs/full.yaml
+python -m mmlsa report --run-id 20261216T1757-ff6f0132-s20260731-full --config configs/full.yaml
 ```
 
-This writes `reports/<RUN_ID>/`: `report.md` with the tables of the book's results chapter, the
-same tables as CSV, and the figures. It sends no request. Section 8 maps each part to the book.
+This writes `reports/20261216T1757-ff6f0132-s20260731-full/`: `report.md` with the tables of the
+book's results chapter, the same tables as CSV, and the figures. It sends no request. The report
+made from the original run is committed in that folder, so the two can be compared file by file.
+Section 8 maps each part to the book.
 
 ## 5. Path B: re-run live
 
@@ -169,11 +182,12 @@ does not set from `configs/default.yaml`. The values that define the reported ru
 
 | Parameter | Key | Value |
 |---|---|---|
-| Corpus | `corpus.include_ids` | all 49 creations in `data/corpus/` |
+| Corpus | `corpus.include_ids` | all 49 creations in `data/corpus/`, 1,056,432 words |
 | Chunk length `P` | `chunking.P` | 400 words |
 | Independent runs `M` | `run.M` | 3 |
-| Noise injection | `noise.enabled` | on: run 1 plain, runs 2 and 3 each add one foreign text from `data/noise_pool/` |
-| Model | `llm.provider`, `llm.model_id` | as recorded in the run's `manifest.json` (`provider`, `model_id`) |
+| Noise injection | `noise.enabled` | on: run 1 plain, runs 2 and 3 each add one foreign text from `data/noise_pool/`, chosen by the seed: The Fatal Dowry in run 2, James the Fourth in run 3 |
+| Model | `llm.provider`, `llm.model_id` | `gemini`, `gemini-3.1-flash-lite` |
+| Request rate | `llm.requests_per_minute`, `llm.concurrency` | 240 and 8; they change how fast requests are sent, not what is sent |
 | Temperature | `llm.temperature` | 0.0 |
 | Distance | `distance.metric` | `fwed`, function words from `data/function_words/en_core_v1.txt` |
 | Threshold | `classify.method` | `otsu_exact`, borderline band 0.01 |
@@ -188,13 +202,15 @@ Always look at the plan first. `--dry-run` prints the number of calls and the es
 sends nothing:
 
 ```bash
-python -m mmlsa run --config configs/full.yaml --set llm.model_id=<model_id> --dry-run
-python -m mmlsa run --config configs/full.yaml --set llm.model_id=<model_id>
+python -m mmlsa run --config configs/full.yaml --set llm.requests_per_minute=240 --dry-run
+python -m mmlsa run --config configs/full.yaml --set llm.requests_per_minute=240
 ```
 
-On a paid key, add `--set llm.concurrency=8 --set llm.requests_per_minute=240`; the defaults are
-sized for a free tier and are much slower. The command prints the run id and the threshold when it
-finishes, and writes `runs/<new run id>/` with the files in section 8.
+These are the commands the run of record was made with. `configs/full.yaml` sets the model and a
+concurrency of 8; `llm.requests_per_minute=240` suits a paid key, and without it the default, sized
+for a free tier, is far slower. The dry run plans 8,166 calls (with retries, the run of record made
+8,179). The command prints the run id and the threshold when it finishes, and writes
+`runs/<new run id>/` with the files in section 8.
 
 An interrupted run is resumed with the same command plus `--run-id <run id>`. Requests already
 answered are read from `cache/` and are not paid for again.
@@ -220,9 +236,16 @@ Colab") and choose Runtime → Run all. It clones the repository, installs it, r
 offline example, and, with a key stored in Colab Secrets as `GEMINI_API_KEY`, makes a small live
 run and shows each step's output. Without a key the live part is skipped.
 
+Part 7 of the notebook is path A in Colab. It reads the archive from
+`MyDrive/mmlsa/release/` in the Drive of the Google account running the notebook, checks its
+SHA-256, checks out commit `b5defab` into a folder of its own, runs `reproduce` and `report`, and
+draws the results. It needs no key. Put the archive and its `.sha256` file in that folder first;
+without them Part 7 says so and shows the results committed in the repository instead, which is a
+display, not a reproduction.
+
 ## 8. Outputs, and where they appear in the book
 
-A run directory `runs/<RUN_ID>/`:
+A run directory `runs/<run id>/`:
 
 | File | Contents |
 |---|---|
@@ -238,20 +261,25 @@ A run directory `runs/<RUN_ID>/`:
 | `figures/` | `sorted_scatter.png`, `histogram.png`, `run_variance.png` |
 | `calls.jsonl` | every model request and response, with the model version the provider reported, tokens, latency and time |
 
-The report `reports/<RUN_ID>/report.md` and the experiments:
+The report `reports/20261216T1757-ff6f0132-s20260731-full/report.md` and the experiments. Below,
+`RECORD` is the run of record, `20261216T1757-ff6f0132-s20260731-full`; every command is
+`python -m mmlsa ...` and was run at commit `b5defab` with `--set llm.requests_per_minute=240` added
+to each one that calls the model.
 
-| Book result | Command | Output |
-|---|---|---|
-| Scores, threshold, suspicious set | `run --config configs/full.yaml` | `scores.csv`, `threshold.json`, `figures/` |
-| Success metric 1: stable labels | `report --run-id <RUN_ID>`; across `P`: `experiment sensitivity --config configs/sensitivity.yaml --yes` | report section "Success metric 1"; the sweep's `summary.md` |
-| Success metric 2: the profile matters | `experiment control --config configs/control.yaml --yes` | `control.json`, `summary.md` |
-| Success metric 3: consensus cases | `report --run-id <RUN_ID>` | report section "Success metric 3" |
-| Agreement with the prior study | `report --run-id <RUN_ID>` | report section and `prior_agreement.csv` |
-| Calibration, mixture, held-out checks | `experiment calibration\|mixture\|heldout --config configs/full.yaml --baseline <RUN_ID> --yes` | `<check>.json`, `summary.md` |
-| Noise robustness | `experiment noise --config configs/full.yaml --with-noise <RUN_ID> --without-noise <RUN_ID_2>` | `noise.json`, `summary.md` |
+| Book result | Command | Output | Run | Result (`docs/RESULTS.md`) |
+|---|---|---|---|---|
+| Scores, threshold, suspicious set | `run --config configs/full.yaml` | `scores.csv`, `threshold.json`, `figures/` | `RECORD` | `tau` 0.0487, 9 of 49 suspicious (F-21) |
+| Success metric 1: stable labels | `report --run-id RECORD` | report section "Success metric 1" | `RECORD` | pass (F-21) |
+| Stability across runs and `P` | `experiment sensitivity --config configs/sensitivity.yaml --set llm.concurrency=8 --yes` | the sweep's `summary.md` | `20261216T1848-c53f0f1b-s20260731-sensitivity` | no label moves across 5 runs or `P` 200 to 600 (F-03, F-04) |
+| Success metric 2: the profile matters | `experiment control --config configs/full.yaml --yes` | `control.json`, `summary.md` | `20261216T1839-ff6f0132-s20260731-full` | pass, two-sided p = 6.3e-15 (F-06) |
+| Success metric 3: consensus cases | `report --run-id RECORD` | report section "Success metric 3" | `RECORD` | fail, 1 of 5 (F-21, Q26) |
+| Agreement with the prior study | `report --run-id RECORD` | report section and `prior_agreement.csv` | `RECORD` | kappa 0.135 (F-21) |
+| Calibration check | `experiment calibration --config configs/full.yaml --baseline RECORD --yes` | `calibration.json`, `summary.md` | `20261216T1841-ff6f0132-s20260731-calibration` | pass, 99 of 100 chunks (F-22) |
+| Mixture and held-out checks | `experiment mixture\|heldout --config configs/full.yaml --baseline RECORD --yes` | `<check>.json`, `summary.md` | not yet run | wait for #69 |
+| Noise robustness | `run --config configs/full.yaml --set noise.enabled=false`, then `experiment noise --config configs/full.yaml --with-noise RECORD --without-noise 20261216T1943-8a6766d3-s20260731-full` | `noise.json`, `summary.md` | `20261216T1943-8a6766d3-s20260731-full`, `20261216T2008-167df6c8-s20260731-noise` | pass, 0 of 34 labels change (F-08) |
 
 Every experiment command prints its plan (calls and tokens) and stops unless `--yes` is given.
-Each experiment writes its own run directory under `runs/`, and its release replays the same way as
-section 4: `python -m mmlsa reproduce` for the main run. Once the checks are recorded from the run of
-record, their bundles will sit under `tests/fixtures/recorded_runs/` and replay with
-`pytest tests/validation -q`; until then those tests are skipped.
+Each experiment writes its own run directory under `runs/`; their small files are committed there,
+so every number in the table can be read without running anything. Once the checks are recorded
+as bundles, they will sit under `tests/fixtures/recorded_runs/` and replay with
+`pytest tests/validation -q` (#46); until then those tests are skipped.
