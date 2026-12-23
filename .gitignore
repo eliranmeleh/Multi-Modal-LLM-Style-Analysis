@@ -26,9 +26,6 @@ dist/
 .coverage
 htmlcov/
 
-# Downloaded raw sources before normalization. Normalized corpus IS committed.
-data/_raw/
-
 # OS and editors
 .DS_Store
 Thumbs.db

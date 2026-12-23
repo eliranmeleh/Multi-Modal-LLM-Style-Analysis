@@ -12,8 +12,9 @@ import re
 import pytest
 
 from mmlsa.chunking import chunk_text, split_words
+from mmlsa.corpus import loader
 from mmlsa.corpus.gutenberg import has_residual_marker
-from mmlsa.corpus.loader import load_sources, load_text, text_path
+from mmlsa.corpus.loader import fetch_text, load_sources, load_text, text_path
 from mmlsa.corpus.manifest import read_manifest, verify
 from mmlsa.distance.fwed import FunctionWordEditDistance
 from tests.conftest import REPO_ROOT
@@ -55,6 +56,30 @@ def test_corpus_verify_passes(sources, manifest) -> None:
 
     assert result.ok, "verification failures:\n" + "\n".join(result.failures)
     assert result.checks_run > 49
+
+
+def test_every_downloaded_text_is_rebuilt_from_the_kept_downloads(sources, monkeypatch) -> None:
+    """The noise, held-out and mixture texts can be rebuilt exactly, with no network.
+
+    Project Gutenberg changes its files, so without the kept downloads a text could not be rebuilt
+    from the repository after the next change there.
+    """
+
+    def no_download(gutenberg_id: int, **_kwargs: object) -> str:
+        raise AssertionError(f"data/_raw/{gutenberg_id}.txt is missing")
+
+    monkeypatch.setattr(loader, "download", no_download)
+    downloaded = [source for source in sources.all_texts() if source.gutenberg_ids]
+
+    changed = [
+        source.id
+        for source in downloaded
+        if fetch_text(source, REPO_ROOT)[0].encode("utf-8")
+        != text_path(REPO_ROOT, source).read_bytes()
+    ]
+
+    assert len(downloaded) == 19
+    assert changed == []
 
 
 # ------------------------------------------------------------------------------------- the corpus

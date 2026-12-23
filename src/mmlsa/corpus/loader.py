@@ -330,7 +330,7 @@ def directories_from_config(config: Any) -> dict[str, str]:
 
 
 def raw_path(root: Path, gutenberg_id: int) -> Path:
-    """Where the unmodified download is cached, before normalization. Git-ignored."""
+    """Where the download is kept, before stripping and normalization. Committed."""
     return root / "data" / "_raw" / f"{gutenberg_id}.txt"
 
 
@@ -343,8 +343,14 @@ def fetch_text(
 ) -> tuple[str, NormalizationReport]:
     """Download, strip boilerplate and normalize one declared text.
 
-    The raw download is cached under ``data/_raw/`` so that re-normalizing after a rule change costs
-    no network traffic, and so that the exact bytes that were downloaded remain inspectable.
+    The download is kept under ``data/_raw/`` and committed, so that a text can be rebuilt without
+    the network, also after Project Gutenberg changes its file.
+
+    The text is always built from the kept copy, never from the download in memory, and the copy is
+    written with the same line ends on every system. A Gutenberg download ends its lines with
+    ``\\r\\n``, which the copy stores as ``\\r\\r\\n`` and which reads back as a line end and a blank
+    line. The committed texts were built that way, and the front-matter rules read blank lines, so
+    a text built from the download itself would be a different text.
 
     A composite creation is assembled by concatenating its parts in declared order, each stripped
     and normalized independently, separated by a blank line.
@@ -371,12 +377,11 @@ def fetch_text(
     for gutenberg_id in source.gutenberg_ids:
         cached = raw_path(root, gutenberg_id)
         if force or not cached.is_file():
-            raw = download(gutenberg_id, pause_seconds=pause_seconds)
+            downloaded = download(gutenberg_id, pause_seconds=pause_seconds)
             cached.parent.mkdir(parents=True, exist_ok=True)
-            cached.write_text(raw, encoding="utf-8")
+            cached.write_text(downloaded, encoding="utf-8", newline="\r\n")
             time.sleep(pause_seconds)
-        else:
-            raw = cached.read_text(encoding="utf-8")
+        raw = cached.read_text(encoding="utf-8")
 
         try:
             body = strip_boilerplate(raw, source=f"{source.id} (Gutenberg {gutenberg_id})")
