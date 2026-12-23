@@ -104,6 +104,21 @@ def test_a_committed_report_is_not_a_code_change(repo: Path) -> None:
     assert not _code_differs(repo, then, now)
 
 
+def test_a_committed_run_is_not_a_code_change(repo: Path) -> None:
+    """#91: a run's summary files are force-added past ``.gitignore``; no code differs after it."""
+    commit(repo, ".gitignore", "runs/*\n")
+    then = _git_commit(repo)
+    (repo / "runs" / "run-1").mkdir(parents=True)
+    (repo / "runs" / "run-1" / "scores.csv").write_text("creation,score\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-f", "runs/run-1/scores.csv"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "a run"], cwd=repo, check=True)
+    now = _git_commit(repo)
+
+    assert now != then
+    assert not _code_differs(repo, then, now)
+    assert not _git_dirty(repo)
+
+
 def test_ignored_files_leave_the_tree_clean(repo: Path) -> None:
     commit(repo, ".gitignore", "runs/\ncache/\n")
     (repo / "runs").mkdir()

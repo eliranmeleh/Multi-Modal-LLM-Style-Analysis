@@ -151,12 +151,15 @@ def _git_commit(root: Path) -> str:
 #: Paths whose changes alter no answer, left out when comparing code (I36). Excluding rather than
 #: listing means a new directory counts as code by default; the prompts live under ``src/``.
 #: ``reports`` holds what ``report`` writes from a finished run: output, never read back as code (#73).
+#: ``runs`` holds the runs themselves; a commit that adds a finished run's summary files changes no
+#: code either (#91).
 NON_CODE_PATHSPECS = (
     ":(exclude)docs",
     ":(exclude)tests",
     ":(exclude)notebooks",
     ":(exclude).github",
     ":(exclude)reports",
+    ":(exclude)runs",
     ":(exclude,glob)*.md",
 )
 
