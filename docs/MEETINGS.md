@@ -77,6 +77,31 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 
 ---
 
+### 2026-12-23 — meeting 3 of Phase B
+
+**Present.** Prof. Zeev Volkovich and the team. Full notes: #84.
+**Raised and decided.**
+1. **More runs.** Three are not enough; he named 30. At temperature 0 a run differs from another only by
+   its noise text (F-17), and the pool holds nine, so the team runs 10: one without noise and one per
+   text. 30 needs 20 more foreign works and about $105 in all. To confirm with him.
+2. **Chunks of 800 words,** with the text written out several times in a row before chunking, so that the
+   larger chunks do not leave too few of them. He did not say how many times. The team repeats only the
+   works left with fewer than 20 chunks, seven of the 49; whether he wants every text repeated is to be
+   asked. -> #86, #90.
+3. **Calibrate means try other values,** and items 1 and 2 are the first. -> Q25, resolved.
+4. **The results against other studies.** Not Shakespeare's by them: The Merry Wives of Windsor, The Merry
+   Devil of Edmonton, Thomas Lord Cromwell and Arden of Feversham. Suspicious: The Comedy of Errors and Sir
+   Thomas More. Which studies he read from is to be asked.
+5. **He expects the labels to be sensitive to the chunk length,** and asked how reliably the model rewrites
+   a chunk. Our sweep of `P` covers five creations; the run at 800 words is the first on all 49.
+
+**To correct with him.** We said the mean may hide a co-author's share. #85 does not support it for Timon
+of Athens and King Henry VI Parts 2 and 3.
+**Not settled.** Whether the college pays for the API.
+**Actions.** Team: the runs at 800 words. Eliran: results in class on 2026-12-27.
+
+---
+
 ### 2026-12-09 — meeting 2 of Phase B
 
 **Present.** Prof. Zeev Volkovich and the team.
