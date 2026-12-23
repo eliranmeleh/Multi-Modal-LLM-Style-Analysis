@@ -117,6 +117,8 @@ def _entry(
         ]
     if source.drop_lines:
         entry["drop_lines"] = list(source.drop_lines)
+    if source.drop_markers:
+        entry["drop_markers"] = list(source.drop_markers)
     if report is not None:
         entry["normalization"] = {
             "removed_transcriber_notes": report.removed_transcriber_notes,

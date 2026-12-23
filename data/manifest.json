@@ -4,7 +4,7 @@
     "file": "en_core_v1.txt",
     "sha256": "5c824dd40bf41feae9ceffe6c5e6d7e3799a5f242d0e923525e9635cadcdbcd2"
   },
-  "generated_utc": "2026-12-15T12:30:35Z",
+  "generated_utc": "2026-12-23T12:51:39Z",
   "normalization_version": 1,
   "sets": {
     "heldout": [
@@ -79,22 +79,25 @@
       },
       {
         "author": "Ben Jonson",
+        "cut_from": "GLOSSARY",
         "expected_label": "suspicious",
         "gutenberg_ids": [
           4039
         ],
         "id": "heldout_volpone",
-        "n_chars": 251457,
-        "n_words": 38506,
+        "n_chars": 181673,
+        "n_words": 28910,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'GLOSSARY': 9596 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 10601,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "c4a734c2681f73c1c6337e2deb84b760e05c71cd7e5a2d2f6d72a3ca8d6bd243",
+        "sha256": "4c802f46743c7025349f70faac394f7c9fb2bbf71f37d03c0a1b6be55cb711d0",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/4039"
         ],
@@ -107,67 +110,84 @@
           6043
         ],
         "id": "heldout_the_spanish_tragedy",
-        "n_chars": 147902,
-        "n_words": 22882,
+        "n_chars": 146033,
+        "n_words": 22622,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'ACTVS PRIMVS.': 262 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "bb6c31463187135c39f565e407a1366411050adcc1c60c7931986eed8a6e9841",
+        "sha256": "b5526930b720d393eceda8a21aa7ac43ba5a1cd7cb2c9280495fd18027647b36",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/6043"
         ],
+        "start_at": "ACTVS PRIMVS.",
         "title": "The Spanish Tragedie"
       },
       {
         "author": "Francis Bacon",
+        "cut_from": "FOOTNOTES.",
+        "drop_markers": [
+          " \\{\\d+\\}"
+        ],
         "expected_label": "suspicious",
         "gutenberg_ids": [
           5500
         ],
         "id": "heldout_the_advancement_of_learning",
-        "n_chars": 494263,
-        "n_words": 84047,
+        "n_chars": 484346,
+        "n_words": 82406,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'FOOTNOTES.': 15 words removed",
+            "starts at 'THE': 1619 words before it removed",
+            "1 markers matching ' \\{\\d+\\}' removed",
             "no cast list and no repeated heading; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "a543de615691cd88e35f779ddc9405389e2ea98965e4e83e9117395329f662b1",
+        "sha256": "481175883646aeabf3e6abab95fa8f560339c7e81949fc8d4cd5ea57710366d5",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/5500"
         ],
+        "start_at": "THE",
         "title": "The Advancement of Learning"
       },
       {
         "author": "Christopher Marlowe",
+        "cut_from": "Footnotes:",
+        "drop_markers": [
+          " \\[\\d+\\]"
+        ],
         "expected_label": "suspicious",
         "gutenberg_ids": [
           901
         ],
         "id": "heldout_the_jew_of_malta",
-        "n_chars": 159617,
-        "n_words": 24800,
+        "n_chars": 125623,
+        "n_words": 19361,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'Footnotes:': 5244 words removed",
+            "210 markers matching ' \\[\\d+\\]' removed"
+          ],
           "removed_contents": false,
-          "removed_front_matter_words": 1034,
+          "removed_front_matter_words": 1014,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "7817f99ac981e8c8bebfb079025efe2290cc1be6ed63f93e7a7652936c2ba3c4",
+        "sha256": "eaad8ffb8ae5dd0547fb79f271d7145260b0eb382c18205241a7818ce767d963",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/901"
         ],
@@ -175,14 +195,18 @@
       },
       {
         "author": "William Shakespeare",
+        "drop_lines": [
+          "by William Shakespeare"
+        ],
         "expected_label": "authentic",
         "gutenberg_ids": [],
         "id": "heldout_the_sonnets",
-        "n_chars": 100248,
-        "n_words": 17658,
+        "n_chars": 100224,
+        "n_words": 17655,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching 'by William Shakespeare' removed: 3 words",
             "Project Gutenberg header and footer removed",
             "no act or scene heading found; front matter left untouched"
           ],
@@ -191,7 +215,7 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "f7c3ac2a01932c82da8aa916a537c78c9e9f346eabeb6f3a863404931dce2093",
+        "sha256": "c489b1a7bf0c3c2c689b8bd49c2c10b3bce1f778d0a1ca6a74f4ebf260da5d68",
         "source_urls": [],
         "supplied_file": "data/supplied/shakespeare/text to classify.txt",
         "supplied_sha256": "cdf45e328b46b8705a3fd41f32dc65829eba8660fe2618b8a9239e8862d22890",
@@ -201,15 +225,30 @@
     "mixture_sources": [
       {
         "author": "Christopher Marlowe",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:\\s+\\[Footnote 1:"
+          }
+        ],
+        "drop_lines": [
+          "FROM THE QUARTO OF 1616\\."
+        ],
+        "drop_markers": [
+          " \\[\\d+\\]"
+        ],
         "gutenberg_ids": [
           811
         ],
         "id": "mixture_doctor_faustus",
-        "n_chars": 145253,
-        "n_words": 22349,
+        "n_chars": 110198,
+        "n_words": 16904,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'FROM THE QUARTO OF 1616.': 402 words before it removed",
+            "1 blocks opening 'FOOTNOTES:\\s+\\[Footnote 1:' removed: 4765 words",
+            "1 lines matching 'FROM THE QUARTO OF 1616\\.' removed: 5 words",
+            "267 markers matching ' \\[\\d+\\]' removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -217,29 +256,41 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "a80574fa333967060eda5fd3576ef924da185e25cd7dc601a5844cb58cf0f121",
+        "sha256": "b390a77d3af07071ebe25746ffdfafa6bd6fd80ffb12d103f0d1e61a98a15190",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/811"
         ],
+        "start_at": "FROM THE QUARTO OF 1616.",
         "title": "The Tragical History of Doctor Faustus"
       },
       {
         "author": "Christopher Marlowe",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:\\s+\\[Footnote 1:"
+          }
+        ],
+        "drop_markers": [
+          " \\[\\d+\\]"
+        ],
         "gutenberg_ids": [
           1094
         ],
         "id": "mixture_tamburlaine",
-        "n_chars": 155077,
-        "n_words": 23635,
+        "n_chars": 119537,
+        "n_words": 18101,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "1 blocks opening 'FOOTNOTES:\\s+\\[Footnote 1:' removed: 5220 words",
+            "318 markers matching ' \\[\\d+\\]' removed"
+          ],
           "removed_contents": false,
-          "removed_front_matter_words": 1170,
+          "removed_front_matter_words": 1161,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "95add9a1cf4175fddaa33836c1641336046d750e510734e908312080c417a677",
+        "sha256": "beb68ec599af386c5916c333db80b8d7b609405006072c0b925da11af653bb21",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/1094"
         ],
@@ -251,11 +302,12 @@
           20288
         ],
         "id": "mixture_edward_ii",
-        "n_chars": 140108,
-        "n_words": 23103,
+        "n_chars": 139254,
+        "n_words": 22990,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at '_Enter_ GAVESTON, _reading a letter._': 113 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -263,10 +315,11 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "e27dd6de18f495f2a22d0a4731b24f4bc1fd55d97e19b49d746a3e87d269c686",
+        "sha256": "41c5f51af2417ee009342a6fdb89e41a225e780550d93c241e5cd68a3d22f489",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/20288"
         ],
+        "start_at": "           _Enter_ GAVESTON, _reading a letter._",
         "title": "Edward the Second"
       }
     ],
@@ -436,7 +489,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1368 words before it removed",
+            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1365 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
