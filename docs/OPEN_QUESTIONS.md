@@ -469,7 +469,10 @@ Stage 2(a) with noise, and state that without noise it is exact. Whether `M` sho
 sample more noise creations, is the supervisors' call.
 
 ## Q25. "Calibrate the parameters": which parameters, and calibrated against what?
-**Status:** open. **Needs:** supervisors, one sentence. **Raised:** 2026-12-09, meeting 2.
+**Status:** resolved 2026-12-23, meeting 3. **Raised:** 2026-12-09, meeting 2. **Resolution:** Prof.
+Volkovich means trying other values of the parameters and seeing what the result does. He named two to
+start with: more runs, and chunks of 800 words (`docs/MEETINGS.md`, #84). The text below is the question
+as it stood.
 
 Asked for in those words at the meeting. The method's parameters are symbols with pilot defaults
 (S8): `P`, the chunk length (400 words); `M`, the number of runs (3); and since I42 the extraction
