@@ -470,8 +470,19 @@ def _plain_axes(axes: plt.Axes) -> None:
 
 
 def _save(figure: plt.Figure, path: Path) -> Path:
-    """Write a figure and release it, so a long run does not accumulate open figures."""
+    """Write a figure and release it, so a long run does not accumulate open figures.
+
+    The ``Software`` text is left out: it names the matplotlib version, so the same picture drawn on
+    another machine would be another file.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(path, dpi=DPI, bbox_inches="tight", pad_inches=0.25, facecolor="white")
+    figure.savefig(
+        path,
+        dpi=DPI,
+        bbox_inches="tight",
+        pad_inches=0.25,
+        facecolor="white",
+        metadata={"Software": None},
+    )
     plt.close(figure)
     return path
