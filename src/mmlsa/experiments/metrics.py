@@ -331,6 +331,7 @@ def comparison_rows(
                 "separability": separability,
                 "unstable": None,
                 "noise_above_tau": None,
+                "n_flagged": None,
                 "monotone": None,
                 "error": "",
             }
@@ -352,6 +353,7 @@ def comparison_rows(
                 kappa=prior_agreement(labels, prior).kappa,
                 unstable=unstable_count(classifier, per_run[distance], corpus, exempt, config),
                 noise_above_tau=sum(1 for v in noise.values() if v > tau),
+                n_flagged=threshold.diagnostics.get("n_flagged"),
                 monotone=threshold.diagnostics.get("monotone"),
             )
             rows.append(row)
@@ -408,6 +410,7 @@ def render_summary(
         "separability",
         "unstable",
         "noise_above_tau",
+        "n_flagged",
         "monotone",
         "error",
     ]
@@ -430,8 +433,10 @@ def render_summary(
         "first, and `unstable` then picks the classifier.",
         "",
         "`isolation_forest_fixed` is told in advance what share to flag, so its `n_suspicious` "
-        "cannot be compared with the others', and it is never named the winner. `monotone` is "
-        "False where the Isolation Forest left a score above `tau` unflagged.",
+        "cannot be compared with the others', and it is never named the winner. `n_flagged` is how "
+        "many scores above the median the Isolation Forest itself flagged. `monotone` is False "
+        "where it left a score above `tau` unflagged, and `n_suspicious` is then larger than "
+        "`n_flagged`.",
         "",
         "| " + " | ".join(columns) + " |",
         "|" + "---|" * len(columns),

@@ -89,7 +89,10 @@ The output has one row for each pair of distance and classifier, with these colu
   runs when each run is classified on its own scores, as in Stage 2 (`stability_rows` in
   `experiments/sensitivity.py`);
 - `noise_above_tau`: how many of the noise creations score above `tau`. It is a diagnostic: a
-  working pipeline places them above.
+  working pipeline places them above;
+- `n_flagged` and `monotone`, for the two Isolation Forests only: how many scores above the median
+  the forest itself flagged, and whether those were exactly the scores above `tau` (section 5).
+  Where `monotone` is false, `n_suspicious` is larger than `n_flagged`.
 
 ## 7. Choosing the best
 

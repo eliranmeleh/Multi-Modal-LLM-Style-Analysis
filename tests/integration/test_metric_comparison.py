@@ -84,9 +84,12 @@ def test_the_table_has_a_row_for_every_pair(config, baseline) -> None:
     assert all(row["error"] == "" for row in table)
     for row in table:
         if not row["classifier"].startswith("isolation_forest"):
-            assert row["monotone"] == ""
+            assert row["monotone"] == "" and row["n_flagged"] == ""
         else:
-            assert row["monotone"] in {"True", "False"}
+            # What the forest flagged is never more than what lies above tau, and equal when monotone.
+            flagged, suspicious = int(row["n_flagged"]), int(row["n_suspicious"])
+            assert flagged <= suspicious
+            assert row["monotone"] == str(flagged == suspicious)
 
 
 def test_fwed_with_otsu_reproduces_the_baseline(light, baseline, baseline_dir) -> None:
