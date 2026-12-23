@@ -84,8 +84,10 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 1. **More runs.** Three are not enough; he named 30. At temperature 0 a run differs from another only by
    its noise text (F-17), and the pool holds nine, so the team runs 10: one without noise and one per
    text. 30 needs 20 more foreign works and about $105 in all. To confirm with him.
-2. **Chunks of 800 words.** A creation left with too few chunks may be written out several times in a row
-   before chunking. Only those: the team's minimum is 20 chunks, which seven works miss. -> #86, #90.
+2. **Chunks of 800 words,** with the text written out several times in a row before chunking, so that the
+   larger chunks do not leave too few of them. He did not say how many times. The team repeats only the
+   works left with fewer than 20 chunks, seven of the 49; whether he wants every text repeated is to be
+   asked. -> #86, #90.
 3. **Calibrate means try other values,** and items 1 and 2 are the first. -> Q25, resolved.
 4. **The results against other studies.** Not Shakespeare's by them: The Merry Wives of Windsor, The Merry
    Devil of Edmonton, Thomas Lord Cromwell and Arden of Feversham. Suspicious: The Comedy of Errors and Sir
