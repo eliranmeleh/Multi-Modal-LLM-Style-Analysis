@@ -1,0 +1,6 @@
+creation_id,co_author,score,label,expected,correct,citation
+king_henry_viii,John Fletcher,0.0505411708387145,suspicious,suspicious,True,"Spedding, J. (1850). Who wrote Shakspere's Henry VIII? The Gentleman's Magazine, 34, 115-123."
+king_henry_vi_part_1,Christopher Marlowe,0.04615470562675482,authentic,suspicious,False,"Taylor, G., & Egan, G. (Eds.) (2017). The New Oxford Shakespeare: Authorship Companion. Oxford University Press."
+king_henry_vi_part_2,Christopher Marlowe,0.01824989524431491,authentic,suspicious,False,"Taylor, G., & Egan, G. (Eds.) (2017). The New Oxford Shakespeare: Authorship Companion. Oxford University Press."
+king_henry_vi_part_3,Christopher Marlowe,0.016235810725885758,authentic,suspicious,False,"Taylor, G., & Egan, G. (Eds.) (2017). The New Oxford Shakespeare: Authorship Companion. Oxford University Press."
+the_life_of_timon_of_athens,Thomas Middleton,0.03215777163141926,authentic,suspicious,False,"Jowett, J. (Ed.) (2004). The Life of Timon of Athens. Oxford University Press (The Oxford Shakespeare)."

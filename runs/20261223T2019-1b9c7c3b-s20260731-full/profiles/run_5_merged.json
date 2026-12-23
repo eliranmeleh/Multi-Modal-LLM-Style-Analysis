@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and theatrical, featuring a consistent oscillation between high-register verse and low-register prose. It relies heavily on rhetorical devices such as antithesis, chiasmus, and metaphor, and is structured by stage directions, asides, and soliloquies that prioritize psychological depth and dramatic tension.",
+    "pronouns": "The text strictly adheres to Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/intimate/inferior 'thou/thee/thy/thine'. Pronoun usage is highly functional, serving as a primary indicator of social hierarchy, emotional intimacy, or shifts in power dynamics between characters.",
+    "punctuation": "Punctuation is sparse and functional, primarily serving to dictate rhythmic pacing, breath groups, and rhetorical emphasis rather than modern grammatical rules. Commas are used heavily to mark caesurae within lines of verse, while colons and semicolons are employed to connect related independent clauses and build logical arguments.",
+    "sentence_structure": "The structure is defined by a blend of blank verse (iambic pentameter) and prose. Verse passages are characterized by complex, multi-clausal, and periodic sentences that often utilize inversion (anastrophe) and enjambment. Prose passages, typically reserved for lower-class characters or comedic banter, are generally shorter, more paratactic, and direct.",
+    "verb_forms": "The writing employs standard Early Modern English inflections, most notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'hast', 'dost'). There is a frequent use of the subjunctive mood for hypothetical or moralizing statements, and extensive use of contractions and elisions to maintain the rhythm of the verse.",
+    "vocabulary": "The lexicon is consistently elevated, archaic, and dense, characterized by a high frequency of Latinate roots, classical allusions, and compound adjectives. While the dominant tendency is toward formal, courtly, and philosophical discourse, there is a persistent variation where lower-status characters or comedic scenes utilize earthy, colloquial, bawdy, or dialect-specific language."
+  },
+  "free_text": "",
+  "structured": true
+}
