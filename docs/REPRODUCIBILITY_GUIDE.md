@@ -244,7 +244,9 @@ release to Colab's temporary disk. Either way it checks the SHA-256 against the 
 checks out commit `b5defab` into a folder of its own, runs `reproduce` and `report`, and draws the
 results. It needs no key and sends no model request. Only if the archive cannot be had at all, with no
 internet for instance, does it show the results committed in the repository instead, which is a
-display, not a reproduction.
+display, not a reproduction. Sections 7.8 to 7.11 then show the four experiments made on the run:
+the control experiment, the noise check, the Stage 2 sweep and the calibration check. They are read
+from the experiments' directories in `runs/`, so they too are a display of committed results.
 
 ## 8. Outputs, and where they appear in the book
 
