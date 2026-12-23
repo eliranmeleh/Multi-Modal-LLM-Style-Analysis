@@ -202,9 +202,9 @@ def test_the_command_stops_at_the_plan_without_yes(tmp_path: Path) -> None:
 
 
 def test_the_sample_is_drawn_from_the_chunks_a_run_rewrites(tmp_path: Path) -> None:
-    """#86: with ``chunking.repeat`` the control chunks each text as a run over the corpus does."""
-    twice = mini(tmp_path, "chunking.repeat=2", "experiment.control.sample_chunks=1000")
-    run = execute_run(twice, progress=False)
+    """#86: with ``chunking.min_chunks`` the control chunks each text as a run over the corpus does."""
+    short = mini(tmp_path, "chunking.min_chunks=3", "experiment.control.sample_chunks=1000")
+    run = execute_run(short, progress=False)
     with (run.run_dir / "scores.csv").open(encoding="utf-8", newline="") as handle:
         corpus = [row["creation_id"] for row in csv.DictReader(handle)]
     n_chunks = sum(
@@ -212,6 +212,6 @@ def test_the_sample_is_drawn_from_the_chunks_a_run_rewrites(tmp_path: Path) -> N
         for name in corpus
     )
 
-    result = run_control(twice, run_id="repeated", progress=False)
+    result = run_control(short, run_id="repeated", progress=False)
 
     assert len(result.sample) == n_chunks

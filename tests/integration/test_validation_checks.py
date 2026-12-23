@@ -226,26 +226,24 @@ def test_a_recorded_noise_check_replays(tmp_path: Path, monkeypatch, config, bas
     assert replay.replay_check("noise", tmp_path / "replay", monkeypatch).measured == live.measured
 
 
-# ------------------------------------------------------------------------- a repeated text (#86)
+# ------------------------------------------------------------------- a minimum number of chunks (#86)
 
 
-def test_a_baseline_from_before_chunking_repeat_is_accepted(
-    tmp_path: Path, config, baseline
-) -> None:
-    """A finished run whose snapshot predates the key chunked each text once."""
+def test_a_baseline_from_before_min_chunks_is_accepted(tmp_path: Path, config, baseline) -> None:
+    """A finished run whose snapshot predates the key repeated no text."""
     snapshot_file = config.path(config.run.out_dir) / baseline / "config.snapshot.yaml"
     snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
-    del snapshot["chunking"]["repeat"]
+    del snapshot["chunking"]["min_chunks"]
     snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
 
     assert validation.load_baseline(config, baseline).run_id == baseline
-    with pytest.raises(CheckError, match=r"chunking\.repeat"):
-        validation.load_baseline(mini(tmp_path, "chunking.repeat=2"), baseline)
+    with pytest.raises(CheckError, match=r"chunking\.min_chunks"):
+        validation.load_baseline(mini(tmp_path, "chunking.min_chunks=3"), baseline)
 
 
 def test_calibration_samples_the_chunks_of_a_repeated_baseline(tmp_path: Path) -> None:
     """Asked for more chunks than there are, it measures every chunk the baseline rewrote."""
-    twice = mini(tmp_path, "chunking.repeat=2", "experiment.calibration.sample_chunks=1000")
+    twice = mini(tmp_path, "chunking.min_chunks=3", "experiment.calibration.sample_chunks=1000")
     baseline = execute_run(twice, run_id="baseline", progress=False)
     corpus = set(validation.load_baseline(twice, baseline.run_id).scores)
     n_chunks = sum(
@@ -262,7 +260,7 @@ def test_calibration_samples_the_chunks_of_a_repeated_baseline(tmp_path: Path) -
 
 def test_heldout_chunks_a_reserved_text_as_the_run_did(tmp_path: Path, config, baseline) -> None:
     once = validation.run_heldout(config, baseline, progress=False)
-    twice = mini(tmp_path / "twice", "chunking.repeat=2")
+    twice = mini(tmp_path / "twice", "chunking.min_chunks=4")
     repeated = execute_run(twice, run_id="baseline", progress=False).run_id
 
     result = validation.run_heldout(twice, repeated, progress=False)
@@ -273,9 +271,9 @@ def test_heldout_chunks_a_reserved_text_as_the_run_did(tmp_path: Path, config, b
 
 
 def test_mixture_refuses_a_repeated_text(tmp_path: Path) -> None:
-    """It locates a splice by its position in the text, which a repeated text has several of."""
-    twice = mini(tmp_path, "chunking.repeat=2")
+    """It locates a splice by its position in the text, which a repeated text holds several times."""
+    twice = mini(tmp_path, "chunking.min_chunks=3")
     baseline = execute_run(twice, run_id="baseline", progress=False).run_id
 
-    with pytest.raises(CheckError, match=r"chunking\.repeat"):
+    with pytest.raises(CheckError, match=r"chunking\.min_chunks"):
         validation.run_mixture(twice, baseline, progress=False)

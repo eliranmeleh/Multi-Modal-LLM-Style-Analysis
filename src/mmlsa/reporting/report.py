@@ -348,9 +348,12 @@ def _calls(calls: dict[str, Any]) -> str:
 
 
 def _written_out(manifest: dict[str, Any]) -> str:
-    """The repetition of ``chunking.repeat``, named only when a run used it (I52)."""
-    repeat = manifest.get("repeat", 1)
-    return f", each text written out {repeat} times" if repeat > 1 else ""
+    """The texts short of ``chunking.min_chunks``, named only when a run repeated some (I52)."""
+    repeated = manifest.get("repeated", {})
+    if not repeated:
+        return ""
+    names = ", ".join(f"{name} x{times}" for name, times in sorted(repeated.items()))
+    return f"; written out several times to reach {manifest['min_chunks']} chunks: {names}"
 
 
 def render(

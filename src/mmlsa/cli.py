@@ -435,9 +435,7 @@ def run(
     typer.echo(f"model           {model}")
     typer.echo(f"runs (M)        {resolved.run.M}")
     typer.echo(f"seed            {resolved.run.seed}")
-    repeat = resolved.chunking.repeat
-    written_out = f", each text written out {repeat} times" if repeat > 1 else ""
-    typer.echo(f"chunk length P  {resolved.chunking.P}{written_out}")
+    typer.echo(f"chunk length P  {resolved.chunking.P}")
     typer.echo(f"distance        {resolved.distance.metric}")
     typer.echo(f"classifier      {resolved.classify.method}")
     subset = resolved.corpus.include_ids
@@ -452,6 +450,11 @@ def run(
     typer.echo("")
     typer.echo(f"creations       {plan.n_creations}")
     typer.echo(f"chunks          {plan.n_chunks:,}  (per run)")
+    if resolved.chunking.min_chunks > 1:
+        names = ", ".join(f"{name} x{times}" for name, times in plan.repeated.items())
+        typer.echo(
+            f"repeated texts  {names or 'none'}  (short of {resolved.chunking.min_chunks} chunks)"
+        )
     typer.echo(f"noise injected  {', '.join(plan.noise_creations) or 'none'}")
     typer.echo(f"profile calls   {plan.profile_calls:,}")
     typer.echo(f"rewrite calls   {plan.rewrite_calls:,}")

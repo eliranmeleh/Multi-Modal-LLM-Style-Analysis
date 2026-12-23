@@ -58,11 +58,12 @@ class CorpusConfig(_Base):
 class ChunkingConfig(_Base):
     """Step 2. ``P`` is the chunk length in words; the spec range is 200 to 600.
 
-    ``repeat`` chunks each text as if written out that many times in a row (#86).
+    ``min_chunks`` is the fewest chunks a text may give; a shorter text is chunked as if written out
+    several times in a row, and every other text once (#86).
     """
 
     P: int = Field(default=400, ge=1)
-    repeat: int = Field(default=1, ge=1)
+    min_chunks: int = Field(default=1, ge=1)
     merge_short_tail: bool = False
     min_chunk_words: int = Field(default=1, ge=1)
 

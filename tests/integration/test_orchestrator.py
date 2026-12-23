@@ -363,18 +363,20 @@ def test_a_resume_under_another_model_is_refused(config, tmp_path) -> None:
     assert not is_complete(run_dir)
 
 
-def test_a_run_from_before_chunking_repeat_resumes_as_written_once(config, tmp_path) -> None:
-    """#86: a snapshot without the key chunked each text once, so 1 resumes and 2 is refused."""
+def test_a_run_from_before_min_chunks_resumes_with_no_text_repeated(config, tmp_path) -> None:
+    """#86: a snapshot without the key repeated no text, so 1 resumes and 3 is refused."""
     import yaml
 
     run_dir = interrupted_run(config)
     snapshot_file = run_dir / "config.snapshot.yaml"
     snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
-    del snapshot["chunking"]["repeat"]
+    del snapshot["chunking"]["min_chunks"]
     snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
 
-    with pytest.raises(RunError, match=r"chunking\.repeat"):
-        execute_run(rebuilt(tmp_path, "chunking.repeat=2"), run_id="interrupted", progress=False)
+    with pytest.raises(RunError, match=r"chunking\.min_chunks"):
+        execute_run(
+            rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="interrupted", progress=False
+        )
     assert is_complete(execute_run(config, run_id="interrupted", progress=False).run_dir)
 
 
@@ -652,25 +654,30 @@ def test_the_threshold_artifact_records_its_diagnostics(completed) -> None:
     assert "flags" in payload["diagnostics"]
 
 
-# ------------------------------------------------------------------------- a repeated text (#86)
+# ------------------------------------------------------------------- a minimum number of chunks (#86)
 
 
-def test_a_run_chunks_each_text_as_written_out_repeat_times(completed, tmp_path) -> None:
-    """The corpus and the noise text alike: the same words, twice over, in order."""
-    twice = execute_run(rebuilt(tmp_path, "chunking.repeat=2"), run_id="twice", progress=False)
+def test_a_run_repeats_only_the_texts_short_of_the_minimum(completed, tmp_path) -> None:
+    """At a minimum of 3 the short play and the noise text are repeated, and the long ones are not."""
+    short = execute_run(rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="short", progress=False)
 
-    once = chunk_words(completed.run_dir)
-    assert len(once) > 3, "the noise text is chunked too"
-    assert chunk_words(twice.run_dir) == {name: words * 2 for name, words in once.items()}
+    once, now = chunk_words(completed.run_dir), chunk_words(short.run_dir)
+    assert now["mini_alpha"] == once["mini_alpha"]
+    assert now["mini_beta"] == once["mini_beta"]
+    assert now["mini_gamma"] == once["mini_gamma"] * 2
+    assert now["mini_noise_one"] == once["mini_noise_one"] * 3
+    manifest = json.loads((short.run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["min_chunks"] == 3
+    assert manifest["repeated"] == {"mini_gamma": 2, "mini_noise_one": 3}
 
 
-def test_the_plan_counts_the_chunks_of_the_repeated_text(completed, config, tmp_path) -> None:
-    with (completed.run_dir / "scores.csv").open(encoding="utf-8", newline="") as handle:
-        corpus = {row["creation_id"] for row in csv.DictReader(handle)}
-    lengths = [
-        len(words) for name, words in chunk_words(completed.run_dir).items() if name in corpus
-    ]
+def test_the_plan_counts_and_names_the_repeated_texts(completed, config, tmp_path) -> None:
+    lengths = {name: len(words) for name, words in chunk_words(completed.run_dir).items()}
 
-    plan = plan_run(rebuilt(tmp_path, "chunking.repeat=3"), run_id="planned")
+    plan = plan_run(rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="planned")
 
-    assert plan.n_chunks == sum(-(-3 * n // config.chunking.P) for n in lengths)
+    written_out = {"mini_alpha": 1, "mini_beta": 1, "mini_gamma": 2}
+    assert plan.repeated == {"mini_gamma": 2, "mini_noise_one": 3}
+    assert plan.n_chunks == sum(
+        -(-copies * lengths[name] // config.chunking.P) for name, copies in written_out.items()
+    )
