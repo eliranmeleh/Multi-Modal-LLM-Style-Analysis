@@ -66,6 +66,26 @@ def test_the_report_carries_every_section(tmp_path: Path, config, run_id) -> Non
     assert built.consensus.n_cases == 1
 
 
+def test_the_report_names_a_repeated_text_beside_the_chunk_length(tmp_path: Path, config) -> None:
+    """#86: a run whose texts were written out twice must not read as a plain run at that length."""
+    plain = execute_run(config, run_id="plain", progress=False)
+    twice_config = build_config(
+        CONFIGS_DIR / "mini.yaml",
+        set_options=[*options(tmp_path / "runs", tmp_path / "cache"), "chunking.repeat=2"],
+    )
+    twice = execute_run(twice_config, run_id="twice", progress=False)
+
+    assert json.loads((plain.run_dir / "manifest.json").read_text("utf-8"))["repeat"] == 1
+    assert json.loads((twice.run_dir / "manifest.json").read_text("utf-8"))["repeat"] == 2
+    row = "| M runs, chunk length P | 2, 120 words"
+    once_report = build_report(config, "plain", out_dir=tmp_path / "once")
+    twice_report = build_report(twice_config, "twice", out_dir=tmp_path / "twice")
+    assert f"{row} |" in (once_report.out_dir / "report.md").read_text(encoding="utf-8")
+    assert f"{row}, each text written out 2 times |" in (
+        twice_report.out_dir / "report.md"
+    ).read_text(encoding="utf-8")
+
+
 def test_the_report_agrees_with_the_run(tmp_path: Path, config, run_id) -> None:
     built = build_report(config, run_id, out_dir=tmp_path / "report")
     with (config.path(config.run.out_dir) / run_id / "scores.csv").open(encoding="utf-8") as handle:

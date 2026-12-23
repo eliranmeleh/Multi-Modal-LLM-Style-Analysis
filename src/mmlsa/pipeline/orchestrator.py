@@ -1126,6 +1126,7 @@ def _build_manifest(
         "seed": config.run.seed,
         "M": config.run.M,
         "P": config.chunking.P,
+        "repeat": config.chunking.repeat,
         "distance_metric": config.distance.metric,
         "classifier": config.classify.method,
         "provider": provider.name,

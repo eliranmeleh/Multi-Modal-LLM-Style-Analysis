@@ -347,6 +347,12 @@ def _calls(calls: dict[str, Any]) -> str:
     return f"{calls.get('total', 0):,} ({', '.join(parts)})"
 
 
+def _written_out(manifest: dict[str, Any]) -> str:
+    """The repetition of ``chunking.repeat``, named only when a run used it (I52)."""
+    repeat = manifest.get("repeat", 1)
+    return f", each text written out {repeat} times" if repeat > 1 else ""
+
+
 def render(
     facts: RunFacts,
     consensus: ConsensusResult,
@@ -368,7 +374,8 @@ def render(
         "| | |",
         "|---|---|",
         f"| model | {manifest.get('provider', '')} `{manifest.get('model_id', '')}` |",
-        f"| M runs, chunk length P | {manifest.get('M', '')}, {manifest.get('P', '')} words |",
+        f"| M runs, chunk length P | {manifest.get('M', '')}, {manifest.get('P', '')} words"
+        f"{_written_out(manifest)} |",
         f"| distance, classifier | {manifest.get('distance_metric', '')}, {manifest.get('classifier', '')} |",
         f"| seed | {manifest.get('seed', '')} |",
         f"| noise injection | {'on: ' + ', '.join(noise.get('injected', [])) if noise.get('enabled') else 'off'} |",
