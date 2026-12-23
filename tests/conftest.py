@@ -7,6 +7,7 @@ looks like a bug in the code rather than a bug in the test.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -51,3 +52,12 @@ def repo_root() -> Path:
 def configs_dir() -> Path:
     """The directory holding the shipped configuration files."""
     return CONFIGS_DIR
+
+
+def chunk_words(run_dir: Path) -> dict[str, list[str]]:
+    """Each chunked text's words in chunk order, from a run's or a check's ``chunks/``."""
+    words: dict[str, list[str]] = {}
+    for path in sorted((run_dir / "chunks").glob("*.jsonl")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        words[path.stem] = [word for line in lines for word in json.loads(line)["text"].split()]
+    return words

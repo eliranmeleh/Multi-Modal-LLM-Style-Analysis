@@ -1099,6 +1099,55 @@ and a test fails if one does. Every text stays inside the 10,000 to 60,000 words
 
 **Action.** The run of record is repeated once #57 and this change are merged.
 
+### F-23. The held-out and mixture texts carried their editions' matter too
+
+**Milestone:** M2, data (#69). No LLM call.
+**Status:** measured.
+**Input:** the seven held-out downloads, The Sonnets and the three mixture sources, read at their
+beginnings and ends and searched for note markers and for the target author's name. No score was
+computed on any of them. `python -m mmlsa corpus fetch`, then `corpus verify` (71 checks passed).
+
+**What they held.** Eight of the eleven texts held words that are not the work's. Each is now cut to
+the work itself, as the noise texts were in F-20, with the steps declared in
+`data/corpus_sources.yaml`. A new step, `drop_markers`, drops the marker of an editor's note inside
+a line (`[12]`) and keeps the line.
+
+| Text | Set | What was removed | Words before | Words after |
+|------|-----|------------------|-------------:|------------:|
+| Volpone | held-out | the glossary | 38,506 | **28,910** |
+| The Jew of Malta | held-out | the editor's notes (212 blocks) and 195 markers of them in the play | 24,800 | **19,361** |
+| The Advancement of Learning | held-out | the transcriber's note, the publisher's page and the editor's introduction; one footnote and its marker | 84,047 | 82,406 |
+| The Spanish Tragedie | held-out | the transcriber's credit, the by-line, an editor's note, the title page and the cast list | 22,882 | 22,622 |
+| The Sonnets | held-out | the by-line | 17,658 | 17,655 |
+| Doctor Faustus | mixture | the transcriber's comments, three title pages and the cast list; the editor's notes (267 blocks) and 267 markers | 22,349 | **16,904** |
+| Tamburlaine, Part 1 | mixture | the editor's notes (318 blocks) and 314 markers | 23,635 | **18,101** |
+| Edward the Second | mixture | the transcriber's credit, the by-line and the cast list | 23,103 | 22,990 |
+
+In all, **28,031 words** were not the works'. Five of the texts named the target author, 23 times
+together: The Jew of Malta 10, Tamburlaine 9, Doctor Faustus 2, Volpone 1 and The Sonnets 1. No
+held-out or mixture text names the author now or carries a note or a marker, and a test fails if one
+does. Twelfth Night, All's Well That Ends Well and King Henry IV Part 2 needed nothing. The 49
+creations and the nine noise texts are unchanged, byte for byte.
+
+**What it means.**
+
+1. **No recorded result is affected.** The run of record does not read these texts, and the checks
+   that do (M14, #46) have not been recorded yet.
+2. **About a quarter of four texts was an editor's.** Volpone, The Jew of Malta, Doctor Faustus and
+   Tamburlaine were each 22 to 25 percent editors' matter. A held-out text is scored whole, so that
+   share would have been scored as Jonson's or Marlowe's own. The mixture check splices 800
+   consecutive words of a source into a play: in Doctor Faustus the last fifth of the file was notes,
+   and a splice taken from the play itself carried a marker every 60 words or so.
+3. **Three of the files have changed at Project Gutenberg since they were first fetched** on
+   2026-08-15. Doctor Faustus and Tamburlaine were updated there in October 2026, in their credits
+   and in the notes, which are cut. Edward the Second is now served without ligatures and accents, so
+   ten of its lines spell a name or a Latin word differently ("Actaeon" for "Actæon", "Caesar",
+   "Phoebus", "conge"). None of the ten words is a function word. The downloads are not committed, so
+   the earlier files cannot be rebuilt from the repository.
+
+**Action.** The two noise texts that still carry markers, The Duchess of Malfi (138) and A Defence of
+Poesie (97), are left as they are, so that a run reads the noise pool the run of record read (#69).
+
 ---
 
 ### F-19. The run of record reproduces byte for byte from its archive, with no key

@@ -349,8 +349,7 @@ the verification with a single command, so this must genuinely be one command.
 > **Calibration measured 2026-12-16** (`docs/RESULTS.md` F-22): run
 > `20261216T1841-ff6f0132-s20260731-calibration` against the run of record, 99 of 100 chunks within
 > the CV bound, a pass, mostly because the five rewrites were the same text. The mixture and held-out
-> checks wait for #69; the noise check needs the no-noise run, which waits for its cost to be approved.
-> No bundle is recorded yet.
+> checks wait for #69. No bundle is recorded yet.
 
 > **Noise measured 2026-12-16** (`docs/RESULTS.md` F-08): the no-added-noise variant
 > `20261216T1943-8a6766d3-s20260731-full` against the run of record, check run
@@ -392,6 +391,9 @@ new archive, no key, `REPRODUCED byte for byte`. Part 7 of the notebook now poin
 
 Implement `fw_freq_cosine` and `signal`. Score the **same recorded rewrites** with every metric, so no
 additional LLM calls are needed. Compare separation quality.
+
+The code exists (`experiment metrics`, I51); the comparison of record waits for the repeated run of
+record.
 
 ### [ ] M17. Iterative purification
 
