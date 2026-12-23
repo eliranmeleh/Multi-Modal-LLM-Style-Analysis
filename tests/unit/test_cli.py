@@ -164,11 +164,11 @@ def test_dry_run_reports_the_plan_without_writing_anything(tmp_path: Path) -> No
     assert "TOTAL CALLS" in result.stdout
     assert "nothing was requested" in result.stdout
     assert not (tmp_path / "runs").exists()
-    assert "written out" not in result.stdout
+    assert "repeated texts" not in result.stdout
 
 
-def test_the_dry_run_says_when_each_text_is_written_out_several_times(tmp_path: Path) -> None:
-    """#86: the plan names ``chunking.repeat``, since it multiplies the chunks a run rewrites."""
+def test_the_dry_run_names_the_texts_it_would_repeat(tmp_path: Path) -> None:
+    """#86: only the texts short of ``chunking.min_chunks``, since each copy is paid for."""
     result = runner.invoke(
         app,
         [
@@ -177,14 +177,14 @@ def test_the_dry_run_says_when_each_text_is_written_out_several_times(tmp_path: 
             str(CONFIGS_DIR / "mini.yaml"),
             "--dry-run",
             "--set",
-            "chunking.repeat=2",
+            "chunking.min_chunks=3",
             "--set",
             f"run.out_dir={(tmp_path / 'runs').as_posix()}",
         ],
     )
 
     assert result.exit_code == 0
-    assert "chunk length P  120, each text written out 2 times" in result.stdout
+    assert "repeated texts  mini_gamma x2, mini_noise_one x3  (short of 3 chunks)" in result.stdout
 
 
 def test_the_dry_run_names_the_model_it_planned_for() -> None:

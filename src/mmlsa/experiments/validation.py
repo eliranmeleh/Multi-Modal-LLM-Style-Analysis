@@ -691,11 +691,11 @@ def choose_targets(baseline: Baseline, configured: list[str] | None, n: int) -> 
 
 def _refuse_repeated_text(config: Config) -> None:
     """The mixture check places and finds a splice by its position in a text written out once."""
-    if config.chunking.repeat > 1:
+    if config.chunking.min_chunks > 1:
         raise CheckError(
-            f"the mixture check does not support chunking.repeat = {config.chunking.repeat}: it "
-            "locates a splice by its position in the text, and a text written out several times "
-            "holds the splice at several. Run it against a baseline with chunking.repeat = 1."
+            f"the mixture check does not support chunking.min_chunks = {config.chunking.min_chunks}: "
+            "it locates a splice by its position in the text, and a short text written out several "
+            "times holds the splice at several. Run it against a baseline with chunking.min_chunks = 1."
         )
 
 
@@ -852,7 +852,7 @@ def run_heldout(config: Config, baseline_id: str, *, progress: bool = True) -> C
             load_text(source, config.root, directories),
             config.chunking.P,
             creation_id=source.id,
-            repeat=config.chunking.repeat,
+            min_chunks=config.chunking.min_chunks,
         )
         for source in reserved
     }
@@ -1073,7 +1073,7 @@ def plan_check(config: Config, check: str, baseline_id: str) -> CheckPlan:
                 chunk_text(
                     load_text(source, config.root, directories),
                     config.chunking.P,
-                    repeat=config.chunking.repeat,
+                    min_chunks=config.chunking.min_chunks,
                 )
             )
             for source in reserved
