@@ -2,10 +2,11 @@
 
 A supplied file is committed unchanged and normalized when the corpus is built. The steps that run
 before normalization (``start_at``, ``cut_from``, ``notes_heading``, ``drop_blocks``,
-``drop_lines``, licence notices, Gutenberg markers) are each exercised on a small file laid out like
-the real ones: a year line over every work, a cast list with no heading, a second work running on
-after the first, an editor's notes block after a scene, a poem with its author's by-line and
-signature, and a second cast list in the middle of a file.
+``drop_lines``, ``drop_markers``, licence notices, Gutenberg markers) are each exercised on a small
+file laid out like the real ones: a year line over every work, a cast list with no heading, a second
+work running on after the first, an editor's notes block after a scene, a poem with its author's
+by-line and signature, a second cast list in the middle of a file, and a play whose lines carry the
+markers of its editor's notes.
 """
 
 from __future__ import annotations
@@ -99,6 +100,18 @@ The second scene, and its last line.
 II. i. 3. A last note, at the end of the file.
 """
 
+WITH_NOTE_MARKERS = """ACT I.
+
+KING. If it be [1] so, then let it be as it is. [2]
+QUEEN. And so it was, [3] my lord.
+
+    [Exit.]
+
+NOTES
+
+[1] so: the quarto reads sae.
+"""
+
 WITH_MARKERS = """The Project Gutenberg eBook of Poems
 
 *** START OF THE PROJECT GUTENBERG EBOOK POEMS ***
@@ -120,6 +133,7 @@ def root(tmp_path: Path) -> Path:
     (folder / "poems.txt").write_bytes(b"\xef\xbb\xbf" + WITH_MARKERS.encode("utf-8"))
     (folder / "notes.txt").write_text(WITH_NOTES, encoding="utf-8")
     (folder / "poem.txt").write_text(WITH_BYLINE, encoding="utf-8")
+    (folder / "marked.txt").write_text(WITH_NOTE_MARKERS, encoding="utf-8")
     (tmp_path / "data" / "function_words").mkdir(parents=True)
     (tmp_path / FUNCTION_WORDS).write_bytes((REPO_ROOT / FUNCTION_WORDS).read_bytes())
     return tmp_path
@@ -176,6 +190,7 @@ CUTS = [
     ("notes_heading", "NOTES:"),
     ("drop_lines", ["A line"]),
     ("drop_blocks", [{"from": "NOTES", "to": "ACT"}]),
+    ("drop_markers", [r" \[\d+\]"]),
 ]
 
 
@@ -208,6 +223,8 @@ def test_a_cut_on_a_single_download_is_accepted(root: Path, key: str, value: obj
         ("drop_blocks", [{"from": "[unclosed"}], "not a valid regex"),
         ("drop_blocks", [{"to": "ACT"}], "needs a 'from' pattern"),
         ("drop_blocks", [{"from": "NOTES", "until": "ACT"}], "needs a 'from' pattern"),
+        ("drop_markers", ["[unclosed"], "not a valid regex"),
+        ("drop_markers", r" \[\d+\]", "must be a list"),
     ],
 )
 def test_a_malformed_drop_is_rejected_when_declared(
@@ -368,6 +385,49 @@ def test_a_drop_line_that_matches_nothing_is_refused(root: Path) -> None:
         read_supplied(source, root)
 
 
+MARKED = {
+    "id": "marked",
+    "title": "Marked",
+    "supplied_file": "marked.txt",
+    "cut_from": "NOTES",
+    "drop_markers": [r" \[\d+\]"],
+}
+
+
+def test_declared_markers_are_dropped_and_the_lines_they_sat_in_kept(root: Path) -> None:
+    """Only the marker goes. The notes are cut first, so the count is of the work's own markers."""
+    source = load_sources(_declare(root, [MARKED])).sets["texts"][0]
+
+    text, report = read_supplied(source, root)
+
+    assert "KING. If it be so, then let it be as it is.\n" in text
+    assert "QUEEN. And so it was, my lord.\n" in text
+    assert "[Exit.]" in text
+    assert report.notes[:2] == [
+        "cut before 'NOTES': 7 words removed",
+        "3 markers matching ' \\[\\d+\\]' removed",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("pattern", "message"),
+    [
+        (r"\{\d+\}", "matches nothing"),
+        (r"\[\d+\]\s", "holds a line break"),
+        (r"(?: \[\d+\])?", "matches empty text"),
+    ],
+)
+def test_a_marker_pattern_that_does_not_fit_the_file_is_refused(
+    root: Path, pattern: str, message: str
+) -> None:
+    """No match means the declaration is stale; a match across lines would join two of them."""
+    entry = {**MARKED, "drop_markers": [pattern]}
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+
+    with pytest.raises(CorpusError, match=message):
+        read_supplied(source, root)
+
+
 def test_a_cut_line_that_matches_twice_is_refused(root: Path) -> None:
     """The act heading opens both works, so a cut there could land in two places: a guess."""
     entry = {**FIRST_WORK, "cut_from": "                    ACT I. SCENE 1", "start_at": ""}
@@ -481,6 +541,19 @@ def test_the_manifest_records_the_dropped_lines_and_blocks(root: Path) -> None:
     assert entry["drop_lines"] == POEM["drop_lines"]
     assert entry["drop_blocks"] == POEM["drop_blocks"]
     assert any("blocks opening" in note for note in entry["normalization"]["notes"])
+
+
+def test_the_manifest_records_the_dropped_markers(root: Path) -> None:
+    sources = load_sources(_declare(root, [MARKED]))
+    text, report = read_supplied(sources.sets["texts"][0], root)
+    manifest = build_manifest(
+        sources, root, {"marked": text}, {"marked": report}, function_words_path=FUNCTION_WORDS
+    )
+
+    entry = manifest["sets"]["texts"][0]
+
+    assert entry["drop_markers"] == MARKED["drop_markers"]
+    assert "3 markers matching ' \\[\\d+\\]' removed" in entry["normalization"]["notes"]
 
 
 def test_verify_catches_a_replaced_supplied_file(root: Path) -> None:
