@@ -236,11 +236,12 @@ Colab") and choose Runtime → Run all. It clones the repository, installs it, r
 offline example, and, with a key stored in Colab Secrets as `GEMINI_API_KEY`, makes a small live
 run and shows each step's output. Without a key the live part is skipped.
 
-Part 7 of the notebook is path A in Colab. It reads the archive from
-`MyDrive/mmlsa/release/` in the Drive of the Google account running the notebook, checks its
-SHA-256, checks out commit `b5defab` into a folder of its own, runs `reproduce` and `report`, and
-draws the results. It needs no key. Put the archive and its `.sha256` file in that folder first;
-without them Part 7 says so and shows the results committed in the repository instead, which is a
+Part 7 of the notebook is path A in Colab, from any Google account. It reads the archive from
+`MyDrive/mmlsa/release/` when the account's Drive has it, and otherwise downloads it from the
+release to Colab's temporary disk. Either way it checks the SHA-256 against the published one,
+checks out commit `b5defab` into a folder of its own, runs `reproduce` and `report`, and draws the
+results. It needs no key and sends no model request. Only if the archive cannot be had at all, with no
+internet for instance, does it show the results committed in the repository instead, which is a
 display, not a reproduction.
 
 ## 8. Outputs, and where they appear in the book
