@@ -18,7 +18,7 @@ import pytest
 
 from mmlsa.pipeline.orchestrator import RunError, execute_run, is_complete, plan_run
 from mmlsa.settings import build_config
-from tests.conftest import CONFIGS_DIR
+from tests.conftest import CONFIGS_DIR, chunk_words
 
 
 @pytest.fixture
@@ -363,6 +363,23 @@ def test_a_resume_under_another_model_is_refused(config, tmp_path) -> None:
     assert not is_complete(run_dir)
 
 
+def test_a_run_from_before_min_chunks_resumes_with_no_text_repeated(config, tmp_path) -> None:
+    """#86: a snapshot without the key repeated no text, so 1 resumes and 3 is refused."""
+    import yaml
+
+    run_dir = interrupted_run(config)
+    snapshot_file = run_dir / "config.snapshot.yaml"
+    snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
+    del snapshot["chunking"]["min_chunks"]
+    snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
+
+    with pytest.raises(RunError, match=r"chunking\.min_chunks"):
+        execute_run(
+            rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="interrupted", progress=False
+        )
+    assert is_complete(execute_run(config, run_id="interrupted", progress=False).run_dir)
+
+
 def test_a_resume_under_another_method_parameter_is_refused(config, tmp_path) -> None:
     """A changed chunk length would mix passages of two sizes in one run."""
     interrupted_run(config)
@@ -635,3 +652,32 @@ def test_the_threshold_artifact_records_its_diagnostics(completed) -> None:
     assert "tau" in payload
     assert "separability" in payload["diagnostics"]
     assert "flags" in payload["diagnostics"]
+
+
+# ------------------------------------------------------------------- a minimum number of chunks (#86)
+
+
+def test_a_run_repeats_only_the_texts_short_of_the_minimum(completed, tmp_path) -> None:
+    """At a minimum of 3 the short play and the noise text are repeated, and the long ones are not."""
+    short = execute_run(rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="short", progress=False)
+
+    once, now = chunk_words(completed.run_dir), chunk_words(short.run_dir)
+    assert now["mini_alpha"] == once["mini_alpha"]
+    assert now["mini_beta"] == once["mini_beta"]
+    assert now["mini_gamma"] == once["mini_gamma"] * 2
+    assert now["mini_noise_one"] == once["mini_noise_one"] * 3
+    manifest = json.loads((short.run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["min_chunks"] == 3
+    assert manifest["repeated"] == {"mini_gamma": 2, "mini_noise_one": 3}
+
+
+def test_the_plan_counts_and_names_the_repeated_texts(completed, config, tmp_path) -> None:
+    lengths = {name: len(words) for name, words in chunk_words(completed.run_dir).items()}
+
+    plan = plan_run(rebuilt(tmp_path, "chunking.min_chunks=3"), run_id="planned")
+
+    written_out = {"mini_alpha": 1, "mini_beta": 1, "mini_gamma": 2}
+    assert plan.repeated == {"mini_gamma": 2, "mini_noise_one": 3}
+    assert plan.n_chunks == sum(
+        -(-copies * lengths[name] // config.chunking.P) for name, copies in written_out.items()
+    )

@@ -56,9 +56,14 @@ class CorpusConfig(_Base):
 
 
 class ChunkingConfig(_Base):
-    """Step 2. ``P`` is the chunk length in words; the spec range is 200 to 600."""
+    """Step 2. ``P`` is the chunk length in words; the spec range is 200 to 600.
+
+    ``min_chunks`` is the fewest chunks a text may give; a shorter text is chunked as if written out
+    several times in a row, and every other text once (#86).
+    """
 
     P: int = Field(default=400, ge=1)
+    min_chunks: int = Field(default=1, ge=1)
     merge_short_tail: bool = False
     min_chunk_words: int = Field(default=1, ge=1)
 
@@ -249,6 +254,35 @@ class HeldoutExperimentConfig(_Base):
     dir: str = "data/heldout"
 
 
+class MetricsExperimentConfig(_Base):
+    """The metric comparison: a finished run's rewrites rescored, with no model call (M16)."""
+
+    distances: list[str] = Field(
+        default_factory=lambda: [
+            "fwed",
+            "fw_freq_cosine",
+            "fw_freq_manhattan",
+            "signal",
+            "combined",
+        ]
+    )
+    """The distances to score under; ``combined`` is the min-max mean of the others."""
+    classifiers: list[str] = Field(
+        default_factory=lambda: [
+            "otsu",
+            "gmm",
+            "kmedoids",
+            "isolation_forest",
+            "isolation_forest_fixed",
+        ]
+    )
+    """The thresholds to classify with; each is applied to every distance."""
+    signal_window: int = Field(default=20, ge=2)
+    """Tokens per window of the ``signal`` distance's function-word density."""
+    contamination: float = Field(default=0.3, gt=0, lt=0.5)
+    """The share of outliers ``isolation_forest_fixed`` is told to expect."""
+
+
 class ExperimentConfig(_Base):
     """Parameters for the validation experiments in ``docs/EXPERIMENTS.md``."""
 
@@ -257,6 +291,7 @@ class ExperimentConfig(_Base):
     mixture: MixtureExperimentConfig = Field(default_factory=MixtureExperimentConfig)
     calibration: CalibrationExperimentConfig = Field(default_factory=CalibrationExperimentConfig)
     heldout: HeldoutExperimentConfig = Field(default_factory=HeldoutExperimentConfig)
+    metrics: MetricsExperimentConfig = Field(default_factory=MetricsExperimentConfig)
 
 
 # ------------------------------------------------------------------------------------ root model

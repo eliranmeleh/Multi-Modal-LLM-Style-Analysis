@@ -86,6 +86,16 @@ def test_every_scored_creation_gets_a_named_row_highest_first(scored: list) -> N
     assert rows["name"].tolist()[:2] == ["text_e", "The Fourth Text"]
 
 
+def test_a_figure_does_not_name_the_library_that_drew_it(scored: list, tmp_path: Path) -> None:
+    """The version in the ``Software`` text would make the same picture another file elsewhere."""
+    ids, scores = scorable_scores(scored)
+    threshold = compute_threshold(scores)
+    frame = scores_frame(scored, classify(ids, scores, threshold))
+
+    for path in draw_figures(frame, threshold, tmp_path, borderline_band=0.01).values():
+        assert b"Software" not in path.read_bytes()
+
+
 def test_unscored_creations_are_left_out_of_the_figures(scored: list, tmp_path: Path) -> None:
     """A creation with no score is in the table with its reason, but has no dot to draw."""
     ids, scores = scorable_scores(scored)

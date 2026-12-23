@@ -7,6 +7,8 @@ just move the numbers.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from mmlsa.chunking import chunk_text, split_words
@@ -105,20 +107,42 @@ def test_no_creation_names_its_author(sources, corpus_texts) -> None:
     assert not offenders, f"the author's name is still in: {offenders}"
 
 
-def test_no_noise_creation_names_the_target_author(sources) -> None:
+@pytest.mark.parametrize("set_name", ["noise_pool", "heldout", "mixture_sources"])
+def test_no_text_outside_the_corpus_names_the_target_author(sources, set_name: str) -> None:
     """A noise text joins the corpus in Step 1, so it must not say whose style the corpus is.
 
-    The noise downloads are scholarly editions, and an editor's introduction or notes discuss the
-    target author; each is cut to the work itself (``docs/RESULTS.md`` F-20).
+    A held-out text and a passage spliced from a mixture source are sent to the model to be
+    rewritten, and the name in one of them says the same thing there. The downloads are scholarly
+    editions, and an editor's introduction or notes discuss the target author; each is cut to the
+    work itself (``docs/RESULTS.md`` F-20 and F-23).
     """
     label = sources.author_label.lower()
     offenders = [
         source.id
-        for source in sources.sets["noise_pool"]
+        for source in sources.sets[set_name]
         if label in load_text(source, REPO_ROOT).lower()
     ]
 
-    assert not offenders, f"the target author is named in the noise texts: {offenders}"
+    assert not offenders, f"the target author is named in {set_name}: {offenders}"
+
+
+NOTE_MARKER = re.compile(r"\[\d+\]|\{\d+\}|\[Footnote")
+"""How the downloaded editions mark an editor's note: ``[12]``, ``{12}`` or a ``[Footnote`` block."""
+
+
+@pytest.mark.parametrize("set_name", ["heldout", "mixture_sources"])
+def test_no_scored_text_carries_an_editors_note(sources, set_name: str) -> None:
+    """A held-out text is scored whole, and a passage of a mixture source is spliced into a play.
+
+    A note or its marker inside them is scored as the author's own text (``docs/RESULTS.md`` F-23).
+    """
+    offenders = {
+        source.id: len(NOTE_MARKER.findall(load_text(source, REPO_ROOT)))
+        for source in sources.sets[set_name]
+    }
+    offenders = {text_id: count for text_id, count in offenders.items() if count}
+
+    assert not offenders, f"editors' notes or their markers are still in {set_name}: {offenders}"
 
 
 def test_every_creation_is_stored_where_the_manifest_says(sources) -> None:
