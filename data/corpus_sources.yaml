@@ -475,6 +475,14 @@ noise_pool:
 # (docs/DATA.md section 1.1, rule 2). Mixed on purpose: creations by the target author that the
 # reference paper's 49 happens to exclude, which the pipeline should call authentic, and creations
 # by other hands, which it should call suspicious.
+#
+# ONLY THE WORK ITSELF (2026-12-23, #69). These downloads are editions too, and a held-out text is
+# scored whole, so each is cut as the noise texts were (#62): Volpone before its glossary, The Jew
+# of Malta before its editor's notes, The Advancement of Learning between its editor's introduction
+# and its footnote, The Spanish Tragedie from its first act. The Sonnets lose their by-line. The
+# marker of an editor's note inside a line, such as "[12]", is dropped and the line kept
+# (`drop_markers`). A test fails if a text here or among the mixture sources names the target
+# author, or carries a note or its marker.
 heldout:
   - id: heldout_twelfth_night
     title: "Twelfth Night"
@@ -496,42 +504,65 @@ heldout:
     author: "Ben Jonson"
     gutenberg_id: 4039
     expected_label: suspicious
+    cut_from: "GLOSSARY"
   - id: heldout_the_spanish_tragedy
     title: "The Spanish Tragedie"
     author: "Thomas Kyd"
     gutenberg_id: 6043
     expected_label: suspicious
+    start_at: "ACTVS PRIMVS."
   - id: heldout_the_advancement_of_learning
     title: "The Advancement of Learning"
     author: "Francis Bacon"
     gutenberg_id: 5500
     expected_label: suspicious
+    start_at: "THE"
+    cut_from: "FOOTNOTES."
+    drop_markers: [' \{\d+\}']
   - id: heldout_the_jew_of_malta
     title: "The Jew of Malta"
     author: "Christopher Marlowe"
     gutenberg_id: 901
     expected_label: suspicious
+    cut_from: "Footnotes:"
+    drop_markers: [' \[\d+\]']
   # Supplied with the corpus as "text to classify", the one text given to us to classify.
   - id: heldout_the_sonnets
     title: "The Sonnets"
     author: "William Shakespeare"
     supplied_file: "text to classify.txt"
     expected_label: authentic
+    drop_lines: ['by William Shakespeare']
 
 # Passages spliced into pure creations at known positions for the synthetic mixture test
 # (docs/SPEC.md section 7). The book names Marlowe, whose plays are the closest available match in
 # genre, period and verse form, which is what makes the test a real one rather than a detector of
 # modern prose.
+#
+# ONLY THE WORK ITSELF (2026-12-23, #69). The splice takes consecutive words of a source, so a note
+# or a note's marker inside them would be spliced in as the author's text. Doctor Faustus and
+# Tamburlaine name "FOOTNOTES:" twice, in the transcriber's comments and over the notes, so the
+# notes are dropped as a block that opens with the first of them. Edward the Second has no act
+# heading for the front-matter rules to find, so it starts at its first stage direction.
 mixture_sources:
   - id: mixture_doctor_faustus
     title: "The Tragical History of Doctor Faustus"
     author: "Christopher Marlowe"
     gutenberg_id: 811
+    start_at: "FROM THE QUARTO OF 1616."
+    drop_blocks:
+      - from: 'FOOTNOTES:\s+\[Footnote 1:'
+    drop_lines: ['FROM THE QUARTO OF 1616\.']
+    drop_markers: [' \[\d+\]']
   - id: mixture_tamburlaine
     title: "Tamburlaine the Great — Part 1"
     author: "Christopher Marlowe"
     gutenberg_id: 1094
+    drop_blocks:
+      - from: 'FOOTNOTES:\s+\[Footnote 1:'
+    drop_markers: [' \[\d+\]']
   - id: mixture_edward_ii
     title: "Edward the Second"
     author: "Christopher Marlowe"
     gutenberg_id: 20288
+    start_at: "           _Enter_ GAVESTON, _reading a letter._"
