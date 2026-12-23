@@ -23,6 +23,9 @@ corpus:
 
 chunking:
   P: 400                       # chunk length in words; spec range 200 to 600
+  # 2 or more chunks each text as if written out that many times in a row, so that a long chunk
+  # length still leaves enough chunks (docs/DECISIONS.md I52). Step 1 reads each text once.
+  repeat: 1
   # The last chunk of a creation may be shorter and is kept as is (docs/DECISIONS.md I6).
   merge_short_tail: false
   min_chunk_words: 1           # below this, the chunk is recorded as degenerate

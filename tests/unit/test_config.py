@@ -383,3 +383,13 @@ def test_path_resolves_against_the_project_root() -> None:
 
     assert resolved.is_absolute()
     assert resolved == config.root / "data" / "corpus"
+
+
+def test_chunking_repeat_is_one_unless_set_and_must_be_positive() -> None:
+    """#86: a text is chunked as written once unless the configuration says otherwise."""
+    default = CONFIGS_DIR / "default.yaml"
+
+    assert build_config(default).chunking.repeat == 1
+    assert build_config(default, set_options=["chunking.repeat=2"]).chunking.repeat == 2
+    with pytest.raises(ConfigError, match="repeat"):
+        build_config(default, set_options=["chunking.repeat=0"])

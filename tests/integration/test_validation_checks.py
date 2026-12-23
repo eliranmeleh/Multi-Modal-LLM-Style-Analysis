@@ -224,3 +224,67 @@ def test_a_recorded_noise_check_replays(tmp_path: Path, monkeypatch, config, bas
     monkeypatch.setattr(replay, "RECORDED", tmp_path / "recorded")
 
     assert replay.replay_check("noise", tmp_path / "replay", monkeypatch).measured == live.measured
+
+
+# ------------------------------------------------------------------------- a repeated text (#86)
+
+
+def chunk_words(run_dir: Path) -> dict[str, list[str]]:
+    """Each chunked text's words in chunk order, from a run's or a check's ``chunks/``."""
+    words: dict[str, list[str]] = {}
+    for path in sorted((run_dir / "chunks").glob("*.jsonl")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        words[path.stem] = [word for line in lines for word in json.loads(line)["text"].split()]
+    return words
+
+
+def test_a_baseline_from_before_chunking_repeat_is_accepted(
+    tmp_path: Path, config, baseline
+) -> None:
+    """A finished run whose snapshot predates the key chunked each text once."""
+    snapshot_file = config.path(config.run.out_dir) / baseline / "config.snapshot.yaml"
+    snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
+    del snapshot["chunking"]["repeat"]
+    snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
+
+    assert validation.load_baseline(config, baseline).run_id == baseline
+    with pytest.raises(CheckError, match=r"chunking\.repeat"):
+        validation.load_baseline(mini(tmp_path, "chunking.repeat=2"), baseline)
+
+
+def test_calibration_samples_the_chunks_of_a_repeated_baseline(tmp_path: Path) -> None:
+    """Asked for more chunks than there are, it measures every chunk the baseline rewrote."""
+    twice = mini(tmp_path, "chunking.repeat=2", "experiment.calibration.sample_chunks=1000")
+    baseline = execute_run(twice, run_id="baseline", progress=False)
+    corpus = set(validation.load_baseline(twice, baseline.run_id).scores)
+    n_chunks = sum(
+        len((baseline.run_dir / "chunks" / f"{name}.jsonl").read_text("utf-8").splitlines())
+        for name in corpus
+    )
+
+    result = validation.run_calibration(twice, baseline.run_id, progress=False)
+
+    assert len(rows(result.run_dir / "calibration.csv")) == n_chunks
+    first = [e for e in read_ledger(result.run_dir / "calls.jsonl") if e["run_index"] == 1]
+    assert len(first) == n_chunks and all(entry["cached"] for entry in first)
+
+
+def test_heldout_chunks_a_reserved_text_as_the_run_did(tmp_path: Path, config, baseline) -> None:
+    once = validation.run_heldout(config, baseline, progress=False)
+    twice = mini(tmp_path / "twice", "chunking.repeat=2")
+    repeated = execute_run(twice, run_id="baseline", progress=False).run_id
+
+    result = validation.run_heldout(twice, repeated, progress=False)
+
+    written_once = chunk_words(once.run_dir)
+    assert set(written_once) == {"mini_heldout_kin", "mini_heldout_stranger"}
+    assert chunk_words(result.run_dir) == {name: words * 2 for name, words in written_once.items()}
+
+
+def test_mixture_refuses_a_repeated_text(tmp_path: Path) -> None:
+    """It locates a splice by its position in the text, which a repeated text has several of."""
+    twice = mini(tmp_path, "chunking.repeat=2")
+    baseline = execute_run(twice, run_id="baseline", progress=False).run_id
+
+    with pytest.raises(CheckError, match=r"chunking\.repeat"):
+        validation.run_mixture(twice, baseline, progress=False)

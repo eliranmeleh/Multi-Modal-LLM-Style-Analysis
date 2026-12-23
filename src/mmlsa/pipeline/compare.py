@@ -691,7 +691,8 @@ def _load_texts(config: Config) -> dict[str, str]:
 def _chunk(texts: dict[str, str], config: Config) -> dict[str, list[Chunk]]:
     """Step 2, over the configured subset."""
     return {
-        name: chunk_text(text, config.chunking.P, creation_id=name) for name, text in texts.items()
+        name: chunk_text(text, config.chunking.P, creation_id=name, repeat=config.chunking.repeat)
+        for name, text in texts.items()
     }
 
 

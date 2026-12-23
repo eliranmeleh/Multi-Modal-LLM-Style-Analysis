@@ -7,6 +7,10 @@ chunk of a creation may be shorter than ``P``.
 Full coverage is a specification decision, not an implementation convenience (``docs/DECISIONS.md``
 S4): it removes sampling as a source of run-to-run variance and as a reviewer objection.
 
+With ``repeat`` above 1 the text is chunked as if it were written out that many times in a row, so
+a long chunk length still leaves enough chunks (#86). Full coverage then holds for the text as
+written out: every copy of every word, in order.
+
 See ``docs/SPEC.md`` section 3, Step 2.
 """
 
@@ -47,11 +51,18 @@ def split_words(text: str) -> list[str]:
     return text.split()
 
 
-def chunk_text(text: str, chunk_size: int, *, creation_id: str = "") -> list[Chunk]:
+def chunk_text(
+    text: str, chunk_size: int, *, creation_id: str = "", repeat: int = 1
+) -> list[Chunk]:
     """Partition ``text`` into consecutive chunks of ``chunk_size`` words.
 
     The chunk boundaries fall between words and never inside one. Chunk ``j`` covers word indices
     ``[j * P, min((j + 1) * P, L))``, so ``n_chunks == ceil(L / P)`` exactly.
+
+    ``repeat`` writes the text's words out that many times in a row before chunking, and ``L`` is
+    then the length written out, ``repeat`` times the text's. A chunk may run from the end of the
+    text into its beginning, and ``word_start`` and ``word_end`` index the words as written out.
+    When the text's length is a multiple of ``chunk_size``, every copy yields the same chunks.
 
     A trailing chunk shorter than ``chunk_size`` is kept as is and never merged into its predecessor
     (``docs/DECISIONS.md`` I6): merging would change the specified quantity. Its ``n_words`` is
@@ -62,8 +73,10 @@ def chunk_text(text: str, chunk_size: int, *, creation_id: str = "") -> list[Chu
     """
     if chunk_size < 1:
         raise ChunkingError(f"chunk size must be at least 1 word, got {chunk_size}")
+    if repeat < 1:
+        raise ChunkingError(f"repeat must be at least 1, got {repeat}")
 
-    words = split_words(text)
+    words = split_words(text) * repeat
     if not words:
         label = creation_id or "<unnamed>"
         raise ChunkingError(f"creation '{label}' contains no words")
@@ -86,8 +99,10 @@ def chunk_text(text: str, chunk_size: int, *, creation_id: str = "") -> list[Chu
     return chunks
 
 
-def expected_chunk_count(n_words: int, chunk_size: int) -> int:
-    """The number of chunks a text of ``n_words`` words yields: ``ceil(n_words / chunk_size)``."""
+def expected_chunk_count(n_words: int, chunk_size: int, *, repeat: int = 1) -> int:
+    """The chunks a text of ``n_words`` words yields: ``ceil(repeat * n_words / chunk_size)``."""
     if chunk_size < 1:
         raise ChunkingError(f"chunk size must be at least 1 word, got {chunk_size}")
-    return -(-n_words // chunk_size)
+    if repeat < 1:
+        raise ChunkingError(f"repeat must be at least 1, got {repeat}")
+    return -(-(n_words * repeat) // chunk_size)

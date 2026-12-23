@@ -435,7 +435,9 @@ def run(
     typer.echo(f"model           {model}")
     typer.echo(f"runs (M)        {resolved.run.M}")
     typer.echo(f"seed            {resolved.run.seed}")
-    typer.echo(f"chunk length P  {resolved.chunking.P}")
+    repeat = resolved.chunking.repeat
+    written_out = f", each text written out {repeat} times" if repeat > 1 else ""
+    typer.echo(f"chunk length P  {resolved.chunking.P}{written_out}")
     typer.echo(f"distance        {resolved.distance.metric}")
     typer.echo(f"classifier      {resolved.classify.method}")
     subset = resolved.corpus.include_ids

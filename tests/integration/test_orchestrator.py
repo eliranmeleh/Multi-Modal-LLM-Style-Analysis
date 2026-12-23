@@ -363,6 +363,21 @@ def test_a_resume_under_another_model_is_refused(config, tmp_path) -> None:
     assert not is_complete(run_dir)
 
 
+def test_a_run_from_before_chunking_repeat_resumes_as_written_once(config, tmp_path) -> None:
+    """#86: a snapshot without the key chunked each text once, so 1 resumes and 2 is refused."""
+    import yaml
+
+    run_dir = interrupted_run(config)
+    snapshot_file = run_dir / "config.snapshot.yaml"
+    snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
+    del snapshot["chunking"]["repeat"]
+    snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
+
+    with pytest.raises(RunError, match=r"chunking\.repeat"):
+        execute_run(rebuilt(tmp_path, "chunking.repeat=2"), run_id="interrupted", progress=False)
+    assert is_complete(execute_run(config, run_id="interrupted", progress=False).run_dir)
+
+
 def test_a_resume_under_another_method_parameter_is_refused(config, tmp_path) -> None:
     """A changed chunk length would mix passages of two sizes in one run."""
     interrupted_run(config)
@@ -635,3 +650,36 @@ def test_the_threshold_artifact_records_its_diagnostics(completed) -> None:
     assert "tau" in payload
     assert "separability" in payload["diagnostics"]
     assert "flags" in payload["diagnostics"]
+
+
+# ------------------------------------------------------------------------- a repeated text (#86)
+
+
+def chunk_words(run_dir: Path) -> dict[str, list[str]]:
+    """Each chunked text's words in chunk order, from a run's ``chunks/``."""
+    words: dict[str, list[str]] = {}
+    for path in sorted((run_dir / "chunks").glob("*.jsonl")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        words[path.stem] = [word for line in lines for word in json.loads(line)["text"].split()]
+    return words
+
+
+def test_a_run_chunks_each_text_as_written_out_repeat_times(completed, tmp_path) -> None:
+    """The corpus and the noise text alike: the same words, twice over, in order."""
+    twice = execute_run(rebuilt(tmp_path, "chunking.repeat=2"), run_id="twice", progress=False)
+
+    once = chunk_words(completed.run_dir)
+    assert len(once) > 3, "the noise text is chunked too"
+    assert chunk_words(twice.run_dir) == {name: words * 2 for name, words in once.items()}
+
+
+def test_the_plan_counts_the_chunks_of_the_repeated_text(completed, config, tmp_path) -> None:
+    with (completed.run_dir / "scores.csv").open(encoding="utf-8", newline="") as handle:
+        corpus = {row["creation_id"] for row in csv.DictReader(handle)}
+    lengths = [
+        len(words) for name, words in chunk_words(completed.run_dir).items() if name in corpus
+    ]
+
+    plan = plan_run(rebuilt(tmp_path, "chunking.repeat=3"), run_id="planned")
+
+    assert plan.n_chunks == sum(-(-3 * n // config.chunking.P) for n in lengths)

@@ -139,3 +139,48 @@ def test_non_positive_chunk_size_raises(chunk_size: int) -> None:
     """Guards against a misconfigured P silently producing nothing."""
     with pytest.raises(ChunkingError, match="at least 1 word"):
         chunk_text(SAMPLE, chunk_size)
+
+
+# ----------------------------------------------------------------------------------- repetition
+
+
+def test_a_repeated_text_is_chunked_as_if_written_out_in_a_row() -> None:
+    """#86: five words written out twice are ten, and the second chunk runs over the seam."""
+    chunks = chunk_text("a b c d e", 4, repeat=2)
+
+    assert [chunk.text for chunk in chunks] == ["a b c d", "e a b c", "d e"]
+    assert [(chunk.word_start, chunk.word_end) for chunk in chunks] == [(0, 4), (4, 8), (8, 10)]
+
+
+def test_repeat_one_is_the_plain_chunking() -> None:
+    assert chunk_text(SAMPLE, 7, repeat=1) == chunk_text(SAMPLE, 7)
+
+
+@given(
+    words=st.lists(st.text(alphabet="abcdefg", min_size=1, max_size=6), min_size=1, max_size=120),
+    chunk_size=st.integers(min_value=1, max_value=50),
+    repeat=st.integers(min_value=1, max_value=4),
+)
+def test_a_repeated_text_is_covered_in_full_and_in_order(
+    words: list[str], chunk_size: int, repeat: int
+) -> None:
+    """Full coverage of the text as written out: every copy, every word, in order."""
+    chunks = chunk_text(" ".join(words), chunk_size, repeat=repeat)
+    rejoined = [word for chunk in chunks for word in split_words(chunk.text)]
+
+    assert rejoined == words * repeat
+    assert len(chunks) == expected_chunk_count(len(words), chunk_size, repeat=repeat)
+
+
+@pytest.mark.parametrize("n_words", [1, 399, 400, 401, 2564, 31957])
+def test_twice_at_double_the_chunk_size_keeps_the_number_of_chunks(n_words: int) -> None:
+    """``ceil(2L / 2P) == ceil(L / P)``: the case the option was asked for, 800 words written twice."""
+    assert expected_chunk_count(n_words, 800, repeat=2) == expected_chunk_count(n_words, 400)
+
+
+@pytest.mark.parametrize("repeat", [0, -1])
+def test_non_positive_repeat_raises(repeat: int) -> None:
+    with pytest.raises(ChunkingError, match="repeat"):
+        chunk_text("a b c", 2, repeat=repeat)
+    with pytest.raises(ChunkingError, match="repeat"):
+        expected_chunk_count(3, 2, repeat=repeat)

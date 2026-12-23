@@ -323,9 +323,21 @@ def _flatten(mapping: dict[str, Any], prefix: str = "") -> dict[str, Any]:
     return flat
 
 
+RECORDED_BEFORE_KEY: dict[str, Any] = {"chunking.repeat": 1}
+"""Method keys added after runs were recorded, each with the value a run without the key ran under.
+A snapshot that lacks one of them is read with this value, so a run recorded before the key existed
+can still be resumed and still serve as a baseline (#86). Any other key that only one side has
+counts as a difference, which ``check_resume_config`` explains as a code change."""
+
+
+def _recorded(mapping: dict[str, Any]) -> dict[str, Any]:
+    """A configuration flattened, with each key it predates at the value it ran under."""
+    return {**RECORDED_BEFORE_KEY, **_flatten(mapping)}
+
+
 def changed_keys(snapshot: dict[str, Any], current: dict[str, Any]) -> list[str]:
     """The keys outside ``RESUMABLE_KEYS`` and ``RESUMABLE_PREFIXES`` that differ between two configs."""
-    before, after = _flatten(snapshot), _flatten(current)
+    before, after = _recorded(snapshot), _recorded(current)
     return sorted(
         key
         for key in before.keys() | after.keys()
@@ -504,7 +516,12 @@ def _count_cached(
                 run_chunks.append(
                     (
                         noise_id,
-                        chunk_text(corpus[noise_id], config.chunking.P, creation_id=noise_id),
+                        chunk_text(
+                            corpus[noise_id],
+                            config.chunking.P,
+                            creation_id=noise_id,
+                            repeat=config.chunking.repeat,
+                        ),
                     )
                 )
 
@@ -575,7 +592,8 @@ def plan_run(
     )
 
     chunks = {
-        name: chunk_text(text, config.chunking.P, creation_id=name) for name, text in texts.items()
+        name: chunk_text(text, config.chunking.P, creation_id=name, repeat=config.chunking.repeat)
+        for name, text in texts.items()
     }
     n_chunks = sum(len(c) for c in chunks.values())
 
@@ -599,7 +617,12 @@ def plan_run(
             corpus[noise_id] = noise_text
             noise_texts[noise_id] = noise_text
             if config.noise.score_injected_text:
-                noise_chunks = chunk_text(noise_text, config.chunking.P, creation_id=noise_id)
+                noise_chunks = chunk_text(
+                    noise_text,
+                    config.chunking.P,
+                    creation_id=noise_id,
+                    repeat=config.chunking.repeat,
+                )
                 rewrite_calls += len(noise_chunks)
                 estimated_tokens += sum(
                     estimate_tokens(c.text, config.profile.tokens_per_word) for c in noise_chunks
@@ -727,7 +750,8 @@ def execute_run(
 
     # Step 2, once. Chunks do not depend on the run.
     chunks = {
-        name: chunk_text(text, config.chunking.P, creation_id=name) for name, text in texts.items()
+        name: chunk_text(text, config.chunking.P, creation_id=name, repeat=config.chunking.repeat)
+        for name, text in texts.items()
     }
     _write_chunks(run_dir, chunks)
 
@@ -752,7 +776,12 @@ def execute_run(
         if noise_id:
             noise_text = load_text(sources.by_id(noise_id), config.root, directories)
             corpus[noise_id] = noise_text
-            noise_chunks = chunk_text(noise_text, config.chunking.P, creation_id=noise_id)
+            noise_chunks = chunk_text(
+                noise_text,
+                config.chunking.P,
+                creation_id=noise_id,
+                repeat=config.chunking.repeat,
+            )
             # Recorded alongside the corpus chunks: the noise diagnostic is a number in the report,
             # and R7 requires it to trace back to the text behind it just like any other score.
             _write_chunks(run_dir, {noise_id: noise_chunks})

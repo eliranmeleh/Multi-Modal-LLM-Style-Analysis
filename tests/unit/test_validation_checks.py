@@ -213,3 +213,12 @@ def test_method_keys_may_not() -> None:
     after = {"chunking": {"P": 200}, "noise": {"enabled": False}}
     assert method_differences(before, after) == ["chunking.P", "noise.enabled"]
     assert method_differences(before, after, also_free=("noise",)) == ["chunking.P"]
+
+
+def test_a_snapshot_from_before_chunking_repeat_is_read_as_one() -> None:
+    """#86: a run recorded before the key existed chunked each text once, so 1 is no difference."""
+    before = {"chunking": {"P": 400}}
+
+    assert method_differences(before, {"chunking": {"P": 400, "repeat": 1}}) == []
+    assert method_differences(before, {"chunking": {"P": 400, "repeat": 2}}) == ["chunking.repeat"]
+    assert method_differences({"chunking": {"P": 400, "repeat": 2}}, before) == ["chunking.repeat"]
