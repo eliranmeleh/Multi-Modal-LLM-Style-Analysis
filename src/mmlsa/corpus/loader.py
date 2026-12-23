@@ -74,6 +74,8 @@ class TextSource:
     """Patterns for whole lines that are not the work's text, such as a by-line; each is dropped."""
     drop_blocks: tuple[tuple[str, str], ...] = ()
     """``(from, to)`` patterns for passages that are not the work's text; each block is dropped."""
+    drop_markers: tuple[str, ...] = ()
+    """Patterns for an editor's note markers inside a line, such as ``[12]``; the line stays."""
 
     @property
     def is_supplied(self) -> bool:
@@ -130,9 +132,9 @@ def _parse_entry(
     or a supplied file, never both, because the manifest must name exactly one source per text.
 
     The steps before normalization (``start_at``, ``cut_from``, ``notes_heading``, ``drop_blocks``,
-    ``drop_lines``) apply to a text read from exactly one file: a supplied file or a single Gutenberg
-    download. A composite creation would leave unclear which of its parts a line belongs to, and a
-    locally authored text is stored already in its final form.
+    ``drop_lines``, ``drop_markers``) apply to a text read from exactly one file: a supplied file or
+    a single Gutenberg download. A composite creation would leave unclear which of its parts a line
+    belongs to, and a locally authored text is stored already in its final form.
     """
     for required in ("id", "title"):
         if required not in raw:
@@ -148,8 +150,10 @@ def _parse_entry(
     start_at = str(raw.get("start_at") or "")
     cut_from = str(raw.get("cut_from") or "")
     notes_heading = str(raw.get("notes_heading") or "")
-    drop_lines = _parse_drop_lines(raw.get("drop_lines"), f"{set_name} entry '{raw['id']}'")
-    drop_blocks = _parse_drop_blocks(raw.get("drop_blocks"), f"{set_name} entry '{raw['id']}'")
+    label = f"{set_name} entry '{raw['id']}'"
+    drop_lines = _parse_patterns(raw.get("drop_lines"), label, "drop_lines")
+    drop_blocks = _parse_drop_blocks(raw.get("drop_blocks"), label)
+    drop_markers = _parse_patterns(raw.get("drop_markers"), label, "drop_markers")
     if supplied and identifiers:
         raise CorpusError(
             f"{set_name} entry '{raw['id']}' names both a Gutenberg text and a supplied file; "
@@ -161,6 +165,7 @@ def _parse_entry(
         ("notes_heading", notes_heading),
         ("drop_lines", drop_lines),
         ("drop_blocks", drop_blocks),
+        ("drop_markers", drop_markers),
     ):
         if value and not (supplied or len(identifiers) == 1):
             raise CorpusError(
@@ -184,6 +189,7 @@ def _parse_entry(
         notes_heading=notes_heading,
         drop_lines=drop_lines,
         drop_blocks=drop_blocks,
+        drop_markers=drop_markers,
     )
 
 
@@ -201,14 +207,14 @@ def _compile(pattern: str, label: str, key: str) -> re.Pattern[str]:
         ) from exc
 
 
-def _parse_drop_lines(value: Any, label: str) -> tuple[str, ...]:
-    """Read ``drop_lines``: a list of regular expressions, each for one whole line."""
+def _parse_patterns(value: Any, label: str, key: str) -> tuple[str, ...]:
+    """Read ``drop_lines`` or ``drop_markers``: a list of regular expressions."""
     if value is None:
         return ()
     if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
-        raise CorpusError(f"{label}: drop_lines must be a list of non-empty patterns")
+        raise CorpusError(f"{label}: {key} must be a list of non-empty patterns")
     for pattern in value:
-        _compile(pattern, label, "drop_lines")
+        _compile(pattern, label, key)
     return tuple(value)
 
 
@@ -344,8 +350,9 @@ def fetch_text(
     and normalized independently, separated by a blank line.
 
     The steps declared for a single download (``start_at``, ``cut_from``, ``drop_blocks``,
-    ``drop_lines``) are applied between stripping and normalization, as for a supplied file: an
-    edition's introduction, notes and glossary are the editor's words, not the author's.
+    ``drop_lines``, ``drop_markers``) are applied between stripping and normalization, as for a
+    supplied file: an edition's introduction, notes and glossary are the editor's words, not the
+    author's.
 
     A supplied file is read from the repository instead, with no network access; see
     ``read_supplied``.
@@ -512,11 +519,32 @@ def _drop_blocks(text: str, start: str, end: str, label: str) -> tuple[str, int,
     return "".join(kept), len(dropped), len("\n".join(dropped).split())
 
 
+def _drop_markers(text: str, pattern: str, label: str) -> tuple[str, int]:
+    """Remove every match of ``pattern`` and keep the line it sat in, and say how many matches.
+
+    A marker of an editor's note, such as ``[12]``, sits inside a line of the work, so neither the
+    line nor a block can be dropped for it. A pattern that matches nothing no longer fits the file,
+    an empty match would count a marker that is not there, and a match that holds a line break
+    would join two lines of the work; all three are refused.
+    """
+    compiled = _compile(pattern, label, "drop_markers")
+    matches = [match.group() for match in compiled.finditer(text)]
+    if not matches:
+        raise CorpusError(f"{label}: drop_markers '{pattern}' matches nothing in the source file")
+    if not all(matches):
+        raise CorpusError(f"{label}: drop_markers '{pattern}' matches empty text")
+    if any("\n" in match for match in matches):
+        raise CorpusError(f"{label}: drop_markers '{pattern}' has a match that holds a line break")
+    return compiled.sub("", text), len(matches)
+
+
 def _apply_declared_cuts(text: str, source: TextSource) -> tuple[str, list[str]]:
     """Apply the steps declared for a text before normalization, and describe each one.
 
-    In order: ``cut_from``, ``start_at``, ``notes_heading``, ``drop_blocks``, ``drop_lines``. Each
-    is applied only where declared, and each refuses a declaration that no longer fits the file.
+    In order: ``cut_from``, ``start_at``, ``notes_heading``, ``drop_blocks``, ``drop_lines``,
+    ``drop_markers``. Each is applied only where declared, and each refuses a declaration that no
+    longer fits the file. The markers go last, so that their count is of the work's own lines and
+    not of the notes that were cut before them.
     """
     notes: list[str] = []
 
@@ -545,13 +573,17 @@ def _apply_declared_cuts(text: str, source: TextSource) -> tuple[str, list[str]]
         text, lines, line_words = _drop_lines(text, pattern, source.id)
         notes.append(f"{lines} lines matching '{pattern}' removed: {line_words} words")
 
+    for pattern in source.drop_markers:
+        text, markers = _drop_markers(text, pattern, source.id)
+        notes.append(f"{markers} markers matching '{pattern}' removed")
+
     return text, notes
 
 
 def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationReport]:
     """Read one supplied file and normalize it as a downloaded text would be.
 
-    The file itself is never modified: it is the record of what the project was given. Seven steps
+    The file itself is never modified: it is the record of what the project was given. Eight steps
     come before normalization, each only where the file needs it, and each is written into the
     report and so into the manifest:
 
@@ -567,6 +599,8 @@ def read_supplied(source: TextSource, root: Path) -> tuple[str, NormalizationRep
       a declared closing line.
     * ``drop_lines``: single lines that are not the work's text, such as the author's by-line, a
       signature or a year line under the title, or a scene marker of the transcription.
+    * ``drop_markers``: the markers of an editor's notes inside a line of the work, such as
+      ``[12]``; the marker is dropped and the line stays.
     * licence notices set inside the text by an older Gutenberg edition are removed.
     * a file that still carries Gutenberg's start and end markers is stripped to the text between
       them, exactly as a download is.
