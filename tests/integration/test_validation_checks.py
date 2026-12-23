@@ -23,7 +23,7 @@ from mmlsa.experiments.validation import CheckError
 from mmlsa.llm.ledger import read_ledger
 from mmlsa.pipeline.orchestrator import execute_run
 from mmlsa.settings import build_config
-from tests.conftest import CONFIGS_DIR
+from tests.conftest import CONFIGS_DIR, chunk_words
 from tests.validation import conftest as replay
 
 
@@ -227,15 +227,6 @@ def test_a_recorded_noise_check_replays(tmp_path: Path, monkeypatch, config, bas
 
 
 # ------------------------------------------------------------------------- a repeated text (#86)
-
-
-def chunk_words(run_dir: Path) -> dict[str, list[str]]:
-    """Each chunked text's words in chunk order, from a run's or a check's ``chunks/``."""
-    words: dict[str, list[str]] = {}
-    for path in sorted((run_dir / "chunks").glob("*.jsonl")):
-        lines = path.read_text(encoding="utf-8").splitlines()
-        words[path.stem] = [word for line in lines for word in json.loads(line)["text"].split()]
-    return words
 
 
 def test_a_baseline_from_before_chunking_repeat_is_accepted(
