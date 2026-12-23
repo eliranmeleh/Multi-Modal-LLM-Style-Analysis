@@ -4,7 +4,7 @@
     "file": "en_core_v1.txt",
     "sha256": "5c824dd40bf41feae9ceffe6c5e6d7e3799a5f242d0e923525e9635cadcdbcd2"
   },
-  "generated_utc": "2026-08-15T14:51:59Z",
+  "generated_utc": "2026-12-15T12:30:35Z",
   "normalization_version": 1,
   "sets": {
     "heldout": [
@@ -172,6 +172,30 @@
           "https://www.gutenberg.org/ebooks/901"
         ],
         "title": "The Jew of Malta"
+      },
+      {
+        "author": "William Shakespeare",
+        "expected_label": "authentic",
+        "gutenberg_ids": [],
+        "id": "heldout_the_sonnets",
+        "n_chars": 100248,
+        "n_words": 17658,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "Project Gutenberg header and footer removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "f7c3ac2a01932c82da8aa916a537c78c9e9f346eabeb6f3a863404931dce2093",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/text to classify.txt",
+        "supplied_sha256": "cdf45e328b46b8705a3fd41f32dc65829eba8660fe2618b8a9239e8862d22890",
+        "title": "The Sonnets"
       }
     ],
     "mixture_sources": [
@@ -249,21 +273,24 @@
     "noise_pool": [
       {
         "author": "John Webster",
+        "cut_from": "FOOTNOTES:",
         "gutenberg_ids": [
           2232
         ],
         "id": "noise_duchess_of_malfi",
-        "n_chars": 168962,
-        "n_words": 26132,
+        "n_chars": 163047,
+        "n_words": 25268,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'FOOTNOTES:': 866 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 391,
           "removed_persons": true,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "98dbe3b3b238075159d9642e348e57e37ac017b5a838a6b8af1a82b08b0bea4b",
+        "sha256": "7cab595baf6538491ed4b7cc7f85814b6f8dc4fcef9c259fdbab54305ce401c3",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2232"
         ],
@@ -271,15 +298,18 @@
       },
       {
         "author": "Philip Sidney",
+        "cut_from": "FOOTNOTES.",
         "gutenberg_ids": [
           1962
         ],
         "id": "noise_defence_of_poesie",
-        "n_chars": 187824,
-        "n_words": 31701,
+        "n_chars": 157793,
+        "n_words": 26760,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'FOOTNOTES.': 2602 words removed",
+            "starts at 'AN APOLOGIE FOR POETRIE.': 2305 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -287,29 +317,33 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "fb55a3044cf5d1490ee4b091b1c1394e5f947162faee70615589ec4becd750f4",
+        "sha256": "f0a3b8917e0731cbedd7de7bdb56fc56fb088e3e30c0a002c23563fa49d53bdb",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/1962"
         ],
+        "start_at": "AN APOLOGIE FOR POETRIE.",
         "title": "A Defence of Poesie and Poems"
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "ENDNOTES TO THE TEXT",
         "gutenberg_ids": [
           16753
         ],
         "id": "noise_noble_spanish_soldier",
-        "n_chars": 89697,
-        "n_words": 15862,
+        "n_chars": 85232,
+        "n_words": 15082,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "cut before 'ENDNOTES TO THE TEXT': 780 words removed"
+          ],
           "removed_contents": false,
           "removed_front_matter_words": 3724,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
-        "sha256": "630a4598f8c351f4eb74c7798d12e00e93f1f58058144958e5855db8c19871a7",
+        "sha256": "0ab3d4390297e54945f992e7e172a1f29b557ca4e34138c67d430f1fcfdf2367",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/16753"
         ],
@@ -317,15 +351,18 @@
       },
       {
         "author": "Thomas Dekker",
+        "cut_from": "TEXT-NOTEN.",
         "gutenberg_ids": [
           49636
         ],
         "id": "noise_satiro_mastix",
-        "n_chars": 297531,
-        "n_words": 48040,
+        "n_chars": 146045,
+        "n_words": 24803,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'TEXT-NOTEN.': 19183 words removed",
+            "starts at 'Ad Detractorem.': 4054 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -333,10 +370,11 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "6bad08551e1aca6d4ec1c9c89cff9a3a65a86081b25362ef9cceb66dad4c5d25",
+        "sha256": "08fe7c864b47f4839488d03396f6dfb3f76df974da8d7570c423eed4ee51330b",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/49636"
         ],
+        "start_at": "                            Ad Detractorem.",
         "title": "Satiro-Mastix; or, the Vntrussing of the Humorous Poet"
       },
       {
@@ -367,22 +405,24 @@
           43668
         ],
         "id": "noise_james_the_fourth",
-        "n_chars": 140990,
-        "n_words": 23821,
+        "n_chars": 128403,
+        "n_words": 21913,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'THE SCOTTISH': 1910 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "b2552df18cfa5caba0863fe189d1382a4bfbb99734dfcf6ed2cb822c3e6beec9",
+        "sha256": "1f13b546c7043acac1ad7c9d232457c953a9845776985eacb6df9e1a9a62e82d",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/43668"
         ],
+        "start_at": "THE SCOTTISH",
         "title": "The Scottish History of James the Fourth"
       },
       {
@@ -391,11 +431,12 @@
           2130
         ],
         "id": "noise_utopia",
-        "n_chars": 240761,
-        "n_words": 43619,
+        "n_chars": 232759,
+        "n_words": 42235,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1368 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -403,73 +444,86 @@
           "removed_persons": false,
           "removed_transcriber_notes": 0
         },
-        "sha256": "e83367f98dc4be8fa3c961d2bd2c823991c08fa570aa398165e5c5bae0cdbcae",
+        "sha256": "9b1a180ef9e9e3b778d12df770fa4d3e2942591ee3071aae47e47869933e6bcc",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/2130"
         ],
+        "start_at": "DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH",
         "title": "Utopia"
       },
       {
         "author": "James Shirley",
+        "cut_from": "Transcriber's note:",
         "gutenberg_ids": [
           45050
         ],
         "id": "noise_lady_of_pleasure",
-        "n_chars": 123430,
-        "n_words": 21940,
+        "n_chars": 121499,
+        "n_words": 21663,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'Transcriber's note:': 167 words removed",
+            "starts at 'TO': 112 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 1
+          "removed_transcriber_notes": 0
         },
-        "sha256": "7062318189ae202a1b16cc63cb5cd336492f5c61fb125dd54bcc7cab28b89dbe",
+        "sha256": "434c82ef5a35da5253cbe0bc75582af34641525493ebf8fcc8bbca59cf8474be",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/45050"
         ],
+        "start_at": "TO",
         "title": "The Lady of Pleasure"
       },
       {
         "author": "Philip Massinger",
+        "cut_from": "NOTES",
         "gutenberg_ids": [
           44015
         ],
         "id": "noise_fatal_dowry",
-        "n_chars": 347346,
-        "n_words": 55088,
+        "n_chars": 151202,
+        "n_words": 22519,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "cut before 'NOTES': 14754 words removed",
+            "starts at '_Act. primus._': 17821 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
           "removed_front_matter_words": 0,
           "removed_persons": false,
-          "removed_transcriber_notes": 2
+          "removed_transcriber_notes": 0
         },
-        "sha256": "0b97a907257968f63302e6c0dff71203c8830a7203286274a643e5a496cd5360",
+        "sha256": "b43e5af49b2989f1b251ab8a079ace5ebcc1e46c57f2b58b75d5000223455b26",
         "source_urls": [
           "https://www.gutenberg.org/ebooks/44015"
         ],
+        "start_at": "_Act. primus._",
         "title": "The Fatal Dowry"
       }
     ],
     "texts": [
       {
-        "expected_words": 2100,
-        "gutenberg_ids": [
-          1543
+        "drop_lines": [
+          "1609",
+          "by William Shakespeare"
         ],
+        "expected_words": 2100,
+        "gutenberg_ids": [],
         "id": "a_lovers_complaint",
-        "n_chars": 14664,
-        "n_words": 2565,
+        "n_chars": 15004,
+        "n_words": 2564,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching '1609' removed: 1 words",
+            "1 lines matching 'by William Shakespeare' removed: 3 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -478,558 +532,544 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "A LOVERS COMPLAINT",
-        "sha256": "50717474e9c259ffb75d5fda8534fba885a6e2d306bc9105aaf4a9d54166e1eb",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1543"
-        ],
+        "sha256": "4b83bb8898698f72ade15638dfffef47cca89ec49e7547cdfebc031ebe661d3e",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/A LOVERS COMPLAINT.txt",
+        "supplied_sha256": "07604455472c529d160c2432bb1cee3ebdc497c10c4114491ecb93263f05720f",
         "title": "A Lover's Complaint"
       },
       {
+        "cut_from": "KING RICHARD THE SECOND",
         "expected_words": 16000,
-        "gutenberg_ids": [
-          1514
-        ],
+        "gutenberg_ids": [],
         "id": "a_midsummer_nights_dream",
-        "n_chars": 97588,
-        "n_words": 17123,
+        "n_chars": 106052,
+        "n_words": 17100,
         "normalization": {
-          "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 207,
-          "removed_persons": true,
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'KING RICHARD THE SECOND': 23293 words removed",
+            "starts at 'ACT I. SCENE I.': 128 words before it removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
           "removed_transcriber_notes": 0
         },
         "paper_title": "A MIDSUMMER NIGHT'S DREAM",
-        "sha256": "4d170c8aa7a7768e617c68df8477406eba260091be2c2f329af409160a4e19be",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1514"
-        ],
+        "sha256": "4312faf30ee2123b188cbf90b33cbca55e8dcb7a578f8ba7295364dba964a0d7",
+        "source_urls": [],
+        "start_at": "                            ACT I. SCENE I.",
+        "supplied_file": "data/supplied/shakespeare/A MIDSUMMER NIGHT_S DREAM.txt",
+        "supplied_sha256": "486435571b274ba1b9b00af5283f5f54bc0aca3abaabcd364ebd2a6519f9e5d8",
         "title": "A Midsummer Night's Dream"
       },
       {
         "apocryphal": true,
         "expected_words": 7000,
-        "gutenberg_ids": [
-          4255
-        ],
+        "gutenberg_ids": [],
         "id": "a_yorkshire_tragedy",
-        "n_chars": 34952,
-        "n_words": 6283,
+        "n_chars": 34323,
+        "n_words": 6253,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 70,
+          "removed_front_matter_words": 56,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "A YORKSHIRE TRAGEDY BY SHAKESPEARE",
-        "sha256": "93926110b77bae7da489d87438a5402a3966f2094602f86f117916347634b411",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/4255"
-        ],
+        "sha256": "341f539bf2846d15b1d469fa34153e6f0067f9e0c2e352e971bc738f408086df",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/A Yorkshire Tragedy by Shakespeare.txt",
+        "supplied_sha256": "25cf1bd7ce5818fd022ea83669637bc7982bcb7590d819988248d0b955c8f69a",
         "title": "A Yorkshire Tragedy"
       },
       {
         "apocryphal": true,
-        "expected_words": 21000,
-        "gutenberg_ids": [
-          43440
+        "drop_blocks": [
+          {
+            "from": "[IVX]+\\. [ivx]+\\. \\d+\\.",
+            "to": "(ACT|SCENE) [IVX]+[ \\t]*$"
+          }
         ],
+        "expected_words": 21000,
+        "gutenberg_ids": [],
         "id": "arden_of_feversham",
-        "n_chars": 135862,
-        "n_words": 23926,
+        "n_chars": 118225,
+        "n_words": 21202,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
+          "notes": [
+            "16 blocks opening '[IVX]+\\. [ivx]+\\. \\d+\\.' removed: 1609 words"
+          ],
           "removed_contents": false,
-          "removed_front_matter_words": 1997,
+          "removed_front_matter_words": 63,
           "removed_persons": true,
-          "removed_transcriber_notes": 2
+          "removed_transcriber_notes": 0
         },
         "paper_title": "ARDEN OF FEVERSHAM",
-        "sha256": "0c1ac1f91c9793a14e494af8bddf16b002babab9d8bbb27424d3f6bc1f987145",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/43440"
-        ],
+        "sha256": "251ce3ab8b1160bcb39308afa3aa7950179616b168dd8b17b1c46b3f2d7fd5db",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Arden of Feversham.txt",
+        "supplied_sha256": "d9c43b9c3346c71e84eb913915d1633ff1e995d0e53a207f5dee007416ada150",
         "title": "Arden of Feversham"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1523
-        ],
+        "gutenberg_ids": [],
         "id": "as_you_like_it",
-        "n_chars": 127702,
-        "n_words": 22941,
+        "n_chars": 133411,
+        "n_words": 22679,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 319,
+          "removed_contents": false,
+          "removed_front_matter_words": 133,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "AS YOU LIKE IT",
-        "sha256": "9a0788773a7cf2baaed24a6d6800464e840024df3c15ce080644bb7c4be33a32",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1523"
-        ],
+        "sha256": "5c295e1767f3c9ec146057f7ecc257264c41c5b606b7c7e6647db179f82acc21",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/AS YOU LIKE IT.txt",
+        "supplied_sha256": "b65f403f82c8398ab603527f8498819d119bc7ac5c75f466b89bde35a733776e",
         "title": "As You Like It"
       },
       {
         "expected_words": 27000,
-        "gutenberg_ids": [
-          1538
-        ],
+        "gutenberg_ids": [],
         "id": "cymbeline",
-        "n_chars": 162602,
-        "n_words": 28713,
+        "n_chars": 173643,
+        "n_words": 28641,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 353,
+          "removed_contents": false,
+          "removed_front_matter_words": 145,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "CYMBELINE",
-        "sha256": "35c1a9c3825f352da22a3dceab7622e6a0ee7ff265c255e91545460c58c7d7db",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1538"
-        ],
+        "sha256": "089e7bd949ab74a31b4163ee63aa16153a6572c93dd08fcd894af484728cdeaa",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/CYMBELINE.txt",
+        "supplied_sha256": "e30a45e98cfdc126079a8a11476d490cb32ed6528ef6a0bdeeb1e37542b14f20",
         "title": "Cymbeline"
       },
       {
         "apocryphal": true,
         "expected_words": 14000,
-        "gutenberg_ids": [
-          5137
-        ],
+        "gutenberg_ids": [],
         "id": "fair_em",
-        "n_chars": 81258,
+        "n_chars": 79807,
         "n_words": 12623,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 87,
+          "removed_front_matter_words": 112,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "FAIR EM BY SHAKESPEARE",
-        "sha256": "302810be4a79ae020f28f280852b322ca30d66dc76d8a0fc983425685ea4ed99",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/5137"
-        ],
+        "sha256": "981b34f08d59f8c1f38ee5d6d2592ed833c68ec5281da3a9ae53f3bfd0fd91c6",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Fair Em by Shakespeare.txt",
+        "supplied_sha256": "408376d42aeb98d86b255d27d6ed4342a64dd2658797bf14fd1f29d6742010dd",
         "title": "Fair Em"
       },
       {
         "apocryphal": true,
         "expected_words": 20000,
-        "gutenberg_ids": [
-          1770
-        ],
+        "gutenberg_ids": [],
         "id": "king_edward_iii",
-        "n_chars": 118491,
-        "n_words": 20978,
+        "n_chars": 115994,
+        "n_words": 20902,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 160,
+          "removed_front_matter_words": 161,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING EDWARD III BY SHAKESPEARE",
-        "sha256": "6332015ed9408ada04a842c856dbb4b7700ebb534daa634b8b6e7c593e5abb44",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1770"
-        ],
+        "sha256": "3b9d2b705f2cf45a5832a9a0eb0e3b05ba524bdd6449a191365274fa8d6ecb1e",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING EDWARD III by Shakespeare.txt",
+        "supplied_sha256": "6a8e586e80a32141616de608218e3b31ca46737bca4a210dfd71634be07939a6",
         "title": "King Edward III"
       },
       {
         "expected_words": 24000,
-        "gutenberg_ids": [
-          1516
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_iv_part_1",
-        "n_chars": 142921,
-        "n_words": 25678,
+        "n_chars": 149722,
+        "n_words": 25588,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 275,
+          "notes": [
+            "5 licence notices removed from inside the text"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 132,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY IV, PART 1",
-        "sha256": "85cc75182c10d32e719609a82231246784619b0f368d58342bd1dcf56e8e56aa",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1516"
-        ],
+        "sha256": "87903b5ad005232b5bafbd592e0117160856919af6dc493e36d192b488f3d2bf",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/King Henry IV, Part 1.txt",
+        "supplied_sha256": "b859764aa7e89a2098e89909554e8a3d31e3718aa87e0db61ca58f4413406ddf",
         "title": "King Henry IV, Part 1"
       },
       {
         "expected_words": 26000,
-        "gutenberg_ids": [
-          1521
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_v",
-        "n_chars": 153978,
-        "n_words": 27204,
+        "n_chars": 163325,
+        "n_words": 27213,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 373,
+          "removed_contents": false,
+          "removed_front_matter_words": 234,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY V",
-        "sha256": "7cdc19c067ed459d08fdba9ac7c539cdf013d1cff1415871aac68e0ea3eb0928",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1521"
-        ],
+        "sha256": "b5cc4113754d37ccccc4528a675d8961eef7b3c90eaf6187616c7c2e39802ce6",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING HENRY V.txt",
+        "supplied_sha256": "c4c066983c2e8e5a4ea04db92fbc689176c4a669a386acf917a8b192aca7c53e",
         "title": "King Henry V"
       },
       {
         "expected_words": 22000,
-        "gutenberg_ids": [
-          1500
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_vi_part_1",
-        "n_chars": 131144,
-        "n_words": 22496,
+        "n_chars": 126666,
+        "n_words": 22114,
         "normalization": {
-          "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 394,
-          "removed_persons": true,
+          "front_matter_rule": "none",
+          "notes": [
+            "starts at 'Actus Primus. Scoena Prima.': 7 words before it removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY VI PART I",
-        "sha256": "cb08cc4d7752c291610fcc8a518e86741212ba6b1f94604bdcbb106955cdb2c6",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1500"
-        ],
+        "sha256": "c8ce6b4d47d2dcda942ad3d955d6aff41d70b763d9eeae926916072d80b1753b",
+        "source_urls": [],
+        "start_at": "Actus Primus. Scoena Prima.",
+        "supplied_file": "data/supplied/shakespeare/KING HENRY VI part I.txt",
+        "supplied_sha256": "7c011a06653f297e97b578bc264fad456861ed3e414d17f7e76d40c485945198",
         "title": "King Henry VI, Part 1"
       },
       {
         "expected_words": 25000,
-        "gutenberg_ids": [
-          1501
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_vi_part_2",
-        "n_chars": 151543,
-        "n_words": 26716,
+        "n_chars": 162528,
+        "n_words": 26588,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 324,
+          "removed_contents": false,
+          "removed_front_matter_words": 191,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY VI PART II",
-        "sha256": "340ef971117343f3e2756500b3b211538fb8250ab06ed18b9172de3876bd858d",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1501"
-        ],
+        "sha256": "be026fe7ea9d88f1c5ff22619aa8904140382363c6becd846184d918f43db687",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING HENRY VI Part II.txt",
+        "supplied_sha256": "c89c1cd90fa462a31cd083d81b615b62e4bdc933078ecc2add6d40ad546c56d2",
         "title": "King Henry VI, Part 2"
       },
       {
         "expected_words": 24000,
-        "gutenberg_ids": [
-          1502
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_vi_part_3",
-        "n_chars": 146752,
-        "n_words": 25783,
+        "n_chars": 158193,
+        "n_words": 25641,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 373,
+          "removed_contents": false,
+          "removed_front_matter_words": 187,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY VI Part III",
-        "sha256": "f13261a709dc86f88e4936169d3c6497ddb3c76f7b8acb06224ef3def04fd0b0",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1502"
-        ],
+        "sha256": "82695e98531a0f0a36bbdd91c5b3c9261466c7906e14b52893c3db06916044b0",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING HENRY VI Part III.txt",
+        "supplied_sha256": "18574ff363a57d7bb5b7fedd4e3ad83c4f12a07cd051c66d2b395e0625cee4de",
         "title": "King Henry VI, Part 3"
       },
       {
         "expected_words": 22000,
-        "gutenberg_ids": [
-          1541
-        ],
+        "gutenberg_ids": [],
         "id": "king_henry_viii",
-        "n_chars": 145522,
-        "n_words": 25865,
+        "n_chars": 153428,
+        "n_words": 25378,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 269,
+          "removed_contents": false,
+          "removed_front_matter_words": 439,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING HENRY VIII",
-        "sha256": "358562511b8dc344c1e9ab3c2ea5ae733ec1f624534ad2865e204d56788124b7",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1541"
-        ],
+        "sha256": "f6f4b504905125f507941b6e62b2e26780dbf6783a3df4f9d18bc8124e585ed9",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING HENRY VIII.txt",
+        "supplied_sha256": "1c188755acc705180a78446964c32a3c9fdde8ff9948ef768f6ce5820771fb1a",
         "title": "King Henry VIII"
       },
       {
+        "cut_from": "THE MERCHANT OF VENICE",
         "expected_words": 20000,
-        "gutenberg_ids": [
-          1511
-        ],
+        "gutenberg_ids": [],
         "id": "king_john",
-        "n_chars": 122138,
-        "n_words": 21728,
+        "n_chars": 129950,
+        "n_words": 21554,
         "normalization": {
-          "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 318,
-          "removed_persons": true,
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'THE MERCHANT OF VENICE': 22250 words removed",
+            "starts at 'ACT I. SCENE 1': 142 words before it removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING JOHN",
-        "sha256": "0dbf87caaad6170834e63d9e0a6b2439e5a853f620011a9d8b2afaeb914ca321",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1511"
-        ],
+        "sha256": "f672e14fa970b6476eb4b50b5aefc160b05263f2dcf71b7d5233a630f252e912",
+        "source_urls": [],
+        "start_at": "                    ACT I. SCENE 1",
+        "supplied_file": "data/supplied/shakespeare/KING JOHN.txt",
+        "supplied_sha256": "e683848ace442c11a3e22619e264bd693dd7a68cfc8bfaef2ec2c5f9d445fb12",
         "title": "King John"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1512
-        ],
+        "gutenberg_ids": [],
         "id": "king_richard_ii",
-        "n_chars": 131983,
-        "n_words": 23291,
+        "n_chars": 139963,
+        "n_words": 23132,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 331,
+          "removed_contents": false,
+          "removed_front_matter_words": 165,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING RICHARD II",
-        "sha256": "1f3ac8a702df913495dbaa583dfd76c4f50a6fe755db97e27741e5d72a6cc166",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1512"
-        ],
+        "sha256": "1fb8fc30e6a1976dfad398c6692d3b930593464ff2ed59da295ef7a31d09d266",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING RICHARD II.txt",
+        "supplied_sha256": "9eebcf43a1c5563880662bf68f69c4bd2a716b601628c42341fafb311fd882b9",
         "title": "King Richard II"
       },
       {
         "expected_words": 29000,
-        "gutenberg_ids": [
-          1503
-        ],
+        "gutenberg_ids": [],
         "id": "king_richard_iii",
-        "n_chars": 177682,
-        "n_words": 31064,
+        "n_chars": 189610,
+        "n_words": 30850,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 412,
+          "removed_contents": false,
+          "removed_front_matter_words": 240,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "KING RICHARD III",
-        "sha256": "122672568b051bb2a52a210a99ee42c5d9ec2099e1f95d742a51e2c87be7f73a",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1503"
-        ],
+        "sha256": "19a3ab46fb19d90e5b6a58270553b819bea138cd40ce1f9b1a5db17762e44d1f",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/KING RICHARD III.txt",
+        "supplied_sha256": "5dec16c72ea272c7f7e4d39b416938adde0e44c161e51516bc9300a1f5db8e0a",
         "title": "King Richard III"
       },
       {
         "apocryphal": true,
-        "expected_words": 27000,
-        "gutenberg_ids": [
-          1548,
-          1545
+        "drop_blocks": [
+          {
+            "from": "DRAMATIS PERSONAE\\.\\n\\nEight persons may easily play it\\.",
+            "to": "INDUCTION\\."
+          }
         ],
+        "expected_words": 27000,
+        "gutenberg_ids": [],
         "id": "locrine_mucedorus",
-        "n_chars": 173162,
-        "n_words": 29945,
+        "n_chars": 170226,
+        "n_words": 30124,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 653,
+          "notes": [
+            "1 blocks opening 'DRAMATIS PERSONAE\\.\\n\\nEight persons may easily play it\\.' removed: 75 words"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 111,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "LOCRINE MUCEDORUS BY SHAKESPEARE",
-        "sha256": "984438bc4a9da51afafb897059e132e10524045fbdccf87847f053aaca31a7f9",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1548",
-          "https://www.gutenberg.org/ebooks/1545"
-        ],
+        "sha256": "a8c8794458ec3055b07beb338ab79244aaa397fdd6402d915fb06d417c2a7c5f",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Locrine Mucedorus by Shakespeare.txt",
+        "supplied_sha256": "f8a3719e3c9c8427b7bd5e23b568a59986c31fb03fe259b349ff598c773bdc84",
         "title": "Locrine / Mucedorus"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1510
-        ],
+        "gutenberg_ids": [],
         "id": "loves_labours_lost",
-        "n_chars": 129032,
-        "n_words": 22523,
+        "n_chars": 137785,
+        "n_words": 22784,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 182,
+          "notes": [
+            "5 licence notices removed from inside the text"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 103,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "LOVE_S LABOUR_S LOST",
-        "sha256": "b88f8cecd7f2da88e795bb3e9aab4ab40b728650de886d5fd9e2a46e63e737bd",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1510"
-        ],
+        "sha256": "aa409ec169bb9479297a29eb3fd379c02200714cfa9dc7a0091861c694e68ed8",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Love_s Labour_s Lost.txt",
+        "supplied_sha256": "86772a98f3a1bf5d2c46579c768794f0a99c560636d97bbb1284398169ffe5ea",
         "title": "Love's Labour's Lost"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1530
-        ],
+        "gutenberg_ids": [],
         "id": "measure_for_measure",
-        "n_chars": 127663,
-        "n_words": 22836,
+        "n_chars": 135532,
+        "n_words": 22779,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 222,
+          "removed_contents": false,
+          "removed_front_matter_words": 94,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "MEASURE FOR MEASURE",
-        "sha256": "a090f70c2ea08ff784927bda1748f4f5156670b3dc7ff0f4f0208d9ff3d8df62",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1530"
-        ],
+        "sha256": "ac11dfc66f5d53e6019eb4224315d801ffb3bf9a30a315382c100e8d75058a31",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/MEASURE FOR MEASURE.txt",
+        "supplied_sha256": "dada80c934b91b67a5bb8c29e3455ed4b8a74e36588f667955601d55dfa9ca9b",
         "title": "Measure for Measure"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1515
-        ],
+        "gutenberg_ids": [],
         "id": "merchant_of_venice",
-        "n_chars": 122172,
-        "n_words": 22155,
+        "n_chars": 131144,
+        "n_words": 22125,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 283,
+          "removed_contents": false,
+          "removed_front_matter_words": 124,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "MERCHANT OF VENICE",
-        "sha256": "c8d402909a300529415a65f0ddd37b01c249d7833e6651fede6180ec85af7d15",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1515"
-        ],
+        "sha256": "52602bfd200f6a6896bea00f1d37cc20b0b52c1cf38305f692435015159baa11",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Merchant of Venice.txt",
+        "supplied_sha256": "45910e8dfc3be4d0b51666fc170c18b7779db128a3c5e1c5290973ffa13f57a8",
         "title": "The Merchant of Venice"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1519
-        ],
+        "gutenberg_ids": [],
         "id": "much_ado_about_nothing",
-        "n_chars": 123804,
-        "n_words": 22525,
+        "n_chars": 128124,
+        "n_words": 22354,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 202,
+          "removed_contents": false,
+          "removed_front_matter_words": 94,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "MUCH ADO ABOUT NOTHING",
-        "sha256": "95432fdf9f3905230eda2b8d40c03996a3c490cb417f647f30df04bd82e40abc",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1519"
-        ],
+        "sha256": "dd3a67381bfca5b90c345c13c0cbeea61a8593428977281af12a305a67ac4bca",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/MUCH ADO ABOUT NOTHING.txt",
+        "supplied_sha256": "095f5397b6929ec279d53ae5042121b07e1645b0cc0ffefb418b377b2389512f",
         "title": "Much Ado about Nothing"
       },
       {
         "expected_words": 18000,
-        "gutenberg_ids": [
-          1537
-        ],
+        "gutenberg_ids": [],
         "id": "pericles",
-        "n_chars": 110902,
-        "n_words": 19533,
+        "n_chars": 108195,
+        "n_words": 19513,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 312,
+          "removed_contents": false,
+          "removed_front_matter_words": 101,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "PERICLES PRINCE OF TYRE",
-        "sha256": "c48ff30efe5e4186207a12ac6029b20103fdb1c75856bf51a90a70143e445cbf",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1537"
-        ],
+        "sha256": "d4bd7b6b3e2e9bb3df1b6c0e6c556c6fc6002da277802e1a1d1d86df3bef2648",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/PERICLES PRINCE OF TYRE.txt",
+        "supplied_sha256": "966e35681076bf7d9348f3e93b1b79ea806316f614f401a0df2515d6c01d7b88",
         "title": "Pericles, Prince of Tyre"
       },
       {
         "apocryphal": true,
         "expected_words": 19000,
-        "gutenberg_ids": [
-          1788
-        ],
+        "gutenberg_ids": [],
         "id": "sir_john_oldcastle",
-        "n_chars": 128539,
-        "n_words": 23092,
+        "n_chars": 126186,
+        "n_words": 22987,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 293,
+          "removed_front_matter_words": 271,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "SIR JOHN OLDCASTLE BY SHAKESPEARE",
-        "sha256": "ef2d82893f2f4de10bbd463f691576d139f3a8123057ed66ee4b9a88ea674523",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1788"
-        ],
+        "sha256": "493ce0b95700656cc0ca00a24083aae8dc8e7a339e8aca437105dcf75ddcb565",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Sir John Oldcastle by Shakespeare.txt",
+        "supplied_sha256": "ec25db0405bbea1fb7aedf70e866c25f3d0a22b9a768fc5f975bd1350f849cfd",
         "title": "Sir John Oldcastle"
       },
       {
         "apocryphal": true,
         "expected_words": 18000,
-        "gutenberg_ids": [
-          1547
-        ],
+        "gutenberg_ids": [],
         "id": "sir_thomas_more",
-        "n_chars": 118775,
-        "n_words": 21354,
+        "n_chars": 116563,
+        "n_words": 21191,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
@@ -1039,44 +1079,43 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "SIR THOMAS MORE BY SHAKESPEARE",
-        "sha256": "23776cfc18a70baca674ed187f472459e82cb5bd6767e242baa7dccce93e4bc5",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1547"
-        ],
+        "sha256": "605b4cabb299e6ba97a15fe3ec0aefe46f00c775468cb7edd17f59ee4fd47a95",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Sir Thomas More by Shakespeare.txt",
+        "supplied_sha256": "e478a3aad19b29673c3414b395de7baa86ec53dabd2ca6286f117b7dee9c18c4",
         "title": "Sir Thomas More"
       },
       {
         "expected_words": 15000,
-        "gutenberg_ids": [
-          1504
-        ],
+        "gutenberg_ids": [],
         "id": "the_comedy_of_errors",
-        "n_chars": 89137,
-        "n_words": 16069,
+        "n_chars": 93505,
+        "n_words": 16070,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 159,
+          "notes": [
+            "10 editor's notes blocks opening 'NOTES:' removed: 3058 words"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 127,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
+        "notes_heading": "  NOTES:",
         "paper_title": "THE COMEDY OF ERRORS",
-        "sha256": "fb7dda28b4a2e9a39fda7fca2bce72cb59ed1f2ed327f9dbf46338b4b41a08d9",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1504"
-        ],
+        "sha256": "abaf18a5fa37eafcda6dc3d04b22f8840e52c25f682b1b72e3f38c6a875aff91",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/The Comedy of Errors.txt",
+        "supplied_sha256": "b05e478c2cc7e35daee4b778bab414069a98e2f27fd7e222c26739f64a2d5ca6",
         "title": "The Comedy of Errors"
       },
       {
         "apocryphal": true,
         "expected_words": 15000,
-        "gutenberg_ids": [
-          1736
-        ],
+        "gutenberg_ids": [],
         "id": "the_life_and_death_of_lord_cromwell",
-        "n_chars": 83424,
-        "n_words": 15219,
+        "n_chars": 81740,
+        "n_words": 15156,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
@@ -1086,91 +1125,83 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE LIFE AND DEATH OF THE LORD CROMWELL BY SHAKESPEARE",
-        "sha256": "d41188e848d61691d34acb890b793b547eaca4024e0ce5e9f05e0da6495cdba9",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1736"
-        ],
+        "sha256": "220dca1b07ce2fb5ea30e39b594585aeed9baa5f1b3313707fb2472b04d2b0d6",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/The Life and Death of the Lord Cromwell by Shakespeare.txt",
+        "supplied_sha256": "34ffa54c68d0ca5e61dc1c4fa9549c332146516823e9fedc358da1cdc5db8706",
         "title": "Thomas Lord Cromwell"
       },
       {
         "apocryphal": true,
         "expected_words": 12000,
-        "gutenberg_ids": [
-          4774
-        ],
+        "gutenberg_ids": [],
         "id": "the_merry_devil_of_edmonton",
-        "n_chars": 69482,
-        "n_words": 12396,
+        "n_chars": 68159,
+        "n_words": 12338,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 380,
+          "removed_front_matter_words": 382,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE MERRY DEVIL OF EDMONTON BY SHAKESPEARE",
-        "sha256": "da56b096503aa2d852b25aaa1c3edfb9ece14d4b1d2474bd0d85955486ab27b0",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/4774"
-        ],
+        "sha256": "9e2eaf5fb9886719c68f7484c0f9ed659fd376d4ff27fb1fc71a25c969e975a5",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/The Merry Devill of Edmonton by Shakespeare.txt",
+        "supplied_sha256": "78844be36c94eb6cddf6c3d54b1d266a51ff710bb9190c800248a17236a6e9d6",
         "title": "The Merry Devil of Edmonton"
       },
       {
         "expected_words": 22000,
-        "gutenberg_ids": [
-          1517
-        ],
+        "gutenberg_ids": [],
         "id": "the_merry_wives_of_windsor",
-        "n_chars": 131265,
-        "n_words": 23607,
+        "n_chars": 137134,
+        "n_words": 23257,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 292,
+          "removed_contents": false,
+          "removed_front_matter_words": 103,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE MERRY WIVES OF WINDSOR",
-        "sha256": "229c87e1e463425c403fd5a9ffdd300c51fc552471669b9da518c2845d11d476",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1517"
-        ],
+        "sha256": "c69c5e50472ba4516661116485977068399e9601b880b9cd6944f5cf26799cde",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE MERRY WIVES OF WINDSOR.txt",
+        "supplied_sha256": "874c79a98db4f0cc1b6ff339986940653db44e81d31376e16ac361df4632153c",
         "title": "The Merry Wives of Windsor"
       },
       {
         "expected_words": 26000,
-        "gutenberg_ids": [
-          1528
-        ],
+        "gutenberg_ids": [],
         "id": "the_history_of_troilus_and_cressida",
-        "n_chars": 159076,
-        "n_words": 27537,
+        "n_chars": 169384,
+        "n_words": 27425,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 284,
+          "removed_contents": false,
+          "removed_front_matter_words": 112,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE HISTORY OF TROILUS AND CRESSIDA",
-        "sha256": "13e4bc555f717da54bf28fd54e56e0b88d9263c8c6e0d93ec4c2c7aa81158d0e",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1528"
-        ],
+        "sha256": "a508d5987a7b1d783bd16dacfb39ca02e9c3d5ffbff71ce9a10807129101dae4",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE HISTORY OF TROILUS AND CRESSIDA.txt",
+        "supplied_sha256": "d7a537e44f31ba13900caf649ce68e6b1f45e64548e1432f76b0167eb280c49a",
         "title": "Troilus and Cressida"
       },
       {
         "apocryphal": true,
         "expected_words": 16000,
-        "gutenberg_ids": [
-          4031
-        ],
+        "gutenberg_ids": [],
         "id": "the_london_prodigal",
-        "n_chars": 94601,
-        "n_words": 17082,
+        "n_chars": 93057,
+        "n_words": 17012,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
@@ -1180,47 +1211,49 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE LONDON PRODIGAL",
-        "sha256": "8e93626c0860d44d23cd2c822aeb0cdee4998d07e255e2321d45988a0610bd2b",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/4031"
-        ],
+        "sha256": "a68a4dbbe78d9a21136baf69ef716198b4a58c5ab2e9085f6154349bfbec3f02",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/The London Prodigal.txt",
+        "supplied_sha256": "c0669628d59d34b5459177f7dcef5b7db2dc2a27d5f37d8d676b4e8abe385b59",
         "title": "The London Prodigal"
       },
       {
         "apocryphal": true,
         "expected_words": 16000,
-        "gutenberg_ids": [
-          4214
-        ],
+        "gutenberg_ids": [],
         "id": "the_puritan_widow",
-        "n_chars": 112017,
-        "n_words": 20226,
+        "n_chars": 110098,
+        "n_words": 19857,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
           "removed_contents": false,
-          "removed_front_matter_words": 119,
+          "removed_front_matter_words": 120,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE PURITAINE WINDOW BY SHAKESPEARE",
-        "sha256": "8b41c8215feeb45278f8edb3e62233d4d2d2473ef88c45cb4c9650f9d03478ec",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/4214"
-        ],
+        "sha256": "cf5bbbe7cbde0131a37af9820d21a66358df73f9937f5f2782d9b32e60b45635",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/The Puritaine Widdow by Shakespeare.txt",
+        "supplied_sha256": "a336e114fc09fe8244f4ecac133db39aab0085a015ddac2c89308acf33b71be6",
         "title": "The Puritan Widow"
       },
       {
-        "expected_words": 13000,
-        "gutenberg_ids": [
-          1505
+        "drop_lines": [
+          "by William Shakespeare",
+          "\\s*WILLIAM SHAKESPEARE\\."
         ],
+        "expected_words": 13000,
+        "gutenberg_ids": [],
         "id": "the_rape_of_lucrece",
-        "n_chars": 88471,
-        "n_words": 15044,
+        "n_chars": 86024,
+        "n_words": 15020,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching 'by William Shakespeare' removed: 3 words",
+            "1 lines matching '\\s*WILLIAM SHAKESPEARE\\.' removed: 2 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1229,369 +1262,352 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE RAPE OF LUCRECE",
-        "sha256": "0b70dc7282e8eaed3fb4f7fb8b1fa24e5ad5ed343457ee3a2136a2a47301cc04",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1505"
-        ],
+        "sha256": "cb9c1e32254c741b0ab263d40d8dbbed515279fd14fe8db1e2bfea4b812ba36a",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE RAPE OF LUCRECE.txt",
+        "supplied_sha256": "dc0d01f2f76fc8b7ea9eda82d5579e84914533d9ea9cc0e03066d0082312ed25",
         "title": "The Rape of Lucrece"
       },
       {
         "expected_words": 21000,
-        "gutenberg_ids": [
-          1508
-        ],
+        "gutenberg_ids": [],
         "id": "the_taming_of_the_shrew",
-        "n_chars": 124922,
-        "n_words": 22110,
+        "n_chars": 132913,
+        "n_words": 22061,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 211,
+          "removed_contents": false,
+          "removed_front_matter_words": 98,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TAMING OF THE SHREW",
-        "sha256": "aba413bc39ed742094df7ec6964fb0437ea8c43511c25eb6c24bad98acaa96ba",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1508"
-        ],
+        "sha256": "562595867caef9a4534bd0a910635e65363e9b0263ac5a475c72d48d9dab5a33",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TAMING OF THE SHREW.txt",
+        "supplied_sha256": "5761f5e0d39f0ea5d536f20cedf471edd246d3c4394da91514485e7c51e91e5c",
         "title": "The Taming of the Shrew"
       },
       {
         "expected_words": 16000,
-        "gutenberg_ids": [
-          1540
-        ],
+        "gutenberg_ids": [],
         "id": "the_tempest",
-        "n_chars": 99937,
-        "n_words": 17492,
+        "n_chars": 106762,
+        "n_words": 17322,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 186,
+          "removed_contents": false,
+          "removed_front_matter_words": 93,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TEMPEST",
-        "sha256": "f9b79eb1a8ee7953aa75a2aa924fe3c018556a30aa9fe077219a452e7e4944c6",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1540"
-        ],
+        "sha256": "f56253a28d4b54f4c553ad5bac0c00adec2bee53ef95b064613d6d75f6ec08fd",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TEMPEST.txt",
+        "supplied_sha256": "78794527301eb4f231782f52df254326c54f28dfec68cca9cdb46b66631f2d94",
         "title": "The Tempest"
       },
       {
         "expected_words": 18000,
-        "gutenberg_ids": [
-          1536
-        ],
+        "gutenberg_ids": [],
         "id": "the_life_of_timon_of_athens",
-        "n_chars": 112370,
-        "n_words": 19640,
+        "n_chars": 119350,
+        "n_words": 19545,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 288,
+          "removed_contents": false,
+          "removed_front_matter_words": 89,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE LIFE OF TIMON OF ATHENS",
-        "sha256": "b328e9b307b4681c8257c1eb591d7b67986f013d980417478f84f18d6653b2f7",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1536"
-        ],
+        "sha256": "2cba1fb3ccbcfdea11972c4446e70969f0fb101c674377afae8fe1b8c18fa4a9",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE LIFE OF TIMON OF ATHENS.txt",
+        "supplied_sha256": "ac21df2a3d8af432df892bea912fc2d585ad9caf373c7ff969e46e0fbaeb2251",
         "title": "Timon of Athens"
       },
       {
-        "expected_words": 25000,
-        "gutenberg_ids": [
-          1534
+        "drop_lines": [
+          "ACT_\\d+\\|SC_\\d+"
         ],
+        "expected_words": 25000,
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_antony_and_cleopatra",
-        "n_chars": 153062,
-        "n_words": 26481,
+        "n_chars": 165395,
+        "n_words": 26269,
         "normalization": {
           "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 470,
+          "notes": [
+            "31 lines matching 'ACT_\\d+\\|SC_\\d+' removed: 31 words"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 162,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF ANTONY AND CLEOPATRA",
-        "sha256": "2ef07664fa1f8fd0fcb69f225e02c8d23979cdeaf40790f6e7cc40ffbd1387a0",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1534"
-        ],
+        "sha256": "fa1c05126239602bb1435dd585a00d498651f6aad6f352372b3fdbf642611e41",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF ANTONY AND CLEOPATRA.txt",
+        "supplied_sha256": "dfe8a629443327247da86981d3d86acea3902f36c52d5118d3ed5f6bcb0f20cf",
         "title": "Antony and Cleopatra"
       },
       {
         "expected_words": 28000,
-        "gutenberg_ids": [
-          1535
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_coriolanus",
-        "n_chars": 167842,
-        "n_words": 29437,
+        "n_chars": 178017,
+        "n_words": 29104,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 325,
+          "removed_contents": false,
+          "removed_front_matter_words": 111,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF CORIOLANUS",
-        "sha256": "db0b3d1653ec47c95a672d5d67882bf9b209777094db6072a324a4c58f149d2a",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1535"
-        ],
+        "sha256": "730aeb078ff72c8157d29107f2c7e0df8fe4e2e566431a3ee9b0081900a6e704",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF CORIOLANUS.txt",
+        "supplied_sha256": "738bb98cb8570d4ed93141828d9f412f86b29b127909b2e5ed3d458f4c503983",
         "title": "Coriolanus"
       },
       {
         "expected_words": 30000,
-        "gutenberg_ids": [
-          1524
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_hamlet",
-        "n_chars": 180414,
-        "n_words": 31926,
+        "n_chars": 190392,
+        "n_words": 31852,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 253,
+          "removed_contents": false,
+          "removed_front_matter_words": 104,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF HAMLET PRINCE OF DENMARK",
-        "sha256": "76128f09a55e6e2de6f39257c8c020dd89e215273a86d766ca7abecb4e6f23ef",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1524"
-        ],
+        "sha256": "c657480ec7ac5d09ebca3b4aba46f00656df146df9600988ddaa195b6e04d95f",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF HAMLET PRINCE OF DENMARK.txt",
+        "supplied_sha256": "7e8d5dccd73749286895b94f8e12636c1a723ed7289d7518efb471e8aaa0d6e6",
         "title": "Hamlet"
       },
       {
         "expected_words": 19000,
-        "gutenberg_ids": [
-          1522
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_julius_caesar",
-        "n_chars": 117340,
-        "n_words": 20777,
+        "n_chars": 124627,
+        "n_words": 20681,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 281,
+          "removed_contents": false,
+          "removed_front_matter_words": 189,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF JULIUS CAESAR",
-        "sha256": "cea9d0a5af0443a328ba54ea82171ed6ecf9b962ca026fd227b8f13eee83adaf",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1522"
-        ],
+        "sha256": "2aa9d4b9d657d51ff05720574eedaef0722b5f56876b49b2017ec947687833e9",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF JULIUS CAESAR.txt",
+        "supplied_sha256": "14e440f72d8da713f60e1c33dda68b3b13341a2e226f10d9e825dbe34cfcd391",
         "title": "Julius Caesar"
       },
       {
         "expected_words": 26000,
-        "gutenberg_ids": [
-          1532
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_king_lear",
-        "n_chars": 156987,
-        "n_words": 27466,
+        "n_chars": 168557,
+        "n_words": 27422,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 312,
+          "removed_contents": false,
+          "removed_front_matter_words": 91,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF KING LEAR",
-        "sha256": "d073e072a7d099031dd4bbf33a462219611362ee5a3e35b249c6e99ef7c59604",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1532"
-        ],
+        "sha256": "f2739940c5eefcd553fd128855158e5dab1886defc91d65b187527da1a060755",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF KING LEAR.txt",
+        "supplied_sha256": "19d2671e783e8884aa4de065219e177f776882913ce3e8c6932dcdecfd9dce82",
         "title": "King Lear"
       },
       {
         "expected_words": 17000,
-        "gutenberg_ids": [
-          1533
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_macbeth",
-        "n_chars": 104824,
-        "n_words": 18255,
+        "n_chars": 112394,
+        "n_words": 18082,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 369,
+          "removed_contents": false,
+          "removed_front_matter_words": 151,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF MACBETH",
-        "sha256": "351235af39da411fbc7976db5ef48d366e1ee11425f470c3e05af3ab26360ca6",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1533"
-        ],
+        "sha256": "afae664498a0870e315f7505bc5f3f5e84ff70fe0bcc24964d891c514648d8e2",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF MACBETH.txt",
+        "supplied_sha256": "fcfe936647df11f4f95de13c8b05396a31711090f2784e36808b3018633b8d20",
         "title": "Macbeth"
       },
       {
         "expected_words": 26000,
-        "gutenberg_ids": [
-          1531
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_othello",
-        "n_chars": 156444,
-        "n_words": 27871,
+        "n_chars": 171892,
+        "n_words": 27773,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 212,
+          "removed_contents": false,
+          "removed_front_matter_words": 93,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF OTHELLO MOOR OF VENICE",
-        "sha256": "b583cca1a849ca7f1d5d6b8a109d65cb09b9d56b4cf4c966022d626305615b8c",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1531"
-        ],
+        "sha256": "789fa4c76ecfcf2833890ed9eb49a25e7e5a303c4f6643c50cffa107335aa24f",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF OTHELLO MOOR OF VENICE.txt",
+        "supplied_sha256": "37e2c99c8e836944f55007f3618d958555e694f5d72de5e4c53b802e8868b59c",
         "title": "Othello"
       },
       {
         "expected_words": 24000,
-        "gutenberg_ids": [
-          1513
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_romeo_and_juliet",
-        "n_chars": 142853,
-        "n_words": 25628,
+        "n_chars": 150749,
+        "n_words": 25525,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 436,
+          "removed_contents": false,
+          "removed_front_matter_words": 264,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF ROMEO AND JULIET",
-        "sha256": "9a3350f652ed971e8038a2adfc484a602e03796cb4c747d5cc8474449161ca26",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1513"
-        ],
+        "sha256": "b20187a948a522e67dc625ac1d501d04a705c548dc781a2816d1e9b17c0c41be",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF ROMEO AND JULIET.txt",
+        "supplied_sha256": "32afec79128e3cedfb26e720e79c57bab8ad43d970d96184be43d21e02474ef6",
         "title": "Romeo and Juliet"
       },
       {
         "expected_words": 20000,
-        "gutenberg_ids": [
-          1507
-        ],
+        "gutenberg_ids": [],
         "id": "the_tragedy_of_titus_andronicus",
-        "n_chars": 121467,
-        "n_words": 21491,
+        "n_chars": 130100,
+        "n_words": 21516,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 268,
+          "removed_contents": false,
+          "removed_front_matter_words": 118,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TRAGEDY OF TITUS ANDRONICUS",
-        "sha256": "411044b70402d6345ecf1bfea92de3e16994258a316a72fafabe626edbcc34b8",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1507"
-        ],
+        "sha256": "8b9414dcaebfb1cdc213f09ec40ff97ac29c9f4adfaad32a66a51dae9a383c91",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TRAGEDY OF TITUS ANDRONICUS.txt",
+        "supplied_sha256": "daf89d849e5adbf28d24741dcb50548d4e92fd0b3c49048f450ec0be4d4c6fd5",
         "title": "Titus Andronicus"
       },
       {
         "expected_words": 17000,
-        "gutenberg_ids": [
-          1509
-        ],
+        "gutenberg_ids": [],
         "id": "the_two_gentlemen_of_verona",
-        "n_chars": 102655,
-        "n_words": 18347,
+        "n_chars": 107598,
+        "n_words": 18194,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 255,
+          "removed_contents": false,
+          "removed_front_matter_words": 98,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TWO GENTLEMEN OF VERONA",
-        "sha256": "539cd45cfb4945cb48f47bf9b512347a24379e5436eaa1c3152b695597736a6c",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1509"
-        ],
+        "sha256": "ba2fbd236219a3c2e93c308e76ff9dca9c93196bea704a49886b29a313e859f6",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE TWO GENTLEMEN OF VERONA.txt",
+        "supplied_sha256": "52b9367cdd8f1b7ebe6ac9bc434e6921f93e3da9c87979673db1a1619195cef9",
         "title": "The Two Gentlemen of Verona"
       },
       {
         "apocryphal": true,
         "expected_words": 25000,
-        "gutenberg_ids": [
-          1506
-        ],
+        "gutenberg_ids": [],
         "id": "the_two_noble_kinsmen",
-        "n_chars": 144651,
-        "n_words": 25839,
+        "n_chars": 141063,
+        "n_words": 25348,
         "normalization": {
-          "front_matter_rule": "after_cast_list",
-          "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 224,
-          "removed_persons": true,
+          "front_matter_rule": "none",
+          "notes": [
+            "starts at 'PROLOGVE.': 185 words before it removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE TWO NOBLE KINSMEN BY SHAKESPEARE",
-        "sha256": "c3dbc2bf0c6cdc501180471ea1fafb76326e0151b5c03d56851d501806b07e45",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1506"
-        ],
+        "sha256": "12a2da57b892b84ff003987bae9c8d231df54add42aa834f3e4eca5113362189",
+        "source_urls": [],
+        "start_at": "PROLOGVE.",
+        "supplied_file": "data/supplied/shakespeare/The Two Noble Kinsmen by Shakespeare.txt",
+        "supplied_sha256": "02127de006f7fb3e62cb17b3046bf619da7a8434503863814a405d3a3212c2ea",
         "title": "The Two Noble Kinsmen"
       },
       {
         "expected_words": 25000,
-        "gutenberg_ids": [
-          1539
-        ],
+        "gutenberg_ids": [],
         "id": "the_winters_tale",
-        "n_chars": 145741,
-        "n_words": 26013,
+        "n_chars": 154920,
+        "n_words": 25841,
         "normalization": {
           "front_matter_rule": "after_cast_list",
           "notes": [],
-          "removed_contents": true,
-          "removed_front_matter_words": 262,
+          "removed_contents": false,
+          "removed_front_matter_words": 108,
           "removed_persons": true,
           "removed_transcriber_notes": 0
         },
         "paper_title": "THE WINTERS TALE",
-        "sha256": "030a0b3d1876eb4f5c9e2bde34c34dacceba2c20d125d9d14bedfc8bcd80b0aa",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1539"
-        ],
+        "sha256": "e09aa52a4ce737c5f1a8e2ff03da08257636ec31344c3046f9c95a3b74811746",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/THE WINTERS TALE.txt",
+        "supplied_sha256": "ebee9b32c4b446bb71cf484ec04785de2d3b725177c906fdd79b00cf14edb884",
         "title": "The Winter's Tale"
       },
       {
-        "expected_words": 9000,
-        "gutenberg_ids": [
-          1045
+        "drop_lines": [
+          "1593",
+          "\\s*William Shakespeare"
         ],
+        "expected_words": 9000,
+        "gutenberg_ids": [],
         "id": "venus_and_adonis",
-        "n_chars": 59923,
-        "n_words": 10199,
+        "n_chars": 57592,
+        "n_words": 9883,
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
+            "1 lines matching '1593' removed: 1 words",
+            "1 lines matching '\\s*William Shakespeare' removed: 2 words",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -1600,10 +1616,10 @@
           "removed_transcriber_notes": 0
         },
         "paper_title": "VENUS AND ADONIS",
-        "sha256": "12251bea61fd4525c199e158d4f3155dc2c7cc734e8e7bd249b8473d4643a4dd",
-        "source_urls": [
-          "https://www.gutenberg.org/ebooks/1045"
-        ],
+        "sha256": "531ca3cf85df92eb12d65ed59448f5afe2ece0091090c7bdbba52c3cd3a005ce",
+        "source_urls": [],
+        "supplied_file": "data/supplied/shakespeare/Venus and Adonis.txt",
+        "supplied_sha256": "cf28f94f0dcd918b47cd26cef83749035cc0002cb08405d4b86b0401b37d8fe4",
         "title": "Venus and Adonis"
       }
     ]
@@ -1611,8 +1627,8 @@
   "speaker_prefixes": "kept",
   "stage_directions": "kept",
   "totals": {
-    "n_chars": 6029736,
+    "n_chars": 6255021,
     "n_texts": 49,
-    "n_words": 1065092
+    "n_words": 1056432
   }
 }

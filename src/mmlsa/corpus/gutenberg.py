@@ -30,6 +30,18 @@ END_MARKER = re.compile(
 RESIDUAL_MARKER = re.compile(r"PROJECT GUTENBERG", re.IGNORECASE)
 """Any surviving mention in a normalized file means the strip did not do its job."""
 
+LICENCE_NOTICE = re.compile(r"^[ \t]*<<[^<>]*?PROJECT GUTENBERG[^<>]*?>>[ \t]*$", re.MULTILINE)
+"""A licence notice set between the acts of an older Gutenberg edition, as in::
+
+    <<THIS ELECTRONIC VERSION OF THE COMPLETE WORKS OF ... IS COPYRIGHT 1990-1993 BY WORLD
+    LIBRARY, INC., AND IS PROVIDED BY PROJECT GUTENBERG ETEXT OF CARNEGIE MELLON UNIVERSITY
+    WITH PERMISSION. ...>>
+
+The older complete-works file repeats it inside the text rather than around it, so the start and
+end markers never see it. The double angle brackets delimit it exactly, and it must name the
+project, so dialogue cannot match.
+"""
+
 MIRRORS = (
     "https://www.gutenberg.org/cache/epub/{id}/pg{id}.txt",
     "https://www.gutenberg.org/files/{id}/{id}-0.txt",
@@ -114,6 +126,12 @@ def strip_boilerplate(text: str, *, source: str = "") -> str:
     if not body.strip():
         raise GutenbergError(f"the region between the Gutenberg markers is empty{label}")
     return body
+
+
+def strip_licence_notices(text: str) -> tuple[str, int]:
+    """Remove every licence notice set inside a text, and say how many there were."""
+    stripped, removed = LICENCE_NOTICE.subn("", text)
+    return stripped, removed
 
 
 def has_residual_marker(text: str) -> bool:

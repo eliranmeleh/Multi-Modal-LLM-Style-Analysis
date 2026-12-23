@@ -90,7 +90,7 @@ noise:
 
 llm:
   provider: "gemini"           # gemini | openai | anthropic | fake | replay
-  model_id: null               # null uses the provider default; pin a dated snapshot for real runs
+  model_id: null               # null uses the provider default; full.yaml and poc.yaml pin theirs
   temperature: 0.0
   mode: "live"                 # live | replay | refresh
   cache_dir: "cache"

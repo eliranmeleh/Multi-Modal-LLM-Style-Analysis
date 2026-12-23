@@ -261,6 +261,19 @@ def test_the_summary_separates_cached_from_live(ledger: Ledger) -> None:
     assert summary.failed == 1
 
 
+def test_a_replayed_failure_is_neither_live_nor_cached(ledger: Ledger) -> None:
+    """#65: a replay repeats a recorded failure with attempt 0, and sends nothing to do it."""
+    ledger.append(entry(cached=True))
+    ledger.append(
+        entry(status="failed", response=None, cached=False, attempt=0, creation_id="text_b")
+    )
+
+    summary = summarize(read_ledger(ledger.path))
+
+    assert (summary.total, summary.cached, summary.live, summary.replayed) == (2, 1, 0, 1)
+    assert summary.failed == 1
+
+
 def test_the_summary_totals_tokens_and_groups_by_tag(ledger: Ledger) -> None:
     """What a run report states about scale."""
     ledger.append(entry())

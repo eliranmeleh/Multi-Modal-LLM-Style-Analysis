@@ -220,7 +220,7 @@ configs/<experiment>.yaml --> Config (validated, inherited, hashed into the run 
 | Part of `src/mmlsa/` | Responsibility (Appendix 2 gives the detail) |
 |---|---|
 | `cli.py`, `config.py`, `settings.py` | Commands; configuration with inheritance, overrides and a hash |
-| `corpus/` | Gutenberg download, cleaning, checksummed manifest |
+| `corpus/` | Gutenberg download or supplied file, cleaning, checksummed manifest |
 | `chunking.py`, `distance/` | Step 2; Step 4 (tokenizer, FWED, metric registry) |
 | `pipeline/` | Steps 1, 3, 5 and 6, the profile source check, noise selection, the orchestrator |
 | `llm/` | Provider protocol, cache, ledger, runner; Gemini, OpenAI, Anthropic, fake and replay providers |
@@ -423,7 +423,17 @@ what the plays share, and the plays fell in the predicted order. On 4 December, 
 scheduled, we adopted the recorded proposals as team decisions (I42 to I47, Section 6.14), sent them to
 the supervisors for confirmation, and ran the pilot once more without noise (F-17, Section 7.5).
 
-### 4.8 How we worked as a team
+### 4.8 Meeting 2 and the paper's own corpus
+
+At the second meeting, on 9 December, Prof. Volkovich gave us the folder of texts the 2025 paper
+analysed and asked us to work on it, to calibrate the parameters, and to produce results on the whole
+corpus first, with corrections and further experiments after (I48, I49, Q25). We read the 51 files one
+by one before using them (F-18, Section 6.15): two ran on into a second play, one carried an editor's
+textual notes, three opened in a way our cleaning rules missed, and one, "text to classify", was The
+Sonnets, which joined the held-out set. The corpus now differs from our reconstruction mostly in
+edition, and the question of which editions the paper used (Q12, Q13) is closed.
+
+### 4.9 How we worked as a team
 
 Since 24 November we follow a written agreement: every task is an issue with its own branch; every
 change reaches `main` through a pull request that the other student reviews; review points are
@@ -454,7 +464,7 @@ recording what surprised us.
 | ruff, mypy | Linting, formatting, static type checking |
 | Git, GitHub, GitHub Actions | Version control, issues and reviewed pull requests, CI on Python 3.11 and 3.13, release archives |
 | Google Colab, Google Drive, Google AI Studio | Notebook environment; durable storage for results and saved answers; API key, quota and billing |
-| Project Gutenberg | Source of the corpus and of the foreign texts |
+| Project Gutenberg | Source of the foreign texts; the editions behind the corpus files the supervisors supplied |
 
 ## 6. Challenges, decisions and reasons
 
@@ -506,7 +516,12 @@ check to the opening of the response (I27) was not enough, because a rewrite ope
 in the pilot every rejected rewrite was the passage's own words, and Macbeth lost chunks in every run.
 *Decision:* a marker counts only when the original passage does not contain it (I35). *Reason:* chunks
 were discarded according to their content, which biases a creation's sample. As F-10 notes, 612
-offline tests could not catch this, because we had written the test refusals ourselves.
+offline tests could not catch this, because we had written the test refusals ourselves. The first run
+of record found a third form: a chunk that opens mid-line with "cannot forgive", whose rewrite restored
+the "I" (#64). *Decision:* a marker counts only when the task follows it closely in the same sentence,
+"I cannot rewrite this passage" (I50). *Reason:* measured on every stored rewrite of that run and every
+sentence of the corpus that holds a marker, the rule rejects no dialogue and still catches every
+refusal form we know.
 
 **6.7 An em dash that hid a function word.** *Problem:* the original "There - on my conscience" came
 back as "There—on my conscience"; splitting on whitespace kept "There—on" as one token, so `on` left
@@ -565,6 +580,18 @@ awaiting their confirmation, and sent them to the supervisors. *Reason:* each pr
 or argued in the repository, a change after the run costs one rerun (about $40), and waiting cost the
 semester's time.
 
+**6.15 A corpus folder that needed reading.** *Problem:* the paper's own files, which replaced our
+reconstruction (I48), were not all clean: `KING JOHN.txt` went on into the whole of The Merchant of
+Venice and the Midsummer Night's Dream file into King Richard II, both plays the folder also holds
+separately; The Comedy of Errors came from a critical edition with some 3,000 words of textual notes
+after its scenes; three files opened in ways our front-matter rules did not recognise. Used as given,
+two creations would have carried a second play's style and two plays would have been counted twice.
+*Decision:* commit the folder byte for byte, and declare for each file that needs it the line where
+its work begins, where another work begins, or how its notes open; the build refuses any such line
+that is not found exactly once, and the manifest records every step with the words it removed (F-18).
+*Reason:* the files are the record of what the supervisors gave us, so they stay unchanged, and a
+declared cut can be checked by a reader where a guessed one could not.
+
 ## 7. Results and conclusions
 
 ### 7.1 What is measured so far
@@ -576,9 +603,12 @@ places for the run of record).
 
 ### 7.2 The corpus
 
-The 49 creations measure 1,065,092 words, above the specification's estimate of 0.9 to 1.0 million.
-Speaker prefixes, stage directions and headings, kept identically for every text, are 10.2 per cent of
-it, and the spoken text alone, 956,416 words, matches the estimate (F-00). Packing whole creations under
+Since 9 December the 49 creations are the reference paper's own files (I48); they measure 1,058,194
+words and differ from our earlier reconstruction mostly in edition: the median creation's share of
+function words moved by 0.09 points (F-18). The reconstruction measured 1,065,092 words, above the
+specification's estimate of 0.9 to 1.0 million; speaker prefixes, stage directions and headings, kept
+identically for every text, were 10.2 per cent of it, and the spoken text alone, 956,416 words, matched
+the estimate (F-00). Packing whole creations under
 70 per cent of a one-million-token window needs three extraction calls (F-00b).
 
 ### 7.3 Model comparison, M9
@@ -718,7 +748,7 @@ name its run id, and its numbers will come from `python -m mmlsa report`.
 | Long-context rewrite fidelity | `P` kept in the faithful range; the `P` sweep of Stage 2 quantifies it |
 | Uniform modernization inflating every delta | Checked at M9, not observed: the models archaize (F-11) |
 | A profile that enumerates the creations or describes one of them | Observed (F-09, F-15); checked before Step 3 (I37); smaller extraction bins removed it in the pilot (F-16, I42) |
-| Genre (plays against poems), or editions differing from the prior study's | Genre split to be reported (Q5); edition family to be confirmed (Q12, Q13) |
+| Genre (plays against poems), or editions differing from the prior study's | Genre split to be reported (Q5); editions removed as a cause: the corpus is the prior study's own files (F-18, I48) |
 | Non-bimodal score distribution | Measured per run; Gaussian-mixture fallback |
 
 ### 7.8 Conclusions so far

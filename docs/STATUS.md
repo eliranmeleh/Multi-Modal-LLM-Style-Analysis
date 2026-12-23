@@ -11,17 +11,17 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-04 |
+| **Last updated** | 2026-12-15 |
 | **Phase** | B — implementation |
-| **Current milestone** | M10 — Stage 1, proof of concept. **Unblocked on 2026-12-04:** the team decided the questions the run of record waited on (`DECISIONS.md` I42 to I47) and sent them to the supervisors for confirmation. Three pilots so far: F-15 (the profile described one play), F-16 (smaller extraction bins fixed it; the five plays fall in the predicted order) and F-17 (at temperature 0 the model answers an identical request identically, so without noise the `M` runs are copies). **Next: the run of record, which waits only for the approval of its cost** (about $40) |
+| **Current milestone** | M12 — Stage 3, the run of record. **Meeting 2, 2026-12-09:** Prof. Volkovich gave us the reference paper's own corpus files and asked us to work on them (I48), to calibrate the parameters (Q25, our reading: the Stage 2 sweep), and to produce results on the whole corpus first, corrections and further experiments after (I49). The corpus is switched to those files (#56, F-18). The pilots F-15 to F-17 ran on the earlier reconstruction; their findings about the method stand, their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
-| **Quality gates** | `ruff check`, `ruff format --check`, `mypy src` all clean; **861 tests pass, 4 skipped**, on Python 3.11 (`main` at `58d7534` plus #52, 2026-12-04) |
-| **CI** | **green at `58d7534`** (`main` after #35, #39, #41, #43, #45 and #50, merged 2026-12-04). The check job runs on Python 3.11 and 3.13 |
-| **Corpus** | 49 creations, 1,065,092 words, `corpus verify` passes 70 checks |
+| **Quality gates** | `ruff check`, `ruff format --check`, `mypy src` all clean; **882 tests pass, 4 skipped**, on Python 3.11 (branch `eliran/56-supplied-corpus` on `main` at `9f70faa`, 2026-12-15) |
+| **CI** | **green at `9f70faa`** (`main` after #53, #55 and #48, merged 2026-12-15). The check job runs on Python 3.11 and 3.13 |
+| **Corpus** | 49 creations, **1,058,194 words, read from the files the supervisors supplied** (`data/supplied/shakespeare/`, I48); `corpus verify` passes 71 checks. The held-out set adds The Sonnets, supplied as "text to classify" (F-18) |
 | **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). `gemini-3.5-flash`, chosen in I28 and still the provider default in `gemini.py`, **no longer exists** (`RESULTS.md` F-13), so every live command must name its model until the default changes. Swapping is one config key |
 | **API key present** | **yes**, Gemini, project `mmlsa-phase-b`: in `.env` on the first computer and in Colab Secrets as `GEMINI_API_KEY`; none on the second computer. **Billing is set up since 2026-11-24**: paid Tier 1, prepay with auto-reload off, so the key stops rather than charging when the balance runs out. Google Cloud credit claimed on the billing account covers the measured cost of the remaining project |
 | **Quota** | **paid Tier 1** since 2026-11-24, about 4,000 requests a minute and 4 million input tokens a minute for `gemini-3.1-flash-lite` (F-13). The free-tier figures it replaces are in F-12 and F-13. `configs/default.yaml` still asks for 4 per minute at concurrency 1; the notebook's `TIER = "paid"` raises that to 240 and 8. The offline backends are not throttled at all (`DECISIONS.md` I29) |
-| **Blocked on** | **Nothing technical.** The run of record waits for the team's approval of its cost, about $40 on `gemini-3.1-flash-lite` (F-13, F-16). The supervisors have not yet confirmed I42 to I47; a change after the run of record means running again. **No meeting is scheduled yet** |
+| **Blocked on** | **Nothing technical.** The run of record waits for the team's approval of its cost: **8,263 new calls, about $12** for the full-corpus run (dry run of 2026-12-15 on the new corpus; F-13's prices), and **$37 to $47 with every experiment after it** (F-13). The saved answers of the pilots do not apply to the new texts. The supervisors have not confirmed I42 to I47; I49 runs with them as they stand |
 
 ## Milestone board
 
@@ -91,20 +91,20 @@ happened is a single real request. Until one does, no claim about the method is 
 
 In order. Keep this list short; three to five items.
 
-1. **Approve and start the run of record (M12).** Every question it waited on is decided (I42 to I47).
-   `run --config configs/full.yaml --set llm.model_id=gemini-3.1-flash-lite --dry-run` first: 65
-   profile calls and about 8,260 rewrites, about $40 (F-13, F-16). Use the paid limits (240 requests a
-   minute, concurrency 8) and keep the cache where the pilots' answers are, so nothing is paid twice.
-   Run 1 is also the variant without noise (I45, F-17).
-2. **Send the supervisors the decisions to confirm** (agenda items P, J to O, B and G in
-   `docs/MEETINGS.md`), with F-17 and Q24, and ask for a meeting. Record their answers in
-   `docs/DECISIONS.md` the same day; anything they change must be settled before step 1 if possible.
-3. **#9: make `gemini-3.1-flash-lite` the provider default** (Miron), so commands stop needing
+1. **Merge #56 (the supplied corpus) after Miron's review**, then **approve and start the run of record
+   (M12)** on it, as asked at meeting 2 (I49). `run --config configs/full.yaml --set
+   llm.model_id=gemini-3.1-flash-lite --dry-run` first: 65 profile calls and 8,199 rewrites, 8,263 of
+   them new, about $12. Use the paid limits (240 requests a minute, concurrency 8). Run 1 is also the
+   variant without noise (I45, F-17).
+2. **Confirm what "calibrate the parameters" means** (Q25). Our reading is the Stage 2 sweep
+   (`configs/sensitivity.yaml`, about $11 on the five proof-of-concept plays); if it picks a `P` other
+   than 400, the run of record is repeated at that `P`.
+3. **After the run of record:** `report`, the control experiment, then the checks with `--baseline
+   <run id>` and their bundles (#46), The Sonnets among the held-out texts; fill `<RUN_ID>` and
+   `<RELEASE_URL>` in the two guides and the results in the book. Q21 points 4 and 5 and Q22's second
+   point should be settled before the checks are recorded.
+4. **#9: make `gemini-3.1-flash-lite` the provider default** (Miron), so commands stop needing
    `--set llm.model_id=...`.
-4. **After the run of record:** `report`, then the checks with `--baseline <run id>` and their bundles
-   (#46), the control experiment, the sweep; fill `<RUN_ID>` and `<RELEASE_URL>` in the two guides and
-   the results in the book (#48). Q21 points 4 and 5 and Q22's second point should be settled before
-   the checks are recorded.
 5. **Review #51** (Miron, the notebook's resume under the run's commit).
 
 ## Blocked / waiting on
@@ -112,7 +112,7 @@ In order. Keep this list short; three to five items.
 | Item | Waiting on | Since |
 |---|---|---|
 | Supervisor confirmation of the profile merge call | next meeting; `docs/OPEN_QUESTIONS.md` Q1 | 2026-08-15 |
-| **The exact Gutenberg editions the reference paper used** | next meeting; `docs/OPEN_QUESTIONS.md` Q12. The supervisors are the paper's authors, so this is a five-minute question that removes a permanent caveat from the agreement report | 2026-08-15 |
+| ~~The exact Gutenberg editions the reference paper used~~ | **answered 2026-12-09**: the supervisors gave us the paper's own files (I48, F-18); `docs/OPEN_QUESTIONS.md` Q12 resolved | 2026-08-15 |
 | **`temperature = 0` cannot be sent to several current models** | next meeting; `docs/OPEN_QUESTIONS.md` Q14. **Partly answered 2026-08-29:** every reachable Gemini model accepts it, so the configuration of record does transmit the specified value | 2026-08-16 |
 | **Whether the extraction prompt should require a single unified profile** | next meeting; `docs/OPEN_QUESTIONS.md` Q15. `docs/PROMPTS.md` is frozen, so this needs their word rather than an edit | 2026-08-29 |
 | ~~Billing on the API project~~ | **done 2026-11-24**: Tier 1, prepay, auto-reload off. What the college reimburses is still agenda item C | 2026-08-29 |

@@ -56,6 +56,55 @@ function words one for one, and for such rewrites both distances equal the share
 **Next.** Run `experiment metrics` on the F-16 pilot and read `summary.md` by hand, then on the
 repeated run of record once it exists.
 
+---
+
+## 2026-12-15 — Switch to the corpus the supervisors supplied at meeting 2
+
+**Goal.** Act on meeting 2 (2026-12-09): work on the corpus files Prof. Volkovich gave us, record what
+was asked, and get the run of record ready.
+
+**Done.**
+- #53, #55 and #48 merged into `main` (each approved by Miron, CI green); `main` at `9f70faa`.
+- Issue #56, branch `eliran/56-supplied-corpus`: the folder committed unchanged as
+  `data/supplied/shakespeare/` (51 files, kept byte for byte by `.gitattributes`); `corpus_sources.yaml`
+  gains `supplied_dir`, and an entry may name a `supplied_file` with `start_at`, `cut_from` and
+  `notes_heading` (`corpus/loader.py` `read_supplied`); licence notices inside a text are removed
+  (`corpus/gutenberg.py`); the manifest records each file and its sha256, and `corpus verify` fails if
+  one changes. The 49 now read from it; The Sonnets join the held-out set.
+- `tests/integration/test_corpus_supplied.py` (19 tests); provenance test and a check that the 49 come
+  from the folder.
+- Recorded: I48, I49, F-18, Q12 and Q13 resolved, Q25, meeting 2 in `MEETINGS.md`, `DATA.md` sections
+  2, 4 and 6, the book (4.8, 6.15, 7.2, 7.7), the notebook's Part 2 text.
+
+**Verified.** `corpus fetch` then `corpus verify`: 71 checks passed. The noise pool, the other seven
+held-out texts and the mixture sources are byte-identical to `main` (manifest sha256). Quality gate:
+882 passed, 4 skipped; ruff, format and mypy clean. `run --config configs/full.yaml --set
+llm.model_id=gemini-3.1-flash-lite --dry-run`: 65 profile calls, 8,199 rewrites, 8,264 calls, 1 saved.
+
+**Decided.**
+- Every step on a supplied file is declared for that file, never inferred, and refused unless its line
+  matches exactly once as written. Leading spaces count: in the Midsummer file the second play's title,
+  flush left, and the same name in its cast list, indented, differ only by them.
+- The line numbers The Comedy of Errors and Arden of Feversham print stay, as they did in Arden before:
+  a number is never a function word. The critical edition's notes blocks go, because they are an
+  editor's words and full of function words.
+- Of the two Taming of the Shrew files, the one correcting two misprints is used.
+- The Sonnets ("text to classify") go to the held-out set, not into the 49, so they are classified
+  against the run of record's threshold without moving it.
+
+**Surprised by.** The folder is not the clean set it looked like. `KING JOHN.txt` holds the whole of The
+Merchant of Venice after King John, and the Midsummer Night's Dream file the whole of King Richard II,
+so used as given two plays would be counted twice and two creations would carry a second play's
+style. The Comedy of Errors comes from a critical edition with 3,058 words of textual notes after its
+scenes; with them its function-word share fell 6.5 points, without them 2.1, the rest being its
+abbreviated speech prefixes. The corpus mixes editions: King Henry VI Part I is a Folio text and The
+Two Noble Kinsmen the 1634 quarto, the very edition the reconstruction had avoided.
+
+**Next.** Miron reviews #56; then the user approves the run of record, about $12 (`STATUS.md`, next
+actions 1), and we ask what "calibrate the parameters" means (Q25).
+
+---
+
 ## 2026-12-04 — Merge the approved stack, decide the blocking questions, and test the noise.
 
 **Goal.** Stop waiting on the supervisors: merge what Miron approved, settle the questions the run of
