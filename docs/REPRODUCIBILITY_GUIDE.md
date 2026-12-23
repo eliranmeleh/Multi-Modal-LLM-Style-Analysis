@@ -240,7 +240,7 @@ Part 7 of the notebook is path A in Colab, from any Google account. It reads the
 `MyDrive/mmlsa/release/` when the account's Drive has it, and otherwise downloads it from the
 release to Colab's temporary disk. Either way it checks the SHA-256 against the published one,
 checks out commit `b5defab` into a folder of its own, runs `reproduce` and `report`, and draws the
-results. It needs no key and sends no request. Only if the archive cannot be had at all, with no
+results. It needs no key and sends no model request. Only if the archive cannot be had at all, with no
 internet for instance, does it show the results committed in the repository instead, which is a
 display, not a reproduction.
 
