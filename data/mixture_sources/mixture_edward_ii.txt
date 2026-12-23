@@ -1,82 +1,4 @@
-Produced by Gustavo Daniel Queipo
-
-EDWARD THE SECOND
-
-By Christopher Marlowe
-
-DRAMATIS PERSONAE
-
-KING EDWARD THE SECOND.
-
-PRINCE EDWARD, _his son, afterwards_ KING EDWARD THE THIRD.
-
-KENT, _brother to_ KING EDWARD THE SECOND.
-
-GAVESTON.
-
-ARCHBISHOP OF CANTERBURY.
-
-BISHOP OF COVENTRY.
-
-BISHOP OF WINCHESTER.
-
-WARWICK.
-
-LANCASTER.
-
-PEMBROKE.
-
-ARUNDER.
-
-LEICESTER.
-
-BERKELEY.
-
-MORTIMER _the elder._
-
-MORTIMER _the younger, his nephew._
-
-SPENSER _the elder._
-
-SPENSER _the younger, his son._
-
-BALDOCK.
-
-BAUMONT.
-
-TRUSSEL.
-
-GURNEY.
-
-MATREVIS.
-
-LIGHTBORN.
-
-SIR JOHN OF HAINAULT.
-
-LEVUNE.
-
-RICE AP HOWEL.
-
-ABBOT.
-
-MONKS.
-
-HERALD.
-
-LORDS, POOR MEN, JAMES, MOWER, CHAMPION,
-
-   MESSENGERS, SOLDIERS, _and_ ATTENDANTS.
-
-QUEEN ISABELLA, _wife to_ KING EDWARD THE SECOND.
-
-NIECE _to_ KING EDWARD THE SECOND, _daughter to
-
-   the _DUKE OF GLOCESTER._
-
-LADIES.
-
-           _Enter_ GAVESTON, _reading a letter._
+_Enter_ GAVESTON, _reading a letter._
 
 _Gav. My father is deceas'd.  Come, Gaveston,
 
@@ -214,7 +136,7 @@ _Gav._ Do.                                            [_Exeunt Poor Men._
 
    Shall bathe him in a spring; and there, hard by,
 
-   One like Actæon, peeping through the grove,
+   One like Actaeon, peeping through the grove,
 
    Shall by the angry goddess be transform'd,
 
@@ -436,7 +358,7 @@ _Gav._ It shall suffice me to enjoy your love;
 
    Which whiles I have, I think myself as great
 
-   As Cæsar riding in the Roman street,
+   As Caesar riding in the Roman street,
 
    With captive kings at his triumphant car.
 
@@ -1520,7 +1442,7 @@ _E. Mor._ Nephew, I must to Scotland; thou stay'st here.
 
    The mightiest kings have had their minions;
 
-   Great Alexander lov'd Hephæstion,
+   Great Alexander lov'd Hephaestion,
 
    The conquering Hercules for Hylas wept,
 
@@ -1800,7 +1722,7 @@ _Y. Mor._ But, seeing you are so desirous, thus it is;
 
    And gets unto the highest bough of all;
 
-   The motto, _Æque tandem._
+   The motto, _AEque tandem._
 
 _K. Edw._ And what is yours, my Lord of Lancaster?
 
@@ -1842,7 +1764,7 @@ _K. Edw._ They love me not that hate my Gaveston.
 
    I have the jesses that will pull you down;
 
-   And _Æque tandem_ shall that canker cry
+   And _AEque tandem_ shall that canker cry
 
    Unto the proudest peer of Britainy.
 
@@ -1868,7 +1790,7 @@ _K. Edw._ My Gaveston!
 
    Thy absence made me droop and pine away;
 
-   For, as the lovers of fair Danaë,
+   For, as the lovers of fair Danae,
 
    When she was lock'd up in a brazen tower,
 
@@ -3414,7 +3336,7 @@ _Y. Spen._ Levune, the trust that we repose in thee
 
    That suffer'd Jove to pass in showers of gold
 
-   To Danaë, all aid may be denied
+   To Danae, all aid may be denied
 
    To Isabel the queen, that now in France
 
@@ -3762,7 +3684,7 @@ _K. Edw._ Ah, villains, hath that Mortimer escap'd?
 
    England shall welcome you and all your rout.
 
-   Gallop apace, bright Phbus, through the sky;
+   Gallop apace, bright Phoebus, through the sky;
 
    And, dusky Night, in rusty iron car,
 
@@ -5132,7 +5054,7 @@ _Light._ That will I quickly do.  Farewell, my lord.             [_Exit._
 
 _Y. Mor._ The prince I rule, the queen do I command,
 
-   And with a lowly congé to the ground
+   And with a lowly conge to the ground
 
    The proudest lords salute me as I pass;
 
@@ -5172,7 +5094,7 @@ _Y. Mor._ The prince I rule, the queen do I command,
 
    And what I list command who dare control?
 
-   _Major sum quàm cui possit fortuna nocere:_
+   _Major sum quam cui possit fortuna nocere:_
 
    And that this be the coronation-day,
 

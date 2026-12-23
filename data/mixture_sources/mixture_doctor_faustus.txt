@@ -1,164 +1,8 @@
-Produced by Gary R. L. Young
-
-THE TRAGICAL HISTORY OF DOCTOR FAUSTUS
-
-By Christopher Marlowe
-
-From The Quarto Of 1616.
-
-Edited By The Rev. Alexander Dyce.
-
-Comments on the preparation of the E-Text:
-
-SQUARE BRACKETS:
-
-The square brackets, i.e. are copied from the printed book,
-
-without change, except that the stage directions usually do not
-
-have closing brackets.  These have been added.
-
-FOOTNOTES:
-
-For this E-Text version of the book, the footnotes have been
-
-consolidated at the end of the play.
-
-Numbering of the footnotes has been changed, and each footnote
-
-is given a unique identity.
-
-CHANGES TO THE TEXT:
-
-Character names were expanded.  For Example, FAUSTUS was FAUST;
-
-SECOND SCHOLAR was SEC. SCHOL.
-
-OTHER COMMENTS:
-
-This E-Text of _Doctor Faustus_ is taken from a volume of
-
-_The Works of Christopher Marlowe_.  That volume also contains
-
-an earlier version of the play, based on the text of 1604,
-
-which is available as an E-Text.  Some of the notes to the
-
-earlier version are applicable to, and help explain, this
-
-version.
-
-Gary R. Young
-
-The Tragicall History of the Life and Death of Doctor Faustus.
-
-Written by Ch. Mar. London, Printed for John Wright, and are
-
-to be sold at his shop without Newgate, at the signe of the
-
-Bible, 1616, 4to.
-
-The Tragicall History of the Life and Death of Doctor Faustus.
-
-With new Additions.  Written by Ch. Mar.  Printed at London for
-
-John Wright, and are to be sold at his shop without Newgate,
-
-1624, 4to.
-
-The Tragicall Historie of the Life and Death of Doctor Faustus.
-
-With new Additions.  Written by Ch. Mar.  Printed at London for
-
-John Wright, and are to be sold at his shop without Newgate,
-
-1631, 4to.
-
-In a few places I have amended the text of this play by means of
-
-4to 1604.--I have made no use of the comparatively modern edition,
-
-4to 1663.
-
-DRAMATIS PERSONAE.
-
-     THE POPE.
-
-     THE EMPEROR OF GERMANY.
-
-     RAYMOND, king of Hungary.
-
-     DUKE OF SAXONY.
-
-     BRUNO.
-
-     DUKE OF VANHOLT.
-
-     MARTINO,     |
-
-     FREDERICK,   | gentlemen.
-
-     BENVOLIO,    |
-
-     FAUSTUS.
-
-     VALDES,      | friends to FAUSTUS.
-
-     CORNELIUS,   |
-
-     WAGNER, servant to FAUSTUS.
-
-     Clown.
-
-     ROBIN.
-
-     DICK.
-
-     Vintner.
-
-     Horse-courser.
-
-     Carter.
-
-     An Old Man.
-
-     Scholars, Cardinals, ARCHBISHOP OF RHEIMS, Bishops, Monks,
-
-          Friars, Soldiers, and Attendants.
-
-     DUCHESS OF VANHOLT.
-
-     Hostess.
-
-     LUCIFER.
-
-     BELZEBUB.
-
-     MEPHISTOPHILIS.
-
-     Good Angel.
-
-     Evil Angel.
-
-     The Seven Deadly Sins.
-
-     Devils.
-
-     Spirits in the shapes of ALEXANDER THE GREAT, of his Paramour,
-
-          of DARIUS, and of HELEN.
-
-     Chorus.
-
-THE TRAGICAL HISTORY OF DOCTOR FAUSTUS
-
-FROM THE QUARTO OF 1616.
-
-          Enter CHORUS.
+Enter CHORUS.
 
      CHORUS. Not marching in the fields of Thrasymene,
 
-     Where Mars did mate the warlike Carthagens; [1]
+     Where Mars did mate the warlike Carthagens;
 
      Nor sporting in the dalliance of love,
 
@@ -166,7 +10,7 @@ FROM THE QUARTO OF 1616.
 
      Nor in the pomp of proud audacious deeds,
 
-     Intends our Muse to vaunt her [2] heavenly verse:
+     Intends our Muse to vaunt her heavenly verse:
 
      Only this, gentles,--we must now perform
 
@@ -192,7 +36,7 @@ FROM THE QUARTO OF 1616.
 
      In th' heavenly matters of theology;
 
-     Till swoln with cunning, of [3] a self-conceit,
+     Till swoln with cunning, of a self-conceit,
 
      His waxen wings did mount above his reach,
 
@@ -202,7 +46,7 @@ FROM THE QUARTO OF 1616.
 
      And glutted now with learning's golden gifts,
 
-     He surfeits upon [4] cursed necromancy;
+     He surfeits upon cursed necromancy;
 
      Nothing so sweet as magic is to him,
 
@@ -252,13 +96,13 @@ FROM THE QUARTO OF 1616.
 
      Whereby whole cities have escap'd the plague,
 
-     And thousand [5] desperate maladies been cur'd?
+     And thousand desperate maladies been cur'd?
 
      Yet art thou still but Faustus, and a man.
 
      Couldst thou make men to live eternally,
 
-     Or, being dead, raise them [6] to life again,
+     Or, being dead, raise them to life again,
 
      Then this profession were to be esteem'd.
 
@@ -266,15 +110,15 @@ FROM THE QUARTO OF 1616.
 
           [Reads.]
 
-     Si una eademque res legatur [7] duobus, alter rem,
+     Si una eademque res legatur duobus, alter rem,
 
      alter valorem rei, &c.
 
-     A petty [8] case of paltry legacies!
+     A petty case of paltry legacies!
 
           [Reads.]
 
-     Exhoereditare filium non potest pater, nisi, &c. [9]
+     Exhoereditare filium non potest pater, nisi, &c.
 
      Such is the subject of the institute,
 
@@ -320,7 +164,7 @@ FROM THE QUARTO OF 1616.
 
      And necromantic books are heavenly;
 
-     Lines, circles, scenes, letters, and characters; [10]
+     Lines, circles, scenes, letters, and characters;
 
      Ay, these are those that Faustus most desires.
 
@@ -342,7 +186,7 @@ FROM THE QUARTO OF 1616.
 
      A sound magician is a demigod:
 
-     Here tire, my brains, to gain [11] a deity.
+     Here tire, my brains, to gain a deity.
 
           Enter WAGNER.
 
@@ -376,7 +220,7 @@ FROM THE QUARTO OF 1616.
 
      Be thou on earth as Jove is in the sky,
 
-     Lord and commander of these [12] elements.
+     Lord and commander of these elements.
 
           [Exeunt ANGELS.]
 
@@ -386,7 +230,7 @@ FROM THE QUARTO OF 1616.
 
      Resolve me of all ambiguities,
 
-     Perform what desperate enterprise [13] I will?
+     Perform what desperate enterprise I will?
 
      I'll have them fly to India for gold,
 
@@ -402,9 +246,9 @@ FROM THE QUARTO OF 1616.
 
      I'll have them wall all Germany with brass,
 
-     And make swift Rhine circle fair [14] Wertenberg;
+     And make swift Rhine circle fair Wertenberg;
 
-     I'll have them fill the public schools with silk, [15]
+     I'll have them fill the public schools with silk,
 
      Wherewith the students shall be bravely clad;
 
@@ -424,7 +268,7 @@ FROM THE QUARTO OF 1616.
 
      Come, German Valdes, and Cornelius,
 
-     And make me blest [16] with your sage conference.
+     And make me blest with your sage conference.
 
      Valdes, sweet Valdes, and Cornelius,
 
@@ -446,7 +290,7 @@ FROM THE QUARTO OF 1616.
 
      And made the flowering pride of Wittenberg
 
-     Swarm [17] to my problems, as th' infernal spirits
+     Swarm to my problems, as th' infernal spirits
 
      On sweet Musaeus when he came to hell,
 
@@ -456,7 +300,7 @@ FROM THE QUARTO OF 1616.
 
      VALDES. Faustus, these books, thy wit, and our experience,
 
-     Shall make all nations to [18] canonize us.
+     Shall make all nations to canonize us.
 
      As Indian Moors obey their Spanish lords,
 
@@ -474,13 +318,13 @@ FROM THE QUARTO OF 1616.
 
      Shadowing more beauty in their airy brows
 
-     Than have [19] the white breasts of the queen of love:
+     Than have the white breasts of the queen of love:
 
-     From Venice shall they [20] drag huge [21] argosies,
+     From Venice shall they drag huge argosies,
 
      And from America the golden fleece
 
-     That yearly stuffs [22] old Philip's treasury;
+     That yearly stuffs old Philip's treasury;
 
      If learned Faustus will be resolute.
 
@@ -498,7 +342,7 @@ FROM THE QUARTO OF 1616.
 
      Hath all the principles magic doth require:
 
-     Then doubt not, Faustus, but to be renowm'd, [23]
+     Then doubt not, Faustus, but to be renowm'd,
 
      And more frequented for this mystery
 
@@ -524,7 +368,7 @@ FROM THE QUARTO OF 1616.
 
      VALDES. Then haste thee to some solitary grove,
 
-     And bear wise Bacon's and Albertus' [24] works,
+     And bear wise Bacon's and Albertus' works,
 
      The Hebrew Psalter, and New Testament;
 
@@ -614,7 +458,7 @@ FROM THE QUARTO OF 1616.
 
      Then I fear that which I have long suspected,
 
-     That thou art fall'n into that [25] damned art
+     That thou art fall'n into that damned art
 
      For which they two are infamous through the world.
 
@@ -624,7 +468,7 @@ FROM THE QUARTO OF 1616.
 
      But, come, let us go and inform the Rector:
 
-     It may be his grave counsel may reclaim him. [26]
+     It may be his grave counsel may reclaim him.
 
      FIRST SCHOLAR. I fear me nothing will reclaim him now.
 
@@ -632,7 +476,7 @@ FROM THE QUARTO OF 1616.
 
           [Exeunt.]
 
-          Enter FAUSTUS. [27]
+          Enter FAUSTUS.
 
      FAUSTUS. Now that the gloomy shadow of the night,
 
@@ -640,7 +484,7 @@ FROM THE QUARTO OF 1616.
 
      Leaps from th' antartic world unto the sky,
 
-     And dims the welkin with her [28] pitchy breath,
+     And dims the welkin with her pitchy breath,
 
      Faustus, begin thine incantations,
 
@@ -656,7 +500,7 @@ FROM THE QUARTO OF 1616.
 
      Figures of every adjunct to the heavens,
 
-     And characters of signs and erring [29] stars,
+     And characters of signs and erring stars,
 
      By which the spirits are enforc'd to rise:
 
@@ -672,13 +516,13 @@ FROM THE QUARTO OF 1616.
 
      Belzebub, inferni ardentis monarcha, et Demogorgon, propitiamus
 
-     vos, ut appareat et surgat Mephistophilis Dragon, quod tumeraris: [30]
+     vos, ut appareat et surgat Mephistophilis Dragon, quod tumeraris:
 
      per Jehovam, Gehennam, et consecratam aquam quam nunc spargo,
 
      signumque crucis quod nunc facio, et per vota nostra, ipse nunc
 
-     surgat nobis dicatus [31] Mephistophilis!
+     surgat nobis dicatus Mephistophilis!
 
           Enter MEPHISTOPHILIS.
 
@@ -722,11 +566,11 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Did not he charge thee to appear to me?
 
-     MEPHIST. No, I came hither [32] of mine own accord.
+     MEPHIST. No, I came hither of mine own accord.
 
-     FAUSTUS. Did not my conjuring speeches [33] raise thee? speak!
+     FAUSTUS. Did not my conjuring speeches raise thee? speak!
 
-     MEPHIST. That was the cause, but yet per accidens; [34]
+     MEPHIST. That was the cause, but yet per accidens;
 
      For, when we hear one rack the name of God,
 
@@ -776,7 +620,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. And what are you that live with Lucifer?
 
-     MEPHIST. Unhappy spirits that fell [35] with Lucifer,
+     MEPHIST. Unhappy spirits that fell with Lucifer,
 
      Conspir'd against our God with Lucifer,
 
@@ -800,7 +644,7 @@ FROM THE QUARTO OF 1616.
 
      O, Faustus, leave these frivolous demands,
 
-     Which strike [36] a terror to my fainting soul!
+     Which strike a terror to my fainting soul!
 
      FAUSTUS. What, is great Mephistophilis so passionate
 
@@ -848,7 +692,7 @@ FROM THE QUARTO OF 1616.
 
      By him I'll be great emperor of the world,
 
-     And make a bridge thorough [37] the moving air,
+     And make a bridge thorough the moving air,
 
      To pass the ocean with a band of men;
 
@@ -878,7 +722,7 @@ FROM THE QUARTO OF 1616.
 
      You have seen many boys with beards, I am sure.
 
-     WAGNER. Sirrah, [38] hast thou no comings in?
+     WAGNER. Sirrah, hast thou no comings in?
 
      CLOWN. Yes, and goings out too, you may see, sir.
 
@@ -914,7 +758,7 @@ FROM THE QUARTO OF 1616.
 
      them tear thee in pieces.
 
-     CLOWN. Nay, sir, you may save [39] yourself a labour, for they
+     CLOWN. Nay, sir, you may save yourself a labour, for they
 
      are as familiar with me as if they paid for their meat and drink,
 
@@ -930,9 +774,9 @@ FROM THE QUARTO OF 1616.
 
      and wheresoever the devil shall fetch thee.
 
-     CLOWN. Here, take your guilders again; [40] I'll none of 'em.
+     CLOWN. Here, take your guilders again; I'll none of 'em.
 
-     WAGNER. Not I; thou art pressed:  prepare thyself, or [41] I will
+     WAGNER. Not I; thou art pressed:  prepare thyself, or I will
 
      presently raise up two devils to carry thee away.--Banio!  Belcher!
 
@@ -968,7 +812,7 @@ FROM THE QUARTO OF 1616.
 
      attentively, and let your right eye be always diametrally fixed
 
-     upon my left heel, that thou mayst quasi vestigiis nostris [42]
+     upon my left heel, that thou mayst quasi vestigiis nostris
 
      insistere.
 
@@ -988,9 +832,9 @@ FROM THE QUARTO OF 1616.
 
      Despair in God, and trust in Belzebub:
 
-     Now, go not backward, [43] Faustus; be resolute:
+     Now, go not backward, Faustus; be resolute:
 
-     Why [44] waver'st thou?  O, something soundeth in mine ear,
+     Why waver'st thou?  O, something soundeth in mine ear,
 
      "Abjure this magic, turn to God again!"
 
@@ -1006,17 +850,17 @@ FROM THE QUARTO OF 1616.
 
           Enter GOOD ANGEL and EVIL ANGEL.
 
-     EVIL ANGEL. Go forward, Faustus, in that famous [45] art.
+     EVIL ANGEL. Go forward, Faustus, in that famous art.
 
      GOOD ANGEL. Sweet Faustus, leave that execrable art.
 
-     FAUSTUS. Contrition, prayer, repentance--what of [46] these?
+     FAUSTUS. Contrition, prayer, repentance--what of these?
 
      GOOD ANGEL. O, they are means to bring thee unto heaven!
 
      EVIL ANGEL. Rather illusions, fruits of lunacy,
 
-     That make men [47] foolish that do use them most.
+     That make men foolish that do use them most.
 
      GOOD ANGEL. Sweet Faustus, think of heaven and heavenly things.
 
@@ -1042,7 +886,7 @@ FROM THE QUARTO OF 1616.
 
      Is't not midnight?--come Mephistophilis,
 
-     Veni, veni, Mephistophile! [48]
+     Veni, veni, Mephistophile!
 
           Enter MEPHISTOPHILIS.
 
@@ -1082,15 +926,15 @@ FROM THE QUARTO OF 1616.
 
      And give thee more than thou hast wit to ask.
 
-     FAUSTUS. Ay, Mephistophilis, I'll give it thee. [49]
+     FAUSTUS. Ay, Mephistophilis, I'll give it thee.
 
-     MEPHIST. Then, Faustus, stab thine [50] arm courageously,
+     MEPHIST. Then, Faustus, stab thine arm courageously,
 
      And bind thy soul, that at some certain day
 
      Great Lucifer may claim it as his own;
 
-     And [51] then be thou as great as Lucifer.
+     And then be thou as great as Lucifer.
 
      FAUSTUS. [Stabbing his arm] Lo, Mephistophilis, for love of thee,
 
@@ -1102,7 +946,7 @@ FROM THE QUARTO OF 1616.
 
      View here this blood that trickles from mine arm,
 
-     And let it be propitious for my [52] wish.
+     And let it be propitious for my wish.
 
      MEPHIST. But, Faustus,
 
@@ -1118,7 +962,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. What might the staying of my blood portend?
 
-     Is it [53] unwilling I should write this bill?
+     Is it unwilling I should write this bill?
 
      Why streams it not, that I may write afresh?
 
@@ -1126,7 +970,7 @@ FROM THE QUARTO OF 1616.
 
      Why shouldst thou not? is not thy soul thine own?
 
-     Then write again, FAUSTUS GIVES TO THEE HIS SOUL. [54]
+     Then write again, FAUSTUS GIVES TO THEE HIS SOUL.
 
           Re-enter MEPHISTOPHILIS with the chafer of fire.
 
@@ -1134,7 +978,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. So, now the blood begins to clear again;
 
-     Now will I make an [55] end immediately.
+     Now will I make an end immediately.
 
           [Writes.]
 
@@ -1148,9 +992,9 @@ FROM THE QUARTO OF 1616.
 
      But what is this inscription on mine arm?
 
-     Homo, fuge:  whither should [56] I fly?
+     Homo, fuge:  whither should I fly?
 
-     If unto God, [57] he'll throw me down to hell.
+     If unto God, he'll throw me down to hell.
 
      My senses are deceiv'd; here's nothing writ:--
 
@@ -1178,7 +1022,7 @@ FROM THE QUARTO OF 1616.
 
      MEPHIST. Ay, Faustus, and do greater things than these.
 
-     FAUSTUS. Then, Mephistophilis, receive this scroll, [58]
+     FAUSTUS. Then, Mephistophilis, receive this scroll,
 
      A deed of gift of body and of soul:
 
@@ -1202,7 +1046,7 @@ FROM THE QUARTO OF 1616.
 
      MEPHISTOPHILIS SHALL DO FOR HIM, AND BRING HIM WHATSOEVER HE
 
-     DESIRES. [59]  FOURTHLY, THAT HE SHALL BE IN HIS CHAMBER OR HOUSE
+     DESIRES.  FOURTHLY, THAT HE SHALL BE IN HIS CHAMBER OR HOUSE
 
      INVISIBLE.  LASTLY, THAT HE SHALL APPEAR TO THE SAID JOHN FAUSTUS,
 
@@ -1218,7 +1062,7 @@ FROM THE QUARTO OF 1616.
 
      BEING INVIOLATE, FULL POWER TO FETCH OR CARRY THE SAID JOHN FAUSTUS,
 
-     BODY AND SOUL, FLESH AND [60] BLOOD, INTO THEIR HABITATION WHERESOEVER.
+     BODY AND SOUL, FLESH AND BLOOD, INTO THEIR HABITATION WHERESOEVER.
 
      BY ME, JOHN FAUSTUS.
 
@@ -1228,9 +1072,9 @@ FROM THE QUARTO OF 1616.
 
      MEPHIST. So, now, Faustus, ask me what thou wilt.
 
-     FAUSTUS. First I will question with [61] thee about hell.
+     FAUSTUS. First I will question with thee about hell.
 
-     Tell me, where is the [62] place that men call hell?
+     Tell me, where is the place that men call hell?
 
      MEPHIST. Under the heavens.
 
@@ -1250,9 +1094,9 @@ FROM THE QUARTO OF 1616.
 
      And every creature shall be purified,
 
-     All places shall be hell that are [63] not heaven.
+     All places shall be hell that are not heaven.
 
-     FAUSTUS. I think hell's a fable. [64]
+     FAUSTUS. I think hell's a fable.
 
      MEPHIST. Ay, think so still, till experience change thy mind.
 
@@ -1304,9 +1148,9 @@ FROM THE QUARTO OF 1616.
 
      And bring them every morning to thy bed:
 
-     She whom thine [65] eye shall like, thy [66] heart shall have,
+     She whom thine eye shall like, thy heart shall have,
 
-     Were she as chaste as was [67] Penelope,
+     Were she as chaste as was Penelope,
 
      As wise as Saba, or as beautiful
 
@@ -1322,7 +1166,7 @@ FROM THE QUARTO OF 1616.
 
      Pronounce this thrice devoutly to thyself,
 
-     And men in harness [68] shall appear to thee,
+     And men in harness shall appear to thee,
 
      Ready to execute what thou command'st.
 
@@ -1334,19 +1178,19 @@ FROM THE QUARTO OF 1616.
 
           Enter FAUSTUS, in his study, and MEPHISTOPHILIS.
 
-     FAUSTUS. When I behold the heavens, [69] then I repent,
+     FAUSTUS. When I behold the heavens, then I repent,
 
      And curse thee, wicked Mephistophilis,
 
      Because thou hast depriv'd me of those joys.
 
-     MEPHIST. 'Twas thine [70] own seeking, Faustus; thank thyself.
+     MEPHIST. 'Twas thine own seeking, Faustus; thank thyself.
 
-     But, think'st thou heaven is [71] such a glorious thing?
+     But, think'st thou heaven is such a glorious thing?
 
      I tell thee, Faustus, it is not half so fair
 
-     As thou, or any man that breathes [72] on earth.
+     As thou, or any man that breathes on earth.
 
      FAUSTUS. How prov'st thou that?
 
@@ -1362,7 +1206,7 @@ FROM THE QUARTO OF 1616.
 
      EVIL ANGEL. Thou art a spirit; God cannot pity thee.
 
-     FAUSTUS. Who buzzeth in mine ears [73] I am a spirit?
+     FAUSTUS. Who buzzeth in mine ears I am a spirit?
 
      Be I a devil, yet God may pity me;
 
@@ -1380,7 +1224,7 @@ FROM THE QUARTO OF 1616.
 
      Are laid before me to despatch myself;
 
-     And long ere this I [74] should have done the deed,
+     And long ere this I should have done the deed,
 
      Had not sweet pleasure conquer'd deep despair.
 
@@ -1416,11 +1260,11 @@ FROM THE QUARTO OF 1616.
 
      And jointly move upon one axletree,
 
-     Whose termine [75] is term'd the world's wide pole;
+     Whose termine is term'd the world's wide pole;
 
      Nor are the names of Saturn, Mars, or Jupiter
 
-     Feign'd, but are erring [76] stars.
+     Feign'd, but are erring stars.
 
      FAUSTUS. But have they all one motion, both situ et tempore?
 
@@ -1434,7 +1278,7 @@ FROM THE QUARTO OF 1616.
 
      Hath Mephistophilis no greater skill?
 
-     Who knows not the double motion [77] of the planets?
+     Who knows not the double motion of the planets?
 
      That the first is finish'd in a natural day;
 
@@ -1476,7 +1320,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Villain, have I not bound thee to tell me any thing?
 
-     MEPHIST. Ay, [78] that is not against our kingdom; this is.
+     MEPHIST. Ay, that is not against our kingdom; this is.
 
      Thou art damned; think thou of hell.
 
@@ -1554,7 +1398,7 @@ FROM THE QUARTO OF 1616.
 
      LUCIFER. Talk not of Paradise or creation; but mark the show.--
 
-     Go, Mephistophilis, and [79] fetch them in.
+     Go, Mephistophilis, and fetch them in.
 
           MEPHISTOPHILIS brings in the SEVEN DEADLY SINS.
 
@@ -1562,7 +1406,7 @@ FROM THE QUARTO OF 1616.
 
      dispositions.
 
-     FAUSTUS. That shall I soon.--What art thou, the [80] first?
+     FAUSTUS. That shall I soon.--What art thou, the first?
 
      PRIDE. I am Pride.  I disdain to have any parents.  I am like to
 
@@ -1570,7 +1414,7 @@ FROM THE QUARTO OF 1616.
 
      like a perriwig, I sit upon her brow; next, like a necklace, I hang
 
-     about her neck; then, like a fan of feathers, I kiss her lips; [81]
+     about her neck; then, like a fan of feathers, I kiss her lips;
 
      and then, turning myself to a wrought smock, do what I list.
 
@@ -1610,7 +1454,7 @@ FROM THE QUARTO OF 1616.
 
      out of a lion's mouth when I was scarce an hour old; and ever
 
-     since have run [82] up and down the world with this [83] case of
+     since have run up and down the world with this case of
 
      rapiers, wounding myself when I could get none to fight withal.
 
@@ -1626,7 +1470,7 @@ FROM THE QUARTO OF 1616.
 
      thirty meals a-day and ten bevers,--a small trifle to suffice
 
-     nature.  I come [84] of a royal pedigree:  my father was a Gammon
+     nature.  I come of a royal pedigree:  my father was a Gammon
 
      of Bacon, my mother was a Hogshead of Claret-wine; my godfathers
 
@@ -1650,11 +1494,11 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. And what are you, Mistress Minx, the seventh and last?
 
-     LECHERY. Who, I, [85] sir?  I am one that loves an inch of raw
+     LECHERY. Who, I, sir?  I am one that loves an inch of raw
 
      mutton better than an ell of fried stock-fish; and the first
 
-     letter of my name begins with L. [86]
+     letter of my name begins with L.
 
      LUCIFER. Away to hell, away!  On, piper!
 
@@ -1662,7 +1506,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. O, how this sight doth delight my soul!
 
-     LUCIFER. Tut, [87] Faustus, in hell is all manner of delight.
+     LUCIFER. Tut, Faustus, in hell is all manner of delight.
 
      FAUSTUS. O, might I see hell, and return again safe,
 
@@ -1688,7 +1532,7 @@ FROM THE QUARTO OF 1616.
 
           [Exeunt.]
 
-          Enter ROBIN, [88] with a book.
+          Enter ROBIN, with a book.
 
      ROBIN. What, Dick! look to the horses there, till I come again.
 
@@ -1700,7 +1544,7 @@ FROM THE QUARTO OF 1616.
 
      DICK. What, Robin! you must come away and walk the horses.
 
-     ROBIN. I walk the horses!  I scorn't, faith: [89]  I have other
+     ROBIN. I walk the horses!  I scorn't, faith:  I have other
 
      matters in hand:  let the horses walk themselves, an they will.--
 
@@ -1712,7 +1556,7 @@ FROM THE QUARTO OF 1616.
 
      DICK. 'Snails, what hast thou got there? a book! why, thou canst
 
-     not tell [90] ne'er a word on't.
+     not tell ne'er a word on't.
 
      ROBIN. That thou shalt see presently:  keep out of the circle,
 
@@ -1724,11 +1568,11 @@ FROM THE QUARTO OF 1616.
 
      ROBIN. My master conjure me!  I'll tell thee what; an my master
 
-     come here, I'll clap as fair a [91] pair of horns on's head as
+     come here, I'll clap as fair a pair of horns on's head as
 
      e'er thou sawest in thy life.
 
-     DICK. Thou need'st [92] not do that, for my mistress hath done it.
+     DICK. Thou need'st not do that, for my mistress hath done it.
 
      ROBIN. Ay, there be of us here that have waded as deep into
 
@@ -1748,11 +1592,11 @@ FROM THE QUARTO OF 1616.
 
      me, I'll give thee white wine, red wine, claret-wine, sack,
 
-     muscadine, malmsey, and whippincrust, hold, belly, hold; [93] and
+     muscadine, malmsey, and whippincrust, hold, belly, hold; and
 
      we'll not pay one penny for it.
 
-     DICK. O, brave!  Prithee, [94] let's to it presently, for I am as
+     DICK. O, brave!  Prithee, let's to it presently, for I am as
 
      dry as a dog.
 
@@ -1768,13 +1612,13 @@ FROM THE QUARTO OF 1616.
 
      Graven in the book of Jove's high firmament,
 
-     Did mount him [95] up to scale Olympus' top;
+     Did mount him up to scale Olympus' top;
 
      Where, sitting in a chariot burning bright,
 
      Drawn by the strength of yoked dragons' necks,
 
-     He views [96] the clouds, the planets, and the stars,
+     He views the clouds, the planets, and the stars,
 
      The tropic zones, and quarters of the sky,
 
@@ -1782,7 +1626,7 @@ FROM THE QUARTO OF 1616.
 
      Even to the height of Primum Mobile;
 
-     And, whirling round with this [97] circumference,
+     And, whirling round with this circumference,
 
      Within the concave compass of the pole,
 
@@ -1820,7 +1664,7 @@ FROM THE QUARTO OF 1616.
 
      Pass'd with delight the stately town of Trier,
 
-     Environ'd round [98] with airy mountain-tops,
+     Environ'd round with airy mountain-tops,
 
      With walls of flint, and deep-entrenched lakes,
 
@@ -1828,25 +1672,25 @@ FROM THE QUARTO OF 1616.
 
      From Paris next, coasting the realm of France,
 
-     We saw the river Maine fall into Rhine, [99]
+     We saw the river Maine fall into Rhine,
 
      Whose banks are set with groves of fruitful vines;
 
-     Then up to [100] Naples, rich Campania,
+     Then up to Naples, rich Campania,
 
      Whose buildings fair and gorgeous to the eye,
 
      The streets straight forth, and pav'd with finest brick,
 
-     Quarter the town in four equivalents: [101]
+     Quarter the town in four equivalents:
 
      There saw we learned Maro's golden tomb;
 
      The way he cut, an English mile in length,
 
-     Thorough [102] a rock of stone, in one night's space;
+     Thorough a rock of stone, in one night's space;
 
-     From thence to Venice, Padua, and the rest, [103]
+     From thence to Venice, Padua, and the rest,
 
      In one of which a sumptuous temple stands,
 
@@ -1858,7 +1702,7 @@ FROM THE QUARTO OF 1616.
 
      Thus hitherto hath Faustus spent his time:
 
-     But tell me [104] now, what resting-place is this?
+     But tell me now, what resting-place is this?
 
      Hast thou, as erst I did command,
 
@@ -1872,7 +1716,7 @@ FROM THE QUARTO OF 1616.
 
      I choose his privy-chamber for our use.
 
-     FAUSTUS. I hope his Holiness will bid us [105] welcome.
+     FAUSTUS. I hope his Holiness will bid us welcome.
 
      MEPHIST. All's one, for we'll be bold with his venison.
 
@@ -1884,7 +1728,7 @@ FROM THE QUARTO OF 1616.
 
      That underprop the groundwork of the same:
 
-     Just through [106] the midst runs flowing Tiber's stream,
+     Just through the midst runs flowing Tiber's stream,
 
      With winding banks that cut it in two parts;
 
@@ -1892,7 +1736,7 @@ FROM THE QUARTO OF 1616.
 
      That make safe passage to each part of Rome:
 
-     Upon the bridge call'd Ponte [107] Angelo
+     Upon the bridge call'd Ponte Angelo
 
      Erected is a castle passing strong,
 
@@ -1900,7 +1744,7 @@ FROM THE QUARTO OF 1616.
 
      As that the double cannons, forg'd of brass,
 
-     Do match [108] the number of the days contain'd
+     Do match the number of the days contain'd
 
      Within the compass of one complete year;
 
@@ -1914,7 +1758,7 @@ FROM THE QUARTO OF 1616.
 
      Of ever-burning Phlegethon, I swear
 
-     That I do long to see the [109] monuments
+     That I do long to see the monuments
 
      And situation of bright-splendent Rome:
 
@@ -1924,7 +1768,7 @@ FROM THE QUARTO OF 1616.
 
      And take some part of holy Peter's feast,
 
-     The which, in state and [110] high solemnity,
+     The which, in state and high solemnity,
 
      This day, is held through Rome and Italy,
 
@@ -1940,9 +1784,9 @@ FROM THE QUARTO OF 1616.
 
      I'll spend in pleasure and in dalliance,
 
-     That Faustus' name, whilst [111] this bright frame doth stand,
+     That Faustus' name, whilst this bright frame doth stand,
 
-     May be admir'd thorough [112] the furthest land.
+     May be admir'd thorough the furthest land.
 
      MEPHIST. 'Tis well said, Faustus.  Come, then, stand by me,
 
@@ -1950,7 +1794,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Nay, stay, my gentle Mephistophilis,
 
-     And grant me my [113] request, and then I go.
+     And grant me my request, and then I go.
 
      Thou know'st, within the compass of eight days
 
@@ -1968,7 +1812,7 @@ FROM THE QUARTO OF 1616.
 
      Then in this show let me an actor be,
 
-     That this proud Pope may Faustus' cunning [114] see.
+     That this proud Pope may Faustus' cunning see.
 
      MEPHIST. Let it be so, my Faustus.  But, first, stay,
 
@@ -1978,11 +1822,11 @@ FROM THE QUARTO OF 1616.
 
      By cunning in thine art to cross the Pope,
 
-     Or dash the pride of this [115] solemnity;
+     Or dash the pride of this solemnity;
 
      To make his monks and abbots stand like apes,
 
-     And point like antics at [116] his triple crown;
+     And point like antics at his triple crown;
 
      To beat the beads about the friars' pates,
 
@@ -1990,7 +1834,7 @@ FROM THE QUARTO OF 1616.
 
      Or any villany thou canst devise;
 
-     And I'll perform it, [117] Faustus.  Hark! they come:
+     And I'll perform it, Faustus.  Hark! they come:
 
      This day shall make thee be admir'd in Rome.
 
@@ -2030,11 +1874,11 @@ FROM THE QUARTO OF 1616.
 
      So shall our sleeping vengeance now arise,
 
-     And smite with death thy hated enterprise. [118]--
+     And smite with death thy hated enterprise.--
 
      Lord Cardinals of France and Padua,
 
-     Go forthwith to our [119] holy consistory,
+     Go forthwith to our holy consistory,
 
      And read, amongst the statutes decretal,
 
@@ -2066,7 +1910,7 @@ FROM THE QUARTO OF 1616.
 
      And make them sleep so sound, that in their shapes
 
-     Thyself and I may parley with this [120] Pope,
+     Thyself and I may parley with this Pope,
 
      This proud confronter of the Emperor;
 
@@ -2084,7 +1928,7 @@ FROM THE QUARTO OF 1616.
 
           [Exeunt FAUSTUS and MEPHISTOPHILIS.]
 
-     BRUNO. Pope Adrian, let me have right [121] of law:
+     BRUNO. Pope Adrian, let me have right of law:
 
      I was elected by the Emperor.
 
@@ -2092,7 +1936,7 @@ FROM THE QUARTO OF 1616.
 
      And curse the people that submit to him:
 
-     Both he and thou shall [122] stand excommunicate,
+     Both he and thou shall stand excommunicate,
 
      And interdict from church's privilege
 
@@ -2174,7 +2018,7 @@ FROM THE QUARTO OF 1616.
 
      POPE. Welcome, grave fathers: answer presently
 
-     What hath [123] our holy council there decreed
+     What hath our holy council there decreed
 
      Concerning Bruno and the Emperor,
 
@@ -2184,7 +2028,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Most sacred patron of the church of Rome,
 
-     By full consent of all the synod [124]
+     By full consent of all the synod
 
      Of priests and prelates, it is thus decreed,--
 
@@ -2210,7 +2054,7 @@ FROM THE QUARTO OF 1616.
 
      POPE. It is enough.  Here, take him to your charge,
 
-     And bear him straight to Ponte [125] Angelo,
+     And bear him straight to Ponte Angelo,
 
      And in the strongest tower enclose him fast.
 
@@ -2220,7 +2064,7 @@ FROM THE QUARTO OF 1616.
 
      We will determine of his life or death.
 
-     Here, take his [126] triple crown along with you,
+     Here, take his triple crown along with you,
 
      And leave it in the church's treasury.
 
@@ -2244,7 +2088,7 @@ FROM THE QUARTO OF 1616.
 
      Drink to our late and happy victory.
 
-          A Sennet [127] while the banquet is brought in; and then enter
+          A Sennet while the banquet is brought in; and then enter
 
           FAUSTUS and MEPHISTOPHILIS in their own shapes.
 
@@ -2310,7 +2154,7 @@ FROM THE QUARTO OF 1616.
 
      Lord Raymond, take your seat.--Friars, attend,
 
-     And see that all things be [128] in readiness,
+     And see that all things be in readiness,
 
      As best beseems this solemn festival.
 
@@ -2352,7 +2196,7 @@ FROM THE QUARTO OF 1616.
 
      Unless you bring them forth immediately!--
 
-     Hale them to [129] prison, lade their limbs with gyves.--
+     Hale them to prison, lade their limbs with gyves.--
 
      False prelates, for this hateful treachery
 
@@ -2366,13 +2210,13 @@ FROM THE QUARTO OF 1616.
 
      POPE. Lord Archbishop of Rheims, sit down with us.
 
-     ARCHBISHOP. [130] I thank your Holiness.
+     ARCHBISHOP. I thank your Holiness.
 
-     FAUSTUS. Fall to; the devil choke you, [131] an you spare!
+     FAUSTUS. Fall to; the devil choke you, an you spare!
 
      POPE. Who is that spoke?--Friars, look about.--
 
-     Lord Raymond, pray, fall to. I am beholding [132]
+     Lord Raymond, pray, fall to. I am beholding
 
      To the Bishop of Milan for this so rare a present.
 
@@ -2394,7 +2238,7 @@ FROM THE QUARTO OF 1616.
 
      POPE. What Lollards do attend our holiness,
 
-     That we receive such [133] great indignity?
+     That we receive such great indignity?
 
      Fetch me some wine.
 
@@ -2418,7 +2262,7 @@ FROM THE QUARTO OF 1616.
 
      Troublesome banquet.
 
-     ARCHBISHOP. Please it [134] your Holiness, I think it be some ghost
+     ARCHBISHOP. Please it your Holiness, I think it be some ghost
 
      crept out of Purgatory, and now is come unto your Holiness for his
 
@@ -2442,7 +2286,7 @@ FROM THE QUARTO OF 1616.
 
      O, come and help to bear my body hence!--
 
-     Damn'd be his [135] soul for ever for this deed!
+     Damn'd be his soul for ever for this deed!
 
           [Exeunt all except FAUSTUS and MEPHISTOPHILIS.]
 
@@ -2468,7 +2312,7 @@ FROM THE QUARTO OF 1616.
 
      maledicat Dominus!
 
-     CURSED BE HE THAT STRUCK [136] HIS HOLINESS A BLOW ON [137] THE
+     CURSED BE HE THAT STRUCK HIS HOLINESS A BLOW ON THE
 
      FACE!  maledicat Dominus!
 
@@ -2492,9 +2336,9 @@ FROM THE QUARTO OF 1616.
 
      DICK. Sirrah Robin, we were best look that your devil can answer
 
-     the stealing of this same [138] cup, for the Vintner's boy follows
+     the stealing of this same cup, for the Vintner's boy follows
 
-     us at the hard heels. [139]
+     us at the hard heels.
 
      ROBIN. 'Tis no matter; let him come:  an he follow us, I'll so
 
@@ -2508,7 +2352,7 @@ FROM THE QUARTO OF 1616.
 
      Yonder he comes:  now, Robin, now or never shew thy cunning.
 
-          Enter VINTNER. [140]
+          Enter VINTNER.
 
      VINTNER. O, are you here?  I am glad I have found you.  You are
 
@@ -2536,7 +2380,7 @@ FROM THE QUARTO OF 1616.
 
      --Hold the cup, Robin [Aside to ROBIN, giving him the cup].--
 
-     I fear not your searching: we scorn to steal your [141] cups,
+     I fear not your searching: we scorn to steal your cups,
 
      I can tell you.
 
@@ -2552,7 +2396,7 @@ FROM THE QUARTO OF 1616.
 
      it away:  come, give it me again.
 
-     ROBIN. Ay, much! [142] when, can you tell?--Dick, make me a circle,
+     ROBIN. Ay, much! when, can you tell?--Dick, make me a circle,
 
      and stand close at my back, and stir not for thy life.--Vintner,
 
@@ -2572,11 +2416,11 @@ FROM THE QUARTO OF 1616.
 
           [Exit VINTNER.]
 
-     ROBIN. By lady, [143] sir, you have had a shrewd journey of it!
+     ROBIN. By lady, sir, you have had a shrewd journey of it!
 
-     will it please you to [144] take a shoulder of mutton to supper,
+     will it please you to take a shoulder of mutton to supper,
 
-     and a tester [145] in your purse, and go back again?
+     and a tester in your purse, and go back again?
 
      DICK. Ay, I pray you heartily, sir; for we called you but in jest,
 
@@ -2622,7 +2466,7 @@ FROM THE QUARTO OF 1616.
 
      His majesty is coming to the hall;
 
-     Go back, and see the state [146] in readiness.
+     Go back, and see the state in readiness.
 
      FREDERICK. But where is Bruno, our elected Pope,
 
@@ -2642,7 +2486,7 @@ FROM THE QUARTO OF 1616.
 
      And bring in presence of his majesty
 
-     The royal shapes and perfect [147] semblances
+     The royal shapes and perfect semblances
 
      Of Alexander and his beauteous paramour.
 
@@ -2650,7 +2494,7 @@ FROM THE QUARTO OF 1616.
 
      MARTINO. Fast asleep, I warrant you;
 
-     He took his rouse [148] with stoops of Rhenish wine
+     He took his rouse with stoops of Rhenish wine
 
      So kindly yesternight to Bruno's health,
 
@@ -2668,7 +2512,7 @@ FROM THE QUARTO OF 1616.
 
      For Faustus at the court is late arriv'd,
 
-     And at his heels a [149] thousand Furies wait,
+     And at his heels a thousand Furies wait,
 
      To accomplish whatsoe'er the doctor please.
 
@@ -2704,7 +2548,7 @@ FROM THE QUARTO OF 1616.
 
      BENVOLIO. Well, go you attend the Emperor.  I am content, for
 
-     this once, to thrust my head out at a [150] window; for they
+     this once, to thrust my head out at a window; for they
 
      say, if a man be drunk over night, the devil cannot hurt him
 
@@ -2720,7 +2564,7 @@ FROM THE QUARTO OF 1616.
 
           MARTINO, and Attendants.
 
-     EMPEROR. Wonder of men, renowm'd [151] magician,
+     EMPEROR. Wonder of men, renowm'd magician,
 
      Thrice-learned Faustus, welcome to our court.
 
@@ -2742,11 +2586,11 @@ FROM THE QUARTO OF 1616.
 
      And sit in Peter's chair, despite of chance,
 
-     Thou shalt be famous through [152] all Italy,
+     Thou shalt be famous through all Italy,
 
      And honour'd of the German Emperor.
 
-     FAUSTUS. These [153] gracious words, most royal Carolus,
+     FAUSTUS. These gracious words, most royal Carolus,
 
      Shall make poor Faustus, to his utmost power,
 
@@ -2758,7 +2602,7 @@ FROM THE QUARTO OF 1616.
 
      The doctor stands prepar'd by power of art
 
-     To cast his magic charms, that shall pierce through [154]
+     To cast his magic charms, that shall pierce through
 
      The ebon gates of ever-burning hell,
 
@@ -2768,7 +2612,7 @@ FROM THE QUARTO OF 1616.
 
      BENVOLIO. Blood, he speaks terribly! but, for all that, I do not
 
-     greatly believe him:  he looks as like a [155] conjurer as the Pope
+     greatly believe him:  he looks as like a conjurer as the Pope
 
      to a costermonger. [Aside.]
 
@@ -2788,7 +2632,7 @@ FROM THE QUARTO OF 1616.
 
      And, with a solemn noise of trumpets' sound,
 
-     Present before this [156] royal Emperor
+     Present before this royal Emperor
 
      Great Alexander and his beauteous paramour.
 
@@ -2816,7 +2660,7 @@ FROM THE QUARTO OF 1616.
 
      Of Alexander and his paramour,
 
-     Your grace demand [157] no questions of the king,
+     Your grace demand no questions of the king,
 
      But in dumb silence let them come and go.
 
@@ -2830,7 +2674,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. And I'll play Diana, and send you the horns presently.
 
-          Sennet.  Enter, at one door, [158] the EMPEROR ALEXANDER, at
+          Sennet.  Enter, at one door, the EMPEROR ALEXANDER, at
 
           the other, DARIUS.  They meet.  DARIUS is thrown down;
 
@@ -2840,7 +2684,7 @@ FROM THE QUARTO OF 1616.
 
           DARIUS' crown upon her head; and, coming back, both salute
 
-          the EMPEROR, who, leaving his state, [159] offers to embrace
+          the EMPEROR, who, leaving his state, offers to embrace
 
           them; which FAUSTUS seeing, suddenly stays him.  Then trumpets
 
@@ -2848,21 +2692,21 @@ FROM THE QUARTO OF 1616.
 
      My gracious lord, you do forget yourself;
 
-     These [160] are but shadows, not substantial.
+     These are but shadows, not substantial.
 
      EMPEROR. O, pardon me! my thoughts are so ravish'd
 
-     With sight of this renowmed [161] emperor,
+     With sight of this renowmed emperor,
 
      That in mine arms I would have compass'd him.
 
      But, Faustus, since I may not speak to them,
 
-     To satisfy my longing thoughts [162] at full,
+     To satisfy my longing thoughts at full,
 
      Let me this tell thee:  I have heard it said
 
-     That this fair lady, whilst [163] she liv'd on earth,
+     That this fair lady, whilst she liv'd on earth,
 
      Had on her neck a little wart or mole;
 
@@ -2874,13 +2718,13 @@ FROM THE QUARTO OF 1616.
 
      And in this sight thou better pleasest me
 
-     Than if I gain'd [164] another monarchy.
+     Than if I gain'd another monarchy.
 
      FAUSTUS. Away! be gone! [Exit show.]--See, see, my gracious
 
      lord! what strange beast is yon, that thrusts his head out at
 
-     window? [165]
+     window?
 
      EMPEROR. O, wondrous sight!--See, Duke of Saxony,
 
@@ -2912,11 +2756,11 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Why, how now, Sir Knight! what, hanged by the horns!
 
-     this is [166] most horrible:  fie, fie, pull in your head, for
+     this is most horrible:  fie, fie, pull in your head, for
 
      shame! let not all the world wonder at you.
 
-     BENVOLIO. Zounds, doctor, this is [167] your villany!
+     BENVOLIO. Zounds, doctor, this is your villany!
 
      FAUSTUS. O, say not so, sir! the doctor has no skill,
 
@@ -2934,11 +2778,11 @@ FROM THE QUARTO OF 1616.
 
      I'll raise a kennel of hounds shall hunt him so
 
-     As [168] all his footmanship shall scarce prevail
+     As all his footmanship shall scarce prevail
 
      To keep his carcass from their bloody fangs.--
 
-     Ho, Belimoth, Argiron, Asteroth! [169]
+     Ho, Belimoth, Argiron, Asteroth!
 
      BENVOLIO. Hold, hold!--Zounds, he'll raise up a kennel of devils,
 
@@ -2950,7 +2794,7 @@ FROM THE QUARTO OF 1616.
 
      Let me entreat you to remove his horns;
 
-     He has [170] done penance now sufficiently.
+     He has done penance now sufficiently.
 
      FAUSTUS. My gracious lord, not so much for injury done to me,
 
@@ -2958,15 +2802,15 @@ FROM THE QUARTO OF 1616.
 
      requited this injurious knight; which being all I desire, I am
 
-     content to remove his horns. [171]--Mephistophilis, transform him
+     content to remove his horns.--Mephistophilis, transform him
 
-     [MEPHISTOPHILIS removes the horns]:--and hereafter, sir, [172]
+     [MEPHISTOPHILIS removes the horns]:--and hereafter, sir,
 
      look you speak well of scholars.
 
      BENVOLIO. Speak well of ye! 'sblood, an scholars be such
 
-     cuckold-makers, to clap horns of [173] honest men's heads o' this
+     cuckold-makers, to clap horns of honest men's heads o' this
 
      order, I'll ne'er trust smooth faces and small ruffs more.--But,
 
@@ -2988,9 +2832,9 @@ FROM THE QUARTO OF 1616.
 
      Enter BENVOLIO, MARTINO, FREDERICK, and SOLDIERS.
 
-     MARTINO. Nay, sweet Benvolio, let us sway [174] thy thoughts
+     MARTINO. Nay, sweet Benvolio, let us sway thy thoughts
 
-     From this attempt against the conjurer. [175]
+     From this attempt against the conjurer.
 
      BENVOLIO. Away! you love me not, to urge me thus:
 
@@ -3004,7 +2848,7 @@ FROM THE QUARTO OF 1616.
 
      O, may these eyelids never close again,
 
-     Till with my sword I have that [176] conjurer slain!
+     Till with my sword I have that conjurer slain!
 
      If you will aid me in this enterprise,
 
@@ -3012,17 +2856,17 @@ FROM THE QUARTO OF 1616.
 
      If not, depart:  here will Benvolio die,
 
-     But Faustus' death shall quit my [177] infamy.
+     But Faustus' death shall quit my infamy.
 
      FREDERICK. Nay, we will stay with thee, betide what may,
 
-     And kill that [178] doctor, if he come this way.
+     And kill that doctor, if he come this way.
 
      BENVOLIO. Then, gentle Frederick, hie thee to the grove,
 
      And place our servants and our followers
 
-     Close in an [179] ambush there behind the trees.
+     Close in an ambush there behind the trees.
 
      By this, I know the conjurer is near:
 
@@ -3030,7 +2874,7 @@ FROM THE QUARTO OF 1616.
 
      And take his leave, laden with rich rewards.
 
-     Then, soldiers, boldly [180] fight:  if Faustus die,
+     Then, soldiers, boldly fight:  if Faustus die,
 
      Take you the wealth, leave us the victory.
 
@@ -3042,9 +2886,9 @@ FROM THE QUARTO OF 1616.
 
      BENVOLIO. My head is lighter, than it was, by the horns;
 
-     But yet my heart's [181] more ponderous than my head,
+     But yet my heart's more ponderous than my head,
 
-     And pants until I see that [182] conjurer dead.
+     And pants until I see that conjurer dead.
 
      MARTINO. Where shall we place ourselves, Benvolio?
 
@@ -3060,7 +2904,7 @@ FROM THE QUARTO OF 1616.
 
      And all alone comes walking in his gown;
 
-     Be ready, then, and strike the [183] peasant down.
+     Be ready, then, and strike the peasant down.
 
      BENVOLIO. Mine be that honour, then.  Now, sword, strike home!
 
@@ -3090,7 +2934,7 @@ FROM THE QUARTO OF 1616.
 
                                            His head is off.
 
-     BENVOLIO. The devil's dead; the Furies now [184] may laugh.
+     BENVOLIO. The devil's dead; the Furies now may laugh.
 
      FREDERICK. Was this that stern aspect, that awful frown,
 
@@ -3098,11 +2942,11 @@ FROM THE QUARTO OF 1616.
 
      Tremble and quake at his commanding charms?
 
-     MARTINO. Was this that damned head, whose art [185] conspir'd
+     MARTINO. Was this that damned head, whose art conspir'd
 
      Benvolio's shame before the Emperor?
 
-     BENVOLIO. Ay, that's the head, and there [186] the body lies,
+     BENVOLIO. Ay, that's the head, and there the body lies,
 
      Justly rewarded for his villanies.
 
@@ -3124,9 +2968,9 @@ FROM THE QUARTO OF 1616.
 
      ten birchen brooms, I warrant you.
 
-     FREDERICK. What shall his [187] eyes do?
+     FREDERICK. What shall his eyes do?
 
-     BENVOLIO. We'll pull [188] out his eyes; and they shall serve for
+     BENVOLIO. We'll pull out his eyes; and they shall serve for
 
      buttons to his lips, to keep his tongue from catching cold.
 
@@ -3142,7 +2986,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Nay, keep it:  Faustus will have heads and hands,
 
-     Ay, all [189] your hearts to recompense this deed.
+     Ay, all your hearts to recompense this deed.
 
      Knew you not, traitors, I was limited
 
@@ -3176,9 +3020,9 @@ FROM THE QUARTO OF 1616.
 
      And hurl him in some lake of mud and dirt.
 
-     Take thou this other, drag him through [190] the woods
+     Take thou this other, drag him through the woods
 
-     Amongst [191] the pricking thorns and sharpest briers;
+     Amongst the pricking thorns and sharpest briers;
 
      Whilst, with my gentle Mephistophilis,
 
@@ -3200,7 +3044,7 @@ FROM THE QUARTO OF 1616.
 
           and FREDERICK.]
 
-          Enter the ambushed SOLDIERS. [192]
+          Enter the ambushed SOLDIERS.
 
      FIRST SOLDIER. Come, sirs, prepare yourselves in readiness;
 
@@ -3214,7 +3058,7 @@ FROM THE QUARTO OF 1616.
 
      Then, Faustus, try thy skill.--Base peasants, stand!
 
-     For, lo, these [193] trees remove at my command,
+     For, lo, these trees remove at my command,
 
      And stand as bulwarks 'twixt yourselves and me,
 
@@ -3224,7 +3068,7 @@ FROM THE QUARTO OF 1616.
 
      Behold, an army comes incontinent!
 
-          FAUSTUS strikes the door, [194] and enter a DEVIL playing
+          FAUSTUS strikes the door, and enter a DEVIL playing
 
           on a drum; after him another, bearing an ensign; and divers
 
@@ -3266,9 +3110,9 @@ FROM THE QUARTO OF 1616.
 
      It is your own you mean; feel on your head.
 
-     BENVOLIO. Zounds, [195] horns again!
+     BENVOLIO. Zounds, horns again!
 
-     MARTINO. Nay, chafe not, man; we all are [196] sped.
+     MARTINO. Nay, chafe not, man; we all are sped.
 
      BENVOLIO. What devil attends this damn'd magician,
 
@@ -3288,7 +3132,7 @@ FROM THE QUARTO OF 1616.
 
      And thither we'll repair, and live obscure,
 
-     Till time shall alter these [197] our brutish shapes:
+     Till time shall alter these our brutish shapes:
 
      Sith black disgrace hath thus eclips'd our fame,
 
@@ -3364,7 +3208,7 @@ FROM THE QUARTO OF 1616.
 
      in the horse, I had nothing under me but a little straw, and had
 
-     much ado to escape [198] drowning.  Well, I'll go rouse him, and
+     much ado to escape drowning.  Well, I'll go rouse him, and
 
      make him give me my forty dollars again.--Ho, sirrah Doctor, you
 
@@ -3378,7 +3222,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. O, help, help! the villain hath murdered me.
 
-     HORSE-COURSER. Murder or not murder, now he has [199] but one leg,
+     HORSE-COURSER. Murder or not murder, now he has but one leg,
 
      I'll outrun him, and cast this leg into some ditch or other.
 
@@ -3398,7 +3242,7 @@ FROM THE QUARTO OF 1616.
 
      entreat your company, and hath sent some of his men to attend
 
-     you, [200] with provision fit for your journey.
+     you, with provision fit for your journey.
 
      FAUSTUS. The Duke of Vanholt's an honourable gentleman, and one
 
@@ -3414,9 +3258,9 @@ FROM THE QUARTO OF 1616.
 
           Enter HOSTESS.
 
-     HOSTESS. How now! what lack you?  What, my old guess! [201] welcome.
+     HOSTESS. How now! what lack you?  What, my old guess! welcome.
 
-     ROBIN. Sirrah Dick, dost thou [202] know why I stand so mute?
+     ROBIN. Sirrah Dick, dost thou know why I stand so mute?
 
      DICK. No, Robin:  why is't?
 
@@ -3440,9 +3284,9 @@ FROM THE QUARTO OF 1616.
 
           [Exit.--Drink is presently brought in.]
 
-     DICK. Come, sirs, what shall we do now [203] till mine hostess comes?
+     DICK. Come, sirs, what shall we do now till mine hostess comes?
 
-     CARTER. Marry, sir, [204] I'll tell you the bravest tale how a
+     CARTER. Marry, sir, I'll tell you the bravest tale how a
 
      conjurer served me.  You know Doctor Faustus?
 
@@ -3452,7 +3296,7 @@ FROM THE QUARTO OF 1616.
 
      CARTER. I'll tell you how he served me.  As I was going to
 
-     Wittenberg, t'other day, [205] with a load of hay, he met me, and
+     Wittenberg, t'other day, with a load of hay, he met me, and
 
      asked me what he should give me for as much hay as he could eat.
 
@@ -3460,7 +3304,7 @@ FROM THE QUARTO OF 1616.
 
      take as much as he would for three farthings:  so he presently
 
-     gave me my [206] money and fell to eating; and, as I am a cursen [207]
+     gave me my money and fell to eating; and, as I am a cursen
 
      man, he never left eating till he had eat up all my load of hay.
 
@@ -3484,9 +3328,9 @@ FROM THE QUARTO OF 1616.
 
      him no time; but, quoth he, in any case, ride him not into the
 
-     water.  Now, sir, I thinking the horse had had some quality [208]
+     water.  Now, sir, I thinking the horse had had some quality
 
-     that he would not have me know of, what did I but rid [209] him
+     that he would not have me know of, what did I but rid him
 
      into a great river? and when I came just in the midst, my horse
 
@@ -3526,13 +3370,13 @@ FROM THE QUARTO OF 1616.
 
      I how sufficiently to recompense your great deserts in erecting
 
-     that enchanted castle in the air, [210] the sight whereof so
+     that enchanted castle in the air, the sight whereof so
 
-     delighted [211] me as nothing in the world could please me more.
+     delighted me as nothing in the world could please me more.
 
      FAUSTUS. I do think myself, my good lord, highly recompensed in
 
-     that it pleaseth [212] your grace to think but well of that which
+     that it pleaseth your grace to think but well of that which
 
      Faustus hath performed.--But, gracious lady, it may be that you
 
@@ -3560,7 +3404,7 @@ FROM THE QUARTO OF 1616.
 
           Re-Enter MEPHISTOPHILIS with grapes.
 
-     Here now, taste you these: they should be good, for they come [213]
+     Here now, taste you these: they should be good, for they come
 
      from a far country, I can tell you.
 
@@ -3568,7 +3412,7 @@ FROM THE QUARTO OF 1616.
 
      time of the year, when every tree is barren of his fruit, from
 
-     whence you had these ripe grapes. [214]
+     whence you had these ripe grapes.
 
      FAUSTUS. Please it your grace, the year is divided into two
 
@@ -3586,7 +3430,7 @@ FROM THE QUARTO OF 1616.
 
      I tasted.
 
-          The CLOWNS bounce [215] at the gate, within.
+          The CLOWNS bounce at the gate, within.
 
      DUKE. What rude disturbers have we at the gate?
 
@@ -3626,7 +3470,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. I do beseech your grace, let them come in;
 
-     They are good subject for [216] a merriment.
+     They are good subject for a merriment.
 
      DUKE. Do as thou wilt, Faustus; I give thee leave.
 
@@ -3638,7 +3482,7 @@ FROM THE QUARTO OF 1616.
 
      Faith, you are too outrageous:  but, come near;
 
-     I have procur'd your pardons: [217]  welcome, all.
+     I have procur'd your pardons:  welcome, all.
 
      ROBIN. Nay, sir, we will be welcome for our money, and we will
 
@@ -3646,7 +3490,7 @@ FROM THE QUARTO OF 1616.
 
      and be hanged!
 
-     FAUSTUS. Nay, hark you; can you tell me [218] where you are?
+     FAUSTUS. Nay, hark you; can you tell me where you are?
 
      CARTER. Ay, marry, can I; we are under heaven.
 
@@ -3670,13 +3514,13 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. I humbly thank your grace.--Then fetch some beer.
 
-     HORSE-COURSER. Ay, marry, there spake [219] a doctor, indeed!
+     HORSE-COURSER. Ay, marry, there spake a doctor, indeed!
 
      and, faith, I'll drink a health to thy wooden leg for that word.
 
      FAUSTUS. My wooden leg! what dost thou mean by that?
 
-     CARTER. Ha, ha, ha!--Dost hear him, [220] Dick? he has forgot his
+     CARTER. Ha, ha, ha!--Dost hear him, Dick? he has forgot his
 
      leg.
 
@@ -3692,7 +3536,7 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. Yes, I remember I sold one a horse.
 
-     CARTER. And do you remember you bid he should not ride him [221]
+     CARTER. And do you remember you bid he should not ride him
 
      into the water?
 
@@ -3702,9 +3546,9 @@ FROM THE QUARTO OF 1616.
 
      FAUSTUS. No, in good sooth.
 
-     CARTER. Then, I pray you, [222] remember your courtesy.
+     CARTER. Then, I pray you, remember your courtesy.
 
-     FAUSTUS. I [223] thank you, sir.
+     FAUSTUS. I thank you, sir.
 
      CARTER. 'Tis not so much worth.  I pray you, tell me one thing.
 
@@ -3732,7 +3576,7 @@ FROM THE QUARTO OF 1616.
 
      bed-fellow of one of 'em.
 
-     HORSE-COURSER. Why, do you hear, sir? did not I [224] pull off
+     HORSE-COURSER. Why, do you hear, sir? did not I pull off
 
      one of your legs when you were asleep?
 
@@ -3752,7 +3596,7 @@ FROM THE QUARTO OF 1616.
 
      you cozened me with a ho----
 
-     ROBIN. Ha' [225] you forgotten me? you think to carry it away with
+     ROBIN. Ha' you forgotten me? you think to carry it away with
 
      your hey-pass and re-pass:  do you remember the dog's fa----
 
@@ -3760,19 +3604,19 @@ FROM THE QUARTO OF 1616.
 
      HOSTESS. Who pays for the ale? hear you, Master Doctor; now you
 
-     have sent away my guess, [226] I pray who shall pay me for my a----
+     have sent away my guess, I pray who shall pay me for my a----
 
           [Exit HOSTESS.]
 
      DUCHESS. My lord,
 
-     We are much beholding [227] to this learned man.
+     We are much beholding to this learned man.
 
      DUKE. So are we, madam; which we will recompense
 
      With all the love and kindness that we may:
 
-     His artful sport [228] drives all sad thoughts away.
+     His artful sport drives all sad thoughts away.
 
           [Exeunt.]
 
@@ -3782,9 +3626,9 @@ FROM THE QUARTO OF 1616.
 
           WAGNER.
 
-     WAGNER. I think my master [229] means to die shortly; he has made
+     WAGNER. I think my master means to die shortly; he has made
 
-     his will, and given me his wealth, his house, his goods, [230] and
+     his will, and given me his wealth, his house, his goods, and
 
      store of golden plate, besides two thousand ducats ready-coined.
 
@@ -3792,9 +3636,9 @@ FROM THE QUARTO OF 1616.
 
      thus.  He's now at supper with the scholars, where there's such
 
-     belly-cheer as Wagner in his life ne'er [231] saw the like:  and,
+     belly-cheer as Wagner in his life ne'er saw the like:  and,
 
-     see where they come! belike the feast is ended. [232]
+     see where they come! belike the feast is ended.
 
           [Exit.]
 
@@ -3838,9 +3682,9 @@ FROM THE QUARTO OF 1616.
 
      SECOND SCHOLAR. Was this fair Helen, whose admired worth
 
-     Made Greece with ten years' war [233] afflict poor Troy?
+     Made Greece with ten years' war afflict poor Troy?
 
-     THIRD SCHOLAR. Too simple is my wit [234] to tell her worth,
+     THIRD SCHOLAR. Too simple is my wit to tell her worth,
 
      Whom all the world admires for majesty.
 
@@ -3882,7 +3726,7 @@ FROM THE QUARTO OF 1616.
 
      For, gentle son, I speak it not in wrath,
 
-     Or envy of thee, [235] but in tender love,
+     Or envy of thee, but in tender love,
 
      And pity of thy future misery;
 
@@ -3946,7 +3790,7 @@ FROM THE QUARTO OF 1616.
 
      The former vow I made to Lucifer.
 
-     MEPHIST. [236] Do it, then, Faustus, with unfeigned heart,
+     MEPHIST. Do it, then, Faustus, with unfeigned heart,
 
      Lest greater dangers do attend thy drift.
 
@@ -3954,11 +3798,11 @@ FROM THE QUARTO OF 1616.
 
      That durst dissuade me from thy Lucifer,
 
-     With greatest torments [237] that our hell affords.
+     With greatest torments that our hell affords.
 
      MEPHIST. His faith is great; I cannot touch his soul;
 
-     But what I may afflict [238] his body with
+     But what I may afflict his body with
 
      I will attempt, which is but little worth.
 
@@ -3970,11 +3814,11 @@ FROM THE QUARTO OF 1616.
 
      That heavenly Helen which I saw of late,
 
-     Whose sweet embraces may extinguish clean [239]
+     Whose sweet embraces may extinguish clean
 
      Those thoughts that do dissuade me from my vow,
 
-     And keep my oath [240] I made to Lucifer.
+     And keep my oath I made to Lucifer.
 
      MEPHIST. This, or what else my Faustus shall desire,
 
@@ -4010,7 +3854,7 @@ FROM THE QUARTO OF 1616.
 
      And then return to Helen for a kiss.
 
-     O, thou art fairer than the evening [241] air
+     O, thou art fairer than the evening air
 
      Clad in the beauty of a thousand stars;
 
@@ -4020,9 +3864,9 @@ FROM THE QUARTO OF 1616.
 
      More lovely than the monarch of the sky
 
-     In wanton Arethusa's azur'd [242] arms;
+     In wanton Arethusa's azur'd arms;
 
-     And none but thou shalt [243] be my paramour!
+     And none but thou shalt be my paramour!
 
           [Exeunt.]
 
@@ -4054,7 +3898,7 @@ FROM THE QUARTO OF 1616.
 
      Fond worldling, now his heart-blood dries with grief;
 
-     His conscience kills it; and his [244] labouring brain
+     His conscience kills it; and his labouring brain
 
      Begets a world of idle fantasies
 
@@ -4080,7 +3924,7 @@ FROM THE QUARTO OF 1616.
 
      My life and lasting service for your love.
 
-     FAUSTUS. Gramercy, [245] Wagner.
+     FAUSTUS. Gramercy, Wagner.
 
           Enter SCHOLARS.
 
@@ -4110,9 +3954,9 @@ FROM THE QUARTO OF 1616.
 
      And Faustus shall be cur'd.
 
-     THIRD SCHOLAR. 'Tis but a surfeit, sir; [246] fear nothing.
+     THIRD SCHOLAR. 'Tis but a surfeit, sir; fear nothing.
 
-     FAUSTUS. A surfeit of deadly [247] sin, that hath damned both
+     FAUSTUS. A surfeit of deadly sin, that hath damned both
 
      body and soul.
 
@@ -4124,11 +3968,11 @@ FROM THE QUARTO OF 1616.
 
      that tempted Eve may be saved, but not Faustus.  O gentlemen,
 
-     hear me [248] with patience, and tremble not at my speeches!  Though
+     hear me with patience, and tremble not at my speeches!  Though
 
      my heart pant and quiver to remember that I have been a student
 
-     here these thirty years, O, would I had never [249] seen Wittenberg,
+     here these thirty years, O, would I had never seen Wittenberg,
 
      never read book! and what wonders I have done, all Germany can
 
@@ -4178,7 +4022,7 @@ FROM THE QUARTO OF 1616.
 
      threatened to tear me in pieces, if I named God, to fetch me
 
-     body and soul, if I once gave ear to divinity:  and now 'tis [250]
+     body and soul, if I once gave ear to divinity:  and now 'tis
 
      too late.  Gentlemen, away, lest you perish with me.
 
@@ -4226,13 +4070,13 @@ FROM THE QUARTO OF 1616.
 
      To view the Scriptures, then I turn'd the leaves,
 
-     And led thine eye. [251]
+     And led thine eye.
 
      What, weep'st thou? 'tis too late; despair!  Farewell:
 
      Fools that will laugh on earth must weep in hell.
 
-          [Exit.] [252]
+          [Exit.]
 
           Enter GOOD ANGEL and EVIL ANGEL at several doors.
 
@@ -4244,7 +4088,7 @@ FROM THE QUARTO OF 1616.
 
      EVIL ANGEL. Gave ear to me,
 
-     And now must taste hell-pains [253] perpetually.
+     And now must taste hell-pains perpetually.
 
      GOOD ANGEL. O, what will all thy riches, pleasures, pomps,
 
@@ -4266,7 +4110,7 @@ FROM THE QUARTO OF 1616.
 
           [Music, while a throne descends.]
 
-     In what resplendent glory thou hadst sit [254]
+     In what resplendent glory thou hadst sit
 
      In yonder throne, like those bright-shining saints,
 
@@ -4274,7 +4118,7 @@ FROM THE QUARTO OF 1616.
 
      And now, poor soul, must thy good angel leave thee:
 
-     The jaws of hell are open [255] to receive thee.
+     The jaws of hell are open to receive thee.
 
           [Exit.  The throne ascends.]
 
@@ -4286,7 +4130,7 @@ FROM THE QUARTO OF 1616.
 
      There are the Furies tossing damned souls
 
-     On burning forks; there bodies boil [256] in lead;
+     On burning forks; there bodies boil in lead;
 
      There are live quarters broiling on the coals,
 
@@ -4342,7 +4186,7 @@ FROM THE QUARTO OF 1616.
 
      O, I'll leap up to heaven!--Who pulls me down?--
 
-     See, where Christ's blood streams in the firmament! [257]
+     See, where Christ's blood streams in the firmament!
 
      One drop of blood will save me:  O my Christ!--
 
@@ -4352,7 +4196,7 @@ FROM THE QUARTO OF 1616.
 
      Where is it now? 'tis gone:
 
-     And, see, a threatening arm, an [258] angry brow!
+     And, see, a threatening arm, an angry brow!
 
      Mountains and hills, come, come, and fall on me,
 
@@ -4366,13 +4210,13 @@ FROM THE QUARTO OF 1616.
 
      You stars that reign'd at my nativity,
 
-     Whose influence hath [259] allotted death and hell,
+     Whose influence hath allotted death and hell,
 
      Now draw up Faustus, like a foggy mist,
 
-     Into the entrails of yon [260] labouring cloud[s],
+     Into the entrails of yon labouring cloud[s],
 
-     That, when you [261] vomit forth into the air,
+     That, when you vomit forth into the air,
 
      My limbs may issue from your smoky mouths;
 
@@ -4382,13 +4226,13 @@ FROM THE QUARTO OF 1616.
 
      O, half the hour is past! 'twill all be past anon.
 
-     O, if [262] my soul must suffer for my sin,
+     O, if my soul must suffer for my sin,
 
      Impose some end to my incessant pain;
 
      Let Faustus live in hell a thousand years,
 
-     A hundred thousand, and at last [263] be sav'd!
+     A hundred thousand, and at last be sav'd!
 
      No end is limited to damned souls.
 
@@ -4436,7 +4280,7 @@ FROM THE QUARTO OF 1616.
 
           [Exeunt DEVILS with FAUSTUS.]
 
-          Enter SCHOLARS. [264]
+          Enter SCHOLARS.
 
      FIRST SCHOLAR. Come, gentlemen, let us go visit Faustus,
 
@@ -4450,19 +4294,19 @@ FROM THE QUARTO OF 1616.
 
      SECOND SCHOLAR.
 
-     O, help us, heaven! [265] see, here are Faustus' limbs,
+     O, help us, heaven! see, here are Faustus' limbs,
 
      All torn asunder by the hand of death!
 
      THIRD SCHOLAR.
 
-     The devils whom Faustus serv'd have [266] torn him thus;
+     The devils whom Faustus serv'd have torn him thus;
 
      For, twixt the hours of twelve and one, methought,
 
      I heard him shriek and call aloud for help;
 
-     At which self [267] time the house seem'd all on fire
+     At which self time the house seem'd all on fire
 
      With dreadful horror of these damned fiends.
 
@@ -4503,1083 +4347,3 @@ FROM THE QUARTO OF 1616.
           [Exit.]
 
      Terminat hora diem; terminat auctor opus.
-
-FOOTNOTES:
-
-[Footnote 1: Carthagens: So 4tos 1616, 1624, (and compare 4to 1604,
-
-p. 79).--2to 1631 "Carthagen."
-
-     p. 79. (Doctor Faustus, from the quarto of 1604):
-
-    "Where Mars did mate the Carthaginians;" ]
-
-[Footnote 2: her: Old eds. "his."]
-
-[Footnote 3: of: So 4to 1616.--2tos 1624, 1631, "and."]
-
-[Footnote 4: upon: So 4to 1616.--2tos 1624,  1631,  "on the."]
-
-[Footnote 5: thousand: So 4to 1616.--2tos 1624, 1631, "diuers."]
-
-[Footnote 6: them: So 4to 1616.--2tos 1624, 1631, "men."]
-
-[Footnote 7: legatur: Old eds. "legatus."]
-
-[Footnote 8: petty: I may notice that 4to 1604 has "pretty," which is
-
-perhaps the right reading.]
-
-[Footnote 9: &c.: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 10: circles, scenes, letters, and characters: So 4to 1604 (see
-
-note , p. 80).--The later 4tos "circles, letters, characters."
-
-     Note , from p. 80. (Doctor Faustus, from the quarto of 1604):
-
-    "scenes: "And sooner may a gulling weather-spie
-
-              By drawing forth heavens SCEANES tell certainly," &c.
-
-                   Donne's FIRST SATYRE,--p. 327, ed. 1633." ]
-
-[Footnote 11: gain: So 4tos 1624, 1631 (and so 4to 1604).--2to 1616 "get."]
-
-[Footnote 12: these: See note §, p. 80.
-
-     Note §, from p. 80. (Doctor Faustus, from the quarto of 1604):
-
-    "these elements: So again, "Within the bowels of THESE
-
-     elements," &c.,  on  p. 87, first col,--"THESE" being
-
-     equivalent to THE.  (Not unfrequently in our old writers
-
-     THESE is little more than redundant.)" ]
-
-[Footnote 13: enterprise: So 4to 1616.--2tos 1624, 1631, "enterprises."]
-
-[Footnote 14: make swift Rhine circle fair: So 4to 1616.--2tos 1624, 1631,
-
-"WITH swift Rhine circle ALL."]
-
-[Footnote 15: silk: Old eds. "skill."]
-
-[Footnote 16: blest: So 4to 1616.--2tos 1624, 1631, "wise."]
-
-[Footnote 17: Swarm: So 4tos 1624, 1631.--2to 1616 "Sworne."]
-
-[Footnote 18: to: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 19: have: So 4tos 1624, 1631.--2to 1616 "has."]
-
-[Footnote 20: shall they: So 4to 1616.--2tos 1624, 1631, "they shall."]
-
-[Footnote 21: huge: So 4to 1616.--2tos 1624, 1631, "whole."]
-
-[Footnote 22: stuffs: So 4tos 1624, 1631.--2to 1616 "stuff'd."]
-
-[Footnote 23: renowm'd: So 4to 1616 (See note ||, p. 11).--2tos 1624,
-
-1631, "renown'd."
-
-     Note ||, from p. 11. (The First Part of Tamburlaine the
-
-     Great):
-
-    "renowmed: i.e. renowned.--So the 8vo.--The 4to "renowned."
-
-     --The form "RENOWMED" (Fr. RENOMME) occurs repeatedly
-
-     afterwards in this play, according to the 8vo.  It is
-
-     occasionally found in writers posterior to Marlowe's
-
-     time.  e.g.
-
-       "Of Constantines great towne RENOUM'D in vaine."
-
-            Verses to King James, prefixed to Lord Stirling's
-
-            MONARCHICKE TRAGEDIES, ed. 1607." ]
-
-[Footnote 24: Albertus': Old eds. "Albanus."]
-
-[Footnote 25: that: So 4tos 1616, 1624.--2to 1631 "the."]
-
-[Footnote 26: him: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 27: Enter Faustus: Old eds. "Thunder.  Enter Lucifer and
-
-4 deuils, Faustus to them with this speech,"--wrongly.]
-
-[Footnote 28: her: So 4to 1616.--2tos 1624, 1631, "his."]
-
-[Footnote 29: erring: So 4tos 1624, 1631.--2to 1616 "euening."]
-
-[Footnote 30: Mephistophilis Dragon, quod tumeraris: See note *, p. 83.
-
-     Note *, from p. 83. (Doctor Faustus, from the quarto of 1604):
-
-    "surgat Mephistophilis, quod tumeraris: The later 4tos have
-
-     "surgat Mephistophilis DRAGON, quod tumeraris."--There is a
-
-     corruption here, which seems to defy emendation.  For "quod
-
-     TUMERARIS," Mr. J. Crossley, of Manchester, would read
-
-     (rejecting the word "Dragon") "quod TU MANDARES" (the
-
-     construction being "quod tu mandares ut Mephistophilis
-
-     appareat et surgat"):  but the "tu" does not agree with the
-
-     preceding "vos."--The Revd. J. Mitford proposes "surgat
-
-     Mephistophilis, per Dragon (or Dagon) quod NUMEN EST AERIS."" ]
-
-[Footnote 31: dicatus: So 4tos 1624, 1631.--2to 1616 "dicatis."]
-
-[Footnote 32: came hither: So 4tos 1624, 1631.--2to 1616 "came NOW hether."]
-
-[Footnote 33: speeches: So 4to 1604.--Not in the later 4tos.]
-
-[Footnote 34: accidens: So 4tos 1624, 1631.--2to 1616 "accident."]
-
-[Footnote 35: fell: So 4to 1604.--The later 4tos "liue."]
-
-[Footnote 36: strike: So 4to 1631.--2tos 1616, 1624, "strikes."]
-
-[Footnote 37: thorough: So 4to 1631.--2tos 1616, 1624, "through."]
-
-[Footnote 38: Sirrah: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 39: save: So 4tos 1616, 1624.--2to 1631 "spare."]
-
-[Footnote 40: again: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 41: or: Old eds. "for."]
-
-[Footnote 42: vestigiis nostris: Old eds. "vestigias nostras."]
-
-[Footnote 43: backward: So 4to 1616 (and so 4to 1604).--2tos 1624, 1631,
-
-"backe."]
-
-[Footnote 44: Why: So 4to 1616 (and so 4to 1604).--Not in 4tos 1624, 1631.]
-
-[Footnote 45: that famous: So 4to 1616.--2tos 1624, 1631, "that MOST famous."]
-
-[Footnote 46: of: So 4to 1616.--2tos 1624, 1631, "be."]
-
-[Footnote 47: men: So 4tos 1624, 1631 (and so 4to 1604).--2to 1616 "them."]
-
-[Footnote 48: Mephistophile: So 4to 1616.--2tos 1624, 1631, "Mephostophilis."]
-
-[Footnote 49: thee: So 4to 1604.--The later 4tos "him."]
-
-[Footnote 50: thine: So 4tos 1624, 1631.--2to 1616 "thy."]
-
-[Footnote 51: And: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 52: my: So 4to 1616.--2tos 1624, 1631, "thy."]
-
-[Footnote 53: Is it: So 4to 1616.--2tos 1624, 1631, "It is."]
-
-[Footnote 54: soul: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 55: an: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 56: should: So 4tos 1616, 1624.--2to 1631 "shall."]
-
-[Footnote 57: God: So 4to 1604.--The later 4tos "heauen."]
-
-[Footnote 58: this scroll: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 59: he desires: Not in the 4tos.  See note , p. 86.
-
-     Note , from p. 86. (Doctor Faustus, from the quarto of 1604):
-
-    "he desires: Not in any of the four 4tos.  In the tract just
-
-     cited,  i.e. THE HISTORY OF DOCTOR FAUSTUS, ed. 1648.  the
-
-     "3d Article" stands thus,--"That Mephostophiles should bring
-
-     him any thing, and doe for him whatsoever."  Sig. A 4, ed.
-
-     1648.  A later ed. adds "he desired."  Marlowe, no doubt,
-
-     followed some edition of the HISTORY in which these words,
-
-     or something equivalent to them, had been omitted by mistake.
-
-     (2to 1661, which I consider as of no authority, has "he
-
-     requireth.")" ]
-
-[Footnote 60: and: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 61: with: So 4to 1604.--Not in the later 4tos.]
-
-[Footnote 62: the: So 4to 1616.--2tos 1624, 1631, "that."]
-
-[Footnote 63: are: So 4tos 1624, 1631.--2to 1616 "is."]
-
-[Footnote 64: hell's a fable: So 4to 1616.--2tos 1624, 1631, "hell's a
-
-MEERE fable."]
-
-[Footnote 65: thine: So 4tos 1616, 1624.--2to 1631 "thy."]
-
-[Footnote 66: thy: So 4tos 1616, 1631.--2to 1624 "thine."]
-
-[Footnote 67: was: So 4to 1616.--2tos 1624, 1631, "were."]
-
-[Footnote 68: harness: i.e. armour.]
-
-[Footnote 69: This will I keep as chary as my life.
-
-          [Exeunt.:
-
-          Enter FAUSTUS, in his study, and MEPHISTOPHILIS.
-
-     FAUSTUS. When I behold the heavens, &c.:
-
-Old eds. (that is, 4tos 1616, 1624, 1631) thus;
-
-"This will I keepe, as chary as my life.
-
-     [Exeunt.:
-
-     Enter WAGNER solus.
-
-WAGNER. Learned Faustus
-
-To know the secrets of Astronomy
-
-Grauen in the booke of Joues high firmament,
-
-Did mount himselfe to scale Olympus top,
-
-Being seated in a chariot burning bright,
-
-Drawne by the strength of yoaky [2to 1624 "yoaked": Dragons necks,
-
-He now is gone to proue Cosmography,
-
-And as I gesse will first arriue at Rome,
-
-To see the Pope and manner of his Court;
-
-And take some part of holy Peters feast,
-
-That to [2tos 1624, 1631, "on": this day is highly solemnized.
-
-     Exit WAGNER.
-
-     Enter FAUSTUS in his Study, and MEPHISTOPHILIS.
-
-FAUSTUS. When I behold the heauens," &c.
-
-The lines which I have here omitted belong to a subsequent part
-
-of the play, where they will be found with considerable additions,
-
-and are rightly assigned to the CHORUS.  (As given in the present
-
-place by the 4tos 1616, 1624, 1631, these lines exhibit the text
-
-of the earlier FAUSTUS; see p. 90, sec. col.) It would seem that
-
-something was intended to intervene here between the exit of Faustus
-
-and Mephistophilis, and their re-appearance on the stage:  compare,
-
-however, the preceding play, p. 88, first col.
-
-     p. 90, sec. col. (Doctor Faustus, from the quarto of 1604):
-
-    "FAUSTUS. Great thanks, mighty Lucifer!
-
-     This will I keep as chary as my life.
-
-     LUCIFER. Farewell, Faustus, and think on the devil.
-
-     FAUSTUS. Farewell, great Lucifer.
-
-          [Exeunt LUCIFER and BELZEBUB.:
-
-     Come, Mephistophilis.
-
-          [Exeunt.:
-
-          Enter CHORUS.
-
-     CHORUS. Learned Faustus,
-
-     To know the secrets of astronomy
-
-     Graven in the book of Jove's high firmament,
-
-     Did mount himself to scale Olympus' top,
-
-     Being seated in a chariot burning bright,
-
-     Drawn by the strength of yoky dragons' necks.
-
-     He now is gone to prove cosmography,
-
-     And, as I guess, will first arrive at Rome,
-
-     To see the Pope and manner of his court,
-
-     And take some part of holy Peter's feast,
-
-     That to this day is highly solemniz'd.
-
-          [Exit.:
-
-          Enter FAUSTUS and MEPHISTOPHILIS.
-
-     FAUSTUS. Having now, my good Mephistophilis,
-
-     Pass'd with delight the stately town of Trier," etc.
-
-     p. 88, first col. (Doctor Faustus, from the quarto of 1604):
-
-     This part of the play does not have any relevance to characters
-
-     leaving the stage and re-entering.
-
-     Perhaps the editor meant p. 93, first column.
-
-     p. 93, first col. (Doctor Faustus, from the quarto of 1604):
-
-    "RALPH. O, brave, Robin! shall I have Nan Spit, and to mine
-
-     own use?  On that condition I'll feed thy devil with horse-
-
-     bread as long as he lives, of free cost.
-
-     ROBIN. No more, sweet Ralph:  let's go and make clean our
-
-     boots, which lie foul upon our hands, and then to our conjuring
-
-     in the devil's name.
-
-          [Exeunt.:
-
-          Enter ROBIN and RALPH with a silver goblet.
-
-     ROBIN. Come, Ralph:  did not I tell thee, we were for ever
-
-     made by this Doctor Faustus' book? ecce, signum! here's a
-
-     simple purchase for horse-keepers:  our horses shall eat
-
-     no hay as long as this lasts.
-
-     RALPH. But, Robin, here comes the Vintner." ]
-
-[Footnote 70: thine: So 4tos 1616, 1624.--2to 1631 "thy."]
-
-[Footnote 71: is: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 72: breathes: So 4tos 1624, 1631.--2to 1616 "breathe."]
-
-[Footnote 73: ears: So 4tos 1616, 1631.--2to 1624 "eare."]
-
-[Footnote 74: this I: So 4tos 1616, 1631.--2to 1624 "this TIME I."]
-
-[Footnote 75: termine: I may notice that 4to 1604 (see p. 88, sec. col.)
-
-has "terminine," which at least is better for the metre.
-
-     p. 88, second column, (Doctor Faustus, from the quarto of 1604):
-
-    "Whose terminine is term'd the world's wide pole;" ]
-
-[Footnote 76: erring: So 4to 1604.--The later 4tos "euening."]
-
-[Footnote 77: motion: So 4tos 1616, 1631.--2to 1624 "motions."]
-
-[Footnote 78: Ay: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 79: and: So 4to 1631.--Not in 4tos 1616, 1624.]
-
-[Footnote 80: the: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 81: lips: So 4to 1604.--Not in the later 4tos.]
-
-[Footnote 82: and ever since have run: So 4to 1616.--2tos 1624, 1631,
-
-"and HAUE EUER SINCE run."]
-
-[Footnote 83: this: So 4to 1604.--The later 4tos "these."]
-
-[Footnote 84: come: So 4to 1616.--2tos 1624, 1631, "came."]
-
-[Footnote 85: I: So 4tos 1624, 1631.--2to 1616 "I I."]
-
-[Footnote 86: L: Old eds. "Lechery." See note , p. 90.
-
-     Note , from p. 90. (Doctor Faustus, from the quarto of 1604):
-
-    "L.: All the 4tos "Lechery."--Here I have made the alteration
-
-     recommended by Mr. Collier in his Preface to COLERIDGE'S
-
-     SEVEN LECTURES ON SHAKESPEARE AND MILTON, p. cviii." ]
-
-[Footnote 87: Tut: So 4to 1604.--The later 4tos "But."]
-
-[Footnote 88: Robin: Old eds. "the Clowne" (and so frequently afterwards):
-
-but he is evidently a distinct person from the "Clown," Wagner's
-
-attendant, who has previously appeared (see p. 111). Most probably
-
-the parts of the Clown and Robin were played by the same actor;
-
-and hence the confusion in the old eds.
-
-     P. 111. (this play):
-
-          "Enter WAGNER and CLOWN.
-
-     WAGNER. Come hither, sirrah boy." etc. ]
-
-[Footnote 89: faith: So 4to 1616.--2tos 1624, 1631 "i'faith." (And so
-
-afterwards in this scene.)]
-
-[Footnote 90: not tell: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 91: as fair a: So 4to 1616.--2tos 1624, 1631, "a faire."]
-
-[Footnote 92: need'st: So 4tos 1616, 1624.--2to 1631 "needs."]
-
-[Footnote 93: hold, belly, hold: Compare Florio's DICT., 1611; "IOSA,
-
-GOOD STORE, hold-bellie-hold."]
-
-[Footnote 94: Prithee: So 4to 1616.--2tos 1624, 1631, "I prithee."]
-
-[Footnote 95: him: So 4tos 1616, 1624.--Not in 4to 1631.]
-
-[Footnote 96: He views: So 4to 1616.--2tos 1624, 1631, "To view."]
-
-[Footnote 97: with this: So 4tos 1616, 1631.--2to 1624 "with HIS." This
-
-passage is sufficiently obscure.]
-
-[Footnote 98: round: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 99: Rhine: So 4tos 1624, 1631.--2to 1616 "Rhines."]
-
-[Footnote 100: up to: So 4to 1616.--2tos 1624, 1631, "vnto."]
-
-[Footnote 101: Quarter the town in four equivalents: So 4to 1604.--Not
-
-in the later 4tos.]
-
-[Footnote 102: Thorough: so 4to 1631.--2tos 1616, 1624, "Through."]
-
-[Footnote 103: rest: So 4to 1604.--The later 4tos "East."]
-
-[Footnote 104: me: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 105: us: So 4to 1616.--2tos 1624, 1631, "you."]
-
-[Footnote 106: through: So 4tos 1616, 1624.--2to 1631 "thorow."]
-
-[Footnote 107: Ponte: Old eds. "Ponto."]
-
-[Footnote 108: match: So 4tos 1624, 1631.--2to 1616 "watch."]
-
-[Footnote 109: the: so 4to 1616.--2tos 1624, 1631, "those."]
-
-[Footnote 110: in state and: So 4tos 1624, 1631.--2to 1616 "this day with."]
-
-[Footnote 111: whilst: So 4to 1616.--2tos 1624, 1631, "while."]
-
-[Footnote 112: thorough: So 4to 1631.--2tos 1616, 1624, "through."]
-
-[Footnote 113: my: Qy. "one"?]
-
-[Footnote 114: cunning: So 4tos 1624, 1631.--2to 1616 "comming." (And so
-
-in the fourth line of the next speech.)]
-
-[Footnote 115: this: So 4to 1616.--2tos 1624, 1631, "his."]
-
-[Footnote 116: at: So 4to 1616.--2tos 1624, 1631, "to."]
-
-[Footnote 117: it: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 118: And smite with death thy hated enterprise: So 4to 1616.
-
---Not in 4tos 1624, 1631.]
-
-[Footnote 119: our: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 120: this: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 121: have right: So 4tos 1624, 1631.--2to 1616 "haue SOME right."]
-
-[Footnote 122: shall: So 4tos 1624, 1631.--2to 1616 "shalt."]
-
-[Footnote 123: hath: So 4tos 1624, 1631.--2to 1616 "haue."]
-
-[Footnote 124: synod: Qy. "HOLY synod"?]
-
-[Footnote 125: Ponte: Old eds. "Ponto."]
-
-[Footnote 126: his: So 4to 1616.--2tos 1624, 1631, "this."]
-
-[Footnote 127: Sennet: Old eds. "Senit" and "Sonet". See note ||, p. 91.
-
-     Note ||, from p. 91. (Doctor Faustus, from the quarto of 1604):
-
-    "Sonnet: Variously written, SENNET, SIGNET, SIGNATE, &c.--A
-
-     particular set of notes on the trumpet, or cornet, different
-
-     from a flourish.  See Nares's GLOSS. in V. SENNET." ]
-
-[Footnote 128: be: So 4tos 1616, 1624.--2to 1631 "are."]
-
-[Footnote 129: them to: So 4to 1616.--2tos 1624, 1631, "them FORTH to."]
-
-[Footnote 130: Archbishop.: Old eds. "Bish." and "Bishop" (and so afterwards).]
-
-[Footnote 131: you: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 132: beholding: So 4to 1616 (see note , p. 98).--2tos 1624,
-
-1631, "beholden."
-
-     Note , from p. 98. (Doctor Faustus, from the quarto of 1604):
-
-    "beholding: i.e. beholden." ]
-
-[Footnote 133: such: So 4tos 1616, 1631.--2to 1624 "this."]
-
-[Footnote 134: it: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 135: his: So 4tos 1624, 1631.--2to 1616 "this."]
-
-[Footnote 136: struck: Here the old eds. have "stroke" and "strooke:"
-
-but in the next clause they all agree in having "strucke."]
-
-[Footnote 137: on: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 138: same: So 4tos 1616, 1624.--Not in 4to 1631.]
-
-[Footnote 139: at the hard heels: The modern editors, ignorant of the old
-
-phraseology, thought that they corrected this passage in printing
-
-"hard at the heels."]
-
-[Footnote 140: Vintner: So all the old eds.; and presently Robin addresses
-
-this person as "vintner:" yet Dick has just spoken of him as "the
-
-Vintner's boy." See note ||, p. 93.
-
-     Note ||, from p. 93. (Doctor Faustus, from the quarto of 1604):
-
-    "Drawer: There is an inconsistency here:  the Vintner cannot
-
-     properly be addressed as "Drawer."  The later 4tos are also
-
-     inconsistent in the corresponding passage:  Dick says, "THE
-
-     VINTNER'S BOY follows us at the hard heels," and immediately
-
-     the "VINTNER" enters." ]
-
-[Footnote 141: your: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 142: much: Equivalent to--by no means, not at all.  This ironical
-
-exclamation is very common in our old dramatists.  (Mr. Hunter,
-
---NEW ILLUST. OF SHAKESPEARE, ii. 56,--explains it very differently.)]
-
-[Footnote 143: By lady: i.e. By our Lady.]
-
-[Footnote 144: to: So 4tos 1616, 1624.--Not in 4to 1631.]
-
-[Footnote 145: tester: i.e. sixpence.]
-
-[Footnote 146: the state: i.e. the raised chair or throne, with a canopy.]
-
-[Footnote 147: perfect: So 4tos 1624, 1631.--2to 1616 "warlike."]
-
-[Footnote 148: rouse: i.e. bumper.]
-
-[Footnote 149: a: So 4to 1616.--2tos 1624, 1631, "ten."]
-
-[Footnote 150: a: So 4tos 1616, 1624.--2to 1631 "the."]
-
-[Footnote 151: renowm'd: Old eds. "renown'd"; but earlier, p. 109, first
-
-col., 4to 1616 has "renowm'd":  see note 23  and see note ||, p. 11.
-
-     Note ||, from p. 11. (The First Part of Tamburlaine the
-
-     Great):
-
-    "renowmed: i.e. renowned.--So the 8vo.--The 4to "renowned."
-
-     --The form "RENOWMED" (Fr. RENOMME) occurs repeatedly
-
-     afterwards in this play, according to the 8vo.  It is
-
-     occasionally found in writers posterior to Marlowe's
-
-     time.  e.g.
-
-       "Of Constantines great towne RENOUM'D in vaine."
-
-            Verses to King James, prefixed to Lord Stirling's
-
-            MONARCHICKE TRAGEDIES, ed. 1607." ]
-
-[Footnote 152: through: So 4tos 1616, 1624.--2to 1631 "thorow."]
-
-[Footnote 153: These: So 4to 1616.--2tos 1624, 1631, "Those."]
-
-[Footnote 154: through: So 4tos 1616, 1624.--2to 1631 "thorow."]
-
-[Footnote 155: a: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 156: this: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 157: demand: So 4tos 1616, 1631.--2to 1624 "demands."]
-
-[Footnote 158: door: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 159: state: See note §, p. 122. i.e. note 146--So 4tos 1616,
-
-1631.--2to 1624 "seat."]
-
-[Footnote 160: These: So 4to 1616.--2tos 1624, 1631, "They."]
-
-[Footnote 161: renowmed: Old eds. "renowned." See note , p. 123.
-
- i.e. note 151 ]
-
-[Footnote 162: thoughts: So 4tos 1616, 1631.--2to 1624 "thought."]
-
-[Footnote 163: whilst: So 4to 1616.--2tos 1624, 1631, "while."]
-
-[Footnote 164: I gain'd: So 4tos 1616, 1631.--2to 1624 "I HAD gain'd."]
-
-[Footnote 165: at window: So 4to 1616.--2tos 1624, 1631, "at THE window."]
-
-[Footnote 166: is: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 167: this is: So 4to 1624 (and rightly, as the next line
-
-proves).--2tos 1616, 1631, "is this."]
-
-[Footnote 168: As: So 4to 1616.--2to 1624 "That."--2to 1631 "And."]
-
-[Footnote 169: Belimoth....Asteroth: Old eds. here "Belimote (and "Belimot")
-
-....Asterote":  but see p. 126, first col.
-
-     P. 126. (this play):
-
-    "But wherefore do I dally my revenge?--
-
-     Asteroth, Belimoth, Mephistophilis?" ]
-
-[Footnote 170: has: So 4to 1616.--2tos 1624, 1631, "hath."]
-
-[Footnote 171: horns: So 4tos 1616, 1631.--2to 1624 "horne."]
-
-[Footnote 172: sir: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 173: of: i.e. on.]
-
-[Footnote 174: sway: So 4tos 1616, 1631.--2to 1624 "stay."]
-
-[Footnote 175: this attempt against the conjurer: See note, * p. 95.
-
-     Note *, from p. 95. (Doctor Faustus, from the quarto of 1604):
-
-    "Mephistophilis, transform him straight: According to THE
-
-     HISTORY OF DR. FAUSTUS, the knight was not present during
-
-     Faustus's "conference" with the Emperor; nor did he offer
-
-     the doctor any insult by doubting his skill in magic.  We
-
-     are there told that Faustus happening to see the knight
-
-     asleep, "leaning out of a window of the great hall," fixed
-
-     a huge pair of hart's horns on his head; "and, as the knight
-
-     awaked, thinking to pull in his head, he hit his hornes
-
-     against the glasse, that the panes thereof flew about his
-
-     eares:  thinke here how this good gentleman was vexed, for
-
-     he could neither get backward nor forward."  After the emperor
-
-     and the courtiers, to their great amusement, had beheld the
-
-     poor knight in this condition, Faustus removed the horns.
-
-     When Faustus, having taken leave of the emperor, was a league
-
-     and a half from the city, he was attacked in a wood by the
-
-     knight and some of his companions:  they were in armour, and
-
-     mounted on fair palfreys; but the doctor quickly overcame
-
-     them by turning all the bushes into horsemen, and "so
-
-     charmed them, that every one, knight and other, for the
-
-     space of a whole moneth, did weare a paire of goates
-
-     hornes on their browes, and every palfry a paire of oxe
-
-     hornes on his head; and this was their penance appointed
-
-     by Faustus."  A second attempt of the knight to revenge
-
-     himself on Faustus proved equally unsuccessful.  Sigs. G 2,
-
-     I 3, ed. 1648." ]
-
-[Footnote 176: that: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 177: my: So 4to 1616.--2tos 1624, 1631, "thy."]
-
-[Footnote 178: that: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 179: an: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 180:  boldly: So 4to 1616.--2tos 1624, 1631, "brauely."]
-
-[Footnote 181: heart's: So 4tos 1624, 1631.--2to 1616 "heart."]
-
-[Footnote 182: that: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 183: the: So 4to 1616.--2tos 1624, 1631, "that."]
-
-[Footnote 184: now: so 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 185: art: Old eds. "heart" (which, after all, may be right).]
-
-[Footnote 186: there: So 4tos 1624, 1631.--2to 1616 "here."]
-
-[Footnote 187: his: So 4tos 1624, 1631.--Not in 3to sic  1616.]
-
-[Footnote 188: pull: So 4tos 1624, 1631.--2to 1616 "put."]
-
-[Footnote 189: all: Old eds. "call."]
-
-[Footnote 190: through: So 4tos 1616, 1624.--2to 1631 "thorow."]
-
-[Footnote 191: Amongst: So 4to 1616.--2tos 1624, 1631, "Among."]
-
-[Footnote 192: Enter the ambushed Soldiers: Here (though it seems that
-
-Faustus does not quit the stage) a change of scene is supposed.]
-
-[Footnote 193: these: So 4to 1616.--2tos 1624, 1631, "the."]
-
-[Footnote 194: the door: i.e. the stage-door,--the writer here addressing
-
-himself to THE ACTOR only, for the scene lies in a wood.]
-
-[Footnote 195: Zounds: So 4tos 1624, 1631.--2to 1616, "Zons."]
-
-[Footnote 196: all are: So 4to 1616.--2tos 1624, 1631, "are all."]
-
-[Footnote 197: these: So 4tos 1624, 1631.--2to 1616 "this."]
-
-[Footnote 198: escape: So 4tos 1616, 1631.--2to 1624 "scape."]
-
-[Footnote 199: has: So 4tos 1616, 1624.--2to 1631 "hath."]
-
-[Footnote 200: you: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 201: guess: A corruption of guests (very frequent in our early
-
-dramatists) which occurs again at p. 130. first col.  So 4to
-
-1616.--2tos 1624, 1631, "guests."   See note 226. ]
-
-[Footnote 202: thou: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 203: now: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 204: sir: Qy. "sirs"? but see the next speech of the Carter,
-
-and the next speech but one of the Horse-courser, who, in his
-
-narrative, uses both "sirs" and "sir."]
-
-[Footnote 205: As I was going to Wittenberg, t'other day, &c.: See THE
-
-HISTORY OF DOCTOR FAUSTUS, Chap. xxxv,--"How Doctor Faustus eat
-
-a load of hay."--The Carter does not appear in the earlier play.]
-
-[Footnote 206: my: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 207: cursen: i.e. christened.]
-
-[Footnote 208: some quality: So 4to 1616.--2tos 1624, 1631, "some RARE
-
-quality."]
-
-[Footnote 209: rid: So 4to 1616.--2tos 1624, 1631, "ride."]
-
-[Footnote 210: that enchanted castle in the air: This is not mentioned in
-
-the earlier play:  but see THE HISTORY OF DOCTOR FAUSTUS, Chap xl,
-
---"How Doctor Faustus through his charmes made a great Castle in
-
-presence of the Duke of Anholt."]
-
-[Footnote 211: delighted: So 4to 1616.--2tos 1624, 1631, "delighteth."]
-
-[Footnote 212: it pleaseth: So 4to 1616.--2tos 1624, 1631, "it HATH PLEASED."]
-
-[Footnote 213: come: So 4to 1616.--2tos 1624, 1631, "came."]
-
-[Footnote 214: these ripe grapes: So 4to 1616.--2tos 1624, 1631, "these
-
-grapes."]
-
-[Footnote 215: The Clowns bounce, &c: 2to 1616 "The CLOWNE bounce." 2tos
-
-1624, 1631, "The CLOWNE BOUNCETH." (In the next stage-direction
-
-all the 4tos have "THEY knock again," &c.)]
-
-[Footnote 216: for: So 4to 1616.--2tos 1624, 1631, "to."]
-
-[Footnote 217: pardons: So 4tos 1616, 1631.--2to 1624 "pardon."]
-
-[Footnote 218: me: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 219: spake: So 4tos 1616, 1631.--2to 1624 "spoke."]
-
-[Footnote 220: Dost hear him: So 4to 1616.--2to 1624 "dost THOU heare ME."
-
-2to 1631 "dost THOU heare him."]
-
-[Footnote 221: him: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 222: you: So 4tos 1624, 1631.--Not in 4to 1616 (but compare the
-
-Carter's next speech).]
-
-[Footnote 223: I: So 4to 1616.--Not in 4tos 1624, 1631.]
-
-[Footnote 224: not I: So 4tos 1616, 1631.--2to 1624 "I not."]
-
-[Footnote 225: Ha': So 4to 1616.--2tos 1624, 1631, "Haue."]
-
-[Footnote 226: guess: See note §, p. 127.  i.e. note 201   So 4to 1616.
-
---2tos 1624, 1631, "guests."]
-
-[Footnote 227: beholding: So 4tos 1616, 1624, (see note , p. 98).--2to
-
-1631 "beholden."
-
-     Note , from p. 98. (Doctor Faustus, from the quarto of 1604):
-
-    "beholding: i.e. beholden." ]
-
-[Footnote 228: sport: So 4to 1616.--2tos 1624, 1631, "sports."
-
-[Footnote 229: I think my master, &c.: The alterations which this speech
-
-has undergone will hardly admit of its arrangement as verse:
-
-compare the earlier play, p. 98, first col.
-
-     p. 98, first col. (Doctor Faustus, from the quarto of 1604):
-
-         "Enter WAGNER.
-
-     WAGNER. I think my master means to die shortly,
-
-     For he hath given to me all his goods:
-
-     And yet, methinks, if that death were near,
-
-     He would not banquet, and carouse, and swill
-
-     Amongst the students, as even now he doth,
-
-     Who are at supper with such belly-cheer
-
-     As Wagner ne'er beheld in all his life.
-
-     See, where they come! belike the feast is ended.
-
-          [Exit.:" ]
-
-[Footnote 230: goods: So 4tos 1616, 1631.--2to 1624 "good."]
-
-[Footnote 231: ne'er: so 4to 1616.--2tos 1624, 1631, "neuer."]
-
-[Footnote 232: ended: so 4tos 1624, 1631, (and so 4to 1604).--2to 1616 "done."]
-
-[Footnote 233: war: Old eds. "warres."]
-
-[Footnote 234: wit: So 4tos 1616, 1624.--2to 1631 "will."]
-
-[Footnote 235: Or envy of thee: So 4to 1616.--2tos 1624, 1631, "Or OF enuie
-
-TO thee."]
-
-[Footnote 236: MEPHIST.: This and the next prefix are omitted in the old
-
-eds.]
-
-[Footnote 237: torments: So 4tos 1624, 1631 (and so 4to 1604).--2to 1616
-
-"torment."]
-
-[Footnote 238: I may afflict: So 4to 1616.--2to 1624 "I afflict."--2to
-
-1631 "I CAN afflict."]
-
-[Footnote 239: clean: So 4to 1604.--The later 4tos "clear."]
-
-[Footnote 240: oath: So 4to 1604.--The later 4tos "vow."]
-
-[Footnote 241: evening: So 4to 1604.--The later 4tos "euenings."]
-
-[Footnote 242: azur'd: So 4to 1624 (a reading which I prefer only because
-
-it is also that of 4to 1604.)--2tos 1616, 1631, "azure."]
-
-[Footnote 243: shalt: See note *, p. 100.]
-
-     Note *, from p. 100. (Doctor Faustus, from the quarto of 1604):
-
-    "shalt: So all the 4tos; and so I believe Marlowe wrote,
-
-     though the grammar requires "shall."" ]
-
-[Footnote 244: his: So 4tos 1616, 1631.--Not in 4to 1624.]
-
-[Footnote 245: Gramercy: So 4tos 1624, 1631.--2to 1616 "Gramercies."]
-
-[Footnote 246: sir: So 4tos 1616, 1624.--Not in 4to 1631.]
-
-[Footnote 247: of deadly: So 4to 1616.--2tos 1624, 1631, "of A deadly."]
-
-[Footnote 248: me: So 4tos 1624, 1631.--Not in 4to 1616.]
-
-[Footnote 249: never: So 4to 1616.--2tos 1624, 1631, "nere."]
-
-[Footnote 250: 'tis: So 4to 1616.--2tos 1624, 1631, "IT is."]
-
-[Footnote 251: And led thine eye: A portion of this line has evidently
-
-dropt out.]
-
-[Footnote 252: Exit: It seems doubtful whether Lucifer and Belzebub should
-
-also make their exeunt here, or whether they remain to witness
-
-the catastrophe:  see p. 132, first col.
-
-     P. 132, first column. (this play):
-
-    "MEPHIST. And, this gloomy night,
-
-     Here, in this room, will wretched Faustus be.
-
-     BELZEBUB. And here we'll stay,
-
-     To mark him how he doth demean himself." etc. ]
-
-[Footnote 253: hell-pains: So 4tos 1624, 1631.--2to 1616 "HELS paines."]
-
-[Footnote 254: sit: So 4tos 1624, 1631.--2to 1616 "set."]
-
-[Footnote 255: are open: So 4to 1616.--2tos 1624, 1631, "IS READIE."]
-
-[Footnote 256: boil: So 4tos 1624, 1631.--2to 1616 "BROYLE."]
-
-[Footnote 257: See, where Christ's blood streams in the firmament: So 4tos
-
-1624, 1631.--Not in 4to 1616.]
-
-[Footnote 258: an: So 4to 1616.--2tos 1624, 1631, "and."]
-
-[Footnote 259: hath: So 4to 1616.--2tos 1624, 1631, "haue."]
-
-[Footnote 260: yon: So 4to 1616.--2tos 1624, 1631, "your."]
-
-[Footnote 261: you, &c.: See note *, p. 101.]
-
-     Note *, from p. 101. (Doctor Faustus, from the quarto of 1604):
-
-    "That, when you, &c.: So all the old eds.; and it is certain
-
-     that awkward changes of person are sometimes found in passages
-
-     of our early poets:  but qy.,--
-
-         "That, when THEY vomit forth into the air,
-
-          My limbs may issue from THEIR smoky mouths," &c.?" ]
-
-[Footnote 262: 0, if, &c.: 2to 1604, in the corresponding passage, has
-
-"Oh, GOD, if," &c. (see p. 101, sec. col.), and that reading
-
-seems necessary for the sense.
-
-     P. 101, sec. col. (Doctor Faustus, from the quarto of 1604):
-
-    "Ah, half the hour is past! 'twill all be past anon
-
-     O God,
-
-     If thou wilt not have mercy on my soul,
-
-     Yet for Christ's sake, whose blood hath ransom'd me,
-
-     Impose some end to my incessant pain;" etc. ]
-
-[Footnote 263: at last: So 4to 1616.--2tos 1624, 1631, "at THE last."]
-
-[Footnote 264: Enter Scholars: Here, of course, a change of scene is
-
-supposed.  (This is not in the earlier play.)]
-
-[Footnote 265: heaven: So 4to 1616.--2tos 1624, 1631, "heauens."]
-
-[Footnote 266: devils.... have: So 4to 1616.--2tos 1624, 1631,
-
-"DIUELL.... HATH."]
-
-[Footnote 267: self: So 4to 1616.--2tos 1624, 1631, "same."]

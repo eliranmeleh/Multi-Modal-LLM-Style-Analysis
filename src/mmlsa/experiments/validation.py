@@ -57,7 +57,7 @@ from mmlsa.pipeline.orchestrator import (
     RESUMABLE_KEYS,
     _code_version,
     _dump,
-    _flatten,
+    _recorded,
     _write_chunks,
     _write_deltas,
     _write_rewrites,
@@ -116,7 +116,7 @@ def method_differences(
     snapshot: dict[str, Any], current: dict[str, Any], *, also_free: Sequence[str] = ()
 ) -> list[str]:
     """The keys that differ between two configurations and would change an answer or a score."""
-    before, after = _flatten(snapshot), _flatten(current)
+    before, after = _recorded(snapshot), _recorded(current)
     free = FREE_KEYS | set(also_free)
     return sorted(
         key
@@ -205,6 +205,19 @@ def label_for(score: float | None, tau: float, band: float) -> tuple[str, bool]:
 # ------------------------------------------------------------------------------------ the result
 
 
+def recorded_path(path: Path) -> str:
+    """``path`` as a result file records it: relative and with forward slashes.
+
+    Relative to the working directory when it lies inside it, and otherwise its last two parts,
+    the output folder and the run id. Never absolute: an absolute path would put the machine's
+    folders, and its user name, into results that are committed to a public repository.
+    """
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return Path(path.parent.name, path.name).as_posix()
+
+
 @dataclass
 class CheckResult:
     """One check's outcome, as written to ``<check>.json``."""
@@ -224,7 +237,7 @@ class CheckResult:
     def to_dict(self) -> dict[str, Any]:
         """The result as JSON-ready values, without the per-row table."""
         payload = asdict(self)
-        payload["run_dir"] = str(self.run_dir)
+        payload["run_dir"] = recorded_path(self.run_dir)
         payload.pop("rows")
         return payload
 
@@ -689,8 +702,19 @@ def choose_targets(baseline: Baseline, configured: list[str] | None, n: int) -> 
     return [name for _, name in candidates[:n]]
 
 
+def _refuse_repeated_text(config: Config) -> None:
+    """The mixture check places and finds a splice by its position in a text written out once."""
+    if config.chunking.min_chunks > 1:
+        raise CheckError(
+            f"the mixture check does not support chunking.min_chunks = {config.chunking.min_chunks}: "
+            "it locates a splice by its position in the text, and a short text written out several "
+            "times holds the splice at several. Run it against a baseline with chunking.min_chunks = 1."
+        )
+
+
 def run_mixture(config: Config, baseline_id: str, *, progress: bool = True) -> CheckResult:
     """Splice foreign passages into authentic creations and see whether the pipeline finds them."""
+    _refuse_repeated_text(config)
     baseline = load_baseline(config, baseline_id)
     mixture = config.experiment.mixture
     sources = load_sources(config.path(config.corpus.sources))
@@ -838,7 +862,10 @@ def run_heldout(config: Config, baseline_id: str, *, progress: bool = True) -> C
     directories = directories_from_config(config)
     chunks = {
         source.id: chunk_text(
-            load_text(source, config.root, directories), config.chunking.P, creation_id=source.id
+            load_text(source, config.root, directories),
+            config.chunking.P,
+            creation_id=source.id,
+            min_chunks=config.chunking.min_chunks,
         )
         for source in reserved
     }
@@ -1055,11 +1082,18 @@ def plan_check(config: Config, check: str, baseline_id: str) -> CheckPlan:
     if check == "heldout":
         reserved = sources.sets.get("heldout", [])
         n_chunks = sum(
-            len(chunk_text(load_text(source, config.root, directories), config.chunking.P))
+            len(
+                chunk_text(
+                    load_text(source, config.root, directories),
+                    config.chunking.P,
+                    min_chunks=config.chunking.min_chunks,
+                )
+            )
             for source in reserved
         )
         return CheckPlan(check, len(reserved), n_chunks, n_chunks * baseline.M)
     if check == "mixture":
+        _refuse_repeated_text(config)
         mixture = config.experiment.mixture
         targets = choose_targets(baseline, mixture.targets, mixture.n_splices)
         texts = _load_texts(config)

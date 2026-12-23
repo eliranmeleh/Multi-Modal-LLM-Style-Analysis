@@ -788,10 +788,13 @@ The profile carries information the model does not supply from its own idea of t
 
 **Success metric 3: fail, 1 of 5.** King Henry VIII 0.0518 (rank 9 of 49, suspicious and borderline),
 King Henry VI Part 1 0.0440 (12, borderline), Timon of Athens 0.0331 (22), King Henry VI Part 2 0.0242
-(37) and Part 3 0.0216 (42). A creation's score is the mean of its chunks, so a co-author's chunks are
-averaged with Shakespeare's. Whether the chunks of the scenes tradition gives to the co-author score
-higher can be measured from the recorded chunk deltas with no new call; that is outside the
-specification and is put to the supervisors (Q26).
+(37) and Part 3 0.0216 (42). A creation's score is the mean of its chunks, so we asked whether the mean
+hides a co-author's share. For three of the five it does not: under the upper quartile and the 90th
+percentile of the chunk deltas, which look only at a creation's highest chunks, Timon of Athens and
+King Henry VI Parts 2 and 3 stay at ranks 24 to 43. No aggregate we tried passes the metric; the best
+gives 2 of 5. Whether the chunks of the scenes tradition gives to the co-author score higher can be
+measured from the recorded chunk deltas with no new call; that is outside the specification and is put
+to the supervisors (Q26).
 
 **Agreement with Volkovich and Avros (2025)**, against their fifteen (Table 7, I47): both suspicious 4,
 both authentic 29, only ours 5 (King Henry VIII, Sir John Oldcastle, Thomas Lord Cromwell, The Merry
@@ -877,7 +880,8 @@ model: two identical sets of 2,663 rewrite prompts, sent eleven minutes apart, g
 6. The run of record separates whole works by other hands: the highest scores belong to apocryphal
    plays, both injected foreign texts land above `tau`, and correcting the corpus left the order almost
    unchanged. It flags only one of the five collaborations in which Shakespeare wrote much of the play,
-   so success metric 3 fails; averaging a creation's chunks may hide a co-author's share (Q26). The
+   so success metric 3 fails, and averaging a creation's chunks does not explain it for three of the
+   four it misses: their highest chunks are not high either (Q26). The
    labels are stable across the runs, while the level of a run moves with its profile and noise text.
    The boundary between the groups is not sharp, so the result reads best as a ranking with a clear
    top group. The agreement with the prior study is low.

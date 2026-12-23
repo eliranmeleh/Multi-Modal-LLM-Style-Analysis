@@ -194,6 +194,7 @@ def corpus_fetch(
     directories = directories_from_config(resolved)
     manifest_path = resolved.path(resolved.corpus.manifest)
     recorded: dict[str, str] = {}
+    previous: dict[str, Any] = {}
     if manifest_path.is_file():
         try:
             previous = read_manifest(manifest_path)
@@ -266,8 +267,17 @@ def corpus_fetch(
             typer.secho(f"  {failure}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=1)
 
+    # The sets not fetched this time keep their entries from the manifest already there (#70).
+    carried = {
+        name: previous.get("sets", {}).get(name, []) for name in SET_NAMES if name not in wanted
+    }
     manifest = build_manifest(
-        sources, resolved.root, texts, reports, function_words_path=resolved.distance.function_words
+        sources,
+        resolved.root,
+        texts,
+        reports,
+        function_words_path=resolved.distance.function_words,
+        carried=carried,
     )
     path = write_manifest(manifest, manifest_path)
     typer.echo(f"\nmanifest written to {path}")
@@ -450,6 +460,11 @@ def run(
     typer.echo("")
     typer.echo(f"creations       {plan.n_creations}")
     typer.echo(f"chunks          {plan.n_chunks:,}  (per run)")
+    if resolved.chunking.min_chunks > 1:
+        names = ", ".join(f"{name} x{times}" for name, times in plan.repeated.items())
+        typer.echo(
+            f"repeated texts  {names or 'none'}  (short of {resolved.chunking.min_chunks} chunks)"
+        )
     typer.echo(f"noise injected  {', '.join(plan.noise_creations) or 'none'}")
     typer.echo(f"profile calls   {plan.profile_calls:,}")
     typer.echo(f"rewrite calls   {plan.rewrite_calls:,}")
@@ -1005,6 +1020,51 @@ def experiment_noise(
         typer.secho(str(exc), fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
     _report_check(result)
+
+
+@experiment_app.command("metrics")
+def experiment_metrics(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """E7: rescore a finished run under every distance and classifier. No calls (M16)."""
+    import csv
+
+    from mmlsa.experiments import validation
+    from mmlsa.experiments.metrics import pick_winner, run_metrics
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        run_dir = run_metrics(resolved, baseline)
+    except validation.CheckError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    with (run_dir / "comparison.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    winner = pick_winner(rows)
+    typer.echo("")
+    typer.secho(f"run {run_dir.name}", bold=True)
+    typer.echo(f"artifacts       {run_dir}")
+    typer.secho(
+        f"winner          {winner['distance']} with {winner['classifier']}"
+        if winner
+        else "winner          none: no pair produced a threshold",
+        bold=True,
+    )
+    typer.echo(
+        f"\n{'distance':<20}{'classifier':<24}{'consensus':>10}{'separ.':>9}{'unstable':>10}"
+    )
+    for row in rows[:5]:
+        separability = f"{float(row['separability']):.3f}" if row["separability"] else ""
+        typer.echo(
+            f"{row['distance']:<20}{row['classifier']:<24}{row['consensus']:>10}"
+            f"{separability:>9}{row['unstable']:>10}"
+        )
+    typer.echo("\nRead summary.md: the winner's success metric 3 is not an independent test.")
 
 
 if __name__ == "__main__":
