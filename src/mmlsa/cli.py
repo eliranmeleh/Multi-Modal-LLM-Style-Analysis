@@ -1017,5 +1017,50 @@ def experiment_noise(
     _report_check(result)
 
 
+@experiment_app.command("metrics")
+def experiment_metrics(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """E7: rescore a finished run under every distance and classifier. No calls (M16)."""
+    import csv
+
+    from mmlsa.experiments import validation
+    from mmlsa.experiments.metrics import pick_winner, run_metrics
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        run_dir = run_metrics(resolved, baseline)
+    except validation.CheckError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    with (run_dir / "comparison.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    winner = pick_winner(rows)
+    typer.echo("")
+    typer.secho(f"run {run_dir.name}", bold=True)
+    typer.echo(f"artifacts       {run_dir}")
+    typer.secho(
+        f"winner          {winner['distance']} with {winner['classifier']}"
+        if winner
+        else "winner          none: no pair produced a threshold",
+        bold=True,
+    )
+    typer.echo(
+        f"\n{'distance':<20}{'classifier':<24}{'consensus':>10}{'separ.':>9}{'unstable':>10}"
+    )
+    for row in rows[:5]:
+        separability = f"{float(row['separability']):.3f}" if row["separability"] else ""
+        typer.echo(
+            f"{row['distance']:<20}{row['classifier']:<24}{row['consensus']:>10}"
+            f"{separability:>9}{row['unstable']:>10}"
+        )
+    typer.echo("\nRead summary.md: the winner's success metric 3 is not an independent test.")
+
+
 if __name__ == "__main__":
     app()

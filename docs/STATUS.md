@@ -45,7 +45,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M13 | Stage 5, control experiment | **code built, not run** (#31, #32): `python -m mmlsa experiment control` runs end to end on `configs/mini.yaml` with the fake provider. Done only after a real run, which waits for the run of record (Q18 and Q20 decided in I42 and I46) |
 | M14 | Validation test suite | **code built, not recorded** (#34): `experiment calibration`, `mixture`, `heldout` and `noise` run end to end on `configs/mini.yaml` with the fake provider, against a finished baseline run; `pytest tests/validation -q` replays recorded bundles and skips until one exists. Done only after the bundles are recorded from the run of record, which waits for M12 and Q21 |
 | M15 | Reporting and finalization | **code built, not accepted**: `report --run-id R` writes `reports/R/report.md` (success metrics 1 and 3, the prior-study table, noise texts, included experiment verdicts); `release` packs a run with exactly the cache entries it used; `reproduce` replays it and compares `scores.csv` and `threshold.json` byte for byte, tested from an unpacked archive on `configs/mini.yaml`. Accepted only on the run of record (M12). The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | not started |
+| M16 | Distance-metric comparison (optional) | **code built, not run on the run of record** (#59, I51): `experiment metrics --baseline R` rescores a finished run under five distances and five classifiers with no call, tested on `configs/mini.yaml`. The comparison of record waits for the repeated run of record |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -63,9 +63,9 @@ happened is a single real request. Until one does, no claim about the method is 
 |---|---|
 | `src/mmlsa/config.py`, `settings.py` | Pydantic model, `extends` resolution, config hashing, four-layer precedence |
 | `src/mmlsa/chunking.py` | Step 2, full coverage, trailing chunk kept |
-| `src/mmlsa/distance/` | Step 4: tokenizer, FWED, registry |
+| `src/mmlsa/distance/` | Step 4: tokenizer, FWED, registry; the M16 frequency and signal distances |
 | `src/mmlsa/pipeline/score.py` | Step 5, mean over chunks then over runs, failure accounting |
-| `src/mmlsa/pipeline/classify.py` | Step 6, exact Otsu, skimage cross-check, GMM fallback, bimodality diagnostics |
+| `src/mmlsa/pipeline/classify.py` | Step 6, exact Otsu, skimage cross-check, GMM fallback, bimodality diagnostics; K-medoids and Isolation Forest for M16 |
 | `src/mmlsa/reporting/` | `scores.csv`, `threshold.json`, sorted scatter, histogram, run variance |
 | `src/mmlsa/corpus/` | Gutenberg fetching, boilerplate stripping, normalization, manifest and verification |
 | `data/corpus/` | The 49 normalized creations, committed |
