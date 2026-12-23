@@ -176,6 +176,27 @@ def test_dry_run_reports_the_plan_without_writing_anything(tmp_path: Path) -> No
     assert "TOTAL CALLS" in result.stdout
     assert "nothing was requested" in result.stdout
     assert not (tmp_path / "runs").exists()
+    assert "repeated texts" not in result.stdout
+
+
+def test_the_dry_run_names_the_texts_it_would_repeat(tmp_path: Path) -> None:
+    """#86: only the texts short of ``chunking.min_chunks``, since each copy is paid for."""
+    result = runner.invoke(
+        app,
+        [
+            "run",
+            "--config",
+            str(CONFIGS_DIR / "mini.yaml"),
+            "--dry-run",
+            "--set",
+            "chunking.min_chunks=3",
+            "--set",
+            f"run.out_dir={(tmp_path / 'runs').as_posix()}",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "repeated texts  mini_gamma x2, mini_noise_one x3  (short of 3 chunks)" in result.stdout
 
 
 def test_the_dry_run_names_the_model_it_planned_for() -> None:

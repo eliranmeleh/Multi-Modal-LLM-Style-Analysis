@@ -32,7 +32,7 @@ from typing import Any, cast
 import yaml
 
 from mmlsa import __version__
-from mmlsa.chunking import Chunk, chunk_text
+from mmlsa.chunking import Chunk, chunk_text, copies_needed, split_words
 from mmlsa.config import Config
 from mmlsa.corpus.loader import (
     directories_from_config,
@@ -92,6 +92,8 @@ class DryRunPlan:
     """Whether the cache was consulted at all; False when the provider cannot be named offline."""
     cached_profile_calls: int = 0
     """The part of ``cached_calls`` that is Step 1: profile calls already answered."""
+    repeated: dict[str, int] = field(default_factory=dict)
+    """The texts short of ``chunking.min_chunks``, each with the times it is written out (#86)."""
 
     @property
     def total_calls(self) -> int:
@@ -328,9 +330,21 @@ def _flatten(mapping: dict[str, Any], prefix: str = "") -> dict[str, Any]:
     return flat
 
 
+RECORDED_BEFORE_KEY: dict[str, Any] = {"chunking.min_chunks": 1}
+"""Method keys added after runs were recorded, each with the value a run without the key ran under.
+A snapshot that lacks one of them is read with this value, so a run recorded before the key existed
+can still be resumed and still serve as a baseline (#86). Any other key that only one side has
+counts as a difference, which ``check_resume_config`` explains as a code change."""
+
+
+def _recorded(mapping: dict[str, Any]) -> dict[str, Any]:
+    """A configuration flattened, with each key it predates at the value it ran under."""
+    return {**RECORDED_BEFORE_KEY, **_flatten(mapping)}
+
+
 def changed_keys(snapshot: dict[str, Any], current: dict[str, Any]) -> list[str]:
     """The keys outside ``RESUMABLE_KEYS`` and ``RESUMABLE_PREFIXES`` that differ between two configs."""
-    before, after = _flatten(snapshot), _flatten(current)
+    before, after = _recorded(snapshot), _recorded(current)
     return sorted(
         key
         for key in before.keys() | after.keys()
@@ -509,7 +523,12 @@ def _count_cached(
                 run_chunks.append(
                     (
                         noise_id,
-                        chunk_text(corpus[noise_id], config.chunking.P, creation_id=noise_id),
+                        chunk_text(
+                            corpus[noise_id],
+                            config.chunking.P,
+                            creation_id=noise_id,
+                            min_chunks=config.chunking.min_chunks,
+                        ),
                     )
                 )
 
@@ -538,6 +557,15 @@ def _count_cached(
                 cached += probe.cache.contains(probe.key(request))
 
     return cached, True, cached_profile
+
+
+def _repeated(texts: dict[str, str], config: Config) -> dict[str, int]:
+    """The texts Step 2 writes out more than once, each with how many times (``min_chunks``)."""
+    copies = {
+        name: copies_needed(len(split_words(text)), config.chunking.P, config.chunking.min_chunks)
+        for name, text in texts.items()
+    }
+    return {name: times for name, times in sorted(copies.items()) if times > 1}
 
 
 def plan_run(
@@ -580,7 +608,10 @@ def plan_run(
     )
 
     chunks = {
-        name: chunk_text(text, config.chunking.P, creation_id=name) for name, text in texts.items()
+        name: chunk_text(
+            text, config.chunking.P, creation_id=name, min_chunks=config.chunking.min_chunks
+        )
+        for name, text in texts.items()
     }
     n_chunks = sum(len(c) for c in chunks.values())
 
@@ -604,7 +635,12 @@ def plan_run(
             corpus[noise_id] = noise_text
             noise_texts[noise_id] = noise_text
             if config.noise.score_injected_text:
-                noise_chunks = chunk_text(noise_text, config.chunking.P, creation_id=noise_id)
+                noise_chunks = chunk_text(
+                    noise_text,
+                    config.chunking.P,
+                    creation_id=noise_id,
+                    min_chunks=config.chunking.min_chunks,
+                )
                 rewrite_calls += len(noise_chunks)
                 estimated_tokens += sum(
                     estimate_tokens(c.text, config.profile.tokens_per_word) for c in noise_chunks
@@ -638,6 +674,7 @@ def plan_run(
         cached_calls=cached,
         cache_checked=checked,
         cached_profile_calls=cached_profile,
+        repeated=_repeated({**texts, **noise_texts}, config),
     )
 
 
@@ -732,7 +769,10 @@ def execute_run(
 
     # Step 2, once. Chunks do not depend on the run.
     chunks = {
-        name: chunk_text(text, config.chunking.P, creation_id=name) for name, text in texts.items()
+        name: chunk_text(
+            text, config.chunking.P, creation_id=name, min_chunks=config.chunking.min_chunks
+        )
+        for name, text in texts.items()
     }
     _write_chunks(run_dir, chunks)
 
@@ -748,6 +788,7 @@ def execute_run(
     per_run: dict[str, list] = {name: [] for name in texts}
     noise_scores: list[dict[str, Any]] = []
     reports: list[Any] = []
+    repeated = _repeated(texts, config)
 
     for run_index in range(1, config.run.M + 1):
         corpus = dict(texts)
@@ -757,10 +798,16 @@ def execute_run(
         if noise_id:
             noise_text = load_text(sources.by_id(noise_id), config.root, directories)
             corpus[noise_id] = noise_text
-            noise_chunks = chunk_text(noise_text, config.chunking.P, creation_id=noise_id)
+            noise_chunks = chunk_text(
+                noise_text,
+                config.chunking.P,
+                creation_id=noise_id,
+                min_chunks=config.chunking.min_chunks,
+            )
             # Recorded alongside the corpus chunks: the noise diagnostic is a number in the report,
             # and R7 requires it to trace back to the text behind it just like any other score.
             _write_chunks(run_dir, {noise_id: noise_chunks})
+            repeated |= _repeated({noise_id: noise_text}, config)
             logger.info("run.noise_injected", run_index=run_index, creation_id=noise_id)
 
         # Step 1, on this run's corpus, noise included.
@@ -872,7 +919,7 @@ def execute_run(
         )
 
     manifest = _build_manifest(
-        config, run_id, started, provider, noise, reports, creations, threshold, run_dir
+        config, run_id, started, provider, noise, reports, creations, threshold, run_dir, repeated
     )
     (run_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True, default=str) + "\n",
@@ -1086,6 +1133,7 @@ def _build_manifest(
     creations: list[CreationScore],
     threshold: Any,
     run_dir: Path,
+    repeated: dict[str, int],
 ) -> dict[str, Any]:
     """Everything needed to say what this run was and what it cost."""
     ledger = summarize(read_ledger(run_dir / "calls.jsonl"))
@@ -1102,6 +1150,8 @@ def _build_manifest(
         "seed": config.run.seed,
         "M": config.run.M,
         "P": config.chunking.P,
+        "min_chunks": config.chunking.min_chunks,
+        "repeated": repeated,
         "distance_metric": config.distance.metric,
         "classifier": config.classify.method,
         "provider": provider.name,

@@ -23,7 +23,7 @@ from mmlsa.experiments.validation import CheckError
 from mmlsa.llm.ledger import read_ledger
 from mmlsa.pipeline.orchestrator import execute_run
 from mmlsa.settings import build_config
-from tests.conftest import CONFIGS_DIR
+from tests.conftest import CONFIGS_DIR, chunk_words
 from tests.validation import conftest as replay
 
 
@@ -224,3 +224,56 @@ def test_a_recorded_noise_check_replays(tmp_path: Path, monkeypatch, config, bas
     monkeypatch.setattr(replay, "RECORDED", tmp_path / "recorded")
 
     assert replay.replay_check("noise", tmp_path / "replay", monkeypatch).measured == live.measured
+
+
+# ------------------------------------------------------------------- a minimum number of chunks (#86)
+
+
+def test_a_baseline_from_before_min_chunks_is_accepted(tmp_path: Path, config, baseline) -> None:
+    """A finished run whose snapshot predates the key repeated no text."""
+    snapshot_file = config.path(config.run.out_dir) / baseline / "config.snapshot.yaml"
+    snapshot = yaml.safe_load(snapshot_file.read_text(encoding="utf-8"))
+    del snapshot["chunking"]["min_chunks"]
+    snapshot_file.write_text(yaml.safe_dump(snapshot, sort_keys=True), encoding="utf-8")
+
+    assert validation.load_baseline(config, baseline).run_id == baseline
+    with pytest.raises(CheckError, match=r"chunking\.min_chunks"):
+        validation.load_baseline(mini(tmp_path, "chunking.min_chunks=3"), baseline)
+
+
+def test_calibration_samples_the_chunks_of_a_repeated_baseline(tmp_path: Path) -> None:
+    """Asked for more chunks than there are, it measures every chunk the baseline rewrote."""
+    twice = mini(tmp_path, "chunking.min_chunks=3", "experiment.calibration.sample_chunks=1000")
+    baseline = execute_run(twice, run_id="baseline", progress=False)
+    corpus = set(validation.load_baseline(twice, baseline.run_id).scores)
+    n_chunks = sum(
+        len((baseline.run_dir / "chunks" / f"{name}.jsonl").read_text("utf-8").splitlines())
+        for name in corpus
+    )
+
+    result = validation.run_calibration(twice, baseline.run_id, progress=False)
+
+    assert len(rows(result.run_dir / "calibration.csv")) == n_chunks
+    first = [e for e in read_ledger(result.run_dir / "calls.jsonl") if e["run_index"] == 1]
+    assert len(first) == n_chunks and all(entry["cached"] for entry in first)
+
+
+def test_heldout_chunks_a_reserved_text_as_the_run_did(tmp_path: Path, config, baseline) -> None:
+    once = validation.run_heldout(config, baseline, progress=False)
+    twice = mini(tmp_path / "twice", "chunking.min_chunks=4")
+    repeated = execute_run(twice, run_id="baseline", progress=False).run_id
+
+    result = validation.run_heldout(twice, repeated, progress=False)
+
+    written_once = chunk_words(once.run_dir)
+    assert set(written_once) == {"mini_heldout_kin", "mini_heldout_stranger"}
+    assert chunk_words(result.run_dir) == {name: words * 2 for name, words in written_once.items()}
+
+
+def test_mixture_refuses_a_repeated_text(tmp_path: Path) -> None:
+    """It locates a splice by its position in the text, which a repeated text holds several times."""
+    twice = mini(tmp_path, "chunking.min_chunks=3")
+    baseline = execute_run(twice, run_id="baseline", progress=False).run_id
+
+    with pytest.raises(CheckError, match=r"chunking\.min_chunks"):
+        validation.run_mixture(twice, baseline, progress=False)

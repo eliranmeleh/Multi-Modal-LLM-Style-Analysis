@@ -217,6 +217,19 @@ def test_method_keys_may_not() -> None:
     assert method_differences(before, after, also_free=("noise",)) == ["chunking.P"]
 
 
+def test_a_snapshot_from_before_min_chunks_is_read_as_one() -> None:
+    """#86: a run recorded before the key existed repeated no text, so 1 is no difference."""
+    before = {"chunking": {"P": 400}}
+
+    assert method_differences(before, {"chunking": {"P": 400, "min_chunks": 1}}) == []
+    assert method_differences(before, {"chunking": {"P": 400, "min_chunks": 20}}) == [
+        "chunking.min_chunks"
+    ]
+    assert method_differences({"chunking": {"P": 400, "min_chunks": 20}}, before) == [
+        "chunking.min_chunks"
+    ]
+
+
 def test_a_result_records_its_run_directory_relative_to_the_working_directory(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
