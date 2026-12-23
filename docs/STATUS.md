@@ -21,7 +21,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 | **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). It is the provider default in `gemini.py` and pinned in the run configs since #67 (2026-12-16); `gemini-3.5-flash`, chosen in I28, no longer exists (`RESULTS.md` F-13). Swapping is one config key |
 | **API key present** | **yes**, Gemini, project `mmlsa-phase-b`: in `.env` on the first computer and in Colab Secrets as `GEMINI_API_KEY`; none on the second computer. **Billing is set up since 2026-11-24**: paid Tier 1, prepay with auto-reload off, so the key stops rather than charging when the balance runs out. Google Cloud credit claimed on the billing account covers the measured cost of the remaining project |
 | **Quota** | **paid Tier 1** since 2026-11-24, about 4,000 requests a minute and 4 million input tokens a minute for `gemini-3.1-flash-lite` (F-13). The free-tier figures it replaces are in F-12 and F-13. `configs/default.yaml` still asks for 4 per minute at concurrency 1; the notebook's `TIER = "paid"` raises that to 240 and 8. The offline backends are not throttled at all (`DECISIONS.md` I29) |
-| **Blocked on** | **Nothing technical.** M16 waits for #61's documentation conflict; the held-out and mixture checks wait for #69. The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
+| **Blocked on** | **Nothing technical.** The held-out and mixture checks can run since #69 is fixed (#88). The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
 
 ## Milestone board
 
@@ -45,7 +45,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
 | M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). Mixture and held-out wait for #69. The replayed bundles (#46) are not yet recorded |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | **in review** (#61, Miron): tested merged with `main` (gate clean) and on the first run of record, where its `fwed`-Otsu row reproduces F-05; waits for a conflict in two documentation files. Then run on the run of record, no API calls |
+| M16 | Distance-metric comparison (optional) | **code merged 2026-12-23** (#61, I51): `experiment metrics --baseline R` rescores a finished run under five distances and five classifiers with no call. Run on the run of record the same day, results on #59: its `fwed`-Otsu row reproduces F-21. Left: committing that comparison and its finding |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -64,9 +64,9 @@ and the run replays from its saved answers byte for byte (F-19).
 |---|---|
 | `src/mmlsa/config.py`, `settings.py` | Pydantic model, `extends` resolution, config hashing, four-layer precedence |
 | `src/mmlsa/chunking.py` | Step 2, full coverage, trailing chunk kept |
-| `src/mmlsa/distance/` | Step 4: tokenizer, FWED, registry |
+| `src/mmlsa/distance/` | Step 4: tokenizer, FWED, registry; the M16 frequency and signal distances |
 | `src/mmlsa/pipeline/score.py` | Step 5, mean over chunks then over runs, failure accounting |
-| `src/mmlsa/pipeline/classify.py` | Step 6, exact Otsu, skimage cross-check, GMM fallback, bimodality diagnostics |
+| `src/mmlsa/pipeline/classify.py` | Step 6, exact Otsu, skimage cross-check, GMM fallback, bimodality diagnostics; K-medoids and Isolation Forest for M16 |
 | `src/mmlsa/reporting/` | `scores.csv`, `threshold.json`, sorted scatter, histogram, run variance |
 | `src/mmlsa/corpus/` | Gutenberg fetching, boilerplate stripping, normalization, manifest and verification |
 | `data/corpus/` | The 49 normalized creations, committed |
@@ -97,7 +97,7 @@ In order. Keep this list short; three to five items.
 2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
    `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
    account's Drive has none (#76), so an examiner can run it with nothing set up.
-3. **M16 (#61):** Miron resolves the conflict; approve, merge, run it on the run of record ($0).
+3. **M16 (#59):** commit the comparison made on the run of record and write its finding.
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
    items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
@@ -118,7 +118,6 @@ In order. Keep this list short; three to five items.
 | **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
 | **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |
 | ~~The no-noise variant~~ | **done 2026-12-16** (F-08, $6.87; the noise check passes) | 2026-12-16 |
-| **M16 (#61)** | a conflict in `docs/DECISIONS.md` and `docs/SESSION_LOG.md`, then approval | 2026-12-16 |
 | **The held-out and mixture checks** | #69, the texts cut to the works (Miron) | 2026-12-16 |
 | **Two creations in old spelling: keep, modernise, or normalise** | next meeting; `docs/OPEN_QUESTIONS.md` Q27, agenda item S. Interim: kept as given (lands with #57) | 2026-12-15 |
 | **The supervisors' answers to agenda items A to K** | next meeting, **not yet scheduled**; `docs/MEETINGS.md` | 2026-11-21 |

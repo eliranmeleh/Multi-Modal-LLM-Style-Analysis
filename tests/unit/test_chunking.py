@@ -12,7 +12,13 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from mmlsa.chunking import ChunkingError, chunk_text, expected_chunk_count, split_words
+from mmlsa.chunking import (
+    ChunkingError,
+    chunk_text,
+    copies_needed,
+    expected_chunk_count,
+    split_words,
+)
 
 SAMPLE = " ".join(f"word{i}" for i in range(1000))
 
@@ -139,3 +145,52 @@ def test_non_positive_chunk_size_raises(chunk_size: int) -> None:
     """Guards against a misconfigured P silently producing nothing."""
     with pytest.raises(ChunkingError, match="at least 1 word"):
         chunk_text(SAMPLE, chunk_size)
+
+
+# ------------------------------------------------------------------- a minimum number of chunks
+
+
+def test_a_short_text_is_chunked_as_if_written_out_in_a_row() -> None:
+    """#86: five words give two chunks of four; to give three they are written out twice."""
+    chunks = chunk_text("a b c d e", 4, min_chunks=3)
+
+    assert [chunk.text for chunk in chunks] == ["a b c d", "e a b c", "d e"]
+    assert [(chunk.word_start, chunk.word_end) for chunk in chunks] == [(0, 4), (4, 8), (8, 10)]
+
+
+@pytest.mark.parametrize("min_chunks", [1, 2])
+def test_a_text_with_enough_chunks_is_never_repeated(min_chunks: int) -> None:
+    """The team's reading of #84: a text is written out again only when it is too short."""
+    assert chunk_text("a b c d e", 4, min_chunks=min_chunks) == chunk_text("a b c d e", 4)
+
+
+@given(
+    words=st.lists(st.text(alphabet="abcdefg", min_size=1, max_size=6), min_size=1, max_size=120),
+    chunk_size=st.integers(min_value=1, max_value=50),
+    min_chunks=st.integers(min_value=1, max_value=12),
+)
+def test_the_minimum_is_reached_with_the_fewest_copies_and_full_coverage(
+    words: list[str], chunk_size: int, min_chunks: int
+) -> None:
+    copies = copies_needed(len(words), chunk_size, min_chunks)
+    chunks = chunk_text(" ".join(words), chunk_size, min_chunks=min_chunks)
+
+    assert [word for chunk in chunks for word in split_words(chunk.text)] == words * copies
+    assert len(chunks) == expected_chunk_count(len(words), chunk_size, min_chunks=min_chunks)
+    assert len(chunks) >= min_chunks
+    if copies > 1:
+        assert -(-(len(words) * (copies - 1)) // chunk_size) < min_chunks
+
+
+def test_the_shortest_works_at_800_words_are_the_ones_repeated() -> None:
+    """The real lengths of a 2,564-word poem and a 15,200-word one, against a minimum of 20."""
+    assert copies_needed(2564, 800, 20) == 6
+    assert copies_needed(15201, 800, 20) == 1
+
+
+@pytest.mark.parametrize("min_chunks", [0, -1])
+def test_a_non_positive_minimum_raises(min_chunks: int) -> None:
+    with pytest.raises(ChunkingError, match="min_chunks"):
+        chunk_text("a b c", 2, min_chunks=min_chunks)
+    with pytest.raises(ChunkingError, match="min_chunks"):
+        expected_chunk_count(3, 2, min_chunks=min_chunks)

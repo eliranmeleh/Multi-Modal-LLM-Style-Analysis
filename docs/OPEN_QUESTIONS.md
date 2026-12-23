@@ -506,7 +506,15 @@ repeated at that `P`.
 **Update, 2026-12-16: the repeated run of record (F-21) gives 1 of 5.** King Henry VIII is now above
 `tau`, rank 9 and borderline (0.0518 against `tau` = 0.0487); King Henry VI Part 1 is rank 12 and
 borderline, Timon of Athens 22, King Henry VI Parts 2 and 3 rank 37 and 42. The metric still fails, and
-the reading below still holds. The text below describes the first run.
+the text below describes the first run.
+
+**Update, 2026-12-23: averaging is not what hides three of the five.** Five aggregates of the chunk
+deltas were compared on the repeated run (#85): the mean, the median, the upper quartile, the 90th
+percentile and the share of chunks above a chunk-level threshold. None passes the metric; the best
+gives 2 of 5, adding King Henry VI Part 1. Timon of Athens and King Henry VI Parts 2 and 3 stay
+between ranks 20 and 43 under all of them, so they hold few high chunks. The mean is kept: choosing an
+aggregate because it gains a consensus case would use the labels the metric tests. What is left of (a)
+is the check by scene.
 
 The run of record classifies none of the five consensus cases as suspicious: 0 of 5, where success
 metric 3 requires at least 4. King Henry VIII comes nearest, rank 10 of 49 and borderline (0.0716
