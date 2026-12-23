@@ -160,7 +160,7 @@ def test_a_short_text_is_chunked_as_if_written_out_in_a_row() -> None:
 
 @pytest.mark.parametrize("min_chunks", [1, 2])
 def test_a_text_with_enough_chunks_is_never_repeated(min_chunks: int) -> None:
-    """Prof. Volkovich, 2026-12-23: a text is duplicated only if it is too short."""
+    """The team's reading of #84: a text is written out again only when it is too short."""
     assert chunk_text("a b c d e", 4, min_chunks=min_chunks) == chunk_text("a b c d e", 4)
 
 
