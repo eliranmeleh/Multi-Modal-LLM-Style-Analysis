@@ -346,7 +346,8 @@ a description of the result, not a success metric, and the apocryphal list was n
    chunks, so the passages of a second hand are averaged with Shakespeare's. The chunk deltas are
    already recorded (`deltas/`), so whether the chunks of King Henry VIII that tradition gives to
    Fletcher score higher than the rest can be measured without a call. That analysis is not part of
-   the specification and is put to the supervisors (Q26).
+   the specification and is put to the supervisors (Q26). The averaging was tested later as an
+   explanation and is not supported for three of the five plays (F-21, point 3).
 3. **The labels are stable; the level of a run is not.** Success metric 1 passes, the order of the
    creations hardly changes, and the run-to-run spread is mostly a level shift that follows the run's
    profile and noise creation (F-17).
@@ -1256,8 +1257,14 @@ property of a run, not of the method; the order is what carries over.
    choice between them, but a reader should take the result as a ranking with a clear top group and a
    band of uncertain creations below it, as the borderline category intends (Q9).
 3. **Success metric 3 still fails**, now by one: King Henry VIII crosses `tau`, the other four do not.
-   The explanation of F-05 holds: a creation's score is the mean of its chunks, so a co-author's share
-   is averaged with Shakespeare's. The chunk-level question goes to the supervisors (Q26).
+   F-05 explained this by the averaging: a creation's score is the mean of its chunks, so a
+   co-author's share would be averaged with Shakespeare's. Tested on this run with no model call
+   (#85), the explanation is not supported for three of the four. The aggregates that look only at a
+   creation's highest chunks, the upper quartile and the 90th percentile, leave Timon of Athens at
+   ranks 24 and 31, King Henry VI Part 2 at 38 and Part 3 at 37 and 43, so these plays have few high
+   chunks to hide. King Henry VI Part 1 does cross under the upper quartile (rank 9). No aggregate
+   passes the metric; the best gives 2 of 5. The mean stays the method. The check by scene goes to
+   the supervisors (Q26).
 4. **The agreement with the prior study fell** (kappa 0.243 to 0.135), mainly because Arden of
    Feversham, which both flagged before, dropped below `tau`. It is reported in both directions.
 
