@@ -17,9 +17,17 @@
 
 **The bimodality check raised a flag: inspect the histogram and consider the fallback (`docs/OPEN_QUESTIONS.md` Q9).**
 
-![Sorted scores with tau](figures/sorted_scatter.png)
+![Every creation's score, highest first](figures/sorted_scatter.png)
 
-![Histogram of the scores](figures/histogram.png)
+*Every creation on its own row, highest score first. The dot is the mean over the runs and the line its range across them; orange creations score above `tau`. The shaded band is the borderline band, and diamonds mark the consensus cases of success metric 3.*
+
+![How the scores are spread](figures/histogram.png)
+
+*The scores split at `tau`, with the bimodality check written out under the plot.*
+
+![Every creation's score in each run](figures/run_variance.png)
+
+*Every creation's score in each run, one marker shape per run, in the same row order. A short line means the runs agree.*
 
 ## Scores
 

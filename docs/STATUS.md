@@ -93,7 +93,8 @@ and the run replays from its saved answers byte for byte (F-19).
 In order. Keep this list short; three to five items.
 
 1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
-   calibration check, the Stage 2 sweep and the noise check.
+   calibration check, the Stage 2 sweep and the noise check. Then #77 and #78 (readable figures:
+   every creation named on its own row; the report redraws a finished run's figures from its tables).
 2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
    `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
    account's Drive has none (#76), so an examiner can run it with nothing set up.

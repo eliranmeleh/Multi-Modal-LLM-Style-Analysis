@@ -160,6 +160,8 @@ python -m mmlsa report --run-id 20261216T1757-ff6f0132-s20260731-full --config c
 This writes `reports/20261216T1757-ff6f0132-s20260731-full/`: `report.md` with the tables of the
 book's results chapter, the same tables as CSV, and the figures. It sends no request. The report
 made from the original run is committed in that folder, so the two can be compared file by file.
+The figures are redrawn from the run's `scores.csv` and `threshold.json` each time the report is
+written, so compare the tables; the images depend on the plotting library's version.
 Section 8 maps each part to the book.
 
 ## 5. Path B: re-run live

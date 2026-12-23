@@ -21,6 +21,51 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-19 — Readable figures for the report, the notebook and the book
+
+**Goal.** The three run figures could not be read: in `sorted_scatter.png` only the ten highest
+creations were named, by `creation_id`, and the names at the top overlapped; `run_variance.png` had 49
+ids rotated in 6-point type; the histogram's title was "separability 0.74, gap 0.34 sd". They go to the
+supervisors in the report, in Part 7 of the notebook and in the book (#78).
+
+**Done.**
+- `src/mmlsa/reporting/plots.py`: the score figure and the per-run figure have one row per creation,
+  named by its title, highest score first; the figure's height grows with the number of creations, so
+  names cannot overlap. `tau` is drawn and labelled, the borderline band shaded, suspicious and
+  authentic in two colours with counts in the legend; the per-run figure gives each run its own marker
+  shape. The histogram's bins are laid so that `tau` falls on a bin edge, each side in its colour, and
+  the bimodality check is written out in words under the plot. `draw_figures` draws all three from the
+  `scores.csv` table; `run_figures` redraws them for a finished run from its `scores.csv`,
+  `threshold.json` and the borderline band in its `config.snapshot.yaml`.
+- `src/mmlsa/pipeline/orchestrator.py`: a run draws its figures with `draw_figures`.
+- `src/mmlsa/reporting/report.py`: the report redraws the figures into `reports/<run_id>/figures/`
+  instead of copying the run's, marks the consensus cases as diamonds, and adds the per-run figure
+  and a caption to each.
+- `notebooks/...ipynb` Part 7: the three figures come from `run_figures`, the same as the report's;
+  the chart the notebook drew with its own code is gone.
+- `reports/20261216T1757-ff6f0132-s20260731-full/`: regenerated with the same two `--include` runs;
+  only `report.md` and the three figures changed.
+- `docs/book/PHASE_B_BOOK.md`, `docs/REPRODUCIBILITY_GUIDE.md`: the figure's path and a sentence that
+  the figures are redrawn, so the tables are what to compare.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest -q` passes, with four new tests in
+`tests/unit/test_reporting.py` (one named row per creation in score order; unscored creations left
+out; the figure grows with the number of creations; a finished run is redrawn without touching its
+directory). `ruff check`, `ruff format --check` and `mypy src` are clean. The three figures of the run
+of record were opened and read.
+
+**Decided.** The run directory stays as it is (R9): the run of record keeps its old figures in
+`runs/`, and the readable ones are in `reports/`. Reproduction compares only `scores.csv` and
+`threshold.json`, so it is unaffected.
+
+**Surprised by.** The per-run figure shows something the old one hid: run 2's score is the highest of
+the three for 47 of the 49 creations. Run 2 injected The Fatal Dowry, and F-08 found that a foreign
+text in a run's profile moves every score up; the figure makes that visible at a glance.
+
+**Next.** Miron reviews #78 after #60 and #77.
+
+---
+
 ## 2026-12-17 — Appendix 1 filled in, the run of record published, and two small fixes
 
 **Goal.** Move on without spending, while Miron reviews #60: give Appendix 1 the run of record's real
