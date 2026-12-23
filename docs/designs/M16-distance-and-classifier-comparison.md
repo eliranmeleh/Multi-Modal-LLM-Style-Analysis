@@ -100,6 +100,11 @@ five known cases, so the winner's success metric 3 is no longer an independent t
 Q25 (b)). The summary says so, and success metric 3 remains the one measured on the specified method,
 `fwed` with `otsu`.
 
+`separability` belongs to the distance (section 6), so it cannot order the classifiers of one
+distance. Among rows with the same `consensus`, which are common with only five cases, the rule
+therefore picks the distance first, and `unstable` then picks the classifier. The summary says how
+to read the column.
+
 ## 8. Command and output
 
 ```bash

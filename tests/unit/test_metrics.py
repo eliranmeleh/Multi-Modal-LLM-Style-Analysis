@@ -79,6 +79,15 @@ def test_rows_sort_by_consensus_then_separability_then_fewest_unstable() -> None
     assert order == ["winner", "more_unstable", "lower_separability", "low_consensus", "error"]
 
 
+def test_the_summary_says_separability_does_not_compare_classifiers() -> None:
+    """Rows tied on consensus fall to separability, which is the same for a distance's classifiers."""
+    summary = metrics.render_summary("run", "baseline", [], None, 5, [])
+
+    assert "the same for every classifier of one distance" in summary
+    assert "picks the distance first" in summary
+    assert "`unstable` then picks the classifier" in summary
+
+
 def test_the_fixed_forest_is_never_the_winner() -> None:
     """It is told in advance what share to flag, so it is a variant, not a candidate (section 5)."""
     rows = [

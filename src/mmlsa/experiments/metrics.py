@@ -424,10 +424,14 @@ def render_summary(
         f"`fwed` with `otsu`: {metric_3}.",
         "",
         "Sorted by consensus (highest first), then separability (highest first), then unstable "
-        "(fewest first). Kappa is reported but never used to sort. `isolation_forest_fixed` is "
-        "told in advance what share to flag, so its `n_suspicious` cannot be compared with the "
-        "others', and it is never named the winner. `monotone` is False where the Isolation "
-        "Forest left a score above `tau` unflagged.",
+        "(fewest first). Kappa is reported but never used to sort. Separability is Otsu's ratio on "
+        "a distance's scores, so it is the same for every classifier of one distance and does not "
+        "compare classifiers: among rows with the same consensus the rule picks the distance "
+        "first, and `unstable` then picks the classifier.",
+        "",
+        "`isolation_forest_fixed` is told in advance what share to flag, so its `n_suspicious` "
+        "cannot be compared with the others', and it is never named the winner. `monotone` is "
+        "False where the Isolation Forest left a score above `tau` unflagged.",
         "",
         "| " + " | ".join(columns) + " |",
         "|" + "---|" * len(columns),
