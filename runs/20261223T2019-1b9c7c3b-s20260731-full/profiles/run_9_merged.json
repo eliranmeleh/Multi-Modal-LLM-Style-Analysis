@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by its performative nature, relying on a structural framework of blank verse (unrhymed iambic pentameter) for elevated speech and prose for comedic or low-status characters. Rhetorical devices such as apostrophe, personification, and stichomythia are pervasive, and the text frequently employs soliloquies and asides to expose character interiority.",
+    "pronouns": "Usage follows a strict social and emotional hierarchy: 'thou/thee/thy' is used for intimacy, condescension, or addressing social inferiors, while 'you/ye/your' is reserved for formal address, plural subjects, or social superiors. First-person singular pronouns ('I', 'my') are highly frequent in soliloquies to emphasize internal conflict and subjective experience.",
+    "punctuation": "Punctuation is functional and rhetorical rather than strictly grammatical, serving primarily to guide the actor's breath, rhythm, and cadence. Commas are used extensively to mark caesurae, while colons and semicolons are employed to connect independent clauses or delineate logical units within the verse.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe) and hyperbaton to accommodate iambic pentameter. While verse sections feature long, multi-clausal sentences with frequent enjambment, dialogue often shifts to short, punchy, or staccato exchanges. The structure is frequently paratactic, balancing rhetorical antithesis and parallel clauses.",
+    "verb_forms": "The text employs standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast'). Subjunctive moods are frequent for hypothetical or conditional statements. Active, transitive verbs are preferred to drive narrative momentum, and contractions are often used to maintain metrical rhythm.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate roots, archaic terminology, and classical allusions. There is a pervasive use of compound adjectives and metaphorical imagery, often drawing from nature, anatomy, and legal or military discourse. A consistent stylistic contrast exists between the elevated, ornate diction of noble characters and the colloquial, visceral, or rustic prose of lower-class characters."
+  },
+  "free_text": "",
+  "structured": true
+}

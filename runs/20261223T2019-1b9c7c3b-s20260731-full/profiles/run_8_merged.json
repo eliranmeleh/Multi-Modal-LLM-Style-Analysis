@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and theatrical, characterized by a constant oscillation between verse and prose to delineate social status and emotional states. It relies heavily on rhetorical artifice, including apostrophe, personification, and wordplay, and is structured by stage directions and soliloquies that prioritize psychological depth and dramatic tension.",
+    "pronouns": "Usage follows a strict Early Modern English distinction: 'thou/thee/thy' is used for intimacy, social inferiority, or contempt, while 'you/ye/your' is used for formal address, social distance, or plural reference. The royal 'we' is frequently employed by authority figures, and first-person singular pronouns are dominant in soliloquies to express internal conflict.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, designed to guide the actor's breath, cadence, and rhetorical emphasis. Commas are used liberally to mark caesurae, while colons and semicolons connect related independent clauses to clarify logical progression. Dashes are frequently used to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The structure is dominated by a blend of blank verse (iambic pentameter) and prose. Verse passages feature complex, periodic sentences with frequent enjambment, inversion (anastrophe), and subordination. Prose passages are typically more direct, staccato, and conversational. Rhetorical devices such as antithesis, parallelism, and stichomythia are central to the syntax.",
+    "verb_forms": "The text employs standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast'). The subjunctive mood is frequently used for hypothetical or future-oriented statements, and contractions are common to maintain the rhythmic requirements of the meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate roots, archaic terminology, and frequent classical allusions. There is a pervasive contrast between elevated, metaphorical, and abstract language used for noble or philosophical discourse and earthy, colloquial, or bawdy slang used for lower-class characters or comedic relief. Compound adjectives and specialized jargon related to law, nature, and the body are common."
+  },
+  "free_text": "",
+  "structured": true
+}

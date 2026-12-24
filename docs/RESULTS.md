@@ -19,16 +19,16 @@ finding you wish you had got.
 
 | Success metric | Target | Status | Evidence |
 |----------------|--------|--------|----------|
-| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | **pass** | F-21: 0 of 30 judged creations changed label; 44 of 49 keep one label. Run of record `20261216T1757-ff6f0132-s20260731-full`. Stage 2 (F-03, F-04): no label moves in five runs or across `P` from 200 to 600 |
+| 1. Reproducibility | Labels stable across the `M` runs for every non-borderline creation, implying at least 40 of 49 | **pass** | F-21: 0 of 30 judged creations changed label; 44 of 49 keep one label. Run of record `20261216T1757-ff6f0132-s20260731-full`. Stage 2 (F-03, F-04): no label moves in five runs or across `P` from 200 to 600. **At `P` = 800 and `M` = 10 (F-24) it fails**: 1 of 22 changes label, A Lover's Complaint, by a passage the model moved |
 | 2. Profile contribution | Mode A delta significantly lower than Mode B, paired t-test at `alpha = 0.05` | **pass** | F-06: 300 pairs, mean difference -0.0458, two-sided p = 6.3e-15, `d_z` -0.47 |
-| 3. Agreement with consensus | At least 4 of the 5 firmest cases classified correctly | **fail** | F-21: 1 of 5, King Henry VIII, suspicious and borderline. Q26 |
+| 3. Agreement with consensus | At least 4 of the 5 firmest cases classified correctly | **fail** | F-21: 1 of 5, King Henry VIII, suspicious and borderline. Q26. The same at `P` = 800 (F-24) |
 
 | Validation check | Pass condition | Status | Evidence |
 |------------------|----------------|--------|----------|
 | Calibration | Delta variance small across repeated rewrites | **pass** | F-22: 99 of 100 chunks have CV at most 0.15; 90 of the 100 got the same text five times |
 | Synthetic mixture | Spliced creations flagged, delta peaks at splice positions | not measured | waits for the mixture sources to be cut to the works (#69) |
 | Held-out generalization | Reserved unseen texts classified correctly | not measured | waits for the held-out texts to be cut to the works (#69) |
-| Noise robustness | Authentic labels stable with and without injected noise | **pass** | F-08: 0 of 34 non-borderline creations change label without noise; both injected foreign creations scored above `tau` (F-21) |
+| Noise robustness | Authentic labels stable with and without injected noise | **pass** | F-08: 0 of 34 non-borderline creations change label without noise; both injected foreign creations scored above `tau` (F-21). Over nine foreign texts at `P` = 800, 7 are above `tau` (F-24) |
 
 ---
 
@@ -1350,6 +1350,92 @@ more than that.
 
 ---
 
+### F-24. Chunks of 800 words and ten runs: the same nine stay suspicious, three join at the edge, and success metric 1 fails
+
+**Milestone:** M11, parameter values asked for at meeting 3 (Q25, #84, #86). **Status:** measured, reported
+beside the run of record (F-21), which it does not replace.
+**Run:** `20261223T2019-1b9c7c3b-s20260731-full`, live, 2026-12-23, code at `340a855` (#90, clean tree).
+`python -m mmlsa run --config configs/full.yaml --set chunking.P=800 --set chunking.min_chunks=20 --set
+run.M=10 --set llm.requests_per_minute=240 --set llm.concurrency=16`. It extends
+`20261223T1929-21474d77-s20260731-full`, the same command with `run.M=3`, whose 4,491 answers came from the
+cache. 15,085 calls, none failed; 42,998,996 input and 18,294,502 output tokens over both, **$36.79** at
+F-13's prices ($10.03 and $26.76). Seven works fall short of 20 chunks and are written out several times
+(I52): A Lover's Complaint six times, A Yorkshire Tragedy three times, Fair Em, Thomas Lord Cromwell, The
+Merry Devil of Edmonton, The Rape of Lucrece and Venus and Adonis twice. The small artifacts are committed
+under `runs/` and `reports/`, as for F-21.
+
+**Question.** Prof. Volkovich found it odd that the labels do not depend on the chunk length, and three runs
+too few. F-04 had varied `P` on five creations only.
+**Prediction.** None was recorded before the run.
+
+**Result: 12 suspicious, 37 authentic.** `tau` = **0.0484**, exact Otsu, flagged: the gap at the split is
+0.23 standard deviations, under the 0.5 required. Ten creations are borderline.
+
+| Creation | F-21, `P` 400, `M` 3: rank, distance from `tau` | Here: rank, distance from `tau` | Suspicious in, of 10 runs |
+|---|---|---|---|
+| The Puritan Widow | 2, +78% | 1, +104% | 10 |
+| The London Prodigal | 1, +78% | 2, +71% | 10 |
+| A Yorkshire Tragedy | 3, +74% | 3, +67% | 10 |
+| The Two Noble Kinsmen | 4, +45% | 4, +60% | 10 |
+| Sir John Oldcastle | 5, +36% | 5, +40% | 10 |
+| Thomas Lord Cromwell | 6, +31% | 6, +34% | 10 |
+| The Merry Wives of Windsor | 7, +30% | 7, +27% | 10 |
+| Pericles | 17, -18%, authentic | 8, +10%, borderline | 8 |
+| King Henry V | 13, -12%, authentic | 9, +9%, borderline | 10 |
+| The Merry Devil of Edmonton | 8, +16% | 10, +6%, borderline | 10 |
+| Arden of Feversham | 15, -13%, authentic | 11, +5%, borderline | 7 |
+| King Henry VIII | 9, +6% | 12, +5%, borderline | 10 |
+
+1. **The nine creations of F-21 stay, and each is suspicious in every one of the ten runs taken alone.**
+   The three that join were borderline in F-21. No other label differs: 46 of 49 are the same. The ranks
+   correlate with F-21's at 0.89 (Spearman).
+2. **Three things differ from F-21: `P`, `M`, and that seven works are written out several times.** Three of
+   the twelve are among the seven, A Yorkshire Tragedy, Thomas Lord Cromwell and The Merry Devil of Edmonton.
+   They were suspicious in F-21 too, so this changes no reading. The first three runs change only the
+   chunking, and give 12 as well, but with Locrine / Mucedorus and King Henry VI Part 1 in place of Pericles
+   and Arden of Feversham. The longer chunks add three creations at the edge; the number of runs decides which.
+3. **Three runs were too few for the edge.** Averaging the first 1 to 10 runs gives 12, 13, 12, 14, 12, 13,
+   12, 12, 12 and 12 suspicious creations, and from the seventh run on they are the same 12.
+
+**Success metric 1, stable labels: fail.** 1 of the 22 judged creations changes label, A Lover's Complaint,
+suspicious in runs 2 and 10. In both, the chunk with index 9 is one where the model moved a passage (#94)
+and scores 0.77; in run 2 the chunk with index 12 is another, 0.37. The poem has 2,500 words and is written out six times, and the
+model moves text at the seam where one copy ends and the next begins: 3 of its 50 seam chunks. Without those chunks its score would
+be about 0.029 and 0.019, under those runs' own `tau` of 0.060 and 0.035. Over all 49, 36 keep one label in
+the ten runs, below Book A's 40 (F-21: 44, over three).
+
+**Success metric 3, the consensus cases: fail, 1 of 5,** King Henry VIII, as in F-21. King Henry VI Part 1 is
+5 percent under `tau` at rank 14; Timon of Athens, Part 2 and Part 3 are at 24, 45 and 48.
+
+**The noise texts: 7 of 9 above `tau`.** Two foreign texts are below it: All for Love (0.0420, -13 percent),
+which Dryden wrote in imitation of Shakespeare's style, and A Defence of Poesie (0.0351, -27 percent). The
+two noise texts of F-21 could not show this: the method does not catch every foreign author.
+
+**Against the 2025 study:** 6 of its 15 are suspicious here (F-21: 4), kappa 0.237 (0.135). Arden of Feversham
+and King Henry V are the two added.
+
+**A moved passage scores as a change of style (#94).** In 39 of the 14,550 chunks (0.27 percent; 13 of 7,989 in
+F-21) the function words of the rewrite are nearly the original's, in another order: the model moved a
+passage. FWED compares sequences, so it scores up to 0.87. Separately, the French scene of King Henry V is
+translated into English in every run. The labels with such chunks left out, computed after the fact and
+**not** used as the result:
+
+| Labels computed from | F-21 | Here |
+|---|---|---|
+| **every chunk, the method** | 9 | 12 |
+| without the French scene | 9 | 11, King Henry V leaves (-17%) |
+| without the moved chunks | 9 | 15 |
+| without both | 9 | 14 |
+| the median chunk in place of the mean | 10 | 11 |
+
+The nine creations of F-21 are suspicious in all ten columns.
+
+**Verdict.** The answer to his question: the chunk length matters, at the edge only. What the method says
+with confidence is the nine; King Henry V should not be reported as suspicious without its French scene
+beside it. **Action.** Show it to him on 2026-12-27 and ask whether every text should be written out several
+times; the seams of A Lover's Complaint speak against it. `P` = 400 and `M` = 3 stay the configuration of
+record unless he decides otherwise.
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -1375,3 +1461,4 @@ anything discovered during implementation.
 | Editions differing from the prior study's | **Removed** (F-18): the corpus is the reference paper's own files, given to us by the supervisors | I48 |
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |
+| **A rewrite that moves a passage** | **Observed** (F-24, #94): in 0.16 percent of chunks at `P` = 400 and 0.27 percent at 800 the rewrite keeps the function words and changes their order, which FWED scores as a large change. More frequent at the seam of a text written out several times | F-24: the labels are given with and without those chunks; the nine suspicious creations of F-21 hold either way |

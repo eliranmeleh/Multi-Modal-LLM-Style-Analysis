@@ -1,0 +1,10 @@
+creation_id,title,run_index,n_chunks,score,above_tau
+noise_fatal_dowry,The Fatal Dowry,2,29,0.113843,1
+noise_james_the_fourth,The Scottish History of James the Fourth,3,28,0.064324,1
+noise_lady_of_pleasure,The Lady of Pleasure,4,28,0.126026,1
+noise_noble_spanish_soldier,The Noble Spanish Soldier,5,38,0.058461,1
+noise_satiro_mastix,"Satiro-Mastix; or, the Vntrussing of the Humorous Poet",6,32,0.132659,1
+noise_utopia,Utopia,7,53,0.129954,1
+noise_all_for_love,"All for Love; Or, The World Well Lost",8,28,0.041967,0
+noise_defence_of_poesie,A Defence of Poesie and Poems,9,34,0.035101,0
+noise_duchess_of_malfi,The Duchess of Malfi,10,32,0.050335,1
