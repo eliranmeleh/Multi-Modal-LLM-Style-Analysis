@@ -47,6 +47,7 @@ distance that reads all tokens picks up whatever an edition prints and a rewrite
 distances that read function words only are untouched.
 
 **Next.** Decide in #84 whether `signal` leaves numbers out or the two files lose their line numbers.
+
 ---
 
 ## 2026-12-23 — Meeting 3's runs: chunks of 800 words, ten runs

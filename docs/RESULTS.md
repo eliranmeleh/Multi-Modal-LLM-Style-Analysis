@@ -1435,6 +1435,7 @@ with confidence is the nine; King Henry V should not be reported as suspicious w
 beside it. **Action.** Show it to him on 2026-12-27 and ask whether every text should be written out several
 times; the seams of A Lover's Complaint speak against it. `P` = 400 and `M` = 3 stay the configuration of
 record unless he decides otherwise.
+
 ---
 
 ### F-25. Distance and classifier comparison: no distance separates better than FWED, and no pair passes success metric 3
