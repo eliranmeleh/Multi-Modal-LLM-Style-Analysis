@@ -48,7 +48,7 @@ from mmlsa.llm.ledger import Ledger, read_ledger, summarize
 from mmlsa.llm.providers import build_provider, declared_context_window, default_model
 from mmlsa.llm.runner import Job, JobResult, Runner
 from mmlsa.pipeline.classify import classify, compute_threshold
-from mmlsa.pipeline.noise import NoiseAssignment, select_noise
+from mmlsa.pipeline.noise import NoiseAssignment, select_noise, split_pool
 from mmlsa.pipeline.profile import ProfileError, ProfileResult, extract_profile, plan_packing
 from mmlsa.pipeline.profile_sources import profile_sources
 from mmlsa.pipeline.rewrite import (
@@ -571,10 +571,12 @@ def plan_run(
         directories=directories,
     )
 
+    first_ids, later_ids = split_pool(sources.sets.get("noise_pool", []))
     noise = select_noise(
-        [source.id for source in sources.sets.get("noise_pool", [])],
+        first_ids,
         config.run.M,
         config.run.seed,
+        later_ids=later_ids,
         enabled=config.noise.enabled,
         first_run_plain=config.noise.first_run_plain,
     )
@@ -697,10 +699,12 @@ def execute_run(
     )
     titles = {source.id: source.title for source in sources.all_texts()}
 
+    first_ids, later_ids = split_pool(sources.sets.get("noise_pool", []))
     noise = select_noise(
-        [source.id for source in sources.sets.get("noise_pool", [])],
+        first_ids,
         config.run.M,
         config.run.seed,
+        later_ids=later_ids,
         enabled=config.noise.enabled,
         first_run_plain=config.noise.first_run_plain,
     )
