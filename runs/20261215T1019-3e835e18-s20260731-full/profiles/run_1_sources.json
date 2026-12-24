@@ -1,0 +1,10 @@
+{
+  "by_creation": {},
+  "examples": {
+    "thou/thee/thy/thine": [],
+    "you/your": []
+  },
+  "min_examples": 3,
+  "min_share": 0.75,
+  "one_source": ""
+}

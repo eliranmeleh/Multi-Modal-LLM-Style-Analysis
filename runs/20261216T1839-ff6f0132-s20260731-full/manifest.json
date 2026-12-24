@@ -1,0 +1,32 @@
+{
+  "calls": {
+    "by_tag": {
+      "profile": 20,
+      "profile_merge": 1,
+      "rewrite": 300,
+      "rewrite_generic": 307
+    },
+    "cached": 321,
+    "failed": 0,
+    "input_tokens": 2307057,
+    "live": 307,
+    "output_tokens": 388827,
+    "replayed": 0,
+    "total": 628
+  },
+  "config_hash": "ff6f0132afc6fd69e6d04a6097076d5858738d0342f51425827503a324665142",
+  "dirty": true,
+  "ended_utc": "2026-12-16T18:40:37.411290+00:00",
+  "experiment": "control",
+  "git_commit": "b5defab1cee56123c116ed2f9c87475873872d73",
+  "model_id": "gemini-3.1-flash-lite",
+  "n_creations": 49,
+  "n_failed_a": 0,
+  "n_failed_b": 0,
+  "n_paired": 300,
+  "n_sample": 300,
+  "provider": "gemini",
+  "run_id": "20261216T1839-ff6f0132-s20260731-full",
+  "started_utc": "2026-12-16T18:39:15.875097+00:00",
+  "verdict": "pass"
+}

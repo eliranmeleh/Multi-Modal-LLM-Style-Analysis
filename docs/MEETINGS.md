@@ -20,8 +20,12 @@ Two rules keep this file useful:
 
 **Date:** not yet scheduled.
 
-**Show first:** the pipeline running in Google Colab, `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`. The supervisors
-have not seen the implementation yet; meeting 1 asked for it to start.
+**Show first:** the run of record on the corrected corpus (`docs/RESULTS.md` F-21), in Part 7 of the
+Colab notebook, `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`: all 49 creations replayed from the
+run's archive at no cost, the threshold, the chart of every creation, and success metrics 1 (pass) and
+3 (fail, 1 of 5, item R). Then success metric 2, the control experiment: pass (F-06). Then the
+threshold's flag (item T), Stage 2: labels stable across runs and chunk lengths (F-03, F-04, item U),
+and the noise check: no clear label moves without the foreign texts (F-08).
 
 **Then the team's decisions of 2026-12-04, for confirmation** (`docs/DECISIONS.md` I42 to I47). The run
 of record had waited on items J, K, L, M, N, O, B and G since 2026-11-26 with no meeting scheduled, so we
@@ -31,8 +35,11 @@ same request (F-17).
 
 | # | Item | Source | Why it needs them |
 |---|---|---|---|
+| T | **New, 2026-12-16.** In the run of record Otsu's `tau` does not fall in a visible gap (0.34 standard deviations, under I17's 0.5), and ten creations are borderline. The Gaussian mixture gives the same nine suspicious creations. We report Otsu's labels with the mixture's beside them. Is that the reading they want? | `docs/OPEN_QUESTIONS.md` Q9; `docs/RESULTS.md` F-21 | The book's Step 6 says to fall back when the scores are not bimodal, and does not say what to report when both agree. |
+| U | **New, 2026-12-16.** In the Stage 2 sweep no label moves across five runs or across `P` from 200 to 600, but 87.5 percent of chunks vary between runs by more than the calibration bound, so Book A's rule says raise `M`. The variation comes from each run's profile, not from the model, which repeats itself under one profile (F-22). Keep `M` = 3? | `docs/OPEN_QUESTIONS.md` Q28; `docs/RESULTS.md` F-03, F-04, F-08, F-22 | Raising `M` costs about $3.80 a run ($7.50 for `M` = 5) and is not expected to change the chunk CV. The run without noise (F-08) cuts the spread between runs to a sixth, which bears the explanation out. |
 | S | **New, 2026-12-15.** Two of the supplied files are in old spelling (King Henry VI Part I, The Two Noble Kinsmen); the function-word list misses 4.0 and 1.7 percent of their function words, and a rewrite that modernises them raises their delta. Proposal: keep the files, and report the two deltas with a spelling table applied as a sensitivity check, at no API cost. | `docs/OPEN_QUESTIONS.md` Q27; `docs/RESULTS.md` F-18 | Bears on the agreement with the prior study for two of its collaborations. |
 | Q | **Asked for at meeting 2, to make precise.** "Calibrate the parameters": our reading is Stage 2, the sweep of `P` over 200 to 600 and of `M` over 3 and 5 on the five proof-of-concept plays. | `docs/OPEN_QUESTIONS.md` Q25 | If the sweep picks another `P`, the run of record is repeated at it. |
+| R | **Success metric 3 failed** in the run of record: 1 of the 5 consensus cases is above `tau` on the corrected corpus, King Henry VIII at rank 9 (0 of 5 in the first run). May the chunk-level comparison of the co-author's scenes be reported beside the metric, and how do they read the result? | `docs/OPEN_QUESTIONS.md` Q26; `docs/RESULTS.md` F-21, F-05 | It is the result the book's discussion turns on. |
 | P | At temperature 0 the model returned the same profile and the same 257 rewrites in all three runs without noise, six days apart. So the `M` runs differ only by the injected noise creation, and Stage 2(a) without noise and the calibration check measure a variation that is zero by construction. Proposal: say so in the book, present the `M` runs as a test of robustness to a foreign creation, and decide whether `M` should be larger. | `docs/RESULTS.md` F-17; `docs/OPEN_QUESTIONS.md` Q24 | S2 assumed the model varies from run to run; it does not. |
 | J | **Decided 2026-12-04, I42: smaller extraction bins. To confirm.** The M10 pilot: one extraction call over five plays returned a profile of A Yorkshire Tragedy alone, and every play was rewritten toward it. Proposal: smaller extraction bins, so the specified merge call keeps only what the plays share, tested on the PoC plays for about $1.40. Also the Henry VIII scenes by Fletcher, which changed less than Shakespeare's. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q18 | Changes `k`, which the specification sets; blocks M10. |
 | K | **Decided 2026-12-04, I45: noise as specified, the variant without it reported beside it; measured in F-17. To confirm.** Also from the pilot: run 1, with no injected noise creation, scored about half of runs 2 and 3 for every play. If one foreign play raises every delta, the noise step shifts all the scores. Proposal: once J is settled, the five PoC plays with noise off and on, about $1.40. | `docs/RESULTS.md` F-15; `docs/OPEN_QUESTIONS.md` Q19 | Bears on the noise injection of the main proposal, and on the variant without noise. |
@@ -74,6 +81,31 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 **Decided.** -> recorded as DECISIONS.md <id>
 **Actions.** who / what / by when
 ```
+
+---
+
+### 2026-12-23 — meeting 3 of Phase B
+
+**Present.** Prof. Zeev Volkovich and the team. Full notes: #84.
+**Raised and decided.**
+1. **More runs.** Three are not enough; he named 30. At temperature 0 a run differs from another only by
+   its noise text (F-17), and the pool holds nine, so the team runs 10: one without noise and one per
+   text. 30 needs 20 more foreign works and about $105 in all. To confirm with him.
+2. **Chunks of 800 words,** with the text written out several times in a row before chunking, so that the
+   larger chunks do not leave too few of them. He did not say how many times. The team repeats only the
+   works left with fewer than 20 chunks, seven of the 49; whether he wants every text repeated is to be
+   asked. -> #86, #90.
+3. **Calibrate means try other values,** and items 1 and 2 are the first. -> Q25, resolved.
+4. **The results against other studies.** Not Shakespeare's by them: The Merry Wives of Windsor, The Merry
+   Devil of Edmonton, Thomas Lord Cromwell and Arden of Feversham. Suspicious: The Comedy of Errors and Sir
+   Thomas More. Which studies he read from is to be asked.
+5. **He expects the labels to be sensitive to the chunk length,** and asked how reliably the model rewrites
+   a chunk. Our sweep of `P` covers five creations; the run at 800 words is the first on all 49.
+
+**To correct with him.** We said the mean may hide a co-author's share. #85 does not support it for Timon
+of Athens and King Henry VI Parts 2 and 3.
+**Not settled.** Whether the college pays for the API.
+**Actions.** Team: the runs at 800 words. Eliran: results in class on 2026-12-27.
 
 ---
 

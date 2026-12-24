@@ -11,17 +11,17 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-15 |
+| **Last updated** | 2026-12-17 |
 | **Phase** | B — implementation |
-| **Current milestone** | M12 — Stage 3, the run of record. **Meeting 2, 2026-12-09:** Prof. Volkovich gave us the reference paper's own corpus files and asked us to work on them (I48), to calibrate the parameters (Q25, our reading: the Stage 2 sweep), and to produce results on the whole corpus first, corrections and further experiments after (I49). The corpus is switched to those files (#56, F-18). The pilots F-15 to F-17 ran on the earlier reconstruction; their findings about the method stand, their scores do not carry over |
+| **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive and published as a GitHub release, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
-| **Quality gates** | `ruff check`, `ruff format --check`, `mypy src` all clean; **882 tests pass, 4 skipped**, on Python 3.11 (branch `eliran/56-supplied-corpus` on `main` at `9f70faa`, 2026-12-15) |
-| **CI** | **green at `9f70faa`** (`main` after #53, #55 and #48, merged 2026-12-15). The check job runs on Python 3.11 and 3.13 |
-| **Corpus** | 49 creations, **1,058,194 words, read from the files the supervisors supplied** (`data/supplied/shakespeare/`, I48); `corpus verify` passes 71 checks. The held-out set adds The Sonnets, supplied as "text to classify" (F-18) |
-| **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). `gemini-3.5-flash`, chosen in I28 and still the provider default in `gemini.py`, **no longer exists** (`RESULTS.md` F-13), so every live command must name its model until the default changes. Swapping is one config key |
+| **Quality gates** | `ruff check`, `ruff format --check`, `mypy src` all clean; the test suite passes with 4 skipped, on Python 3.11 (branch `eliran/58-run-of-record` on `main` at `b5defab`, 2026-12-16) |
+| **CI** | **green at `b5defab`** (`main` after #67, #68, #57, #63 and #66, merged 2026-12-16). The check job runs on Python 3.11 and 3.13 |
+| **Corpus** | 49 creations, **1,056,432 words, read from the files the supervisors supplied** (`data/supplied/shakespeare/`, I48) with the corrections of F-18; the two noise texts cut to the works (F-20). `corpus verify` passes 71 checks. The held-out set adds The Sonnets, supplied as "text to classify" (F-18) |
+| **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). It is the provider default in `gemini.py` and pinned in the run configs since #67 (2026-12-16); `gemini-3.5-flash`, chosen in I28, no longer exists (`RESULTS.md` F-13). Swapping is one config key |
 | **API key present** | **yes**, Gemini, project `mmlsa-phase-b`: in `.env` on the first computer and in Colab Secrets as `GEMINI_API_KEY`; none on the second computer. **Billing is set up since 2026-11-24**: paid Tier 1, prepay with auto-reload off, so the key stops rather than charging when the balance runs out. Google Cloud credit claimed on the billing account covers the measured cost of the remaining project |
 | **Quota** | **paid Tier 1** since 2026-11-24, about 4,000 requests a minute and 4 million input tokens a minute for `gemini-3.1-flash-lite` (F-13). The free-tier figures it replaces are in F-12 and F-13. `configs/default.yaml` still asks for 4 per minute at concurrency 1; the notebook's `TIER = "paid"` raises that to 240 and 8. The offline backends are not throttled at all (`DECISIONS.md` I29) |
-| **Blocked on** | **Nothing technical.** The run of record waits for the team's approval of its cost: **8,263 new calls, about $12** for the full-corpus run (dry run of 2026-12-15 on the new corpus; F-13's prices), and **$37 to $47 with every experiment after it** (F-13). The saved answers of the pilots do not apply to the new texts. The supervisors have not confirmed I42 to I47; I49 runs with them as they stand |
+| **Blocked on** | **Nothing technical.** The held-out and mixture checks can run since #69 is fixed (#88). The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
 
 ## Milestone board
 
@@ -39,13 +39,13 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M7 | Step 3, rewriting | **done** |
 | M8 | Orchestrator, `M` runs, noise injection | **done** |
 | M9 | First real call, provider comparison | **done, 2026-08-29.** Two models compared on ten identical chunks; `summary.md` in `runs/compare-20260829T1247-s20260731` is the artifact. `RESULTS.md` F-09, F-10, F-11. One provider only, which F-11 states as a limit |
-| M10 | Stage 1, proof of concept | **three pilots, no run of record yet.** F-15 failed (one-play profile), F-16 passed the ranking with the bins of I42, F-17 measured the model without noise. The run of record waits for the approval of its cost |
-| M11 | Stage 2, reproducibility and sensitivity | **code built, not run**: `experiment sensitivity` runs one run per `P`, then writes the stability, `P`-sweep and `M` tables and a verdict; tested on `configs/mini.yaml`. Merged 2026-12-04; waits for the run of record |
-| M12 | Stage 3, full corpus run | not started |
-| M13 | Stage 5, control experiment | **code built, not run** (#31, #32): `python -m mmlsa experiment control` runs end to end on `configs/mini.yaml` with the fake provider. Done only after a real run, which waits for the run of record (Q18 and Q20 decided in I42 and I46) |
-| M14 | Validation test suite | **code built, not recorded** (#34): `experiment calibration`, `mixture`, `heldout` and `noise` run end to end on `configs/mini.yaml` with the fake provider, against a finished baseline run; `pytest tests/validation -q` replays recorded bundles and skips until one exists. Done only after the bundles are recorded from the run of record, which waits for M12 and Q21 |
-| M15 | Reporting and finalization | **code built, not accepted**: `report --run-id R` writes `reports/R/report.md` (success metrics 1 and 3, the prior-study table, noise texts, included experiment verdicts); `release` packs a run with exactly the cache entries it used; `reproduce` replays it and compares `scores.csv` and `threshold.json` byte for byte, tested from an unpacked archive on `configs/mini.yaml`. Accepted only on the run of record (M12). The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | **code built, not run on the run of record** (#59, I51): `experiment metrics --baseline R` rescores a finished run under five distances and five classifiers with no call, tested on `configs/mini.yaml`. The comparison of record waits for the repeated run of record |
+| M10 | Stage 1, proof of concept | **three pilots.** F-15 failed (one-play profile), F-16 passed the ranking with the bins of I42, F-17 measured the model without noise. The run of record (M12) ran on what they taught |
+| M11 | Stage 2, reproducibility and sensitivity | **measured 2026-12-16, acceptance waits for Q28.** Sweep `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12: no label moves across five runs or across `P` from 200 to 600 (F-03, F-04), but 87.5 percent of chunks exceed the CV bound, which by Book A's rule means raise `M`; the variation comes from the runs' profiles (F-22), so we recommend `M` = 3 |
+| M12 | Stage 3, full corpus run | **done 2026-12-16.** Run `20261216T1757-ff6f0132-s20260731-full` on the corrected corpus, $11.29: `tau` 0.0487 (flagged, GMM agrees), 9 suspicious, metric 1 pass, metric 3 fail 1 of 5 (Q26), kappa 0.135 against the 2025 study (F-21, #60). The first run of 2026-12-15 (F-05) stays recorded, superseded |
+| M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
+| M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). Mixture and held-out wait for #69. The replayed bundles (#46) are not yet recorded |
+| M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
+| M16 | Distance-metric comparison (optional) | **code merged 2026-12-23** (#61, I51): `experiment metrics --baseline R` rescores a finished run under five distances and five classifiers with no call. Run on the run of record the same day, results on #59: its `fwed`-Otsu row reproduces F-21. Left: committing that comparison and its finding |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -54,8 +54,9 @@ layer was then built and tested without one either. Everything so far runs offli
 including the three live adapters, whose SDKs are stubbed in the tests.
 
 What works end to end today: load the corpus, chunk it, send every chunk through the cache, the rate
-limiter and the runner, measure the distance, aggregate, threshold, classify and plot. What has never
-happened is a single real request. Until one does, no claim about the method is evidence.
+limiter and the runner, measure the distance, aggregate, threshold, classify and plot. On 2026-12-16 it
+did so for the corrected corpus with 8,179 real requests and none failed (the run of record, F-21),
+and the run replays from its saved answers byte for byte (F-19).
 
 ## What exists now
 
@@ -85,27 +86,23 @@ happened is a single real request. Until one does, no claim about the method is 
 | `tests/integration/test_orchestrator.py` | The whole run through the real configuration path |
 | `data/function_words/en_core_v1.txt` | The versioned 127-entry list |
 | `src/mmlsa/experiments/control.py` | M13: a stratified sample rewritten under the profile (Mode A) and under the generic prompt (Mode B); paired t-test, confidence interval, `d_z`, Wilcoxon, achieved power; `control.json`, `pairs.csv`, both arms' rewrites, `summary.md` (I38) |
-| `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` | The pipeline in Google Colab: install, the whole method offline on `configs/mini.yaml`, then a live `compare` on Macbeth and Henry VIII with each step's output, then the same command again from the cache; Part 6 runs `configs/poc.yaml` (M10) behind a dry run, a cost estimate and `RUN_POC`; Part 7 times the cache on Drive. A free or paid `TIER` sets the request limits of every live command, and each live part prints its tokens and cost. Asked for at meeting 1; not a `docs/PLAN.md` milestone |
+| `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` | The pipeline in Google Colab: install, the whole method offline on `configs/mini.yaml`, then a live `compare` on Macbeth and Henry VIII with each step's output, then the same command again from the cache; Part 6 runs `configs/poc.yaml` (M10) behind a dry run, a cost estimate and `RUN_POC`; Part 7 replays the run of record from its archive at the run's own commit and draws its results (F-19); Part 8 times the cache on Drive. A free or paid `TIER` sets the request limits of every live command, and each live part prints its tokens and cost. Asked for at meeting 1; not a `docs/PLAN.md` milestone |
 
 ## Next actions
 
 In order. Keep this list short; three to five items.
 
-1. **Merge #56 (the supplied corpus) after Miron's review**, then **approve and start the run of record
-   (M12)** on it, as asked at meeting 2 (I49). `run --config configs/full.yaml --set
-   llm.model_id=gemini-3.1-flash-lite --dry-run` first: 65 profile calls and 8,199 rewrites, 8,263 of
-   them new, about $12. Use the paid limits (240 requests a minute, concurrency 8). Run 1 is also the
-   variant without noise (I45, F-17).
-2. **Confirm what "calibrate the parameters" means** (Q25). Our reading is the Stage 2 sweep
-   (`configs/sensitivity.yaml`, about $11 on the five proof-of-concept plays); if it picks a `P` other
-   than 400, the run of record is repeated at that `P`.
-3. **After the run of record:** `report`, the control experiment, then the checks with `--baseline
-   <run id>` and their bundles (#46), The Sonnets among the held-out texts; fill `<RUN_ID>` and
-   `<RELEASE_URL>` in the two guides and the results in the book. Q21 points 4 and 5 and Q22's second
-   point should be settled before the checks are recorded.
-4. **#9: make `gemini-3.1-flash-lite` the provider default** (Miron), so commands stop needing
-   `--set llm.model_id=...`.
-5. **Review #51** (Miron, the notebook's resume under the run's commit).
+1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
+   calibration check, the Stage 2 sweep and the noise check. Then #77, #79 (readable figures:
+   every creation named on its own row; the report redraws a finished run's figures from its tables)
+   and #80 (Part 7 shows the four experiments on the run, not only the run itself).
+2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
+   `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
+   account's Drive has none (#76), so an examiner can run it with nothing set up.
+3. **M16 (#59):** commit the comparison made on the run of record and write its finding.
+4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
+5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
+   items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
 
 ## Blocked / waiting on
 
@@ -117,7 +114,14 @@ In order. Keep this list short; three to five items.
 | **Whether the extraction prompt should require a single unified profile** | next meeting; `docs/OPEN_QUESTIONS.md` Q15. `docs/PROMPTS.md` is frozen, so this needs their word rather than an edit | 2026-08-29 |
 | ~~Billing on the API project~~ | **done 2026-11-24**: Tier 1, prepay, auto-reload off. What the college reimburses is still agenda item C | 2026-08-29 |
 | **How Step 1 is run, so that the profile describes the whole corpus** | next meeting; `docs/OPEN_QUESTIONS.md` Q18, agenda item J. Blocks M10: the pilot's profile described one play (F-15) | 2026-11-26 |
-| **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15) | 2026-11-26 |
+| **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15); on the full corpus 43 of 49 creations score lower without noise, median ratio 0.85 (F-08) | 2026-11-26 |
+| **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q26, agenda item R | 2026-12-15 |
+| ~~The repeated run of record~~ | **done 2026-12-16** (F-21) | 2026-12-15 |
+| **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
+| **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |
+| ~~The no-noise variant~~ | **done 2026-12-16** (F-08, $6.87; the noise check passes) | 2026-12-16 |
+| **The held-out and mixture checks** | #69, the texts cut to the works (Miron) | 2026-12-16 |
+| **Two creations in old spelling: keep, modernise, or normalise** | next meeting; `docs/OPEN_QUESTIONS.md` Q27, agenda item S. Interim: kept as given (lands with #57) | 2026-12-15 |
 | **The supervisors' answers to agenda items A to K** | next meeting, **not yet scheduled**; `docs/MEETINGS.md` | 2026-11-21 |
 
 ## Environment

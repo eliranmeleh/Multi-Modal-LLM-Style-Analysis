@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import csv
 import json
-import shutil
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -36,6 +35,7 @@ from mmlsa.config import Config
 from mmlsa.experiments.sensitivity import read_member, stability_rows, verdict
 from mmlsa.pipeline.classify import AUTHENTIC, SUSPICIOUS
 from mmlsa.pipeline.orchestrator import is_complete
+from mmlsa.reporting.plots import run_figures
 from mmlsa.reporting.release import snapshot_config
 
 
@@ -290,9 +290,16 @@ def build_report(
     _write(out / "stability.csv", stability)
     _write(out / "consensus.csv", consensus.rows)
     _write(out / "prior_agreement.csv", prior.rows)
-    figures = facts.run_dir / "figures"
-    if figures.is_dir():
-        shutil.copytree(figures, out / "figures", dirs_exist_ok=True)
+    # Redrawn from the run's tables rather than copied: the run directory is immutable (R9), so
+    # this is how a finished run gets the current figures. It makes no model call.
+    has_figures = config.report.figures and len(facts.scores) >= 2
+    if has_figures:
+        run_figures(
+            facts.run_dir,
+            out / "figures",
+            highlight=[row["creation_id"] for row in consensus.rows],
+            highlight_label="co-authorship consensus case",
+        )
 
     text = render(
         facts,
@@ -301,7 +308,7 @@ def build_report(
         prior_data,
         (stable_verdict, changed, judged, sorted(exempt)),
         experiments,
-        has_figures=figures.is_dir(),
+        has_figures=has_figures,
     )
     (out / "report.md").write_text(text, encoding="utf-8", newline="\n")
     return Report(
@@ -347,6 +354,15 @@ def _calls(calls: dict[str, Any]) -> str:
     return f"{calls.get('total', 0):,} ({', '.join(parts)})"
 
 
+def _written_out(manifest: dict[str, Any]) -> str:
+    """The texts short of ``chunking.min_chunks``, named only when a run repeated some (I52)."""
+    repeated = manifest.get("repeated", {})
+    if not repeated:
+        return ""
+    names = ", ".join(f"{name} x{times}" for name, times in sorted(repeated.items()))
+    return f"; written out several times to reach {manifest['min_chunks']} chunks: {names}"
+
+
 def render(
     facts: RunFacts,
     consensus: ConsensusResult,
@@ -368,7 +384,8 @@ def render(
         "| | |",
         "|---|---|",
         f"| model | {manifest.get('provider', '')} `{manifest.get('model_id', '')}` |",
-        f"| M runs, chunk length P | {manifest.get('M', '')}, {manifest.get('P', '')} words |",
+        f"| M runs, chunk length P | {manifest.get('M', '')}, {manifest.get('P', '')} words"
+        f"{_written_out(manifest)} |",
         f"| distance, classifier | {manifest.get('distance_metric', '')}, {manifest.get('classifier', '')} |",
         f"| seed | {manifest.get('seed', '')} |",
         f"| noise injection | {'on: ' + ', '.join(noise.get('injected', [])) if noise.get('enabled') else 'off'} |",
@@ -395,9 +412,21 @@ def render(
     ]
     if has_figures:
         lines += [
-            "![Sorted scores with tau](figures/sorted_scatter.png)",
+            "![Every creation's score, highest first](figures/sorted_scatter.png)",
             "",
-            "![Histogram of the scores](figures/histogram.png)",
+            "*Every creation on its own row, highest score first. The dot is the mean over the runs "
+            "and the line its range across them; orange creations score above `tau`. The shaded "
+            "band is the borderline band, and diamonds mark the consensus cases of success "
+            "metric 3.*",
+            "",
+            "![How the scores are spread](figures/histogram.png)",
+            "",
+            "*The scores split at `tau`, with the bimodality check written out under the plot.*",
+            "",
+            "![Every creation's score in each run](figures/run_variance.png)",
+            "",
+            "*Every creation's score in each run, one marker shape per run, in the same row order. "
+            "A short line means the runs agree.*",
             "",
         ]
     lines += [

@@ -112,7 +112,8 @@ To extend the experiment, change the model or the distance, or run it on another
 
 Every LLM call is content-addressed and logged. A recorded run can be replayed exactly, offline and with
 no API calls and no key. Download a release archive and its `.sha256` from the repository's GitHub
-releases. Its `RELEASE.md` names the commit the run was made at; check it out first, so the replay runs
+releases; the run of record is the release
+[`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16). Its `RELEASE.md` names the commit the run was made at; check it out first, so the replay runs
 the same code. Then unpack the archive in the repository root (it holds `runs/<run_id>/` and exactly
 the cached answers that run used), and run:
 

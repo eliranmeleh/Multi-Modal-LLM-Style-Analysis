@@ -19,7 +19,7 @@ from mmlsa.pipeline.score import (
     aggregate_run,
     scorable_scores,
 )
-from mmlsa.reporting.plots import histogram, run_variance, sorted_scatter
+from mmlsa.reporting.plots import _prepared, draw_figures, run_figures
 from mmlsa.reporting.tables import (
     scores_frame,
     suspicious_table,
@@ -62,19 +62,92 @@ def test_the_full_offline_chain_produces_every_artifact(scored: list, tmp_path: 
     frame = scores_frame(scored, classification)
     csv_path = write_scores_csv(frame, tmp_path / "scores.csv")
     json_path = write_threshold_json(threshold, classification, tmp_path / "threshold.json")
-    scatter_path = sorted_scatter(
-        ids, scores, threshold, tmp_path / "figures" / "sorted_scatter.png"
-    )
-    histogram_path = histogram(scores, threshold, tmp_path / "figures" / "histogram.png")
-    variance_path = run_variance(
-        [c.creation_id for c in scored],
-        [c.per_run for c in scored],
-        tmp_path / "figures" / "run_variance.png",
-    )
+    figures = draw_figures(frame, threshold, tmp_path / "figures", borderline_band=0.01)
 
-    for path in (csv_path, json_path, scatter_path, histogram_path, variance_path):
+    assert [path.name for path in figures.values()] == [
+        "sorted_scatter.png",
+        "histogram.png",
+        "run_variance.png",
+    ]
+    for path in (csv_path, json_path, *figures.values()):
         assert path.is_file()
         assert path.stat().st_size > 0
+
+
+def test_every_scored_creation_gets_a_named_row_highest_first(scored: list) -> None:
+    """A reader must be able to say which dot is which creation: one row each, named, in order."""
+    ids, scores = scorable_scores(scored)
+    classification = classify(ids, scores, compute_threshold(scores))
+    frame = scores_frame(scored, classification, titles={"text_d": "The Fourth Text"})
+
+    rows = _prepared(frame)
+
+    assert rows["creation_id"].tolist() == ["text_e", "text_d", "text_c", "text_b", "text_a"]
+    assert rows["name"].tolist()[:2] == ["text_e", "The Fourth Text"]
+
+
+def test_a_figure_does_not_name_the_library_that_drew_it(scored: list, tmp_path: Path) -> None:
+    """The version in the ``Software`` text would make the same picture another file elsewhere."""
+    ids, scores = scorable_scores(scored)
+    threshold = compute_threshold(scores)
+    frame = scores_frame(scored, classify(ids, scores, threshold))
+
+    for path in draw_figures(frame, threshold, tmp_path, borderline_band=0.01).values():
+        assert b"Software" not in path.read_bytes()
+
+
+def test_unscored_creations_are_left_out_of_the_figures(scored: list, tmp_path: Path) -> None:
+    """A creation with no score is in the table with its reason, but has no dot to draw."""
+    ids, scores = scorable_scores(scored)
+    threshold = compute_threshold(scores)
+    frame = scores_frame(scored, classify(ids, scores, threshold))
+    frame.loc[len(frame)] = {"creation_id": "text_z", "score_mean": None, "label": ""}
+
+    assert "text_z" not in _prepared(frame)["creation_id"].tolist()
+    assert draw_figures(frame, threshold, tmp_path)["scores"].is_file()
+
+
+def test_the_score_figure_grows_with_the_number_of_creations(tmp_path: Path) -> None:
+    """Each creation keeps a row of the same height, so names cannot overlap in a large corpus."""
+    import matplotlib.image as mpimg
+    import pandas as pd
+
+    def drawn(count: int) -> int:
+        values = [0.02 + 0.001 * i for i in range(count)]
+        frame = pd.DataFrame(
+            {
+                "creation_id": [f"text_{i}" for i in range(count)],
+                "title": [f"Text number {i}" for i in range(count)],
+                "score_mean": values,
+                "s_1": values,
+                "s_2": values,
+                "label": ["authentic"] * (count - 2) + ["suspicious"] * 2,
+            }
+        )
+        threshold = compute_threshold(values)
+        path = draw_figures(frame, threshold, tmp_path / str(count))["scores"]
+        return int(mpimg.imread(path).shape[0])
+
+    small, large = drawn(6), drawn(48)
+    assert large > small * 3
+
+
+def test_a_finished_run_is_redrawn_without_touching_it(scored: list, tmp_path: Path) -> None:
+    """The report redraws a run's figures from its tables; the run directory stays as it was (R9)."""
+    ids, scores = scorable_scores(scored)
+    threshold = compute_threshold(scores)
+    classification = classify(ids, scores, threshold)
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    write_scores_csv(scores_frame(scored, classification), run_dir / "scores.csv")
+    write_threshold_json(threshold, classification, run_dir / "threshold.json")
+    (run_dir / "config.snapshot.yaml").write_text("classify:\n  borderline_band: 0.01\n")
+    before = sorted((path.name, path.stat().st_mtime_ns) for path in run_dir.iterdir())
+
+    figures = run_figures(run_dir, tmp_path / "out", highlight=["text_d"])
+
+    assert all(path.is_file() and path.parent == tmp_path / "out" for path in figures.values())
+    assert sorted((path.name, path.stat().st_mtime_ns) for path in run_dir.iterdir()) == before
 
 
 def test_the_synthetic_case_separates_as_intended(scored: list) -> None:
