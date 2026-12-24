@@ -76,6 +76,8 @@ class TextSource:
     """``(from, to)`` patterns for passages that are not the work's text; each block is dropped."""
     drop_markers: tuple[str, ...] = ()
     """Patterns for an editor's note markers inside a line, such as ``[12]``; the line stays."""
+    added_later: bool = False
+    """A noise text that joined the pool after runs were recorded; it is injected after the rest."""
 
     @property
     def is_supplied(self) -> bool:
@@ -154,6 +156,11 @@ def _parse_entry(
     drop_lines = _parse_patterns(raw.get("drop_lines"), label, "drop_lines")
     drop_blocks = _parse_drop_blocks(raw.get("drop_blocks"), label)
     drop_markers = _parse_patterns(raw.get("drop_markers"), label, "drop_markers")
+    added_later = raw.get("added_later", False)
+    if not isinstance(added_later, bool):
+        raise CorpusError(f"{label}: added_later must be true or false, got {added_later!r}")
+    if added_later and set_name != "noise_pool":
+        raise CorpusError(f"{label}: added_later orders the noise texts and applies only to them")
     if supplied and identifiers:
         raise CorpusError(
             f"{set_name} entry '{raw['id']}' names both a Gutenberg text and a supplied file; "
@@ -190,6 +197,7 @@ def _parse_entry(
         drop_lines=drop_lines,
         drop_blocks=drop_blocks,
         drop_markers=drop_markers,
+        added_later=added_later,
     )
 
 

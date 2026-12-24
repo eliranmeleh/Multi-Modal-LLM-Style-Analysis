@@ -1524,6 +1524,7 @@ Empty is the expected state.
 | Date | What changed | Why | Approved by |
 |------|--------------|-----|-------------|
 | 2026-12-04 | `k`, the number of extraction calls in Step 1, is set by `profile.context_budget_tokens = 76000` instead of by the context window alone, so each call holds one to three creations | One call over five plays returned a profile of the first play alone (F-15); with the smaller bins the merged profile describes what the plays share (F-16) | The team, I42 (#52); sent to the supervisors for confirmation |
+| 2026-12-24 | The noise pool is sorted by id and entered at the seed's offset as specified, but in two groups: the nine texts the recorded runs used, then the 20 added for `M` up to 30 | Sorted together, the new texts would have changed the foreign text of every recorded run with noise (I53, #97) | The team; to be asked of the supervisors on 2026-12-27 (#84) |
 
 ## Threats to validity
 

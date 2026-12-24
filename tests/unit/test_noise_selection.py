@@ -11,9 +11,12 @@ import re
 
 import pytest
 
-from mmlsa.pipeline.noise import NoiseError, select_noise
+from mmlsa.corpus.loader import TextSource
+from mmlsa.pipeline.noise import NoiseError, select_noise, split_pool
 
 POOL = [f"noise_{letter}" for letter in "abcdefghij"]
+LATER = [f"noise_a{number}" for number in range(7)]
+"""Sorted together with ``POOL`` these would come first, which is what must not happen."""
 
 
 def test_run_one_is_plain() -> None:
@@ -99,6 +102,45 @@ def test_the_pool_wraps_around() -> None:
 
     assert len(injected) == 10
     assert sorted(injected) == sorted(POOL)
+
+
+# ------------------------------------------------------------------------- a pool that grows
+
+
+@pytest.mark.parametrize("seed", [0, 5, 12, 20260731])
+@pytest.mark.parametrize("n_runs", [3, 11])
+def test_adding_texts_later_leaves_the_earlier_runs_as_they_were(n_runs: int, seed: int) -> None:
+    """A recorded run must stay reproducible after the pool grows (decision I53)."""
+    before = select_noise(POOL, n_runs=n_runs, seed=seed)
+    after = select_noise(POOL, n_runs=n_runs, seed=seed, later_ids=LATER)
+
+    assert after.by_run == before.by_run
+
+
+def test_the_later_texts_follow_once_the_first_ones_are_used_up() -> None:
+    """Ten first texts fill runs 2 to 11; the later ones start at run 12, from their own offset."""
+    assignment = select_noise(POOL, n_runs=18, seed=9, later_ids=LATER)
+
+    assert sorted(assignment.injected[:10]) == POOL
+    assert assignment.for_run(12) == "noise_a2"
+    assert sorted(assignment.injected[10:]) == LATER
+
+
+def test_the_later_texts_count_toward_the_size_of_the_pool() -> None:
+    """Seventeen texts supply 18 runs and not 19."""
+    with pytest.raises(NoiseError, match="holds 17 creations but 18 runs"):
+        select_noise(POOL, n_runs=19, seed=1, later_ids=LATER)
+
+
+def test_the_pool_is_split_by_what_each_text_declares() -> None:
+    """``added_later`` is read from the declared text, not guessed from its position."""
+
+    def source(text_id: str, *, later: bool) -> TextSource:
+        return TextSource(text_id, text_id, (1,), "noise_pool", added_later=later)
+
+    pool = [source("noise_b", later=True), source("noise_a", later=False)]
+
+    assert split_pool(pool) == (["noise_a"], ["noise_b"])
 
 
 # --------------------------------------------------------------------------------- failures

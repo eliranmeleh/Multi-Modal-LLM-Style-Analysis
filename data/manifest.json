@@ -4,7 +4,7 @@
     "file": "en_core_v1.txt",
     "sha256": "5c824dd40bf41feae9ceffe6c5e6d7e3799a5f242d0e923525e9635cadcdbcd2"
   },
-  "generated_utc": "2026-12-23T12:51:39Z",
+  "generated_utc": "2026-12-24T07:01:47Z",
   "normalization_version": 1,
   "sets": {
     "heldout": [
@@ -489,7 +489,7 @@
         "normalization": {
           "front_matter_rule": "none",
           "notes": [
-            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1365 words before it removed",
+            "starts at 'DISCOURSES OF RAPHAEL HYTHLODAY, OF THE BEST STATE OF A COMMONWEALTH': 1368 words before it removed",
             "no act or scene heading found; front matter left untouched"
           ],
           "removed_contents": false,
@@ -559,6 +559,697 @@
         ],
         "start_at": "_Act. primus._",
         "title": "The Fatal Dowry"
+      },
+      {
+        "author": "Cyril Tourneur",
+        "cut_from": "  This play was entered on the stationers' books in 1607, and was",
+        "drop_lines": [
+          "  _THE REVENGER'S TRAGEDY._"
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          55625
+        ],
+        "id": "noise_atheists_tragedy",
+        "n_chars": 134497,
+        "n_words": 22071,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'This play was entered on the stationers' books in 1607, and was': 24647 words removed",
+            "starts at '_THE ATHEIST'S TRAGEDY._': 57929 words before it removed",
+            "1 lines matching '  _THE REVENGER'S TRAGEDY._' removed: 3 words",
+            "36 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "f65dbc87f7beaedf9af4f209ef1fcb3e8c22d66ca8761b2cedb943cdf0fc07c3",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/55625"
+        ],
+        "start_at": "  _THE ATHEIST'S TRAGEDY._",
+        "title": "The Atheist's Tragedy; or, The Honest Man's Revenge"
+      },
+      {
+        "author": "Robert Davenport",
+        "cut_from": "THE CITY-MATCH.",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:",
+            "to": "ACT [IVX]+\\."
+          }
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]",
+          "\\+"
+        ],
+        "gutenberg_ids": [
+          49422
+        ],
+        "id": "noise_city_nightcap",
+        "n_chars": 124787,
+        "n_words": 20182,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'THE CITY-MATCH.': 74712 words removed",
+            "starts at 'THE CITY NIGHTCAP.[119]': 24661 words before it removed",
+            "5 blocks opening 'FOOTNOTES:' removed: 1782 words",
+            "57 markers matching '\\[\\d+\\]' removed",
+            "2152 markers matching '\\+' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "59402e6d8011725f40e51a6fd1194c307731e4982d605046418be7b16c1146dd",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/49422"
+        ],
+        "start_at": "                       THE CITY NIGHTCAP.[119]",
+        "title": "The City Nightcap"
+      },
+      {
+        "author": "Izaak Walton",
+        "cut_from": "End of Project Gutenberg's The Complete Angler, 1653, by Isaak Walton",
+        "gutenberg_ids": [
+          9198
+        ],
+        "id": "noise_complete_angler",
+        "n_chars": 211276,
+        "n_words": 39323,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'End of Project Gutenberg's The Complete Angler, 1653, by Isaak Walton': 11 words removed",
+            "starts at 'To the Right Worshipful JOHN OFFLEY Of MADELY Manor in the County of': 1539 words before it removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "7a9eb438e97441ab8a7a9ca4c7e83aa82be0b9f977cb6601ee50c8a771b3bba6",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/9198"
+        ],
+        "start_at": "To the Right Worshipful JOHN OFFLEY Of MADELY Manor in the County of",
+        "title": "The Compleat Angler; or, The Contemplative Man's Recreation"
+      },
+      {
+        "author": "Walter Raleigh",
+        "cut_from": "End of Project Gutenberg's The Discovery of Guiana, by Sir Walter Raleigh",
+        "drop_blocks": [
+          {
+            "from": " {5}\\[[*+]\\]",
+            "to": "\\S"
+          }
+        ],
+        "drop_markers": [
+          "\\[[*+]\\]"
+        ],
+        "gutenberg_ids": [
+          2272
+        ],
+        "id": "noise_discovery_of_guiana",
+        "n_chars": 168432,
+        "n_words": 30537,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'End of Project Gutenberg's The Discovery of Guiana, by Sir Walter Raleigh': 12 words removed",
+            "starts at 'THE DISCOVERY[*] OF GUIANA[+]': 4293 words before it removed",
+            "1 blocks opening ' {5}\\[[*+]\\]' removed: 14 words",
+            "2 markers matching '\\[[*+]\\]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "03679caecf67b603b5d31ca4385913b9fa0adb6b3714a2c482154ddb56b78c2a",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/2272"
+        ],
+        "start_at": "THE DISCOVERY[*] OF GUIANA[+]",
+        "title": "The Discovery of Guiana"
+      },
+      {
+        "author": "Lewis Machin",
+        "cut_from": "THE MERRY DEVIL OF EDMONTON.",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:",
+            "to": "ACTUS [IVX]+\\."
+          }
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          46412
+        ],
+        "id": "noise_dumb_knight",
+        "n_chars": 123532,
+        "n_words": 19422,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'THE MERRY DEVIL OF EDMONTON.': 88568 words removed",
+            "starts at 'THE DUMB KNIGHT.[128]': 25320 words before it removed",
+            "5 blocks opening 'FOOTNOTES:' removed: 1683 words",
+            "102 markers matching '\\[\\d+\\]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "e34c8590f8c21684868d618b98afd3097f9146a6cd51e0f3637bf963d190a245",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/46412"
+        ],
+        "start_at": "                         THE DUMB KNIGHT.[128]",
+        "title": "The Dumb Knight"
+      },
+      {
+        "author": "Robert Greene",
+        "cut_from": "Three of Greene's plays, _A Looking-Glass, Orlando Furioso_ and _Friar",
+        "drop_lines": [
+          "JAMES THE FOURTH"
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          55769
+        ],
+        "id": "noise_friar_bacon",
+        "n_chars": 106581,
+        "n_words": 17502,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'Three of Greene's plays, _A Looking-Glass, Orlando Furioso_ and _Friar': 37456 words removed",
+            "starts at '_THE HONOURABLE HISTORY OF FRIAR BACON AND FRIAR BUNGAY_': 69430 words before it removed",
+            "1 lines matching 'JAMES THE FOURTH' removed: 3 words",
+            "65 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "6fc6c4d97bbb4c9c0540d32181c419b0ff2c6dc773ff324911cc3ef21d9162af",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/55769"
+        ],
+        "start_at": "_THE HONOURABLE HISTORY OF FRIAR BACON AND FRIAR BUNGAY_",
+        "title": "Friar Bacon and Friar Bungay"
+      },
+      {
+        "author": "Philip Massinger",
+        "cut_from": "The Bondman was performed, as we learn from the Office-book of Sir",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES?:",
+            "to": " *(DRAMATIS PERSON|(ACT [IVX]+\\. )?SCENE [IVX]+\\.)"
+          }
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          48440
+        ],
+        "id": "noise_great_duke_of_florence",
+        "n_chars": 115258,
+        "n_words": 19039,
+        "normalization": {
+          "front_matter_rule": "after_cast_list",
+          "notes": [
+            "cut before 'The Bondman was performed, as we learn from the Office-book of Sir': 40702 words removed",
+            "starts at 'THE GREAT DUKE OF FLORENCE.] This play, under the title of The Great': 24619 words before it removed",
+            "11 blocks opening 'FOOTNOTES?:' removed: 1480 words",
+            "37 markers matching '\\[\\d+\\]' removed"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 605,
+          "removed_persons": true,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "be5785ee337f456cf827178b96d00e63a6c12ca69546dcec5fbda964421cf58c",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/48440"
+        ],
+        "start_at": "THE GREAT DUKE OF FLORENCE.] This play, under the title of The Great",
+        "title": "The Great Duke of Florence"
+      },
+      {
+        "author": "William Haughton",
+        "cut_from": "FOOTNOTES:",
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          10467
+        ],
+        "id": "noise_grim_the_collier",
+        "n_chars": 102492,
+        "n_words": 18487,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'FOOTNOTES:': 17115 words removed",
+            "starts at 'GRIM[422] THE COLLIER OF CROYDON.': 79993 words before it removed",
+            "61 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "47c01209184ca02b81f499658ce58fbb3f33bfca043a384c156045b5ef88d73a",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10467"
+        ],
+        "start_at": "GRIM[422] THE COLLIER OF CROYDON.",
+        "title": "Grim the Collier of Croydon"
+      },
+      {
+        "author": "Henry Glapthorne",
+        "cut_from": "_This Play, call'd the Lady Moth[er] (the Reformacons observ'd) may be",
+        "drop_markers": [
+          "\\[sic\\]",
+          "\\[\\d+\\]",
+          "[\\[\\]]"
+        ],
+        "gutenberg_ids": [
+          10656
+        ],
+        "id": "noise_lady_mother",
+        "n_chars": 115956,
+        "n_words": 20104,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before '_This Play, call'd the Lady Moth[er] (the Reformacons observ'd) may be': 61542 words removed",
+            "starts at 'The Play of The Lady Mother.': 22656 words before it removed",
+            "1 markers matching '\\[sic\\]' removed",
+            "84 markers matching '\\[\\d+\\]' removed",
+            "300 markers matching '[\\[\\]]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "2a51e21c5aea49b19c7e507f74cd7089fcf553de7b9a190149ea061701b43ee6",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10656"
+        ],
+        "start_at": "The Play of The Lady Mother.",
+        "title": "The Lady Mother"
+      },
+      {
+        "author": "Thomas Tomkis",
+        "cut_from": "THE MISERIES OF ENFORCED MARRIAGE.",
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          10550
+        ],
+        "id": "noise_lingua",
+        "n_chars": 162349,
+        "n_words": 27947,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'THE MISERIES OF ENFORCED MARRIAGE.': 36346 words removed",
+            "starts at 'ACTUS PRIMUS, SCAENA PRIMA.': 65075 words before it removed",
+            "157 markers matching '\\[\\d+\\]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "9036abc2419bfb737589d7d80030fe9bafba0fd1876ef715df8d69c563aba940",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10550"
+        ],
+        "start_at": "ACTUS PRIMUS, SCAENA PRIMA.",
+        "title": "Lingua; or, The Combat of the Tongue and the Five Senses for Superiority"
+      },
+      {
+        "author": "Henry Shirley",
+        "cut_from": "INTRODUCTION TO THE NOBLE SOULDIER.",
+        "drop_markers": [
+          "\\[\\d+\\]",
+          "[\\[\\]]"
+        ],
+        "gutenberg_ids": [
+          10388
+        ],
+        "id": "noise_martyrd_souldier",
+        "n_chars": 102710,
+        "n_words": 17606,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'INTRODUCTION TO THE NOBLE SOULDIER.': 20538 words removed",
+            "starts at 'The Martyr'd Souldier.': 38835 words before it removed",
+            "48 markers matching '\\[\\d+\\]' removed",
+            "57 markers matching '[\\[\\]]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "e0de68b1816016441de4ef3b799ec093ea6f812769e4aefba003100b5c665574",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10388"
+        ],
+        "start_at": "The Martyr'd Souldier.",
+        "title": "The Martyr'd Souldier"
+      },
+      {
+        "author": "Thomas May",
+        "cut_from": "A WOMAN NEVER VEXED.",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:",
+            "to": "ACT [IVX]+\\."
+          }
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          46791
+        ],
+        "id": "noise_old_couple",
+        "n_chars": 108172,
+        "n_words": 17586,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'A WOMAN NEVER VEXED.': 129337 words removed",
+            "starts at 'THE OLD COUPLE': 516 words before it removed",
+            "5 blocks opening 'FOOTNOTES:' removed: 1182 words",
+            "18 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "2494cccc737ef921f23122d62bb11ce104290bc99a8da12f5acad9fec1989671",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/46791"
+        ],
+        "start_at": "                             THE OLD COUPLE",
+        "title": "The Old Couple"
+      },
+      {
+        "author": "Thomas Rawlins",
+        "cut_from": "LUST'S DOMINION",
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          33398
+        ],
+        "id": "noise_the_rebellion",
+        "n_chars": 98502,
+        "n_words": 17298,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'LUST'S DOMINION': 107818 words removed",
+            "starts at 'ACT I., SCENE 1.': 2525 words before it removed",
+            "34 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "4f8e765f70df1a6b3927e330870ff4d7688976eafcc51791262d08cc8f579ba5",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/33398"
+        ],
+        "start_at": "ACT I., SCENE 1.",
+        "title": "The Rebellion"
+      },
+      {
+        "author": "George Chapman",
+        "cut_from": "NOTE.--In a letter to the _Athenaeum_ of June 9, 1883, Mr. Fleay",
+        "drop_markers": [
+          "\\[sic\\]",
+          "\\[\\d+\\]",
+          "[\\[\\]]"
+        ],
+        "gutenberg_ids": [
+          10734
+        ],
+        "id": "noise_sir_gyles_goosecappe",
+        "n_chars": 121419,
+        "n_words": 21565,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'NOTE.--In a letter to the _Athenaeum_ of June 9, 1883, Mr. Fleay': 61523 words removed",
+            "starts at 'Sir Gyles Goosecappe, _Knight_.': 1407 words before it removed",
+            "1 markers matching '\\[sic\\]' removed",
+            "46 markers matching '\\[\\d+\\]' removed",
+            "49 markers matching '[\\[\\]]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "607d190d271b743892dc156c7d73c5cbe08f6abdc1819442da201ed481a018b7",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10734"
+        ],
+        "start_at": "Sir Gyles Goosecappe, _Knight_.",
+        "title": "Sir Gyles Goosecappe, Knight"
+      },
+      {
+        "author": "Robert Yarington",
+        "cut_from": "INTRODUCTION TO THE CAPTIVES; OR, THE LOST RECOVERED.",
+        "drop_markers": [
+          "\\[sic\\]",
+          "\\[\\d+\\]",
+          "[\\[\\]]"
+        ],
+        "gutenberg_ids": [
+          10925
+        ],
+        "id": "noise_two_tragedies_in_one",
+        "n_chars": 127372,
+        "n_words": 21867,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'INTRODUCTION TO THE CAPTIVES; OR, THE LOST RECOVERED.': 67222 words removed",
+            "starts at 'Two Tragedies in One.': 1436 words before it removed",
+            "3 markers matching '\\[sic\\]' removed",
+            "40 markers matching '\\[\\d+\\]' removed",
+            "210 markers matching '[\\[\\]]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "12ca4c39f7331bcc4fc624300f93d985ddf1c69d298d41ce1c2afb721559466f",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10925"
+        ],
+        "start_at": "Two Tragedies in One.",
+        "title": "Two Lamentable Tragedies"
+      },
+      {
+        "author": "John Webster",
+        "gutenberg_ids": [
+          12915
+        ],
+        "id": "noise_white_devil",
+        "n_chars": 159778,
+        "n_words": 26772,
+        "normalization": {
+          "front_matter_rule": "after_cast_list",
+          "notes": [
+            "starts at 'DRAMATIS PERSONÆ': 483 words before it removed"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 146,
+          "removed_persons": true,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "67c76d3990027af2083e88090b1ef7ae4469540c8f93457e8a8f6d30f7ed3b4a",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/12915"
+        ],
+        "start_at": "DRAMATIS PERSONÆ",
+        "title": "The White Devil"
+      },
+      {
+        "author": "Nathan Field",
+        "cut_from": "DRAMATIS PERSONÆ.[71]",
+        "drop_blocks": [
+          {
+            "from": "FOOTNOTES:",
+            "to": "ACT [IVX]+\\."
+          }
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          41930
+        ],
+        "id": "noise_woman_is_a_weathercock",
+        "n_chars": 104969,
+        "n_words": 17742,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before 'DRAMATIS PERSONÆ.[71]': 121484 words removed",
+            "starts at 'ACT I., SCENE 1.': 1848 words before it removed",
+            "5 blocks opening 'FOOTNOTES:' removed: 2743 words",
+            "59 markers matching '\\[\\d+\\]' removed",
+            "no cast list and no repeated heading; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "3df65043677becceae880b81a0cdf235fe6da140705305a2eac685aeab693954",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/41930"
+        ],
+        "start_at": "ACT I., SCENE 1.",
+        "title": "A Woman Is a Weathercock"
+      },
+      {
+        "author": "Thomas Heywood",
+        "cut_from": " THE FAIR MAID OF",
+        "drop_markers": [
+          "\\[1\\.\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          67267
+        ],
+        "id": "noise_woman_killed_with_kindness",
+        "n_chars": 105425,
+        "n_words": 17775,
+        "normalization": {
+          "front_matter_rule": "after_cast_list",
+          "notes": [
+            "cut before 'THE FAIR MAID OF': 86962 words removed",
+            "starts at 'THE PROLOGUE.': 7669 words before it removed",
+            "51 markers matching '\\[1\\.\\d+\\]' removed"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 209,
+          "removed_persons": true,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "339699fddd2c8ae6eca325a4c99f3c06aa3c7c87e16f823c639afe9e04422b9f",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/67267"
+        ],
+        "start_at": " THE PROLOGUE.",
+        "title": "A Woman Killed with Kindness"
+      },
+      {
+        "author": "Thomas Lodge",
+        "cut_from": "_EDITIONS.",
+        "drop_lines": [
+          "MUCEDORUS\\."
+        ],
+        "drop_markers": [
+          "\\[\\d+\\]"
+        ],
+        "gutenberg_ids": [
+          10336
+        ],
+        "id": "noise_wounds_of_civil_war",
+        "n_chars": 122779,
+        "n_words": 20396,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "cut before '_EDITIONS.': 78749 words removed",
+            "starts at 'THE MOST LAMENTABLE AND TRUE': 20658 words before it removed",
+            "1 lines matching 'MUCEDORUS\\.' removed: 1 words",
+            "68 markers matching '\\[\\d+\\]' removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "71097a39a9b682b8502654bf88910f36290f22157909a28495af957c8047341b",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/10336"
+        ],
+        "start_at": "THE MOST LAMENTABLE AND TRUE",
+        "title": "The Wounds of Civil War"
+      },
+      {
+        "author": "John Milton",
+        "gutenberg_ids": [
+          608
+        ],
+        "id": "noise_areopagitica",
+        "n_chars": 103140,
+        "n_words": 18004,
+        "normalization": {
+          "front_matter_rule": "none",
+          "notes": [
+            "starts at 'AREOPAGITICA': 7 words before it removed",
+            "no act or scene heading found; front matter left untouched"
+          ],
+          "removed_contents": false,
+          "removed_front_matter_words": 0,
+          "removed_persons": false,
+          "removed_transcriber_notes": 0
+        },
+        "sha256": "67ebea061df219f2aaa27e2d405b8693842984fea1ce733d6124c47dfc5d03c8",
+        "source_urls": [
+          "https://www.gutenberg.org/ebooks/608"
+        ],
+        "start_at": "AREOPAGITICA",
+        "title": "Areopagitica"
       }
     ],
     "texts": [
