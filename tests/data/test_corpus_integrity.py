@@ -78,7 +78,7 @@ def test_every_downloaded_text_is_rebuilt_from_the_kept_downloads(sources, monke
         != text_path(REPO_ROOT, source).read_bytes()
     ]
 
-    assert len(downloaded) == 19
+    assert len(downloaded) == 39
     assert changed == []
 
 
@@ -168,6 +168,18 @@ def test_no_scored_text_carries_an_editors_note(sources, set_name: str) -> None:
     offenders = {text_id: count for text_id, count in offenders.items() if count}
 
     assert not offenders, f"editors' notes or their markers are still in {set_name}: {offenders}"
+
+
+def test_no_noise_text_added_later_carries_an_editors_note(sources) -> None:
+    """The first nine keep the markers they had, so that recorded runs stay reproducible (#69)."""
+    offenders = {
+        source.id: len(NOTE_MARKER.findall(load_text(source, REPO_ROOT)))
+        for source in sources.sets["noise_pool"]
+        if source.added_later
+    }
+    offenders = {text_id: count for text_id, count in offenders.items() if count}
+
+    assert not offenders, f"editors' notes or their markers are still in: {offenders}"
 
 
 def test_every_creation_is_stored_where_the_manifest_says(sources) -> None:

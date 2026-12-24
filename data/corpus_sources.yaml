@@ -470,6 +470,186 @@ noise_pool:
     gutenberg_id: 44015
     start_at: "_Act. primus._"
     cut_from: "NOTES"
+  # Twenty more, so that M can go from 10 to 30 (#84). `added_later` keeps them after the nine above
+  # in the order of the runs, so runs 2 to 10 inject what they always did and their recorded answers
+  # still hold. Where a volume holds several works, one work is cut out of it. Fletcher, Middleton
+  # and Marlowe are left out on purpose: they are the co-authors of the consensus cases.
+  - id: noise_atheists_tragedy
+    title: "The Atheist's Tragedy; or, The Honest Man's Revenge"
+    author: "Cyril Tourneur"
+    gutenberg_id: 55625
+    added_later: true
+    start_at: "  _THE ATHEIST'S TRAGEDY._"
+    cut_from: "  This play was entered on the stationers' books in 1607, and was"
+    drop_lines: ["  _THE REVENGER'S TRAGEDY._"]
+    drop_markers: ['\[\d+\]']
+  - id: noise_city_nightcap
+    title: "The City Nightcap"
+    author: "Robert Davenport"
+    gutenberg_id: 49422
+    added_later: true
+    start_at: "                       THE CITY NIGHTCAP.[119]"
+    cut_from: "THE CITY-MATCH."
+    drop_blocks:
+      - from: 'FOOTNOTES:'
+        to: 'ACT [IVX]+\.'
+    drop_markers: ['\[\d+\]', '\+']
+  - id: noise_complete_angler
+    title: "The Compleat Angler; or, The Contemplative Man's Recreation"
+    author: "Izaak Walton"
+    gutenberg_id: 9198
+    added_later: true
+    start_at: "To the Right Worshipful JOHN OFFLEY Of MADELY Manor in the County of"
+    cut_from: "End of Project Gutenberg's The Complete Angler, 1653, by Isaak Walton"
+  - id: noise_discovery_of_guiana
+    title: "The Discovery of Guiana"
+    author: "Walter Raleigh"
+    gutenberg_id: 2272
+    added_later: true
+    start_at: "THE DISCOVERY[*] OF GUIANA[+]"
+    cut_from: "End of Project Gutenberg's The Discovery of Guiana, by Sir Walter Raleigh"
+    drop_blocks:
+      - from: ' {5}\[[*+]\]'
+        to: '\S'
+    drop_markers: ['\[[*+]\]']
+  - id: noise_dumb_knight
+    title: "The Dumb Knight"
+    author: "Lewis Machin"
+    gutenberg_id: 46412
+    added_later: true
+    start_at: "                         THE DUMB KNIGHT.[128]"
+    cut_from: "THE MERRY DEVIL OF EDMONTON."
+    drop_blocks:
+      - from: 'FOOTNOTES:'
+        to: 'ACTUS [IVX]+\.'
+    drop_markers: ['\[\d+\]']
+  - id: noise_friar_bacon
+    title: "Friar Bacon and Friar Bungay"
+    author: "Robert Greene"
+    gutenberg_id: 55769
+    added_later: true
+    start_at: "_THE HONOURABLE HISTORY OF FRIAR BACON AND FRIAR BUNGAY_"
+    cut_from: "Three of Greene's plays, _A Looking-Glass, Orlando Furioso_ and _Friar"
+    drop_lines: ['JAMES THE FOURTH']
+    drop_markers: ['\[\d+\]']
+  - id: noise_great_duke_of_florence
+    title: "The Great Duke of Florence"
+    author: "Philip Massinger"
+    gutenberg_id: 48440
+    added_later: true
+    start_at: "THE GREAT DUKE OF FLORENCE.] This play, under the title of The Great"
+    cut_from: "The Bondman was performed, as we learn from the Office-book of Sir"
+    drop_blocks:
+      - from: 'FOOTNOTES?:'
+        to: ' *(DRAMATIS PERSON|(ACT [IVX]+\. )?SCENE [IVX]+\.)'
+    drop_markers: ['\[\d+\]']
+  - id: noise_grim_the_collier
+    title: "Grim the Collier of Croydon"
+    author: "William Haughton"
+    gutenberg_id: 10467
+    added_later: true
+    start_at: "GRIM[422] THE COLLIER OF CROYDON."
+    cut_from: "FOOTNOTES:"
+    drop_markers: ['\[\d+\]']
+  - id: noise_lady_mother
+    title: "The Lady Mother"
+    author: "Henry Glapthorne"
+    gutenberg_id: 10656
+    added_later: true
+    start_at: "The Play of The Lady Mother."
+    cut_from: "_This Play, call'd the Lady Moth[er] (the Reformacons observ'd) may be"
+    drop_markers: ['\[sic\]', '\[\d+\]', '[\[\]]']
+  - id: noise_lingua
+    title: "Lingua; or, The Combat of the Tongue and the Five Senses for Superiority"
+    author: "Thomas Tomkis"
+    gutenberg_id: 10550
+    added_later: true
+    start_at: "ACTUS PRIMUS, SCAENA PRIMA."
+    cut_from: "THE MISERIES OF ENFORCED MARRIAGE."
+    drop_markers: ['\[\d+\]']
+  - id: noise_martyrd_souldier
+    title: "The Martyr'd Souldier"
+    author: "Henry Shirley"
+    gutenberg_id: 10388
+    added_later: true
+    start_at: "The Martyr'd Souldier."
+    cut_from: "INTRODUCTION TO THE NOBLE SOULDIER."
+    drop_markers: ['\[\d+\]', '[\[\]]']
+  - id: noise_old_couple
+    title: "The Old Couple"
+    author: "Thomas May"
+    gutenberg_id: 46791
+    added_later: true
+    start_at: "                             THE OLD COUPLE"
+    cut_from: "A WOMAN NEVER VEXED."
+    drop_blocks:
+      - from: 'FOOTNOTES:'
+        to: 'ACT [IVX]+\.'
+    drop_markers: ['\[\d+\]']
+  - id: noise_the_rebellion
+    title: "The Rebellion"
+    author: "Thomas Rawlins"
+    gutenberg_id: 33398
+    added_later: true
+    start_at: "ACT I., SCENE 1."
+    cut_from: "LUST'S DOMINION"
+    drop_markers: ['\[\d+\]']
+  - id: noise_sir_gyles_goosecappe
+    title: "Sir Gyles Goosecappe, Knight"
+    author: "George Chapman"
+    gutenberg_id: 10734
+    added_later: true
+    start_at: "Sir Gyles Goosecappe, _Knight_."
+    cut_from: "NOTE.--In a letter to the _Athenaeum_ of June 9, 1883, Mr. Fleay"
+    drop_markers: ['\[sic\]', '\[\d+\]', '[\[\]]']
+  - id: noise_two_tragedies_in_one
+    title: "Two Lamentable Tragedies"
+    author: "Robert Yarington"
+    gutenberg_id: 10925
+    added_later: true
+    start_at: "Two Tragedies in One."
+    cut_from: "INTRODUCTION TO THE CAPTIVES; OR, THE LOST RECOVERED."
+    drop_markers: ['\[sic\]', '\[\d+\]', '[\[\]]']
+  - id: noise_white_devil
+    title: "The White Devil"
+    author: "John Webster"
+    gutenberg_id: 12915
+    added_later: true
+    start_at: "DRAMATIS PERSONÆ"
+  - id: noise_woman_is_a_weathercock
+    title: "A Woman Is a Weathercock"
+    author: "Nathan Field"
+    gutenberg_id: 41930
+    added_later: true
+    start_at: "ACT I., SCENE 1."
+    cut_from: "DRAMATIS PERSONÆ.[71]"
+    drop_blocks:
+      - from: 'FOOTNOTES:'
+        to: 'ACT [IVX]+\.'
+    drop_markers: ['\[\d+\]']
+  - id: noise_woman_killed_with_kindness
+    title: "A Woman Killed with Kindness"
+    author: "Thomas Heywood"
+    gutenberg_id: 67267
+    added_later: true
+    start_at: " THE PROLOGUE."
+    cut_from: " THE FAIR MAID OF"
+    drop_markers: ['\[1\.\d+\]']
+  - id: noise_wounds_of_civil_war
+    title: "The Wounds of Civil War"
+    author: "Thomas Lodge"
+    gutenberg_id: 10336
+    added_later: true
+    start_at: "THE MOST LAMENTABLE AND TRUE"
+    cut_from: "_EDITIONS."
+    drop_lines: ['MUCEDORUS\.']
+    drop_markers: ['\[\d+\]']
+  - id: noise_areopagitica
+    title: "Areopagitica"
+    author: "John Milton"
+    gutenberg_id: 608
+    added_later: true
+    start_at: "AREOPAGITICA"
 
 # Reserved before the pipeline is finalized and not inspected during development
 # (docs/DATA.md section 1.1, rule 2). Mixed on purpose: creations by the target author that the

@@ -8,7 +8,7 @@ The point is a robustness claim: a single foreign creation should not change how
 creations are classified. Averaging the per-creation scores across runs is what makes the result
 robust to it.
 
-Three properties, all tested:
+Four properties, all tested:
 
 *Selection is deterministic.* The pool is sorted by identifier and consumed in order, offset by the
 run seed. Two runs with the same seed inject the same texts in the same order, or the runs would
@@ -16,6 +16,11 @@ differ for a reason that has nothing to do with the method.
 
 *The injected texts are distinct.* `M - 1` runs get `M - 1` different creations. Injecting the same
 text twice would test less than it appears to.
+
+*Enlarging the pool does not disturb the runs already made.* A text added after runs were recorded is
+declared ``added_later`` and is consumed only once the earlier texts are used up. Sorted in among them,
+twenty new texts would move the starting offset, and every run with noise, the run of record included,
+would inject something else and could no longer be reproduced (``docs/DECISIONS.md`` I53).
 
 *The noise never reaches the threshold.* It is scored, and reported separately as a diagnostic, but
 it contributes nothing to `tau` and never appears in the suspicious set
@@ -26,7 +31,10 @@ See ``docs/SPEC.md`` section 3, Step 1.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+
+from mmlsa.corpus.loader import TextSource
 
 
 class NoiseError(Exception):
@@ -54,6 +62,7 @@ def select_noise(
     n_runs: int,
     seed: int,
     *,
+    later_ids: Sequence[str] = (),
     enabled: bool = True,
     first_run_plain: bool = True,
 ) -> NoiseAssignment:
@@ -63,6 +72,10 @@ def select_noise(
     filesystem order or on the order of a YAML file. The seed then chooses a starting offset, and the
     pool is consumed in order from there. This is the specified rule, and it makes the assignment a
     pure function of ``(pool, n_runs, seed)``.
+
+    ``later_ids`` are the texts that joined the pool after runs were recorded. They follow the whole of
+    ``pool_ids``, by the same rule of their own, so a run that needs none of them is assigned what it
+    was assigned before they existed.
 
     Raises when the pool is too small rather than reusing a text, because reusing one would quietly
     weaken the robustness claim the injection exists to test.
@@ -76,7 +89,7 @@ def select_noise(
     if not runs_needing_noise:
         return NoiseAssignment(by_run={})
 
-    ordered = sorted(pool_ids)
+    ordered = _from_offset(pool_ids, seed) + _from_offset(later_ids, seed)
     if len(ordered) < len(runs_needing_noise):
         raise NoiseError(
             f"the noise pool holds {len(ordered)} creations but {len(runs_needing_noise)} runs need "
@@ -84,10 +97,22 @@ def select_noise(
             "less than it appears to."
         )
 
+    return NoiseAssignment(by_run=dict(zip(runs_needing_noise, ordered, strict=False)))
+
+
+def _from_offset(ids: Sequence[str], seed: int) -> list[str]:
+    """The identifiers in sorted order, starting at the seed's offset and wrapping around."""
+    ordered = sorted(ids)
+    if not ordered:
+        return []
     offset = seed % len(ordered)
-    return NoiseAssignment(
-        by_run={
-            run: ordered[(offset + position) % len(ordered)]
-            for position, run in enumerate(runs_needing_noise)
-        }
-    )
+    return ordered[offset:] + ordered[:offset]
+
+
+def split_pool(sources: Iterable[TextSource]) -> tuple[list[str], list[str]]:
+    """The noise pool's identifiers: the original texts, and those added later."""
+    first: list[str] = []
+    later: list[str] = []
+    for source in sources:
+        (later if source.added_later else first).append(source.id)
+    return first, later
