@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The writing is highly performative and rhetorical, characterized by the use of blank verse for elevated speech and prose for lower-class characters or comedic relief. Common features include the use of stage directions, asides, and rhetorical devices such as antithesis, chiasmus, and metaphor.",
+    "pronouns": "The usage strictly follows Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/ye/your' and the informal/singular 'thou/thee/thy/thine'. The choice of pronoun is highly functional, signaling social hierarchy, intimacy, contempt, or shifts in power dynamics between characters.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, primarily serving to guide the cadence of speech and mark caesurae. Commas are used to denote pauses, while colons and semicolons frequently link related independent clauses to emphasize logical flow or rhetorical balance.",
+    "sentence_structure": "The structure is dominated by blank verse (unrhymed iambic pentameter), often featuring complex, periodic sentences with multiple subordinate clauses. Inversion (anastrophe/hyperbaton) is frequently used to accommodate the meter, and there is a consistent oscillation between long, oratorical sentences and short, punchy, stichomythic exchanges.",
+    "verb_forms": "The texts employ standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'doth', 'hath') and the second-person singular '-st' (e.g., 'thou hast'). The subjunctive mood is frequently used for hypothetical or conditional states, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The vocabulary is consistently Early Modern English, characterized by a high density of Latinate and classical terminology alongside earthy, colloquial, and often visceral Anglo-Saxon terms. There is a frequent use of compound adjectives, metaphorical imagery related to nature and the body, and specialized jargon pertaining to law, trade, and warfare."
+  },
+  "free_text": "",
+  "structured": true
+}
