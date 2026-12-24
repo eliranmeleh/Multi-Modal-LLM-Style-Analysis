@@ -1389,9 +1389,11 @@ too few. F-04 had varied `P` on five creations only.
 1. **The nine creations of F-21 stay, and each is suspicious in every one of the ten runs taken alone.**
    The three that join were borderline in F-21. No other label differs: 46 of 49 are the same. The ranks
    correlate with F-21's at 0.89 (Spearman).
-2. **Two things differ from F-21, `P` and `M`.** The first three runs change only the chunking, and give 12
-   as well, but with Locrine / Mucedorus and King Henry VI Part 1 in place of Pericles and Arden of
-   Feversham. The longer chunks add three creations at the edge; the number of runs decides which.
+2. **Three things differ from F-21: `P`, `M`, and that seven works are written out several times.** Three of
+   the twelve are among the seven, A Yorkshire Tragedy, Thomas Lord Cromwell and The Merry Devil of Edmonton.
+   They were suspicious in F-21 too, so this changes no reading. The first three runs change only the
+   chunking, and give 12 as well, but with Locrine / Mucedorus and King Henry VI Part 1 in place of Pericles
+   and Arden of Feversham. The longer chunks add three creations at the edge; the number of runs decides which.
 3. **Three runs were too few for the edge.** Averaging the first 1 to 10 runs gives 12, 13, 12, 14, 12, 13,
    12, 12, 12 and 12 suspicious creations, and from the seventh run on they are the same 12.
 
@@ -1399,7 +1401,7 @@ too few. F-04 had varied `P` on five creations only.
 suspicious in runs 2 and 10. In both, the chunk with index 9 is one where the model moved a passage (#94)
 and scores 0.77; in run 2 the chunk with index 12 is another, 0.37. The poem has 2,500 words and is written out six times, and the
 model moves text at the seam where one copy ends and the next begins: 3 of its 50 seam chunks. Without those chunks its score would
-be about 0.029 and 0.018, under those runs' own `tau` of 0.060 and 0.035. Over all 49, 36 keep one label in
+be about 0.029 and 0.019, under those runs' own `tau` of 0.060 and 0.035. Over all 49, 36 keep one label in
 the ten runs, below Book A's 40 (F-21: 44, over three).
 
 **Success metric 3, the consensus cases: fail, 1 of 5,** King Henry VIII, as in F-21. King Henry VI Part 1 is
