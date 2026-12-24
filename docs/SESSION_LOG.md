@@ -47,6 +47,37 @@ distance that reads all tokens picks up whatever an edition prints and a rewrite
 distances that read function words only are untouched.
 
 **Next.** Decide in #84 whether `signal` leaves numbers out or the two files lose their line numbers.
+---
+
+## 2026-12-23 — Meeting 3's runs: chunks of 800 words, ten runs
+
+**Goal.** Run what Prof. Volkovich asked for at meeting 3 in time for Sunday 2026-12-27 (#84): longer chunks
+and more runs, on all 49 creations.
+
+**Done.**
+- `chunking.min_chunks` (#90, I52): only the works left with fewer than 20 chunks are written out several
+  times, seven of the 49.
+- The runs: 3 first, then the extension to 10 from the same cache.
+  `20261223T2019-1b9c7c3b-s20260731-full`, 15,085 calls, none failed, $36.79. F-24; its small artifacts and
+  report are committed.
+- #94 opened: rewrites that move a passage. The labels without those chunks are in F-24, beside the result.
+- Merged after Miron's approvals: #60, #74, #75, #77, #79, #81, #83, #90, #92 and #93; Miron merged #61, #87
+  and #88. #95 (issue #89) is open for review.
+
+**Verified.** `report --run-id 20261223T2019-1b9c7c3b-s20260731-full` gives the verdicts of F-24. The first
+three runs are the same in both run directories, answered from the cache. The full suite, `ruff` and `mypy`
+pass on this branch.
+
+**Decided.** The run of record stays F-21 (`P` 400, `M` 3) unless he decides otherwise. No chunk is left out of
+the result after its score was seen. The runs started before #90 was reviewed, because of Sunday; Miron
+accepted the minimum of 20 the same evening.
+
+**Surprised by.** The labels at the edge depend on the number of runs more than expected: two of the three
+creations that joined after 3 runs left again by the tenth. And writing a short text out several times has a
+cost of its own: the model moves text at the seams.
+
+**Next.** Show him F-24 on Sunday, and ask whether 10 runs are enough and whether every text should be written
+out several times.
 
 ---
 

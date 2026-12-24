@@ -90,7 +90,8 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 **Raised and decided.**
 1. **More runs.** Three are not enough; he named 30. At temperature 0 a run differs from another only by
    its noise text (F-17), and the pool holds nine, so the team runs 10: one without noise and one per
-   text. 30 needs 20 more foreign works and about $105 in all. To confirm with him.
+   text. 30 needs 20 more foreign works and about $113 in all. To confirm with him.
+   **Run the same evening:** `RESULTS.md` F-24.
 2. **Chunks of 800 words,** with the text written out several times in a row before chunking, so that the
    larger chunks do not leave too few of them. He did not say how many times. The team repeats only the
    works left with fewer than 20 chunks, seven of the 49; whether he wants every text repeated is to be

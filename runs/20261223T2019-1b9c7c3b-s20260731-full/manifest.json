@@ -1,0 +1,80 @@
+{
+  "M": 10,
+  "P": 800,
+  "calls": {
+    "by_tag": {
+      "profile": 209,
+      "profile_merge": 10,
+      "rewrite": 14866
+    },
+    "cached": 4491,
+    "failed": 0,
+    "input_tokens": 42998996,
+    "live": 10594,
+    "output_tokens": 18294502,
+    "replayed": 0,
+    "total": 15085
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "1b9c7c3b647ce787a6df4831097c810d189a71aa19ed775b8c5ed196057052f5",
+  "counts": {
+    "n_chunks_failed": 0,
+    "n_chunks_retried": 10,
+    "n_creations": 49,
+    "n_scored": 49,
+    "n_unreliable": 0,
+    "unreliable_creations": []
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-23T21:09:27Z",
+  "git_commit": "340a8559538716be362226d107d4057ffd3fefa6",
+  "llm_mode": "live",
+  "min_chunks": 20,
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {
+      "2": "noise_fatal_dowry",
+      "3": "noise_james_the_fourth",
+      "4": "noise_lady_of_pleasure",
+      "5": "noise_noble_spanish_soldier",
+      "6": "noise_satiro_mastix",
+      "7": "noise_utopia",
+      "8": "noise_all_for_love",
+      "9": "noise_defence_of_poesie",
+      "10": "noise_duchess_of_malfi"
+    },
+    "enabled": true,
+    "injected": [
+      "noise_fatal_dowry",
+      "noise_james_the_fourth",
+      "noise_lady_of_pleasure",
+      "noise_noble_spanish_soldier",
+      "noise_satiro_mastix",
+      "noise_utopia",
+      "noise_all_for_love",
+      "noise_defence_of_poesie",
+      "noise_duchess_of_malfi"
+    ]
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "repeated": {
+    "a_lovers_complaint": 6,
+    "a_yorkshire_tragedy": 3,
+    "fair_em": 2,
+    "noise_noble_spanish_soldier": 2,
+    "the_life_and_death_of_lord_cromwell": 2,
+    "the_merry_devil_of_edmonton": 2,
+    "the_rape_of_lucrece": 2,
+    "venus_and_adonis": 2
+  },
+  "run_id": "20261223T2019-1b9c7c3b-s20260731-full",
+  "seed": 20260731,
+  "started_utc": "2026-12-23T20:19:00Z",
+  "threshold": {
+    "flagged": true,
+    "method": "otsu_exact",
+    "tau": 0.048358858826736476
+  }
+}
