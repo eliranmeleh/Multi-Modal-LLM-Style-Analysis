@@ -36,14 +36,46 @@ texts are unchanged byte for byte. `run --dry-run` at `P` = 800, `min_chunks` = 
 the cache of the ten runs: 45,161 calls, 15,071 of them already saved, 30,090 new. 15,071 is exactly what
 the dry run gave for `M` = 10, so every recorded answer still holds.
 
-**Decided.** I53.
+**Decided.** I53. After review: the order rule is not written into `docs/SPEC.md`, which the supervisors
+approve; it is listed in `docs/RESULTS.md` under deviations, with their approval open.
 
 **Surprised by.** Started at its first act, The White Devil lost that whole act, 3,615 words: with no cast
 list in front, the front-matter rule took the first "ACT I" for a contents entry, because "ACT II" begins
 with the same characters. It now starts at its cast list, which the rule for cast lists removes. Each of the
 17 plays was then checked to have all five acts.
 
-**Next.** The 20 runs, about $75 and 2.5 hours, once it is clear who pays.
+**Next.** Runs 11 to 20 are being made on 2026-12-24. Runs 21 to 30, about $38, once it is clear who pays.
+
+---
+
+## 2026-12-24 — M16: the comparison of record and its finding
+
+**Goal.** Commit the distance and classifier comparison made on the run of record and write its finding
+(#59; next action 3 of `docs/STATUS.md`).
+
+**Done.** `runs/20261224T0736-ab79ccb1-s20260731-metrics/`, six files as the command wrote them.
+`docs/RESULTS.md` F-25. `docs/PLAN.md`: M16 ticked. `docs/STATUS.md`: the M16 row and next action 3.
+`docs/book/PHASE_B_BOOK.md`: the E7 and M16 rows, the scikit-learn row and one paragraph in section 7.
+
+**Verified.** `python -m mmlsa experiment metrics --config configs/full.yaml --baseline
+20261216T1757-ff6f0132-s20260731-full` on `2239ae3` with a clean tree: `scores.csv` and
+`comparison.csv` are byte for byte those of the comparison of 2026-12-23 made at `24b71aa`, and the
+`fwed` and `otsu` row is F-21's. `MMLSA_ALLOW_LIVE=0 pytest`, `ruff check`, `ruff format --check` and
+`mypy src` pass.
+
+**Decided.** The comparison was run again from a checkout of `main` and that directory is the one
+committed. The directory of 2026-12-23 held the absolute path of the machine it ran on in its
+configuration snapshot, and a new run needs no edit to a finished run's files (R9). The finding is
+F-25: F-24 is taken by the ten runs at 800 words (#96).
+
+**Surprised by.** `signal` put The Comedy of Errors first of the 49. The cause is the edition and not
+the play: its file prints line numbers, a rewrite drops them, and `signal` counts every token. A
+distance that reads all tokens picks up whatever an edition prints and a rewrite leaves out; the three
+distances that read function words only are untouched. They have a caveat of their own, found the same
+day: the winner's second consensus case is King Henry VI Part 1, and it is there by its old spelling,
+which a rewrite modernises (#101).
+
+**Next.** Decide in #84 whether `signal` leaves numbers out or the two files lose their line numbers.
 
 ---
 

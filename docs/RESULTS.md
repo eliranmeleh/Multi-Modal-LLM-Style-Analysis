@@ -1436,6 +1436,86 @@ beside it. **Action.** Show it to him on 2026-12-27 and ask whether every text s
 times; the seams of A Lover's Complaint speak against it. `P` = 400 and `M` = 3 stay the configuration of
 record unless he decides otherwise.
 
+---
+
+### F-25. Distance and classifier comparison: no distance separates better than FWED, and no pair passes success metric 3
+
+**Milestone:** M16, experiment E7 (`docs/designs/M16-distance-and-classifier-comparison.md`, I51).
+**Status:** measured.
+**Run:** `20261224T0736-ab79ccb1-s20260731-metrics`, 2026-12-24, code at `2239ae3`, `dirty: false`, against the run
+of record (F-21):
+`python -m mmlsa experiment metrics --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full`.
+No model call and no cost. The run of record's 8,101 saved rewrites, 7,989 of the 49 creations and 112
+of its two noise texts, are scored again under five distances, `fwed`, `fw_freq_cosine`,
+`fw_freq_manhattan`, `signal` and `combined`, and each distance's 49 scores are split by five
+classifiers, `otsu`, `gmm`, `kmedoids` and two Isolation Forest variants: 25 pairs. Its `scores.csv`
+and `comparison.csv` are byte for byte those of the comparison first made on 2026-12-23 at `24b71aa`
+and reported in #59. No prediction was written for this experiment. What was fixed before any result
+is the rule that names a winner (section 7 of the design): most consensus cases, then separability,
+then fewest unstable creations.
+
+**Result.** The full table is `summary.md` in the run's directory.
+
+1. **The `fwed` and `otsu` row is F-21 again:** `tau` 0.0487, the same nine suspicious, 1 of the 5
+   consensus cases, kappa 0.135.
+2. **The winner by the rule is `fw_freq_manhattan` with `isolation_forest`:** `tau` 0.0367, 11
+   suspicious, 2 of 5, 3 unstable, kappa 0.169. Its eleven are the nine of F-21 with King Henry VI
+   Part 1 and Sir Thomas More.
+3. **No pair passes success metric 3.** The most any pair classifies is 2 of the 5: four pairs give 2,
+   nineteen give 1 and two give 0.
+4. **Separability hardly tells the distances apart.** It is Otsu's ratio on the 49 scores:
+
+   | Distance | Separability |
+   |---|---|
+   | `fw_freq_manhattan` | 0.7419 |
+   | `fwed` | 0.7405 |
+   | `combined` | 0.7229 |
+   | `signal` | 0.6823 |
+   | `fw_freq_cosine` | 0.6724 |
+
+   With `otsu`, `gmm` or `kmedoids`, `fw_freq_manhattan` flags exactly the nine of F-21.
+5. **The top of the ranking does not depend on the pair.** Five of the nine are suspicious under all
+   25 pairs: A Yorkshire Tragedy, Sir John Oldcastle, The London Prodigal, The Merry Wives of Windsor
+   and The Puritan Widow. The other four are suspicious under 22 to 24: The Two Noble Kinsmen and
+   Thomas Lord Cromwell 24, King Henry VIII 23, The Merry Devil of Edmonton 22. How many more are
+   flagged depends on the pair, from 6 in all (`fw_freq_cosine` with `gmm`) to 30 (`fw_freq_cosine`
+   with `kmedoids`).
+6. Both noise texts are above `tau` under 24 pairs, and one of the two under `fw_freq_cosine` with
+   `gmm`.
+
+**Printed line numbers raise two plays under `signal`.** `signal` ranks The Comedy of Errors first of
+the 49 and Arden of Feversham eighth, where `fwed` ranks them 19th and 15th. Their supplied files print
+line numbers, 346 and 231 tokens that are only digits, 346 and 211 of them multiples of five, and no
+other creation prints line numbers. A rewrite drops them, and `signal` counts every token of a chunk
+in its windows of 20, so a dropped number reads as a change of density. Computed after the fact from
+the same saved rewrites, outside this run (#84): with every all-digit token left out before the
+windows are cut, the two plays fall to ranks 47 and 36 under `signal`, its separability rises to
+0.7171 and that of `combined` to 0.7415, and no `signal` or `combined` pair flags either play. The
+fifteen rows of `fwed`, `fw_freq_cosine` and `fw_freq_manhattan` do not change, because these
+distances read function words only, and the winner is the same. So the `signal` and `combined` rows
+of the table carry the layout of two editions, and say nothing about the style of those two plays.
+
+**Old spelling carries the winner's second consensus case.** The four pairs that give 2 of 5 are
+exactly the four that flag King Henry VI Part 1. Its supplied file is in old spelling, a rewrite
+modernises it, and a distance over function words counts "hee" becoming "he" as a change (#101).
+Computed after the fact from the same saved rewrites, outside this run: with 23 old forms read as the
+modern word on both sides, no pair gives more than 1 of 5, King Henry VI Part 1 is flagged by none, and
+the winner by the rule is `fw_freq_manhattan` with `gmm`, flagging the nine of F-21. The `fwed` and
+`otsu` row does not change, and the separability of `fwed` and of `fw_freq_manhattan` rises to 0.7454
+and 0.7491.
+
+**What it means.** FWED with exact Otsu stays the method. The one distance with a higher separability
+is ahead by 0.0014 and gives the same nine under Otsu. The winner is chosen with the consensus cases,
+so its 2 of 5 is not an independent test of success metric 3, and its second case comes from the
+spelling of one file. Success metric 3 stays the one measured on `fwed` with `otsu`: 1 of 5 (F-21). The five works at the top are flagged whatever the distance and the
+classifier; what changes with them is how many works near the threshold are flagged with them.
+
+**Action.** M16 is done. Open in #84: whether `signal` should leave numbers out, or the two files
+should lose their line numbers. Until then `signal` and `combined` are read with the caveat above. Open
+in #101: how old spelling is reported. Not done: the same comparison on the ten runs at 800 words.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -1444,6 +1524,7 @@ Empty is the expected state.
 | Date | What changed | Why | Approved by |
 |------|--------------|-----|-------------|
 | 2026-12-04 | `k`, the number of extraction calls in Step 1, is set by `profile.context_budget_tokens = 76000` instead of by the context window alone, so each call holds one to three creations | One call over five plays returned a profile of the first play alone (F-15); with the smaller bins the merged profile describes what the plays share (F-16) | The team, I42 (#52); sent to the supervisors for confirmation |
+| 2026-12-24 | The noise pool is sorted by id and entered at the seed's offset as specified, but in two groups: the nine texts the recorded runs used, then the 20 added for `M` up to 30 | Sorted together, the new texts would have changed the foreign text of every recorded run with noise (I53, #97) | The team; to be asked of the supervisors on 2026-12-27 (#84) |
 
 ## Threats to validity
 

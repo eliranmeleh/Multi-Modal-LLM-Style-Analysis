@@ -11,7 +11,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-17 |
+| **Last updated** | 2026-12-24 |
 | **Phase** | B — implementation |
 | **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive and published as a GitHub release, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
@@ -45,7 +45,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
 | M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). Mixture and held-out wait for #69. The replayed bundles (#46) are not yet recorded |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | **code merged 2026-12-23** (#61, I51): `experiment metrics --baseline R` rescores a finished run under five distances and five classifiers with no call. Run on the run of record the same day, results on #59: its `fwed`-Otsu row reproduces F-21. Left: committing that comparison and its finding |
+| M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. `signal` and `combined` carry the printed line numbers of two plays (#84), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101) |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -99,7 +99,7 @@ In order. Keep this list short; three to five items.
 2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
    `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
    account's Drive has none (#76), so an examiner can run it with nothing set up.
-3. **M16 (#59):** commit the comparison made on the run of record and write its finding.
+3. **`signal` and printed numbers (#84, F-25):** decide whether `signal` leaves numbers out or the two files lose their line numbers.
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
    items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
