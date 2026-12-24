@@ -387,13 +387,13 @@ new archive, no key, `REPRODUCED byte for byte`. Part 7 of the notebook now poin
 
 ## Phase 3 — Optional, only if warranted
 
-### [ ] M16. Distance-metric comparison
+### [x] M16. Distance-metric comparison
 
 Implement `fw_freq_cosine` and `signal`. Score the **same recorded rewrites** with every metric, so no
 additional LLM calls are needed. Compare separation quality.
 
-The code exists (`experiment metrics`, I51); the comparison of record waits for the repeated run of
-record.
+Done 2026-12-24: `experiment metrics` (I51) on the run of record, run
+`20261224T0736-ab79ccb1-s20260731-metrics`, `docs/RESULTS.md` F-25.
 
 ### [ ] M17. Iterative purification
 
