@@ -21,6 +21,32 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — Twenty more foreign texts, so that `M` can reach 30 (#97)
+
+**Goal.** Prof. Volkovich asked for 30 runs (#84). The pool held nine foreign texts, enough for ten.
+
+**Done.**
+- `data/corpus_sources.yaml`, `data/_raw/`, `data/noise_pool/`, `data/manifest.json`: 20 works, 17 plays
+  and 3 prose works, each cut to the work itself. None by Fletcher, Middleton or Marlowe.
+- `src/mmlsa/pipeline/noise.py`, `corpus/loader.py`, `pipeline/orchestrator.py`: a text declared
+  `added_later` is injected only after the earlier ones are used up (`docs/DECISIONS.md` I53).
+
+**Verified.** Every test file: 1,057 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. The first nine
+texts are unchanged byte for byte. `run --dry-run` at `P` = 800, `min_chunks` = 20 and `M` = 30, reading
+the cache of the ten runs: 45,161 calls, 15,071 of them already saved, 30,090 new. 15,071 is exactly what
+the dry run gave for `M` = 10, so every recorded answer still holds.
+
+**Decided.** I53.
+
+**Surprised by.** Started at its first act, The White Devil lost that whole act, 3,615 words: with no cast
+list in front, the front-matter rule took the first "ACT I" for a contents entry, because "ACT II" begins
+with the same characters. It now starts at its cast list, which the rule for cast lists removes. Each of the
+17 plays was then checked to have all five acts.
+
+**Next.** The 20 runs, about $75 and 2.5 hours, once it is clear who pays.
+
+---
+
 ## 2026-12-19 (later) — Part 7 of the notebook shows the experiments on the run
 
 **Goal.** Part 7 showed the run of record and nothing measured on it afterwards: success metric 2, the

@@ -10,7 +10,7 @@ validity of the experiments.
 | Set | Directory | Size | Purpose |
 |-----|-----------|------|---------|
 | **Target corpus** | `data/corpus/` | 49 texts | The creations attributed to the target author. Profiled, chunked, scored, classified. |
-| **Noise pool** | `data/noise_pool/` | at least `M - 1`, aim for 10 | Foreign texts. One is injected per run from run 2 onward. |
+| **Noise pool** | `data/noise_pool/` | 29, enough for `M` = 30 | Foreign texts. One is injected per run from run 2 onward. |
 | **Held-out set** | `data/heldout/` | 6 to 10 | Confirmed in-corpus and known out-of-corpus texts, reserved before the pipeline is finalized. |
 | **Mixture sources** | `data/mixture_sources/` | 3 to 5 | Foreign passages spliced into pure texts at known positions. |
 
@@ -158,6 +158,16 @@ stripped and before normalization, and recorded in the manifest in the same way.
 held-out set and the mixture sources use them, because their downloads are scholarly editions whose
 introductions, textual notes and glossaries are the editors' words (`docs/RESULTS.md` F-20 and
 F-23). A composite creation cannot declare them, since a line would not belong to one file.
+
+**The noise pool was enlarged from 9 to 29 texts on 2026-12-24** (#84), so that `M` can reach 30. The 20
+new ones are 17 plays and 3 prose works by writers of the period, 17,000 to 39,000 words each. Several
+come from a volume that holds other works, and only the one work is cut out of it. None is by Fletcher,
+Middleton or Marlowe, the co-authors of the consensus cases: a play by Fletcher in Step 1 would teach the
+profile the very hand King Henry VIII is tested for. They are declared `added_later`, which puts them after
+the first nine in the order of the runs (`docs/DECISIONS.md` I53). Five are in old spelling (The Compleat
+Angler, The Lady Mother, The Martyr'd Souldier, Sir Gyles Goosecappe, Two Lamentable Tragedies), as
+several of the first nine are; an editor's restored letters there, such as `th[y]`, keep the letter and
+lose the brackets.
 
 **A word**, for chunking and for length statistics, is a maximal run of non-whitespace characters in the
 normalized text.

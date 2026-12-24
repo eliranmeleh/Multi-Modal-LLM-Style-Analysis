@@ -15,6 +15,7 @@ import pytest
 import yaml
 
 from mmlsa.corpus.loader import SET_NAMES, CorpusError, load_sources, text_path
+from mmlsa.pipeline.noise import select_noise, split_pool
 from tests.conftest import REPO_ROOT
 
 SOURCES_PATH = REPO_ROOT / "data" / "corpus_sources.yaml"
@@ -78,7 +79,60 @@ def test_noise_and_mixture_authors_are_disjoint(sources) -> None:
 
 def test_the_noise_pool_is_large_enough_for_the_configured_runs(sources) -> None:
     """Runs 2..M each take a different foreign text, so the pool must hold at least M-1."""
-    assert len(sources.sets["noise_pool"]) >= 4, "the pool cannot supply M-1 distinct texts for M=5"
+    assert len(sources.sets["noise_pool"]) >= 29, "the pool cannot supply M-1 texts for M=30 (#84)"
+
+
+def test_the_recorded_runs_still_inject_what_they_injected(sources) -> None:
+    """The first nine texts keep their runs, so the run of record and the ten runs can be replayed.
+
+    The order is the one in ``runs/20261223T2019-1b9c7c3b-s20260731-full/noise_diagnostics.csv``; the
+    run of record holds the first two (decision I53).
+    """
+    first_ids, later_ids = split_pool(sources.sets["noise_pool"])
+    injected = select_noise(first_ids, 30, 20260731, later_ids=later_ids).injected
+
+    assert injected[:9] == [
+        "noise_fatal_dowry",
+        "noise_james_the_fourth",
+        "noise_lady_of_pleasure",
+        "noise_noble_spanish_soldier",
+        "noise_satiro_mastix",
+        "noise_utopia",
+        "noise_all_for_love",
+        "noise_defence_of_poesie",
+        "noise_duchess_of_malfi",
+    ]
+    assert len(set(injected)) == 29
+
+
+def test_no_noise_text_is_by_a_co_author_of_a_consensus_case(sources) -> None:
+    """Fletcher injected into Step 1 would teach the profile the hand King Henry VIII is tested for."""
+    path = REPO_ROOT / "data" / "consensus_cases.yaml"
+    cases = yaml.safe_load(path.read_text(encoding="utf-8"))["cases"]
+    co_authors = {case["co_author"].split()[-1] for case in cases}
+
+    offenders = [
+        s.id for s in sources.sets["noise_pool"] if s.author and s.author.split()[-1] in co_authors
+    ]
+
+    assert not offenders, f"by a co-author of a consensus case: {offenders}"
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"set": "heldout", "added_later": True}, "applies only to them"),
+        ({"set": "noise_pool", "added_later": "yes, later"}, "must be true or false"),
+    ],
+)
+def test_added_later_is_refused_where_it_means_nothing(tmp_path, entry, message) -> None:
+    """A flag that is silently ignored would leave the order of the runs a guess."""
+    text = {"id": "x", "title": "X", "gutenberg_id": 1, "added_later": entry["added_later"]}
+    path = tmp_path / "sources.yaml"
+    path.write_text(yaml.safe_dump({"author_label": "A", entry["set"]: [text]}), encoding="utf-8")
+
+    with pytest.raises(CorpusError, match=message):
+        load_sources(path)
 
 
 def test_every_noise_text_is_creation_scale(sources) -> None:

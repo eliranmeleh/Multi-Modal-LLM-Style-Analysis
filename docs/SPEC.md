@@ -87,6 +87,8 @@ accumulates: run `i` contains exactly one foreign creation, not `i - 1` of them.
 - It **is** chunked, rewritten and scored as a diagnostic, reported separately. A correctly working
   pipeline should place it above `tau`.
 - Selection is deterministic: the noise pool is sorted by id and consumed in order, offset by the run seed.
+  Texts added to the pool after runs were recorded follow the earlier ones, by the same rule
+  (`docs/DECISIONS.md` I53).
 
 ### Step 2 — Full-text chunking
 
