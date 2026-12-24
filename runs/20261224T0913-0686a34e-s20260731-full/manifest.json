@@ -1,0 +1,100 @@
+{
+  "M": 20,
+  "P": 800,
+  "calls": {
+    "by_tag": {
+      "profile": 419,
+      "profile_merge": 20,
+      "rewrite": 29674
+    },
+    "cached": 18086,
+    "failed": 0,
+    "input_tokens": 85631151,
+    "live": 12027,
+    "output_tokens": 36461493,
+    "replayed": 0,
+    "total": 30113
+  },
+  "classifier": "otsu_exact",
+  "config_hash": "0686a34e87ebf282414bdaade3ef5b3a48ad6062df102fe2bcf840de879816e2",
+  "counts": {
+    "n_chunks_failed": 0,
+    "n_chunks_retried": 17,
+    "n_creations": 49,
+    "n_scored": 49,
+    "n_unreliable": 0,
+    "unreliable_creations": []
+  },
+  "distance_metric": "fwed",
+  "ended_utc": "2026-12-24T10:16:14Z",
+  "git_commit": "8a25ed804af267360293f3815be155227019c602",
+  "llm_mode": "live",
+  "min_chunks": 20,
+  "model_id": "gemini-3.1-flash-lite",
+  "noise": {
+    "by_run": {
+      "2": "noise_fatal_dowry",
+      "3": "noise_james_the_fourth",
+      "4": "noise_lady_of_pleasure",
+      "5": "noise_noble_spanish_soldier",
+      "6": "noise_satiro_mastix",
+      "7": "noise_utopia",
+      "8": "noise_all_for_love",
+      "9": "noise_defence_of_poesie",
+      "10": "noise_duchess_of_malfi",
+      "11": "noise_martyrd_souldier",
+      "12": "noise_old_couple",
+      "13": "noise_sir_gyles_goosecappe",
+      "14": "noise_the_rebellion",
+      "15": "noise_two_tragedies_in_one",
+      "16": "noise_white_devil",
+      "17": "noise_woman_is_a_weathercock",
+      "18": "noise_woman_killed_with_kindness",
+      "19": "noise_wounds_of_civil_war",
+      "20": "noise_areopagitica"
+    },
+    "enabled": true,
+    "injected": [
+      "noise_fatal_dowry",
+      "noise_james_the_fourth",
+      "noise_lady_of_pleasure",
+      "noise_noble_spanish_soldier",
+      "noise_satiro_mastix",
+      "noise_utopia",
+      "noise_all_for_love",
+      "noise_defence_of_poesie",
+      "noise_duchess_of_malfi",
+      "noise_martyrd_souldier",
+      "noise_old_couple",
+      "noise_sir_gyles_goosecappe",
+      "noise_the_rebellion",
+      "noise_two_tragedies_in_one",
+      "noise_white_devil",
+      "noise_woman_is_a_weathercock",
+      "noise_woman_killed_with_kindness",
+      "noise_wounds_of_civil_war",
+      "noise_areopagitica"
+    ]
+  },
+  "package_version": "0.1.0",
+  "provider": "gemini",
+  "python": "3.11.15",
+  "repeated": {
+    "a_lovers_complaint": 6,
+    "a_yorkshire_tragedy": 3,
+    "fair_em": 2,
+    "noise_noble_spanish_soldier": 2,
+    "the_life_and_death_of_lord_cromwell": 2,
+    "the_merry_devil_of_edmonton": 2,
+    "the_rape_of_lucrece": 2,
+    "venus_and_adonis": 2
+  },
+  "run_id": "20261224T0913-0686a34e-s20260731-full",
+  "seed": 20260731,
+  "started_utc": "2026-12-24T09:13:36Z",
+  "threshold": {
+    "flagged": true,
+    "method": "otsu_exact",
+    "tau": 0.053252002779528046
+  }
+}

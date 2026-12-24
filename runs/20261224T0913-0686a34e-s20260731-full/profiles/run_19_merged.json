@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a consistent structural contrast between blank verse (unrhymed iambic pentameter) for elevated or noble discourse and prose for lower-class characters or comedic relief. The style is highly performative, relying on rhetorical artifice, soliloquies, and wordplay to heighten dramatic tension and character interiority.",
+    "pronouns": "The system is strictly hierarchical and consistent with Early Modern English conventions. The distinction between the formal 'you/your' (used for social superiors, plural address, or distance) and the informal 'thou/thee/thy/thine' (used for intimacy, contempt, or addressing social inferiors) is a primary tool for signaling power dynamics and emotional states.",
+    "punctuation": "Punctuation is sparse, functional, and prosodic rather than strictly grammatical. It is primarily used to dictate rhythm, caesurae, and breath groups for dramatic delivery. Commas are used to mark pauses, while colons and semicolons frequently link related independent clauses to emphasize logical or rhetorical balance.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe/hyperbaton) to accommodate iambic pentameter. There is a consistent oscillation between long, multi-clausal sentences in formal verse and shorter, punchier, or more fragmented structures in prose or rapid-fire dialogue. Rhetorical devices such as antithesis, parallelism, and chiasmus are dominant.",
+    "verb_forms": "The texts utilize standard Early Modern English inflections, most notably the third-person singular '-eth' (e.g., 'doth', 'hath') and the second-person singular '-st' (e.g., 'thou art', 'thou hast'). The subjunctive mood is frequently employed for hypothetical or conditional statements, and contractions are common to maintain the rhythmic requirements of the meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a blend of elevated, Latinate, and classical terminology alongside earthy, colloquial, and sometimes bawdy slang. There is a pervasive use of metaphorical imagery—often drawing from nature, the body, and warfare—and a high frequency of compound adjectives and classical allusions."
+  },
+  "free_text": "",
+  "structured": true
+}

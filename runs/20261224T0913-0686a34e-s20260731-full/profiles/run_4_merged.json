@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and theatrical, characterized by the use of soliloquies, asides, and stage directions. It relies heavily on rhetorical artifice, including apostrophe, personification, and wordplay. There is a consistent structural contrast between high-register verse for noble characters and low-register prose for commoners or comedic figures.",
+    "pronouns": "Usage follows a strict Early Modern English convention, distinguishing between the formal/plural 'you/ye/your' (used for superiors, public address, or social distance) and the informal/singular 'thou/thee/thy/thine' (used for intimacy, contempt, or addressing social inferiors). Pronoun choice is highly sensitive to shifting power dynamics and emotional states between characters.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, serving primarily to guide the actor's breath, cadence, and rhetorical emphasis. Commas are used liberally to mark caesurae within lines, while colons and semicolons connect related independent clauses to reflect logical progression. Dashes are frequently employed to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The structure is defined by an oscillation between blank verse (iambic pentameter) and prose. Verse passages typically feature complex, periodic sentences with frequent enjambment, syntactic inversion (anastrophe), and heavy subordination. Prose passages are generally more direct, staccato, and conversational. Rhetorical devices such as antithesis, parallelism, and chiasmus are dominant.",
+    "verb_forms": "The text employs standard Early Modern English inflections, most notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast', 'thou speak'st'). The subjunctive mood is frequently used for hypothetical or future-oriented statements, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate roots, archaic terminology, and classical allusions. There is a pervasive contrast between elevated, metaphorical, and abstract language used for noble or philosophical discourse and earthy, colloquial, or bawdy slang used for lower-class characters or comedic relief. Compound adjectives and specialized jargon related to law, war, and the body are frequent."
+  },
+  "free_text": "",
+  "structured": true
+}

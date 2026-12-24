@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a structural contrast between blank verse (unrhymed iambic pentameter) for noble or formal discourse and prose for lower-class characters or comedic relief. It is highly performative, featuring frequent soliloquies, asides, and stage directions, and relies heavily on rhetorical artifice to heighten dramatic and intellectual tension.",
+    "pronouns": "The text strictly adheres to Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/singular 'thou/thee/thy/thine'. Pronoun choice is highly sensitive to social hierarchy, emotional intimacy, and power dynamics, with characters frequently shifting between forms to signal changes in status or intent.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, primarily serving to guide the actor's breath, cadence, and dramatic pacing. Commas are used liberally to mark caesurae, while colons and semicolons are employed to link related independent clauses and build logical arguments. Dashes are frequently used to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe) and hyperbaton to accommodate iambic pentameter. There is a consistent oscillation between long, multi-clausal sentences in formal verse and shorter, more fragmented, or paratactic structures in prose or rapid-fire dialogue. Rhetorical devices such as antithesis, parallelism, and chiasmus are pervasive.",
+    "verb_forms": "The writing features standard Early Modern English inflections, most notably the third-person singular '-eth' (e.g., 'doth', 'hath') and the second-person singular '-est' (e.g., 'thou art', 'thou hast'). The subjunctive mood is frequently employed for hypothetical or conditional statements, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The lexicon is consistently Early Modern, characterized by a blend of elevated, Latinate, and classical terminology alongside earthy, colloquial, and sometimes vulgar expressions. There is a high frequency of compound adjectives, metaphorical imagery—often drawn from nature, the body, and warfare—and frequent classical allusions. While the register varies between high-status verse and low-status prose, the overall tone is highly rhetorical and dense."
+  },
+  "free_text": "",
+  "structured": true
+}

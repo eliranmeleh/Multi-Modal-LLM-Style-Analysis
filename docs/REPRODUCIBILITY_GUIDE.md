@@ -247,7 +247,7 @@ internet for instance, does it show the results committed in the repository inst
 display, not a reproduction. Sections 7.8 to 7.11 then show the four experiments made on the run:
 the control experiment, the noise check, the Stage 2 sweep and the calibration check. They are read
 from the experiments' directories in `runs/`, so they too are a display of committed results. So are
-section 7.13, the ten runs at 800 words asked for at the meeting of 2026-12-23 (`docs/RESULTS.md` F-24),
+section 7.13, the twenty runs at 800 words asked for at the meeting of 2026-12-23 (`docs/RESULTS.md` F-26),
 and section 7.14, the comparison with other distances and classifiers (F-25).
 
 ## 8. Outputs, and where they appear in the book

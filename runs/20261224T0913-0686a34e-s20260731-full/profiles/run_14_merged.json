@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is primarily composed in blank verse (unrhymed iambic pentameter), with frequent shifts to prose for comedic relief or lower-class dialogue. The style is highly rhetorical, relying on devices such as antithesis, parallelism, chiasmus, and extended metaphors (conceits) to heighten dramatic tension and intellectual depth.",
+    "pronouns": "The system strictly adheres to Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/intimate/singular 'thou/thee/thy/thine'. Pronoun choice is highly functional, signaling shifts in power dynamics, social hierarchy, or emotional intimacy.",
+    "punctuation": "Punctuation is sparse and functional, serving primarily to dictate dramatic pacing, breath groups, and rhetorical emphasis rather than modern grammatical rules. Commas are used to mark caesurae, while colons and semicolons are employed to link related independent clauses and manage the logical flow of arguments.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe) and hyperbaton to accommodate iambic pentameter. While verse passages are characterized by long, multi-clausal sentences with frequent enjambment, prose sections—often reserved for lower-class characters—are shorter, more fragmented, and paratactic.",
+    "verb_forms": "The text features frequent use of archaic third-person singular endings ('-eth', '-th') and second-person singular endings ('-st', '-est'). There is a consistent use of the subjunctive mood for hypothetical or moralizing statements, and frequent contractions or elisions are employed to maintain the rhythmic requirements of the meter.",
+    "vocabulary": "The lexicon is consistently elevated, archaic, and dense, characterized by a high frequency of Latinate roots, classical allusions, and compound adjectives. There is a pervasive contrast between high-register, courtly, or philosophical discourse and earthy, colloquial, or bawdy slang, often used to delineate social status or character type."
+  },
+  "free_text": "",
+  "structured": true
+}

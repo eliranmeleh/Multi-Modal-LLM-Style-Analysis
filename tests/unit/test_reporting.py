@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pandas as pd
 import pytest
+from matplotlib.figure import Figure
 
 from mmlsa.pipeline.classify import classify, compute_threshold
 from mmlsa.pipeline.score import (
@@ -19,6 +21,7 @@ from mmlsa.pipeline.score import (
     aggregate_run,
     scorable_scores,
 )
+from mmlsa.reporting import plots
 from mmlsa.reporting.plots import _prepared, draw_figures, run_figures
 from mmlsa.reporting.tables import (
     scores_frame,
@@ -94,6 +97,40 @@ def test_a_figure_does_not_name_the_library_that_drew_it(scored: list, tmp_path:
 
     for path in draw_figures(frame, threshold, tmp_path, borderline_band=0.01).values():
         assert b"Software" not in path.read_bytes()
+
+
+@pytest.mark.parametrize(
+    ("runs", "expected"),
+    [
+        (3, ["run 1", "run 2", "run 3"]),
+        (8, [f"run {index}" for index in range(1, 9)]),
+        (9, ["one of the 9 runs"]),
+        (20, ["one of the 20 runs"]),
+    ],
+)
+def test_a_marker_shape_never_stands_for_two_runs(
+    runs: int, expected: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """There are eight shapes. From nine runs on, two runs would share one, so none is named."""
+    drawn = []
+
+    def keep(figure: Figure, path: Path) -> Path:
+        drawn.append(figure)
+        return path
+
+    monkeypatch.setattr(plots, "_save", keep)
+    frame = pd.DataFrame(
+        {
+            "creation_id": ["a", "b"],
+            "title": ["A", "B"],
+            "score_mean": [0.2, 0.1],
+            "label": ["suspicious", "authentic"],
+        }
+        | {f"s_{index}": [0.2, 0.1] for index in range(1, runs + 1)}
+    )
+    plots.run_variance(frame, tmp_path / "run_variance.png")
+    legend = [text.get_text() for text in drawn[0].axes[0].get_legend().get_texts()]
+    assert legend == [*expected, "suspicious creation", "authentic creation"]
 
 
 def test_unscored_creations_are_left_out_of_the_figures(scored: list, tmp_path: Path) -> None:
