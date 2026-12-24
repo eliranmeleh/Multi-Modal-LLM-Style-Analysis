@@ -35,14 +35,15 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 **Verified.** Under its own code on Python 3.13.5 the run of record gives `scores.csv DIFFERENT`, as in Colab. With
 the fix it is `REPRODUCED byte for byte` on 3.11.15 and 3.13.5, and so are the 20 runs of F-26 on 3.13.5. The new test
 fails before the change on 3.13 and passes after it. Every test file: 1,062 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. The
-whole notebook on both versions, no key, live calls off: no cell fails. Not run in Colab itself.
+whole notebook on both versions, no key, live calls off: no cell fails. The same in Colab itself, Python 3.13.18, run there
+from the branch without the Drive step: 39 code cells, no error, `REPRODUCED byte for byte`.
 
 **Decided.** Nothing about the method. No label, score or threshold changes.
 
 **Surprised by.** CI ran on Python 3.13 all along and was green: no test compared a run made on one version with a
 replay on another.
 
-**Next.** Miron runs it once more in Colab. What the book says about "byte for byte" follows in #105.
+**Next.** What the book says about "byte for byte" follows in #105.
 
 ---
 
