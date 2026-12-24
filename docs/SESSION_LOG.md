@@ -32,8 +32,11 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 - `docs/book/figures/`: every creation's score in both runs, and how the list settles as runs are added.
 - `README.md`: the "Results" part, which was a placeholder.
 - `docs/STATUS.md`: next actions.
+- The 20 runs published as the release `runs-800-words-2026-12-24`; `docs/REPRODUCIBILITY_GUIDE.md`, `README.md`, F-26 and
+  section 7.13 of the notebook point to it.
 
-**Verified.** The body is 17 pages at A4, Times New Roman 12, line spacing 1.15, margins 2.54 cm, references not
+**Verified.** The release's archive, unpacked into a fresh clone at `8a25ed8` with no key, prints `REPRODUCED byte for
+byte`; downloaded again without signing in, it has the same SHA-256. The body is 17 pages at A4, Times New Roman 12, line spacing 1.15, margins 2.54 cm, references not
 counted. The final count depends on the Word file. Both figures opened at full size.
 
 **Decided.** The run of record stays the main result of the book and the 20 runs stand beside it, until the

@@ -92,14 +92,14 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
-   calibration check, the Stage 2 sweep and the noise check. Then #77, #79 (readable figures:
-   every creation named on its own row; the report redraws a finished run's figures from its tables)
-   and #80 (Part 7 shows the four experiments on the run, not only the run itself).
+1. **Review and merge #103** (Miron), before the results are shown on Sunday 2026-12-27: until then the
+   notebook on `main` shows ten runs and not twenty. Both runs are published as releases,
+   `run-of-record-2026-12-16` and `runs-800-words-2026-12-24`, and Appendix 1 gives the values of both.
 2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, the numbers that exist only
    at submission, and the verdicts of the held-out and mixture checks (#69).
-3. **`signal` and printed numbers (#84, F-25):** decide whether `signal` leaves numbers out or the two files lose their line numbers.
+3. **`signal` and printed numbers (#84, F-25):** decided 2026-12-24, `signal` skips tokens that are all digits and
+   the texts stay as supplied. Left: the change and the new table (Miron).
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
    items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).

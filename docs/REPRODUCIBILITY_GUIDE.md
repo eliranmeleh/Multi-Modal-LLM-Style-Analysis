@@ -36,6 +36,19 @@ The archive is published as a GitHub release (2026-12-17), and a copy downloaded
 signing in has the SHA-256 above. The replay of section 4 was tested from the same archive on a clean
 checkout with no key (F-19).
 
+**The 20 runs at 800 words** (F-26) have a release of their own, [`runs-800-words-2026-12-24`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/runs-800-words-2026-12-24). They stand
+beside the run of record and do not replace it. Section 4 replays them in the same way, with this run id
+and at this commit:
+
+| | |
+|---|---|
+| Run id | `20261224T0913-0686a34e-s20260731-full` |
+| Code | commit `8a25ed804af267360293f3815be155227019c602`, clean tree |
+| Calls | 30,113, none failed. The 65 profile answers of runs 1 to 3 are the run of record's own, read from the cache; the rest were made for these runs |
+| Result | `tau` = 0.0533 (`otsu_exact`, bimodality flagged); 12 of the 49 creations suspicious, three of them borderline |
+| Archive | `20261224T0913-0686a34e-s20260731-full.tar.gz`, 314,568,074 bytes, SHA-256 `6416c18503c09bef8dd9b9350d9fcfb489a3f90571d63a4df806672bc17bc2b3` |
+| Replay | tested from the archive in a fresh clone with no key: byte for byte, in about 2 minutes on a laptop |
+
 ---
 
 ## 1. Requirements

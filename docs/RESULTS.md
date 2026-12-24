@@ -1609,6 +1609,12 @@ every check, and King Henry V and Arden of Feversham depend on a few chunks. Mor
 metrics 1 and 3. **Action.** Show it to Prof. Volkovich on 2026-12-27 and ask whether runs 21 to 30, about $38, are still
 wanted.
 
+**Published 2026-12-24** as the GitHub release [`runs-800-words-2026-12-24`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/runs-800-words-2026-12-24), tagged at `8a25ed8`: the run's folder and the
+30,113 answers it used, 314,568,074 bytes, SHA-256 `6416c18503c09bef8dd9b9350d9fcfb489a3f90571d63a4df806672bc17bc2b3`. Before publishing, the
+archive was unpacked into a fresh clone at that commit with no API key, and `reproduce` printed
+`scores.csv identical`, `threshold.json identical` and **`REPRODUCED byte for byte`**. A scan found no key and
+no local path in any file. Downloaded from the release without signing in, it has the same SHA-256.
+
 ---
 
 ## Deviations from the specification
