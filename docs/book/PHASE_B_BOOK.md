@@ -843,7 +843,8 @@ model: two identical sets of 2,663 rewrite prompts, sent eleven minutes apart, g
 model call, under FWED and four other distances, each split by five classifiers, 25 pairs in all. No distance
 separates the scores better than FWED by more than 0.0014 in Otsu's ratio, and the one that does flags
 the same nine creations under Otsu. No pair classifies more than 2 of the 5 consensus cases, so success
-metric 3 fails under all of them. Five of the nine are suspicious under all 25 pairs. One of the
+metric 3 fails under all of them; where a pair reaches 2, the second is King Henry VI Part 1, whose
+edition is in old spelling that a rewrite modernises (#101). Five of the nine are suspicious under all 25 pairs. One of the
 distances, `signal`, reads every token and not only function words: it ranks The Comedy of Errors
 first because that edition prints line numbers, which a rewrite drops, so its rows are read with that
 caveat.

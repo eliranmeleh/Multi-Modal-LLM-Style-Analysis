@@ -1495,15 +1495,24 @@ fifteen rows of `fwed`, `fw_freq_cosine` and `fw_freq_manhattan` do not change, 
 distances read function words only, and the winner is the same. So the `signal` and `combined` rows
 of the table carry the layout of two editions, and say nothing about the style of those two plays.
 
+**Old spelling carries the winner's second consensus case.** The four pairs that give 2 of 5 are
+exactly the four that flag King Henry VI Part 1. Its supplied file is in old spelling, a rewrite
+modernises it, and a distance over function words counts "hee" becoming "he" as a change (#101).
+Computed after the fact from the same saved rewrites, outside this run: with 23 old forms read as the
+modern word on both sides, no pair gives more than 1 of 5, King Henry VI Part 1 is flagged by none, and
+the winner by the rule is `fw_freq_manhattan` with `gmm`, flagging the nine of F-21. The `fwed` and
+`otsu` row does not change, and the separability of `fwed` and of `fw_freq_manhattan` rises to 0.7454
+and 0.7491.
+
 **What it means.** FWED with exact Otsu stays the method. The one distance with a higher separability
 is ahead by 0.0014 and gives the same nine under Otsu. The winner is chosen with the consensus cases,
-so its 2 of 5 is not an independent test of success metric 3, which stays the one measured on `fwed`
-with `otsu`: 1 of 5 (F-21). The five works at the top are flagged whatever the distance and the
+so its 2 of 5 is not an independent test of success metric 3, and its second case comes from the
+spelling of one file. Success metric 3 stays the one measured on `fwed` with `otsu`: 1 of 5 (F-21). The five works at the top are flagged whatever the distance and the
 classifier; what changes with them is how many works near the threshold are flagged with them.
 
 **Action.** M16 is done. Open in #84: whether `signal` should leave numbers out, or the two files
-should lose their line numbers. Until then `signal` and `combined` are read with the caveat above. Not
-done: the same comparison on the ten runs at 800 words.
+should lose their line numbers. Until then `signal` and `combined` are read with the caveat above. Open
+in #101: how old spelling is reported. Not done: the same comparison on the ten runs at 800 words.
 
 ---
 

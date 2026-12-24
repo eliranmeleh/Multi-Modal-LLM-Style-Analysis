@@ -44,7 +44,9 @@ F-25: F-24 is taken by the ten runs at 800 words (#96).
 **Surprised by.** `signal` put The Comedy of Errors first of the 49. The cause is the edition and not
 the play: its file prints line numbers, a rewrite drops them, and `signal` counts every token. A
 distance that reads all tokens picks up whatever an edition prints and a rewrite leaves out; the three
-distances that read function words only are untouched.
+distances that read function words only are untouched. They have a caveat of their own, found the same
+day: the winner's second consensus case is King Henry VI Part 1, and it is there by its old spelling,
+which a rewrite modernises (#101).
 
 **Next.** Decide in #84 whether `signal` leaves numbers out or the two files lose their line numbers.
 
