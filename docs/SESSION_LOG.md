@@ -21,6 +21,27 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — The runs at 800 words in the Colab notebook (#100)
+
+**Goal.** Show F-24 from the notebook on Sunday 2026-12-27, not from a file.
+
+**Done.** `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`: section 7.13 reads the run's committed files and
+shows the suspicious creations beside the run of record's labels, the chart of all 49, how the list settles
+as runs are added, success metrics 1 and 3, and the foreign texts. The run's id is one constant and the number
+of runs is read from the files, so a longer run needs one line and the closing text.
+
+**Verified.** The whole notebook run from the first cell to the last, on Windows, with no key and live calls
+switched off: no cell fails, Part 7 ends with `REPRODUCED byte for byte`, and the numbers of 7.13 are those of
+F-24. Not run in Colab itself.
+
+**Decided.** Nothing.
+
+**Surprised by.** Nothing.
+
+**Next.** Open it once in Colab before Sunday.
+
+---
+
 ## 2026-12-23 — Meeting 3's runs: chunks of 800 words, ten runs
 
 **Goal.** Run what Prof. Volkovich asked for at meeting 3 in time for Sunday 2026-12-27 (#84): longer chunks
