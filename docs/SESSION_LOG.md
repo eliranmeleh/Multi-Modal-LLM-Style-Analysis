@@ -21,6 +21,35 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — M16: the comparison of record and its finding
+
+**Goal.** Commit the distance and classifier comparison made on the run of record and write its finding
+(#59; next action 3 of `docs/STATUS.md`).
+
+**Done.** `runs/20261224T0736-ab79ccb1-s20260731-metrics/`, six files as the command wrote them.
+`docs/RESULTS.md` F-25. `docs/PLAN.md`: M16 ticked. `docs/STATUS.md`: the M16 row and next action 3.
+`docs/book/PHASE_B_BOOK.md`: the E7 and M16 rows, the scikit-learn row and one paragraph in section 7.
+
+**Verified.** `python -m mmlsa experiment metrics --config configs/full.yaml --baseline
+20261216T1757-ff6f0132-s20260731-full` on `2239ae3` with a clean tree: `scores.csv` and
+`comparison.csv` are byte for byte those of the comparison of 2026-12-23 made at `24b71aa`, and the
+`fwed` and `otsu` row is F-21's. `MMLSA_ALLOW_LIVE=0 pytest`, `ruff check`, `ruff format --check` and
+`mypy src` pass.
+
+**Decided.** The comparison was run again from a checkout of `main` and that directory is the one
+committed. The directory of 2026-12-23 held the absolute path of the machine it ran on in its
+configuration snapshot, and a new run needs no edit to a finished run's files (R9). The finding is
+F-25: F-24 is taken by the ten runs at 800 words (#96).
+
+**Surprised by.** `signal` put The Comedy of Errors first of the 49. The cause is the edition and not
+the play: its file prints line numbers, a rewrite drops them, and `signal` counts every token. A
+distance that reads all tokens picks up whatever an edition prints and a rewrite leaves out; the three
+distances that read function words only are untouched.
+
+**Next.** Decide in #84 whether `signal` leaves numbers out or the two files lose their line numbers.
+
+---
+
 ## 2026-12-19 (later) — Part 7 of the notebook shows the experiments on the run
 
 **Goal.** Part 7 showed the run of record and nothing measured on it afterwards: success metric 2, the

@@ -174,7 +174,7 @@ down before every run, and every reported number comes from a saved run director
 | 4. Purification (optional) | | M17 | Only if `tau` is unstable | | Not started |
 | 5. Control: profile prompt against "in the author's style", about 300 chunks | E5 | M13 | Does the profile matter, or only the model's memory? | Success metric 2 | Code built, not run |
 | Validation checks (Book A 4.9) | E6 | M14 | Calibration, synthetic mixture, held-out texts, noise against no noise | The conditions of Book A 4.9 | Calibration **pass** (F-22), noise **pass** (F-08); mixture and held-out not yet run |
-| Comparisons | E7 | M16 | Which distance and classifier separate best? | Reported side by side | Not started |
+| Comparisons | E7 | M16 | Which distance and classifier separate best? | Reported side by side | Measured: none separates better than FWED (F-25) |
 
 Book A presents FWED and Otsu's method as one option among several, the "multi-modal" view of style in
 the project's title; E7 re-scores recorded rewrites at no model cost, and agenda item A asks the
@@ -372,7 +372,7 @@ acceptance criterion and counts as done only when it passes, in CI as well as lo
 | M13 | Stage 5, control experiment | Code built, not run |
 | M14 | The four validation checks | Calibration and noise measured, both pass; mixture and held-out wait for #69 |
 | M15 | Report, release, reproduce | Code built; accepted only on the run of record |
-| M16, M17 | Distance and classifier comparison; purification (only if `tau` is unstable) | Not started |
+| M16, M17 | Distance and classifier comparison; purification (only if `tau` is unstable) | M16 measured on the run of record (F-25); M17 not started |
 
 ### 4.2 An early start, offline (August 2026)
 
@@ -477,7 +477,7 @@ recording what surprised us.
 | NumPy, pandas, SciPy | Aggregation, tables, statistics (paired t-test, Wilcoxon signed-rank) |
 | python-Levenshtein | The edit distance inside FWED |
 | scikit-image | The binned Otsu threshold, as a cross-check |
-| scikit-learn | The Gaussian-mixture fallback. The comparison classifiers Book A lists for it (K-medoids, Isolation Forest) are not implemented yet (M16) |
+| scikit-learn | The Gaussian-mixture fallback. The comparison classifiers Book A lists for it (K-medoids, Isolation Forest) are implemented for the comparison of M16 (I51) |
 | Matplotlib, Seaborn | Sorted scatter plot, histogram, run-variance figure |
 | tenacity, tqdm, structlog | Retries with backoff, progress bars, structured logs |
 | Google Gemini API (`google-genai`) | The pipeline LLM; `gemini-3.1-flash-lite` is the proposed model of record |
@@ -839,10 +839,18 @@ source of the variation between runs, which supports keeping `M` = 3 (Q28). What
 model: two identical sets of 2,663 rewrite prompts, sent eleven minutes apart, got the same answer for
 85.7 percent of the chunks, and one of the 20 extraction requests changed its answer within two hours.
 
+**Other distances and classifiers (E7, F-25).** The run's saved rewrites were scored again, with no
+model call, under FWED and four other distances, each split by five classifiers, 25 pairs in all. No distance
+separates the scores better than FWED by more than 0.0014 in Otsu's ratio, and the one that does flags
+the same nine creations under Otsu. No pair classifies more than 2 of the 5 consensus cases, so success
+metric 3 fails under all of them. Five of the nine are suspicious under all 25 pairs. One of the
+distances, `signal`, reads every token and not only function words: it ranks The Comedy of Errors
+first because that edition prints line numbers, which a rewrite drops, so its rows are read with that
+caveat.
+
 - <TBD: the chunk-level comparison of the co-authors' scenes, if the supervisors agree (Q26).>
 - <TBD: the held-out and mixture checks, each measured value beside its condition (#69).>
-- <TBD: scores split by genre, plays against poems (Q5), and the distance and classifier comparison
-  (E7, #61).>
+- <TBD: scores split by genre, plays against poems (Q5).>
 
 ### 7.7 Threats to validity
 
