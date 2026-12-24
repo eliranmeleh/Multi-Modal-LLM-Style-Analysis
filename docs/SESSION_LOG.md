@@ -28,7 +28,8 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 **Done.** `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`: section 7.13 reads the run's committed files and
 shows the suspicious creations beside the run of record's labels, the chart of all 49, how the list settles
 as runs are added, success metrics 1 and 3, and the foreign texts. The run's id is one constant and the number
-of runs is read from the files, so a longer run needs one line and the closing text.
+of runs is read from the files, so a longer run needs one line and the closing text. Section 7.14 shows
+Miron's comparison of distances and classifiers (F-25) the same way.
 
 **Verified.** The whole notebook run from the first cell to the last, on Windows, with no key and live calls
 switched off: no cell fails, Part 7 ends with `REPRODUCED byte for byte`, and the numbers of 7.13 are those of
@@ -36,7 +37,7 @@ F-24. Not run in Colab itself.
 
 **Decided.** Nothing.
 
-**Surprised by.** Nothing.
+**Surprised by.** King Henry VI Part 1, near `tau` in F-24, is there by its old spelling (#101); the section says so.
 
 **Next.** Open it once in Colab before Sunday.
 

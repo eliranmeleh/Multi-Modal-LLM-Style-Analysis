@@ -339,7 +339,7 @@ Henry VIII that shows the profile, a passage beside its rewrite with the changed
 highlighted, and the FWED arithmetic; it repeats this from the cache at no cost and can run Stage 1.
 The key stays in Colab Secrets and the answers on Google Drive. Its Part 7 replays the run of record
 from the run's archive, at the run's own commit, sends no request, and draws the results of Section
-7.6; it then shows the four experiments on the run, and the ten runs at 800 words, from their committed directories. The notebook drives the command-line interface, so Colab runs exactly what the tests cover.
+7.6; it then shows the four experiments on the run, the ten runs at 800 words and the comparison of distances and classifiers, from their committed directories. The notebook drives the command-line interface, so Colab runs exactly what the tests cover.
 
 ### 3.8 Testing and quality gates
 
