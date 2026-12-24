@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and rhetorical, characterized by a consistent oscillation between elevated verse and colloquial prose. It relies heavily on soliloquies, asides, and stage-directed interactions to reveal character interiority and advance the plot. The style is marked by a high degree of self-reflexivity regarding language and rhetoric.",
+    "pronouns": "Usage follows strict Early Modern conventions, maintaining a clear distinction between the informal/intimate 'thou/thee/thy' and the formal/plural 'you/ye/your'. This distinction is highly sensitive to social hierarchy and emotional intimacy, with characters frequently shifting pronouns to signal changes in power dynamics or personal closeness. First-person singular pronouns are dominant in soliloquies to express internal conflict.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, serving primarily to guide the actor's breath, cadence, and rhetorical emphasis. Commas are used to mark caesurae, while colons and semicolons are employed to connect related independent clauses or delineate logical progressions within the verse.",
+    "sentence_structure": "The structure is dominated by a mix of blank verse (iambic pentameter) and prose. Verse passages feature complex, periodic sentences with frequent enjambment, syntactic inversion (hyperbaton), and subordination. Prose sections are generally more direct, conversational, and staccato. Rhetorical devices such as antithesis, parallelism, and stichomythia are common across both forms.",
+    "verb_forms": "The text employs standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast'). Subjunctive moods are frequent for hypothetical or conditional states, and contractions are used extensively to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate roots, archaic terminology, and frequent classical allusions. There is a pervasive contrast between elevated, metaphorical, and courtly language used by noble characters and colloquial, earthy, or bawdy slang used by commoners. Compound adjectives and specialized jargon related to law, nature, and the body are frequent."
+  },
+  "free_text": "",
+  "structured": true
+}

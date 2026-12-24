@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a performative, theatrical quality, primarily composed in blank verse (unrhymed iambic pentameter) with frequent shifts to prose for lower-class characters or comedic relief. It relies heavily on soliloquies, asides, and rhetorical figures to heighten dramatic tension and intellectual depth.",
+    "pronouns": "The system strictly distinguishes between the formal/plural 'you/your' and the informal/singular 'thou/thee/thy/thine'. This usage is highly functional, signaling social hierarchy, intimacy, contempt, or shifts in power dynamics between characters.",
+    "punctuation": "Punctuation is sparse and functional, serving primarily to dictate dramatic pacing, breath groups, and rhetorical emphasis rather than modern grammatical rules. Commas are used to mark caesurae, while colons and semicolons connect related independent clauses.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe) and enjambment to accommodate iambic pentameter. There is a consistent oscillation between long, multi-clausal verse structures and shorter, punchier prose exchanges, with a heavy reliance on rhetorical devices such as antithesis and parallelism.",
+    "verb_forms": "The text employs standard Early Modern English inflections, notably the third-person singular '-eth' (e.g., 'doth', 'hath') and the second-person singular '-est' (e.g., 'thou art', 'thou hast'). Frequent use of the subjunctive mood and various contractions is standard to maintain rhythmic meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate, archaic, and elevated terminology alongside earthy, colloquial, and sometimes vulgar slang. There is a pervasive use of classical allusions, compound adjectives, and metaphorical imagery drawn from nature, the body, and the state."
+  },
+  "free_text": "",
+  "structured": true
+}

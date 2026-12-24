@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a performative, theatrical nature, characterized by a clear register shift between high-status characters (speaking in elevated, rhetorical blank verse) and low-status characters (speaking in colloquial, idiomatic prose). The text is heavily structured by stage directions, aside markers, and a reliance on rhetorical figures to heighten dramatic tension and intellectual depth.",
+    "pronouns": "Usage strictly follows the Early Modern English distinction between the formal/plural 'you/your/ye' and the informal/singular 'thou/thee/thy/thine'. 'Thou' is consistently employed to signal intimacy, social inferiority, or intense emotion (contempt/anger), while 'you' is reserved for formal, respectful, or public address. The royal 'we' is used by authority figures to denote collective power.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, serving primarily to guide the actor's breath, cadence, and dramatic emphasis. Commas are used to mark caesurae within lines, while colons and semicolons connect related independent clauses to emphasize logical progression or rhetorical balance. Dashes are frequently used to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The structure is dominated by a contrast between blank verse (iambic pentameter) and prose. Verse passages feature complex, periodic sentences with frequent inversion (hyperbaton), enjambment, and subordination. Prose passages are generally more paratactic, utilizing shorter, punchier, and more direct phrasing. Rhetorical devices such as antithesis, parallelism, and chiasmus are central to the syntax.",
+    "verb_forms": "The texts employ standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'hast', 'art'). The subjunctive mood is frequently used for hypothetical or future-oriented states, and contractions are common to maintain the rhythmic requirements of the meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate and classical allusions alongside earthy, colloquial, and sometimes vulgar Anglo-Saxon terms. There is a pervasive use of compound adjectives, specialized terminology—often legal, military, or mercantile—and metaphorical imagery drawn from nature, the body, and the state."
+  },
+  "free_text": "",
+  "structured": true
+}

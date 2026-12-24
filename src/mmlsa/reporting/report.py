@@ -425,7 +425,7 @@ def render(
             "",
             "![Every creation's score in each run](figures/run_variance.png)",
             "",
-            "*Every creation's score in each run, one marker shape per run, in the same row order. "
+            "*Every creation's score in each run, one marker per run, in the same row order. "
             "A short line means the runs agree.*",
             "",
         ]

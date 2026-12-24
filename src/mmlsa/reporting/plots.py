@@ -218,10 +218,13 @@ def run_variance(
     tau: float | None = None,
     title: str = "Score of every creation in each run",
 ) -> Path:
-    """Every creation's score in each of the `M` runs, one marker shape per run, in score order.
+    """Every creation's score in each of the `M` runs, in score order.
 
     A short line means the runs agree on the creation; a long one means its score moved between
     runs. The rows are in the order of :func:`sorted_scatter`, so the two figures read together.
+
+    Up to ``len(RUN_MARKERS)`` runs each have a marker shape of their own. With more, a shape would
+    stand for several runs, so every run gets the same dot and the legend says so.
     """
     rows = _prepared(frame)
     runs = _run_columns(rows)
@@ -229,6 +232,8 @@ def run_variance(
     positions = np.arange(count)[::-1]
     per_run = rows[runs].to_numpy(dtype=float)
     colours = [LABEL_COLOURS.get(label, INK) for label in rows["label"]]
+    told_apart = len(runs) <= len(RUN_MARKERS)
+    markers = RUN_MARKERS[: len(runs)] if told_apart else RUN_MARKERS[:1] * len(runs)
 
     figure, axes = _rows_figure(count)
     if tau is not None:
@@ -242,12 +247,13 @@ def run_variance(
         alpha=0.5,
         zorder=2,
     )
-    for index in range(len(runs)):
+    for index, marker in enumerate(markers):
         axes.scatter(
             per_run[:, index],
             positions,
-            s=38,
-            marker=RUN_MARKERS[index % len(RUN_MARKERS)],
+            s=38 if told_apart else 26,
+            marker=marker,
+            alpha=1.0 if told_apart else 0.6,
             color=colours,
             edgecolor="white",
             linewidth=0.7,
@@ -257,16 +263,14 @@ def run_variance(
     _name_rows(axes, rows, positions, np.zeros(count, dtype=bool))
     axes.set_xlabel(SCORE_LABEL, color=MUTED, fontsize=9)
     axes.set_title(title, loc="left", fontsize=12, color=INK, pad=24)
+    names = (
+        [f"run {RUN_COLUMN.match(column).group(1)}" for column in runs]  # type: ignore[union-attr]
+        if told_apart
+        else [f"one of the {len(runs)} runs"]
+    )
     handles: list[Any] = [
-        Line2D(
-            [],
-            [],
-            marker=RUN_MARKERS[index % len(RUN_MARKERS)],
-            ls="",
-            color=MUTED,
-            label=f"run {RUN_COLUMN.match(column).group(1)}",  # type: ignore[union-attr]
-        )
-        for index, column in enumerate(runs)
+        Line2D([], [], marker=marker, ls="", color=MUTED, label=name)
+        for marker, name in zip(markers, names, strict=False)
     ]
     handles += [
         Patch(color=SUSPICIOUS_COLOUR, label="suspicious creation"),

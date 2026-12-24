@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and theatrical, characterized by the use of soliloquies, asides, and stage directions. There is a consistent structural reliance on the contrast between high-status verse and low-status prose, with a strong emphasis on rhetorical artifice and dramatic tension.",
+    "pronouns": "The pronoun system strictly follows Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/singular 'thou/thee/thy/thine'. Usage is highly sensitive to social hierarchy, intimacy, and emotional state, with characters frequently shifting between these forms to signal changes in power dynamics or interpersonal distance.",
+    "punctuation": "Punctuation is sparse and functional, primarily serving to dictate dramatic pacing, breath groups, and rhetorical emphasis rather than modern grammatical rules. Commas are used heavily to mark caesurae within lines of verse, while colons and semicolons are used to connect related independent clauses and build logical arguments.",
+    "sentence_structure": "The structure is predominantly defined by the oscillation between blank verse (iambic pentameter) and prose. Verse passages feature complex, multi-clausal, and periodic sentences often utilizing inversion (anastrophe) and enjambment. Prose passages are generally more paratactic, conversational, and fragmented. Rhetorical devices such as antithesis, parallelism, and chiasmus are pervasive.",
+    "verb_forms": "The text employs standard Early Modern English verb inflections, most notably the third-person singular '-eth' (e.g., 'doth', 'hath') and the second-person singular '-est' (e.g., 'thou art', 'thou hast'). The subjunctive mood is frequently used for hypothetical or future-oriented statements, and contractions (e.g., 'tis', 'o'er') are common to maintain rhythmic meter.",
+    "vocabulary": "The vocabulary is consistently Early Modern English, characterized by a high density of Latinate, archaic, and elevated diction. It frequently incorporates classical allusions, specialized terminology (legal, military, or courtly), and compound adjectives. A consistent pattern is the contrast between this high-register, metaphorical language and earthy, colloquial, or bawdy slang used in prose sections."
+  },
+  "free_text": "",
+  "structured": true
+}
