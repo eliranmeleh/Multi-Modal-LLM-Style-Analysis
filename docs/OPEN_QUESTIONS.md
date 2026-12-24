@@ -582,6 +582,16 @@ rewrites, at no API cost.
 (2026-12-16), and extended it to the four noise texts in old spelling (review of #63); the run of
 record (F-21) was made that way.
 
+**Update, 2026-12-24: the effect is measured (#101).** Option (c)'s report, from the saved rewrites of
+the run of record with no model call: with 23 old forms read as the modern word in the chunk and in its
+rewrite, King Henry VI Part I falls from 0.0440 to 0.0245, rank 12 to 36, and The Two Noble Kinsmen from
+0.0703 to 0.0639, rank 4 to 5. `tau` stays 0.0487 and the nine suspicious creations are the same nine; no
+other creation moves by more than 2 percent. Of the noise texts, James the Fourth falls from 0.0740 to
+0.0537 and The Fatal Dowry from 0.1162 to 0.0941, both still above `tau`. So the spelling does not
+change the method's result, but King Henry VI Part I is close to `tau` only because of it, and the
+distance and classifier comparison counted it as a second consensus case for that reason (`docs/RESULTS.md`
+F-25). The runs at 800 words report both scores for every creation and noise text (F-26).
+
 **Recommendation.** (c) in the run of record, with (b) reported beside it as a sensitivity check, since
 it needs no new call. If the supervisors prefer (a), the two plays are replaced and the run repeated.
 

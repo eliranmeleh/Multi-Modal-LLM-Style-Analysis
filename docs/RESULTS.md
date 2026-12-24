@@ -1495,9 +1495,30 @@ fifteen rows of `fwed`, `fw_freq_cosine` and `fw_freq_manhattan` do not change, 
 distances read function words only, and the winner is the same. So the `signal` and `combined` rows
 of the table carry the layout of two editions, and say nothing about the style of those two plays.
 
+**Update, 2026-12-24: `signal` leaves numbers out.** Agreed in #84: the texts stay as supplied, and
+`signal` leaves a token that is only digits out of its windows (`experiment.metrics.signal_skip_numbers`,
+on by default). **Run** `20261224T1235-da895363-s20260731-metrics`, the same command, code at `2eb9154`,
+`dirty: false`, no model call. With the option off the command gives the table above again, byte for
+byte. The fifteen rows of `fwed`, `fw_freq_cosine` and `fw_freq_manhattan` are unchanged, and so is the
+winner. The ten rows that change:
+
+| Distance | Separability | `otsu` | `gmm` | `kmedoids` | `isolation_forest` | `isolation_forest_fixed` |
+|---|---|---|---|---|---|---|
+| `signal`, numbers counted | 0.6823 | 20 (1) | 19 (1) | 21 (1) | 9 (0) | 12 (1) |
+| `signal`, numbers left out | 0.7171 | 19 (1) | 18 (1) | 19 (1) | 19 (1) | 19 (1) |
+| `combined`, numbers counted | 0.7229 | 10 (1) | 10 (1) | 10 (1) | 10 (1) | 10 (1) |
+| `combined`, numbers left out | 0.7415 | 9 (1) | 9 (1) | 9 (1) | 11 (1) | 11 (1) |
+
+Each entry is the number of suspicious creations and, in brackets, the consensus cases among them. The
+Comedy of Errors goes from rank 1 to 47 under `signal` and from 10 to 30 under `combined`, Arden of
+Feversham from 8 to 36 and from 11 to 20; they are suspicious under 4 and 2 of the 25 pairs, where they
+were under 14 and 7. The numbers of The Two Noble Kinsmen count its speakers and scenes and are left out
+too: it is now suspicious under all 25 pairs, 24 before. So six of the nine are suspicious under all 25
+pairs and the other three under 24. Four pairs give 2 of 5, twenty give 1 and one gives 0.
+
 **Old spelling carries the winner's second consensus case.** The four pairs that give 2 of 5 are
 exactly the four that flag King Henry VI Part 1. Its supplied file is in old spelling, a rewrite
-modernises it, and a distance over function words counts "hee" becoming "he" as a change (#101).
+modernises it, and a distance over function words counts "hee" becoming "he" as a change (Q27, #101).
 Computed after the fact from the same saved rewrites, outside this run: with 23 old forms read as the
 modern word on both sides, no pair gives more than 1 of 5, King Henry VI Part 1 is flagged by none, and
 the winner by the rule is `fw_freq_manhattan` with `gmm`, flagging the nine of F-21. The `fwed` and
@@ -1510,9 +1531,9 @@ so its 2 of 5 is not an independent test of success metric 3, and its second cas
 spelling of one file. Success metric 3 stays the one measured on `fwed` with `otsu`: 1 of 5 (F-21). The five works at the top are flagged whatever the distance and the
 classifier; what changes with them is how many works near the threshold are flagged with them.
 
-**Action.** M16 is done. Open in #84: whether `signal` should leave numbers out, or the two files
-should lose their line numbers. Until then `signal` and `combined` are read with the caveat above. Open
-in #101: how old spelling is reported. Not done: the same comparison on the ten runs at 800 words.
+**Action.** M16 is done. Decided in #84 on 2026-12-24: the files keep their line numbers and `signal`
+leaves numbers out (the update above). Old spelling is reported as Q27 says, the scores as measured
+with the mapped ones beside them (#101). Not done: the same comparison on the ten runs at 800 words.
 
 ---
 

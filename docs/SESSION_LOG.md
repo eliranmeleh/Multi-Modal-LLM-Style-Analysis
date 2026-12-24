@@ -21,6 +21,37 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 (later) — `signal` leaves printed numbers out, and Q27 gets its numbers
+
+**Goal.** Two things agreed on GitHub today: `signal` should not count a printed line number (#84), and
+the spelling check of #101 belongs in Q27, where the question was already open.
+
+**Done.** `src/mmlsa/distance/signal.py`: a token that is only digits is left out before the windows are
+cut; `experiment.metrics.signal_skip_numbers` (`src/mmlsa/config.py`, `configs/default.yaml`), on by
+default, passed by `experiments/metrics.py`. Tests in `tests/unit/test_distances.py` and
+`tests/unit/test_config.py`. `runs/20261224T1235-da895363-s20260731-metrics/`, six files as written. `docs/RESULTS.md`: the update in
+F-25. `docs/OPEN_QUESTIONS.md` Q27 and agenda item S of `docs/MEETINGS.md`: the measured effect of old
+spelling. `docs/DECISIONS.md` I51 and the design name the option. `docs/STATUS.md`.
+
+**Verified.** The new tests failed before the change and pass after it. `python -m mmlsa experiment
+metrics --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full` on `2eb9154` with a
+clean tree; with `--set experiment.metrics.signal_skip_numbers=false` its `scores.csv` and
+`comparison.csv` are byte for byte those of the run committed for F-25. `MMLSA_ALLOW_LIVE=0 pytest`,
+`ruff check`, `ruff format --check` and `mypy src` pass.
+
+**Decided.** A configuration key and not a silent change of the definition, so that the first table of
+F-25 can still be produced. The book and section 7.14 of the notebook are not touched here: both are
+being changed in #105 and #103.
+
+**Surprised by.** The spelling check of #101 was presented as new, and it was not: Q27 had the question
+since 2026-12-15, with the team's answer. What was missing was the number, and nobody looked for the
+question before computing it. The printed line numbers, by contrast, are in no document before
+2026-12-23.
+
+**Next.** #107, the rescoring without speaker labels and stage directions.
+
+---
+
 ## 2026-12-24 — The runs at 800 words in the Colab notebook (#100)
 
 **Goal.** Show F-24 from the notebook on Sunday 2026-12-27, not from a file.

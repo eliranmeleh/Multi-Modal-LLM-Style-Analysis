@@ -124,7 +124,7 @@ The command makes no call and needs no key, so it has no `--yes`. It writes a ne
 - `config.snapshot.yaml` and `manifest.json`, as in every run.
 
 **Config** (`configs/default.yaml`, under `experiment.metrics`): `distances` (default all five,
-combined included), `classifiers` (default all five, the fixed Isolation Forest included), `signal_window: 20`, `contamination: 0.3`.
+combined included), `classifiers` (default all five, the fixed Isolation Forest included), `signal_window: 20`, `signal_skip_numbers: true` (added 2026-12-24, #84: a token that is only digits is left out of the windows), `contamination: 0.3`.
 
 ## 9. Tests
 
