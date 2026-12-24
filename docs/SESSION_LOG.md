@@ -21,6 +21,29 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — The last two validation checks: mixture and held-out, both fail (#46)
+
+**Goal.** Measure the two checks that waited for clean texts (#69), and say what they change.
+
+**Done.**
+- Four live runs against the run of record, $2.48: the mixture as specified, the same with passages of 4,000 and 8,000
+  words, and the eight held-out texts. `docs/RESULTS.md` F-07 and F-27. Their small files are committed; the calls and
+  rewrites stay with the saved answers.
+- The conclusion "separates whole works by other hands" is now "ranks most whole works by other hands high, not all", in
+  the book, `README.md` and section 7.12 of the notebook. Section 7.15 of the notebook shows both checks.
+
+**Verified.** Both predictions were written on #46 before the first call. The held-out scores were recomputed from the saved
+deltas and agree.
+
+**Decided.** The verdicts are those of the rules fixed on 4 December (I46). The larger passages are reported beside them.
+
+**Surprised by.** The Spanish Tragedy is flagged only because its file is in old spelling. And one rewrite put back lines of
+Sonnet 29 that its chunk did not hold: the model knows them by heart.
+
+**Next.** A rule for recording a check that fails, so that `pytest tests/validation` can replay it (#46).
+
+---
+
 ## 2026-12-24 — The book at 17 pages, and the results in the README (#104)
 
 **Goal.** Bring the book under the 20 pages the course allows, with the results up to the 20 runs.

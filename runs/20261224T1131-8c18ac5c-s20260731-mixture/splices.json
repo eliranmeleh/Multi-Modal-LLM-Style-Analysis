@@ -1,0 +1,32 @@
+[
+  {
+    "creation_id": "the_tragedy_of_romeo_and_juliet__mixture_doctor_faustus",
+    "first_chunk": 2,
+    "last_chunk": 22,
+    "n_words": 8000,
+    "source": "mixture_doctor_faustus",
+    "source_start": 4591,
+    "start": 812,
+    "target": "the_tragedy_of_romeo_and_juliet"
+  },
+  {
+    "creation_id": "the_rape_of_lucrece__mixture_edward_ii",
+    "first_chunk": 14,
+    "last_chunk": 34,
+    "n_words": 8000,
+    "source": "mixture_edward_ii",
+    "source_start": 3896,
+    "start": 5666,
+    "target": "the_rape_of_lucrece"
+  },
+  {
+    "creation_id": "the_tragedy_of_titus_andronicus__mixture_tamburlaine",
+    "first_chunk": 23,
+    "last_chunk": 43,
+    "n_words": 8000,
+    "source": "mixture_tamburlaine",
+    "source_start": 4026,
+    "start": 9235,
+    "target": "the_tragedy_of_titus_andronicus"
+  }
+]
