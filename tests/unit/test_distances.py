@@ -15,12 +15,18 @@ from mmlsa.distance.frequency import FunctionWordFrequencyCosine, FunctionWordFr
 from mmlsa.distance.registry import build_distance
 from mmlsa.distance.signal import FunctionWordDensitySignal
 from mmlsa.distance.tokenize import load_function_words
-from tests.conftest import REPO_ROOT
+from mmlsa.experiments import metrics
+from mmlsa.settings import build_config
+from tests.conftest import CONFIGS_DIR, REPO_ROOT
 
 LIST_PATH = str(REPO_ROOT / "data" / "function_words" / "en_core_v1.txt")
 
 CHUNK = "the cat and the dog"
 REWRITE = "a cat and a dog"
+
+# An edition prints a line number in the margin, and a rewrite leaves it out (#84).
+PRINTED = "the cat 5 and the dog 10 sat by the sea"
+UNNUMBERED = "the cat and the dog sat by the sea"
 
 VOCABULARY = [*load_function_words(LIST_PATH), "cat", "dog", "sea"]
 TEXTS = st.lists(st.sampled_from(VOCABULARY), max_size=40).map(" ".join)
@@ -69,6 +75,28 @@ def test_signal_exact_value_over_several_windows() -> None:
     assert result.detail == {"original": [0.5, 1.0, 0.0], "rewrite": [0.0, 1.0, 1.0]}
     assert result.value == pytest.approx(0.5)
     assert (result.n_units_original, result.n_units_rewrite) == (3, 3)
+
+
+def test_signal_does_not_count_a_printed_number() -> None:
+    """A token that is only digits is no word of the passage: dropping it is no change of rhythm."""
+    distance = FunctionWordDensitySignal(LIST_PATH, window=2, with_detail=True)
+
+    result = distance(PRINTED, UNNUMBERED)
+
+    assert result.detail is not None
+    assert result.detail["original"] == result.detail["rewrite"] == [0.5, 1.0, 0.0, 1.0, 0.0]
+    assert result.value == 0.0
+
+
+def test_signal_counts_numbers_when_told_to() -> None:
+    """The comparison of F-25 counted every token, and that reading stays reachable."""
+    distance = FunctionWordDensitySignal(LIST_PATH, window=2, skip_numbers=False, with_detail=True)
+
+    result = distance(PRINTED, UNNUMBERED)
+
+    assert result.detail is not None
+    assert result.detail["original"] == [0.5, 0.5, 0.5, 0.0, 1.0, 0.0]
+    assert result.value > 0.0
 
 
 # ------------------------------------------------------------------------------------ edge cases
@@ -138,6 +166,20 @@ def test_registry_forwards_options_to_the_distance() -> None:
 
     assert isinstance(distance, FunctionWordDensitySignal)
     assert distance.window == 2
+
+
+def test_the_comparison_tells_signal_whether_to_skip_numbers() -> None:
+    """It skips them unless the configuration says otherwise (#84)."""
+    default = CONFIGS_DIR / "default.yaml"
+    counting = build_config(default, set_options=["experiment.metrics.signal_skip_numbers=false"])
+
+    skipping = metrics._build("signal", LIST_PATH, build_config(default))
+    told_to_count = metrics._build("signal", LIST_PATH, counting)
+
+    assert isinstance(skipping, FunctionWordDensitySignal)
+    assert isinstance(told_to_count, FunctionWordDensitySignal)
+    assert skipping.skip_numbers is True
+    assert told_to_count.skip_numbers is False
 
 
 def test_registry_still_rejects_an_unknown_name() -> None:

@@ -95,9 +95,15 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def _build(name: str, words_path: str, config: Config) -> StyleDistance:
-    """A registered distance; ``signal`` gets the experiment's window."""
+    """A registered distance; ``signal`` gets the experiment's window and its rule for numbers."""
     if name == "signal":
-        return build_distance(name, words_path, window=config.experiment.metrics.signal_window)
+        options = config.experiment.metrics
+        return build_distance(
+            name,
+            words_path,
+            window=options.signal_window,
+            skip_numbers=options.signal_skip_numbers,
+        )
     return build_distance(name, words_path)
 
 

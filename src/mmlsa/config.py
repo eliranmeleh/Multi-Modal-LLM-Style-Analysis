@@ -279,6 +279,8 @@ class MetricsExperimentConfig(_Base):
     """The thresholds to classify with; each is applied to every distance."""
     signal_window: int = Field(default=20, ge=2)
     """Tokens per window of the ``signal`` distance's function-word density."""
+    signal_skip_numbers: bool = True
+    """Leave tokens that are only digits out of ``signal``'s windows: printed line numbers (#84)."""
     contamination: float = Field(default=0.3, gt=0, lt=0.5)
     """The share of outliers ``isolation_forest_fixed`` is told to expect."""
 
