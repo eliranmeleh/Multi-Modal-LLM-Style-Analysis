@@ -96,9 +96,9 @@ In order. Keep this list short; three to five items.
    calibration check, the Stage 2 sweep and the noise check. Then #77, #79 (readable figures:
    every creation named on its own row; the report redraws a finished run's figures from its tables)
    and #80 (Part 7 shows the four experiments on the run, not only the run itself).
-2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
-   `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
-   account's Drive has none (#76), so an examiner can run it with nothing set up.
+2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
+   results are in `README.md`. Left: the AI tools chapter, the poster and video links, the numbers that exist only
+   at submission, and the verdicts of the held-out and mixture checks (#69).
 3. **`signal` and printed numbers (#84, F-25):** decide whether `signal` leaves numbers out or the two files lose their line numbers.
 4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda

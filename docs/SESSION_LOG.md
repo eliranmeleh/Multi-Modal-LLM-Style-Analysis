@@ -21,6 +21,28 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — The book at 17 pages, and the results in the README (#104)
+
+**Goal.** Bring the book under the 20 pages the course allows, with the results up to the 20 runs.
+
+**Done.**
+- `docs/book/PHASE_B_BOOK.md`: chapters 4 to 7 and 9 rewritten, 11,797 words to 8,881. Chapter 7 holds the run of
+  record, the experiments on it, the 20 runs at 800 words (F-26), what raises a score without being style, and the
+  conclusions. Chapter 6 gives each decision as problem, decision and reason.
+- `docs/book/figures/`: every creation's score in both runs, and how the list settles as runs are added.
+- `README.md`: the "Results" part, which was a placeholder.
+- `docs/STATUS.md`: next actions.
+
+**Verified.** The body is 17 pages at A4, Times New Roman 12, line spacing 1.15, margins 2.54 cm, references not
+counted. The final count depends on the Word file. Both figures opened at full size.
+
+**Decided.** The run of record stays the main result of the book and the 20 runs stand beside it, until the
+supervisors choose.
+
+**Next.** The AI tools chapter, the links, and the held-out and mixture checks (#69).
+
+---
+
 ## 2026-12-24 — Twenty runs at 800 words, and their place in the notebook (#84)
 
 **Goal.** Extend the ten runs of F-24 toward the 30 Prof. Volkovich named, and see whether the list still moves.
