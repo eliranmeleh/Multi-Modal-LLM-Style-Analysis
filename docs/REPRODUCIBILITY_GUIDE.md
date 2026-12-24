@@ -74,8 +74,8 @@ python -m mmlsa corpus verify
 
 `corpus verify` checks the 49 texts under `data/corpus/` against the checksums in
 `data/manifest.json` and must end with every check passing. The texts are part of the repository,
-so nothing is downloaded. (`python -m mmlsa corpus fetch` rebuilds them from Project Gutenberg, but
-reproduction does not need it.)
+so nothing is downloaded. (`python -m mmlsa corpus fetch` rebuilds them from the supplied files and
+from the Project Gutenberg downloads kept in `data/_raw/`, but reproduction does not need it.)
 
 **Optional: run the test suite.** It makes no network call and needs no key:
 

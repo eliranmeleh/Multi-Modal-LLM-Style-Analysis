@@ -97,6 +97,13 @@ Athens with Middleton. Record these in `data/consensus_cases.yaml` with the cita
 Applied once at ingest, and the normalized text is what is stored in `data/corpus/`. Chunking, rewriting
 and distance all operate on normalized text, so the pipeline is deterministic from that point on.
 
+The files as downloaded are kept in `data/_raw/<Gutenberg id>.txt` and committed, so every downloaded
+text can be rebuilt without the network, also after Project Gutenberg changes its file. A text is always
+built from the kept copy. `corpus fetch --force` downloads again and replaces the copy, so a change on
+their side shows up as a changed file. The copies end each line with `\r\r\n`, which reads as a line end
+and a blank line; the committed texts were built that way, so the files must not be edited or have their
+line ends converted.
+
 1. Decode as UTF-8. Reject any file that fails to decode.
 2. **Strip Project Gutenberg boilerplate.** Cut everything before the `*** START OF THE PROJECT
    GUTENBERG EBOOK ...***` marker and everything after the corresponding `*** END OF ...***` marker.

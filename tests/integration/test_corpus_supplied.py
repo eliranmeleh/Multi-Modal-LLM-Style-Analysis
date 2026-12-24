@@ -19,6 +19,7 @@ import yaml
 from typer.testing import CliRunner
 
 from mmlsa.cli import app
+from mmlsa.corpus import loader
 from mmlsa.corpus.loader import CorpusError, fetch_text, load_sources, read_supplied
 from mmlsa.corpus.manifest import build_manifest, verify
 from tests.conftest import CONFIGS_DIR, REPO_ROOT
@@ -499,6 +500,34 @@ def test_a_download_is_cut_to_the_work_between_its_stripping_and_normalization(
         "cut before 'NOTES': 9 words removed",
         "starts at 'ACT I.': 14 words before it removed",
     ]
+
+
+def test_the_first_build_equals_every_later_one(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A download ends its lines with ``\\r\\n``; the text must not depend on who built it when.
+
+    The kept copy is compared as bytes, because it has to be the same file on every system: the
+    text is built from it.
+    """
+    served = EDITION.replace("\n", "\r\n")
+    monkeypatch.setattr(loader, "download", lambda *_args, **_kwargs: served)
+    entry = {"id": "play", "title": "A Play", "gutenberg_id": 7}
+    source = load_sources(_declare(root, [entry])).sets["texts"][0]
+    kept = root / "data" / "_raw" / "7.txt"
+
+    first, _ = fetch_text(source, root, pause_seconds=0)
+    assert kept.read_bytes() == served.replace("\n", "\r\n").encode("utf-8")
+
+    monkeypatch.setattr(loader, "download", _no_download)
+    second, _ = fetch_text(source, root, pause_seconds=0)
+
+    assert first == second
+    assert "KING. If it be so, then let it be as it is.\n\nQUEEN." in first
+
+
+def _no_download(gutenberg_id: int, **_kwargs: object) -> str:
+    raise AssertionError(f"text {gutenberg_id} was downloaded although a copy is kept")
 
 
 # ------------------------------------------------------------------------ manifest and verification

@@ -217,7 +217,8 @@ No code changes. Use the development corpus as the template: `tests/fixtures/min
    python -m mmlsa run --config configs/marlowe.yaml --dry-run            # calls and tokens
    ```
 
-   `fetch` downloads, strips and normalizes each Gutenberg text into its folder, reads each text
+   `fetch` downloads, strips and normalizes each Gutenberg text into its folder, keeps the download
+   itself in `data/_raw/` (commit it: Project Gutenberg changes its files), reads each text
    you supplied as it is, and writes the manifest: a checksum and word count for every text.
    `verify` then checks every file against it, so a text changed by accident shows up as a failed
    check rather than as an unexplained score. Both follow the folders in the configuration.

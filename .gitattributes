@@ -12,3 +12,7 @@
 # The files the supervisors supplied are kept byte for byte as received, line endings included:
 # the manifest records the sha256 of each one as it is on disk.
 data/supplied/** -text
+
+# The Project Gutenberg downloads are kept byte for byte too. Their line ends (\r\r\n) are part of
+# what the noise, held-out and mixture texts are rebuilt from.
+data/_raw/** -text
