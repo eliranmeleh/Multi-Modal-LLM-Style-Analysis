@@ -36,6 +36,19 @@ The archive is published as a GitHub release (2026-12-17), and a copy downloaded
 signing in has the SHA-256 above. The replay of section 4 was tested from the same archive on a clean
 checkout with no key (F-19).
 
+**The 20 runs at 800 words** (F-26) have a release of their own, [`runs-800-words-2026-12-24`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/runs-800-words-2026-12-24). They stand
+beside the run of record and do not replace it. Section 4 replays them in the same way, with this run id
+and at this commit:
+
+| | |
+|---|---|
+| Run id | `20261224T0913-0686a34e-s20260731-full` |
+| Code | commit `8a25ed804af267360293f3815be155227019c602`, clean tree |
+| Calls | 30,113, none failed. The 65 profile answers of runs 1 to 3 are the run of record's own, read from the cache; the rest were made for these runs |
+| Result | `tau` = 0.0533 (`otsu_exact`, bimodality flagged); 12 of the 49 creations suspicious, five of them borderline |
+| Archive | `20261224T0913-0686a34e-s20260731-full.tar.gz`, 314,568,074 bytes, SHA-256 `6416c18503c09bef8dd9b9350d9fcfb489a3f90571d63a4df806672bc17bc2b3` |
+| Replay | tested from the archive in a fresh clone with no key: byte for byte, in about 2 minutes on a laptop |
+
 ---
 
 ## 1. Requirements
@@ -171,6 +184,9 @@ The figures are redrawn from the run's `scores.csv` and `threshold.json` each ti
 written, so compare the tables; the images depend on the plotting library's version.
 Section 8 maps each part to the book.
 
+The two figures of the book are drawn from the committed run directories, with no archive and no key:
+`python docs/book/figures/draw.py`.
+
 ## 5. Path B: re-run live
 
 ### 5.1 The key
@@ -289,7 +305,8 @@ to each one that calls the model.
 | Success metric 3: consensus cases | `report --run-id RECORD` | report section "Success metric 3" | `RECORD` | fail, 1 of 5 (F-21, Q26) |
 | Agreement with the prior study | `report --run-id RECORD` | report section and `prior_agreement.csv` | `RECORD` | kappa 0.135 (F-21) |
 | Calibration check | `experiment calibration --config configs/full.yaml --baseline RECORD --yes` | `calibration.json`, `summary.md` | `20261216T1841-ff6f0132-s20260731-calibration` | pass, 99 of 100 chunks (F-22) |
-| Mixture and held-out checks | `experiment mixture\|heldout --config configs/full.yaml --baseline RECORD --yes` | `<check>.json`, `summary.md` | not yet run | wait for #69 |
+| Mixture check | `experiment mixture --config configs/full.yaml --baseline RECORD --yes`; the larger passages add `--set experiment.mixture.splice_words=4000` or `8000` | `mixture.json`, `mixture_chunks.csv`, `summary.md` | `20261224T1129-f08a83cc-s20260731-mixture`; `20261224T1130-7f973c56-s20260731-mixture`, `20261224T1131-8c18ac5c-s20260731-mixture` | fail, 0 of 3 flagged, 1 of 3 located (F-07) |
+| Held-out check | `experiment heldout --config configs/full.yaml --baseline RECORD --yes` | `heldout.json`, `summary.md` | `20261224T1130-f08a83cc-s20260731-heldout` | fail, 6 of 8 (F-27) |
 | Noise robustness | `run --config configs/full.yaml --set noise.enabled=false`, then `experiment noise --config configs/full.yaml --with-noise RECORD --without-noise 20261216T1943-8a6766d3-s20260731-full` | `noise.json`, `summary.md` | `20261216T1943-8a6766d3-s20260731-full`, `20261216T2008-167df6c8-s20260731-noise` | pass, 0 of 34 labels change (F-08) |
 
 Every experiment command prints its plan (calls and tokens) and stops unless `--yes` is given.

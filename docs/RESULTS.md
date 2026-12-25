@@ -26,8 +26,8 @@ finding you wish you had got.
 | Validation check | Pass condition | Status | Evidence |
 |------------------|----------------|--------|----------|
 | Calibration | Delta variance small across repeated rewrites | **pass** | F-22: 99 of 100 chunks have CV at most 0.15; 90 of the 100 got the same text five times |
-| Synthetic mixture | Spliced creations flagged, delta peaks at splice positions | not measured | waits for the mixture sources to be cut to the works (#69) |
-| Held-out generalization | Reserved unseen texts classified correctly | not measured | waits for the held-out texts to be cut to the works (#69) |
+| Synthetic mixture | Spliced creations flagged, delta peaks at splice positions | **fail** | F-07: 0 of 3 above `tau`, the peak at the passage in 1 of 3; Marlowe's chunks score higher than the rest but stay below `tau` |
+| Held-out generalization | Reserved unseen texts classified correctly | **fail** | F-27: 6 of 8. The Jew of Malta and The Advancement of Learning come out authentic, and The Spanish Tragedy is flagged only by its old spelling |
 | Noise robustness | Authentic labels stable with and without injected noise | **pass** | F-08: 0 of 34 non-borderline creations change label without noise; both injected foreign creations scored above `tau` (F-21). Over 19 foreign texts at `P` = 800, 14 are above `tau` (F-26) |
 
 ---
@@ -338,7 +338,7 @@ a description of the result, not a success metric, and the apocryphal list was n
 
 **What it means.**
 
-1. **The method separates whole works by other hands.** The highest scores belong to plays Shakespeare
+1. **The method separates whole works by other hands** (qualified by F-27: most, not all). The highest scores belong to plays Shakespeare
    is not thought to have written, and both foreign creations land above `tau`, one of them far above
    everything in the corpus.
 2. **It does not flag collaborations in which Shakespeare wrote much of the play.** All five consensus
@@ -408,12 +408,44 @@ of its author. The effect is medium by Cohen's convention, and the sample was fi
 
 ---
 
-### F-07. Synthetic mixture
-**Milestone:** M14. **Status:** pending.
+### F-07. Synthetic mixture: a Marlowe passage usually scores higher than the work around it, and never lifts the work over `tau`
 
-The strongest evidence available, because it is the only check with true ground truth. Report both
-whether the spliced creations were flagged and whether the per-chunk delta peaks coincide with the
-known splice positions.
+**Milestone:** M14, the mixture check (`docs/SPEC.md` section 7). **Status:** measured; **fail.**
+**Run:** `20261224T1129-f08a83cc-s20260731-mixture`, live, 2026-12-24, code at `e94d0e9` (clean tree), against the run
+of record (F-21): `python -m mmlsa experiment mixture --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full --set
+llm.requests_per_minute=240 --yes`. 800 consecutive words of a Marlowe play replace 800 words in each of the three
+clearly authentic creations with the lowest scores; places and passages are drawn by the seed. 27 live calls, none
+failed; $0.03.
+**Prediction** (written on #46 before the first call): fail, because about 3 chunks of 38 to 64 cannot carry the mean
+over `tau`; the peak at the passage in at most 1 of 3.
+
+**Result: 0 of 3 above `tau`, the peak at the passage in 1 of 3.** As predicted. The check asks for 3 and 3.
+
+**With larger passages.** The same command with `--set experiment.mixture.splice_words=4000`
+(`20261224T1130-7f973c56-s20260731-mixture`, $0.12) and `=8000` (`20261224T1131-8c18ac5c-s20260731-mixture`, $0.20). These
+were announced with the prediction as an extra measurement and do not change the verdict.
+
+| Marlowe in place of | 800 words: score, passage / rest | 4,000 words | 8,000 words | Without Marlowe |
+|---|---|---|---|---|
+| Romeo and Juliet (Doctor Faustus) | 0.0163, 0.0324 / 0.0155 | 0.0180, 0.0264 / 0.0163 | 0.0234, **0.0330** / 0.0187 | 0.0157 |
+| The Rape of Lucrece (Edward II) | 0.0194, **0.0473** / 0.0170 | 0.0220, **0.0306** / 0.0184 | 0.0211, **0.0260** / 0.0150 | 0.0175 |
+| Titus Andronicus (Tamburlaine) | 0.0185, 0.0069 / 0.0192 | 0.0174, 0.0200 / 0.0167 | 0.0150, **0.0181** / 0.0130 | 0.0187 |
+
+*Score: the whole spliced text. Passage / rest: the mean delta of the chunks that hold Marlowe and of the others. Bold: the
+text's highest chunk is at the passage.*
+
+At 8,000 words the peak is at the passage in 3 of 3. That is weaker than it sounds: the passage is then 21 of the 38 to 64
+chunks, so a peak anywhere would fall there about 36 to 61 percent of the time.
+
+**What it means.**
+
+1. **A foreign passage does leave a trace.** In 8 of the 9 texts the chunks with Marlowe have a higher mean delta than the
+   rest, up to 2.8 times. The exception is the 800-word passage in Titus Andronicus.
+2. **The trace is not enough for a label.** The Marlowe chunks average 0.007 to 0.047, below `tau` = 0.0487 in all nine.
+   So for this author no share, however large, would be expected to turn a work suspicious, and the limit is not only that the mean
+   dilutes a short passage (Q21, point 4). The Jew of Malta, a whole play by Marlowe, is below `tau` too (F-27).
+3. **It fits success metric 3.** Marlowe is the co-author claimed for the three parts of King Henry VI, and none of them is
+   flagged (F-21, F-26). Part 1 was the nearest to `tau` of the three, and that closeness was its old spelling (Q27, F-26).
 
 ---
 
@@ -1639,6 +1671,60 @@ every check, and King Henry V and Arden of Feversham depend on a few chunks. Mor
 metrics 1 and 3. **Action.** Show it to Prof. Volkovich on 2026-12-27 and ask whether runs 21 to 30, about $38, are still
 wanted.
 
+**Published 2026-12-24** as the GitHub release [`runs-800-words-2026-12-24`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/runs-800-words-2026-12-24), tagged at `8a25ed8`: the run's folder and the
+30,113 answers it used, 314,568,074 bytes, SHA-256 `6416c18503c09bef8dd9b9350d9fcfb489a3f90571d63a4df806672bc17bc2b3`. Before publishing, the
+archive was unpacked into a fresh clone at that commit with no API key, and `reproduce` printed
+`scores.csv identical`, `threshold.json identical` and **`REPRODUCED byte for byte`**. A scan found no key and
+no local path in any file. Downloaded from the release without signing in, it has the same SHA-256.
+
+---
+
+### F-27. Held-out texts: 6 of 8 right, and one of the 6 only by its old spelling
+
+**Milestone:** M14, the held-out check (`docs/SPEC.md` section 7). **Status:** measured; **fail.**
+**Run:** `20261224T1130-f08a83cc-s20260731-heldout`, live, 2026-12-24, code at `e94d0e9` (clean tree), against the run
+of record (F-21): `python -m mmlsa experiment heldout --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full --set
+llm.requests_per_minute=240 --yes`. Seven texts reserved before the pipeline was finished, cut to the works by #88, and The
+Sonnets, which the supervisors supplied (I48), scored under the run of record's three profiles against its `tau`. They are
+in no profile. 1,849 live calls, none failed;
+2,128,859 input and 1,065,804 output tokens, $2.13. With F-07 the two checks cost **$2.48**.
+**Prediction** (on #46, before the first call): fail; the four Shakespeare texts authentic, The Advancement of Learning
+wrong, no firm expectation for the other three.
+
+| Text | Author | Expected | Score | From `tau` | Label | Right |
+|---|---|---|---|---|---|---|
+| The Spanish Tragedy | Kyd | suspicious | 0.0574 | +18% | suspicious, borderline | yes, but see below |
+| Volpone | Jonson | suspicious | 0.0511 | +5% | suspicious, borderline | yes |
+| Twelfth Night | Shakespeare | authentic | 0.0451 | -7% | authentic, borderline | yes |
+| The Jew of Malta | Marlowe | suspicious | 0.0394 | -19% | authentic, borderline | **no** |
+| All's Well That Ends Well | Shakespeare | authentic | 0.0387 | -20% | authentic, borderline | yes |
+| King Henry IV, Part 2 | Shakespeare | authentic | 0.0333 | -32% | authentic | yes |
+| The Sonnets | Shakespeare | authentic | 0.0250 | -49% | authentic | yes |
+| The Advancement of Learning | Bacon | suspicious | 0.0244 | -50% | authentic | **no** |
+
+**Result: 6 of 8.** The check asks for all eight (I46). The scores were recomputed from the saved deltas and agree.
+
+**The Spanish Tragedy is right for the wrong reason.** Its Gutenberg text is in old spelling, 27 old forms per 1,000
+words; the other seven have 0.2 or fewer. With 50 old forms ("hee", "haue") read as the modern word in the chunk and in
+its rewrite, as in F-26, it falls from 0.0574 to 0.0424, 13 percent below `tau`. So of the four works by other authors,
+Volpone alone is flagged by its style, by 5 percent.
+
+**What it means.**
+
+1. **The method does not recognise every other author.** The texts injected as noise are mostly above `tau`, 2 of 2 in the run
+   of record and 14 of 19 at 800 words, but Marlowe and Bacon are not, and Twelfth Night scores above The Jew of Malta. F-05's
+   first conclusion, that the method separates whole works by other hands, holds for the apocryphal plays and for most
+   foreign texts, not for all.
+2. **Authentic does not mean Shakespeare.** The lowest of the eight is Bacon's prose, as Areopagitica was the lowest in F-26.
+3. **All four Shakespeare texts are below `tau`,** so none of his works that the profile had not seen was called foreign.
+4. **The model knows the text by heart.** The Sonnets' chunk 8 begins in the middle of Sonnet 29, at "deaf heaven with my
+   bootless cries". In run 2 the rewrite puts back the lines before it, "When, in disgrace with fortune", which the chunk
+   does not hold. This is direct evidence of the memorization that F-06 tests as a whole.
+
+**Not done.** Whether the 20 runs at 800 words would label these eight otherwise. That is about 6,000 calls and is not planned.
+
+**Action.** The conclusion is reworded in the book, `README.md` and section 7.12 of the notebook.
+
 ---
 
 ## Deviations from the specification
@@ -1659,7 +1745,7 @@ anything discovered during implementation.
 | Threat | Evidence for or against | How it is reported |
 |--------|-------------------------|--------------------|
 | Profile contamination in the single-round method | | Stated limitation |
-| LLM memorization of the corpus | Control experiment (F-06) | |
+| LLM memorization of the corpus | Control experiment (F-06). Seen directly in F-27: a rewrite put back lines of Sonnet 29 that its chunk does not hold | F-06 and F-27 |
 | Uniform modernization inflating all deltas | **Checked at M9 and not observed.** Both models archaize toward the profile rather than modernize (F-11) | F-11 |
 | **A contrastive profile flattening the signal** | **Observed at M9 on real text, both models** (F-09 item 4, Q15). A profile that describes each creation separately invites Step 3 to rewrite a chunk toward its own creation's style, which shrinks every delta | Q15; tested at M10 by whether the known cases separate |
 | **A profile that describes only the first creation of a long input** | **Observed in the M10 pilot, all three runs** (F-15). One extraction call over five or six plays returned a profile of Creation 1 alone, and Step 3 rewrote every play toward it. The same request had covered all five plays in August. **With smaller extraction bins and the merge call, no merged profile quotes a one-play example** (F-16) | F-15, F-16, Q18 |

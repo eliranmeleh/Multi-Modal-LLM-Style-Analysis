@@ -126,10 +126,12 @@ python -m mmlsa experiment noise --config C --with-noise R --without-noise R2
 2. `cache/`: the saved answers the baseline and the check used. Copying the whole cache works;
    only the files of the baseline's and the check's `calls.jsonl` keys are needed.
 3. `recording.yaml`: `config:` (the config file, relative to the repository), `set:` (the list of
-   `--set` options, empty if none), and `baseline:`, or `with_noise:` and `without_noise:`.
+   `--set` options, empty if none), and `baseline:`, or `with_noise:` and `without_noise:`. For a check that
+   failed, also `expected_verdict: fail`.
 
 `pytest tests/validation -q` then re-runs the check in replay mode, with no key and no call, prints
-the measured value next to its condition, and fails if the check does not pass.
+the measured value next to its condition, and fails if the verdict is not the recorded one. So a green test says that the
+replay agrees with the recording, not that the check passed; the printed line gives the verdict.
 
 ## Publishing a run
 

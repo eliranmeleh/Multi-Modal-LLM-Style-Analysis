@@ -112,7 +112,8 @@ To extend the experiment, change the model or the distance, or run it on another
 
 Every LLM call is content-addressed and logged. A recorded run can be replayed exactly, offline and with
 no API calls and no key. Download a release archive and its `.sha256` from the repository's GitHub
-releases; the run of record is the release
+releases. There are two: [`runs-800-words-2026-12-24`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/runs-800-words-2026-12-24) holds
+the 20 runs at 800 words, and the run of record is the release
 [`run-of-record-2026-12-16`](https://github.com/eliranmeleh/Multi-Modal-LLM-Style-Analysis/releases/tag/run-of-record-2026-12-16). Its `RELEASE.md` names the commit the run was made at; check it out first, so the replay runs
 the same code. Then unpack the archive in the repository root (it holds `runs/<run_id>/` and exactly
 the cached answers that run used), and run:
@@ -135,12 +136,38 @@ every call with its prompt, response, model version and timestamp.
 
 ## Results
 
-Populated at the end of Phase B from `python -m mmlsa report --run-id <run_id>`, which writes
-`reports/<run_id>/report.md`: the sorted scatter with the threshold marked, the suspicious set with
-continuous scores and per-creation spread, success metrics 1 and 3 (label stability across runs, and the
-five consensus co-authorship cases in `data/consensus_cases.yaml`), and an agreement table against the
-published findings on the same corpus (`data/prior_findings.yaml`). `--include <run_id>` adds the verdict
-of an experiment run: the control experiment (success metric 2), the validation checks, the sweep.
+The run of record, 16 December 2026: all 49 creations, chunks of 400 words, three runs, `gemini-3.1-flash-lite`
+at temperature 0. The full report is
+[`reports/20261216T1757-ff6f0132-s20260731-full/report.md`](reports/20261216T1757-ff6f0132-s20260731-full/report.md),
+and every finding, with its run id, is in [`docs/RESULTS.md`](docs/RESULTS.md).
+
+![Every creation's score as a distance from the threshold, at 400 and at 800 words](docs/book/figures/fig1_scores.png)
+
+**Suspicious, highest score first:** The London Prodigal, The Puritan Widow, A Yorkshire Tragedy, The Two Noble
+Kinsmen, Sir John Oldcastle, Thomas Lord Cromwell, The Merry Wives of Windsor, The Merry Devil of Edmonton and
+King Henry VIII. Seven of the nine are plays usually counted as apocryphal.
+
+| Success metric, fixed before any measurement | Result | Verdict |
+|---|---|---|
+| Labels are stable across the runs | 0 of 30 judged creations change label | pass |
+| The extracted profile matters, beyond the model's own idea of the author | mean distance 0.029 with it, 0.075 without; p = 6.3e-15 | pass |
+| At least 4 of 5 known collaborations are flagged | 1 of 5 | **fail** |
+
+Of the four validation checks two pass (a passage rewritten again gets the same score; labels hold without the foreign
+texts) and two fail: 6 of 8 reserved texts are classified correctly, and a passage of Marlowe put into a work raises
+its score without making it suspicious.
+
+**What it means.** The method ranks most whole works by other hands high, not all: it misses Marlowe and Bacon among the
+reserved texts, so "authentic" does not mean "by Shakespeare". It does not find a co-author's share within a play. The gap at the threshold is narrow, so the result reads best as a ranking with a clear top group.
+
+**Longer chunks and more runs.** At Prof. Volkovich's request all 49 were run again with chunks of 800 words
+and 20 runs. The same nine stay suspicious, and three join them at the edge of the threshold: Pericles, King
+Henry V and Arden of Feversham. From the seventh run on the list does not change. The stability metric fails
+there, because of one short poem (1 of 19 judged creations), and still only 1 of the 5 known collaborations is
+flagged.
+
+`python -m mmlsa report --run-id <run_id>` writes the report of any run: every score against the threshold, the
+suspicious set, the success metrics and the agreement with the published findings on the same corpus.
 
 ## Repository layout
 

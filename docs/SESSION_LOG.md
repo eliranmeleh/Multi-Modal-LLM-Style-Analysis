@@ -50,6 +50,84 @@ numbers in 7.6 changes (#105).
 
 ---
 
+## 2026-12-25 — A recorded check names the verdict it is expected to give (#46)
+
+**Done.** `recording.yaml` takes `expected_verdict`, `pass` unless it says `fail`, and `pytest tests/validation` checks that the
+replay gives it again. So the two checks that fail can be recorded, and a green test says the replay agrees, not that
+the check passed; the printed line says which. `docs/RUNBOOK.md`. One sentence in F-07 on King Henry VI Part 1.
+
+**Verified.** 1,062 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. The two checks replayed through
+`tests/validation` from the saved answers, with no call and no key: held-out 6 of 8 and mixture 0 of 3, and the tests
+pass with `expected_verdict: fail`; held-out marked `pass` fails and names both verdicts. With #105 merged in, the
+body of the book is 18 pages, under the 20 allowed.
+
+**Next.** The bundles themselves: each needs the answers of the baseline, about 8,200 files, so where they are kept is
+still to be decided (#46).
+
+---
+
+## 2026-12-25 — The book after Miron's review (#104)
+
+**Done.** `docs/book/PHASE_B_BOOK.md`: old spelling is told in the order it happened, expected from the files (Q27) and
+measured afterwards (#101); King Henry V's label is said to rest on one scene; 6.10 marks I52 as our reading. The
+guide's table says five borderline, not three. `docs/book/figures/draw.py` draws both figures. The 20 runs'
+directory has a `CHANGES.md`.
+
+**Verified.** The script gives the committed figures pixel for pixel. The body is 17 pages. 1,061 tests, 0 failures, 4
+skipped; `mypy` and `ruff` clean.
+
+**Next.** After #108: section 7.4, and the line numbers in 7.6.
+
+---
+
+## 2026-12-24 — The last two validation checks: mixture and held-out, both fail (#46)
+
+**Goal.** Measure the two checks that waited for clean texts (#69), and say what they change.
+
+**Done.**
+- Four live runs against the run of record, $2.48: the mixture as specified, the same with passages of 4,000 and 8,000
+  words, and the eight held-out texts. `docs/RESULTS.md` F-07 and F-27. Their small files are committed; the calls and
+  rewrites stay with the saved answers.
+- The conclusion "separates whole works by other hands" is now "ranks most whole works by other hands high, not all", in
+  the book, `README.md` and section 7.12 of the notebook. Section 7.15 of the notebook shows both checks.
+
+**Verified.** Both predictions were written on #46 before the first call. The held-out scores were recomputed from the saved
+deltas and agree.
+
+**Decided.** The verdicts are those of the rules fixed on 4 December (I46). The larger passages are reported beside them.
+
+**Surprised by.** The Spanish Tragedy is flagged only because its file is in old spelling. And one rewrite put back lines of
+Sonnet 29 that its chunk did not hold: the model knows them by heart.
+
+**Next.** A rule for recording a check that fails, so that `pytest tests/validation` can replay it (#46).
+
+---
+
+## 2026-12-24 — The book at 17 pages, and the results in the README (#104)
+
+**Goal.** Bring the book under the 20 pages the course allows, with the results up to the 20 runs.
+
+**Done.**
+- `docs/book/PHASE_B_BOOK.md`: chapters 4 to 7 and 9 rewritten, 11,797 words to 8,881. Chapter 7 holds the run of
+  record, the experiments on it, the 20 runs at 800 words (F-26), what raises a score without being style, and the
+  conclusions. Chapter 6 gives each decision as problem, decision and reason.
+- `docs/book/figures/`: every creation's score in both runs, and how the list settles as runs are added.
+- `README.md`: the "Results" part, which was a placeholder.
+- `docs/STATUS.md`: next actions.
+- The 20 runs published as the release `runs-800-words-2026-12-24`; `docs/REPRODUCIBILITY_GUIDE.md`, `README.md`, F-26 and
+  section 7.13 of the notebook point to it.
+
+**Verified.** The release's archive, unpacked into a fresh clone at `8a25ed8` with no key, prints `REPRODUCED byte for
+byte`; downloaded again without signing in, it has the same SHA-256. The body is 17 pages at A4, Times New Roman 12, line spacing 1.15, margins 2.54 cm, references not
+counted. The final count depends on the Word file. Both figures opened at full size.
+
+**Decided.** The run of record stays the main result of the book and the 20 runs stand beside it, until the
+supervisors choose.
+
+**Next.** The AI tools chapter, the links, and the held-out and mixture checks (#69).
+
+---
+
 ## 2026-12-24 — Part 7 of the notebook gets through in Colab (#109)
 
 **Goal.** Run all in Colab on Sunday 2026-12-27 without a cell that stops it.

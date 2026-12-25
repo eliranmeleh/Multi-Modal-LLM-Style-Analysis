@@ -1,0 +1,9 @@
+creation_id,title,expected,score,tau,label,borderline,unreliable,correct
+heldout_twelfth_night,Twelfth Night,authentic,0.045142654472268284,0.048660543355388525,authentic,True,False,True
+heldout_alls_well_that_ends_well,All's Well That Ends Well,authentic,0.038700487514489644,0.048660543355388525,authentic,True,False,True
+heldout_king_henry_iv_part_2,"King Henry IV, Part 2",authentic,0.033266284252710256,0.048660543355388525,authentic,False,False,True
+heldout_volpone,"Volpone; Or, The Fox",suspicious,0.05114853495549687,0.048660543355388525,suspicious,True,False,True
+heldout_the_spanish_tragedy,The Spanish Tragedie,suspicious,0.05735473510175574,0.048660543355388525,suspicious,True,False,True
+heldout_the_advancement_of_learning,The Advancement of Learning,suspicious,0.024388095245212352,0.048660543355388525,authentic,False,False,False
+heldout_the_jew_of_malta,The Jew of Malta,suspicious,0.03938016533497206,0.048660543355388525,authentic,True,False,False
+heldout_the_sonnets,The Sonnets,authentic,0.024955921902411513,0.048660543355388525,authentic,False,False,True

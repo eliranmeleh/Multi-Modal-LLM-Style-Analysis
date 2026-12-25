@@ -21,7 +21,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 | **LLM provider** | `gemini`, `openai` and `anthropic` implemented and registered, each behind its own optional extra. **Model of record `gemini-3.1-flash-lite`** (I44, a team decision of 2026-12-04). It is the provider default in `gemini.py` and pinned in the run configs since #67 (2026-12-16); `gemini-3.5-flash`, chosen in I28, no longer exists (`RESULTS.md` F-13). Swapping is one config key |
 | **API key present** | **yes**, Gemini, project `mmlsa-phase-b`: in `.env` on the first computer and in Colab Secrets as `GEMINI_API_KEY`; none on the second computer. **Billing is set up since 2026-11-24**: paid Tier 1, prepay with auto-reload off, so the key stops rather than charging when the balance runs out. Google Cloud credit claimed on the billing account covers the measured cost of the remaining project |
 | **Quota** | **paid Tier 1** since 2026-11-24, about 4,000 requests a minute and 4 million input tokens a minute for `gemini-3.1-flash-lite` (F-13). The free-tier figures it replaces are in F-12 and F-13. `configs/default.yaml` still asks for 4 per minute at concurrency 1; the notebook's `TIER = "paid"` raises that to 240 and 8. The offline backends are not throttled at all (`DECISIONS.md` I29) |
-| **Blocked on** | **Nothing technical.** The held-out and mixture checks can run since #69 is fixed (#88). The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
+| **Blocked on** | **Nothing technical.** The supervisors have not confirmed I42 to I47, and Q9, Q25, Q26, Q27 and Q28 wait for them |
 
 ## Milestone board
 
@@ -43,7 +43,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M11 | Stage 2, reproducibility and sensitivity | **measured 2026-12-16, acceptance waits for Q28.** Sweep `20261216T1848-c53f0f1b-s20260731-sensitivity`, $9.12: no label moves across five runs or across `P` from 200 to 600 (F-03, F-04), but 87.5 percent of chunks exceed the CV bound, which by Book A's rule means raise `M`; the variation comes from the runs' profiles (F-22), so we recommend `M` = 3. **2026-12-23, asked for at meeting 3:** `P` = 800 and `M` = 10 on all 49, run `20261223T2019-1b9c7c3b-s20260731-full`, $36.79: the same nine stay suspicious, three borderline creations join, success metric 1 fails on one short poem (F-24). **2026-12-24:** the same with `M` = 20, run `20261224T0913-0686a34e-s20260731-full`, $74.70 for all 20: the same 12, unchanged from the seventh run on (F-26). Runs 21 to 30, about $38, wait for a decision |
 | M12 | Stage 3, full corpus run | **done 2026-12-16.** Run `20261216T1757-ff6f0132-s20260731-full` on the corrected corpus, $11.29: `tau` 0.0487 (flagged, GMM agrees), 9 suspicious, metric 1 pass, metric 3 fail 1 of 5 (Q26), kappa 0.135 against the 2025 study (F-21, #60). The first run of 2026-12-15 (F-05) stays recorded, superseded |
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
-| M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). Mixture and held-out wait for #69. The replayed bundles (#46) are not yet recorded |
+| M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). **Mixture and held-out measured 2026-12-24, $2.48: both fail** (F-07, 0 of 3 flagged; F-27, 6 of 8), as we wrote on #46 before the first call. The replayed bundles (#46) are not yet recorded; `pytest tests/validation` fails on a check that fails, so a failing check needs a rule first |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
 | M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. Since run `20261224T1235-da895363-s20260731-metrics` `signal` leaves printed numbers out (#84, the update in F-25), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101) |
 | M17 | Iterative purification (optional) | not started |
@@ -92,15 +92,14 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Review and merge #60** (Miron): the repeated run of record, the control experiment, the
-   calibration check, the Stage 2 sweep and the noise check. Then #77, #79 (readable figures:
-   every creation named on its own row; the report redraws a finished run's figures from its tables)
-   and #80 (Part 7 shows the four experiments on the run, not only the run itself).
-2. **The results in `README.md`.** Appendix 1 is complete and the archive is published (release
-   `run-of-record-2026-12-16`, 2026-12-17), and Part 7 of the notebook fetches it from there when the
-   account's Drive has none (#76), so an examiner can run it with nothing set up.
+1. **Review and merge #103** (Miron), before the results are shown on Sunday 2026-12-27: until then the
+   notebook on `main` shows ten runs and not twenty. Both runs are published as releases,
+   `run-of-record-2026-12-16` and `runs-800-words-2026-12-24`, and Appendix 1 gives the values of both.
+2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
+   results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
+   at submission.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
-4. **#69, then the held-out and mixture checks** on the run of record, and the replayed bundles (#46).
+4. **The replayed bundles of the validation checks** (#46): decide how a check that fails is recorded.
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
    items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
 
@@ -120,7 +119,7 @@ In order. Keep this list short; three to five items.
 | **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
 | **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |
 | ~~The no-noise variant~~ | **done 2026-12-16** (F-08, $6.87; the noise check passes) | 2026-12-16 |
-| **The held-out and mixture checks** | #69, the texts cut to the works (Miron) | 2026-12-16 |
+| ~~The held-out and mixture checks~~ | **done 2026-12-24** (F-07, F-27; both fail) | 2026-12-16 |
 | **Two creations in old spelling: keep, modernise, or normalise** | next meeting; `docs/OPEN_QUESTIONS.md` Q27, agenda item S. Interim: kept as given (lands with #57) | 2026-12-15 |
 | **The supervisors' answers to agenda items A to K** | next meeting, **not yet scheduled**; `docs/MEETINGS.md` | 2026-11-21 |
 
