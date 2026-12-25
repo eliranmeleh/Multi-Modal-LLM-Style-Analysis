@@ -45,7 +45,7 @@ and at this commit:
 | Run id | `20261224T0913-0686a34e-s20260731-full` |
 | Code | commit `8a25ed804af267360293f3815be155227019c602`, clean tree |
 | Calls | 30,113, none failed. The 65 profile answers of runs 1 to 3 are the run of record's own, read from the cache; the rest were made for these runs |
-| Result | `tau` = 0.0533 (`otsu_exact`, bimodality flagged); 12 of the 49 creations suspicious, three of them borderline |
+| Result | `tau` = 0.0533 (`otsu_exact`, bimodality flagged); 12 of the 49 creations suspicious, five of them borderline |
 | Archive | `20261224T0913-0686a34e-s20260731-full.tar.gz`, 314,568,074 bytes, SHA-256 `6416c18503c09bef8dd9b9350d9fcfb489a3f90571d63a4df806672bc17bc2b3` |
 | Replay | tested from the archive in a fresh clone with no key: byte for byte, in about 2 minutes on a laptop |
 
@@ -176,6 +176,9 @@ made from the original run is committed in that folder, so the two can be compar
 The figures are redrawn from the run's `scores.csv` and `threshold.json` each time the report is
 written, so compare the tables; the images depend on the plotting library's version.
 Section 8 maps each part to the book.
+
+The two figures of the book are drawn from the committed run directories, with no archive and no key:
+`python docs/book/figures/draw.py`.
 
 ## 5. Path B: re-run live
 

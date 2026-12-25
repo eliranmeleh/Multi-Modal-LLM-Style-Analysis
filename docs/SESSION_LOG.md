@@ -21,6 +21,20 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-25 — The book after Miron's review (#104)
+
+**Done.** `docs/book/PHASE_B_BOOK.md`: old spelling is told in the order it happened, expected from the files (Q27) and
+measured afterwards (#101); King Henry V's label is said to rest on one scene; 6.10 marks I52 as our reading. The
+guide's table says five borderline, not three. `docs/book/figures/draw.py` draws both figures. The 20 runs'
+directory has a `CHANGES.md`.
+
+**Verified.** The script gives the committed figures pixel for pixel. The body is 17 pages. 1,061 tests, 0 failures, 4
+skipped; `mypy` and `ruff` clean.
+
+**Next.** After #108: section 7.4, and the line numbers in 7.6.
+
+---
+
 ## 2026-12-24 — The book at 17 pages, and the results in the README (#104)
 
 **Goal.** Bring the book under the 20 pages the course allows, with the results up to the 20 runs.

@@ -66,9 +66,10 @@ metric 3 fails), and agreement with the prior study is low (Cohen's kappa 0.135)
 chunks of 800 words keep the same nine and add three creations at the edge of the threshold; there the
 stability metric fails, by one short poem. The method
 therefore separates whole works by other hands, and does not find a co-author's share within a play. The
-gap at the threshold is narrow, so the result reads best as a ranking with a clear top group. Reading the
-rewrites showed that old spelling, a scene in French and moved passages also raise a score; none of them
-changes the nine. The run of record reproduces byte for byte from its recorded answers.
+gap at the threshold is narrow, so the result reads best as a ranking with a clear top group. Old
+spelling, as we expected from the files, and a scene in French and moved passages, which we found by
+reading the rewrites, also raise a score; none of them changes the nine.
+The run of record reproduces byte for byte from its recorded answers.
 
 ### 1.2 Background
 
@@ -383,7 +384,7 @@ first play of the input, and every play had been rewritten toward it. Nothing in
 showed this; only reading the profile did. We recorded the finding, added a check that stops such a run
 after Step 1, and measured a remedy, smaller extraction bins, on the same five plays (F-16). On 4
 December, with no meeting scheduled, we adopted the recorded proposals as team decisions (I42 to I47)
-and sent them to the supervisors for confirmation.
+and sent them to the supervisors for confirmation. No answer is recorded, so they stand as team decisions.
 
 ### 4.3 The paper's own corpus and the run of record (December)
 
@@ -495,16 +496,19 @@ and a declared cut can be checked by a reader where a guessed one could not.
 
 **6.10 Longer chunks and short works.** *Problem:* at 800 words seven works give fewer than 20 chunks,
 and A Lover's Complaint only four. *Decision:* a work that gives fewer than 20 chunks is chunked as if
-written out several times in a row, and no other work is repeated (I52). *Reason:* repeating all 49 would
+written out several times in a row, and no other work is repeated (I52); this is our reading of the
+request, still to be confirmed with Prof. Volkovich. *Reason:* repeating all 49 would
 double the cost for works that have enough chunks. The price is a new artifact: where one copy ends and
 the next begins the model sometimes moves text, which FWED reads as a large change (#94).
 
 **6.11 What an edition prints.** *Problem:* the supplied files of King Henry VI Part 1 and The Two Noble
 Kinsmen are in old spelling. A rewrite modernises "hee" to "he", which FWED counts as a function word
-that appeared (#101). *Decision:* keep the specified distance and the supplied texts, and report the
-scores with the old forms read as modern beside the measured ones. *Reason:* the suspicious creations do
-not change, but in the run of record King Henry VI Part 1 falls from rank 12 to 36: what looked like a
-co-authored play close to `tau` was its spelling.
+that appeared. We expected this from the files, before the run of record (Q27). *Decision:* keep the files,
+and report the scores with the old forms read as modern beside the measured ones. *Reason:* with modern
+copies the corpus would no longer be the prior study's files (I48), and a spelling table adds a step that
+Book A's distance does not have. *Measured afterwards* (#101): the suspicious creations do not change, but
+King Henry VI Part 1 falls from rank 12 to 36, so what looked like a co-authored play close to `tau` was its
+spelling. Q27 is still open with the supervisors.
 
 **6.12 Paying for calls.** *Problem:* the free tier could carry Stage 1 but not the corpus, and a Colab
 session that kept its answers on the runtime's own disk lost them, so they had to be bought again (F-13,
@@ -628,13 +632,13 @@ the supervisors choose, the run at 400 words stays the run of record.
 
 ### 7.6 What raises a score without being style
 
-Reading the chunks with the largest deltas showed four causes that are not an author's hand. None changes
-the nine creations of the run of record.
+Four causes raise a score and are not an author's hand. None changes the nine creations of the run of record.
+We expected old spelling from the files (Q27); the others showed when we read the chunks and compared distances.
 
 - **Moved text.** In 0.25 per cent of the chunks at 800 words the rewrite keeps the function words and
   changes the order of two passages. FWED compares sequences, so such a chunk scores up to 0.87 (#94).
 - **Another language.** King Henry V has a scene in French, which the model translates. Without that chunk
-  the play falls below `tau`, so we do not report it as suspicious.
+  the play falls below `tau`: its label rests on one scene.
 - **Old spelling.** King Henry VI Part 1 falls from rank 16 to 34 at 800 words once "hee" and similar forms are
   read as the modern word, and no label changes (Section 6.11).
 - **Printed line numbers.** They do not touch FWED, but raise two plays under a distance that reads every
@@ -647,7 +651,7 @@ the nine creations of the run of record.
 | Profile contamination: the profile is drawn from a corpus that may contain the texts sought | Stated limitation of the single-round method (Book A) |
 | Memorization of the corpus by the model | The model names the plays it is shown (F-14); measured by the control experiment (F-06) |
 | Answers that change over time | A byte-identical request changed its answer within three months (F-15), and 14 per cent of rewrites within minutes (F-08), so results are reproduced from recorded answers |
-| Uniform modernization inflating every delta | Not observed in general: the models archaize (F-11). Observed for the two files in old spelling (#101) |
+| Uniform modernization inflating every delta | Not observed in general: the models archaize (F-11). Observed for the two files in old spelling, as expected (Q27, #101) |
 | A profile that describes one creation | Observed (F-15); checked before Step 3, and removed by smaller extraction bins (F-16) |
 | Genre: poems against plays | Not separated: 49 scores share one threshold |
 | No clear gap between two groups | Observed in every run on the 49, so the labels near `tau` are reported as borderline |
@@ -663,9 +667,8 @@ the nine creations of the run of record.
    depends on the chunk length and the number of runs.
 4. **Agreement with the prior study is low** (kappa 0.24 at best). Both read the same files, so the
    editions are not the reason.
-5. **The failures that mattered gave plausible numbers.** A profile of one play, a scene in French, old
-   spelling and a moved passage were all found by reading what the model wrote; no check on the scores
-   named them.
+5. **The failures that mattered gave plausible numbers.** A profile of one play, a scene in French and a
+   moved passage were all found by reading what the model wrote; no check on the scores named them.
 6. **Reproducibility has to rest on recorded answers,** because a hosted model changes behind the same name.
 
 ## 8. Lessons learned
@@ -696,8 +699,9 @@ the nine creations of the run of record.
   have settled it sooner.
 - **Review the data before paying for a run.** The first run of record was made before the review of the
   corpus was finished, and had to be repeated.
-- **Ask whether an unexpected score is style at all.** Spelling, a scene in French and a moved passage each
-  raised a play's score, and each was found by reading its chunks (Section 7.6).
+- **Ask whether an unexpected score is style at all.** A scene in French and a moved passage each raised
+  a play's score, and we found them by reading its chunks. Old spelling did too, and there reading the files
+  first told us what to expect (Section 7.6).
 - **Treat the provider as changing.** Pin models, measure capabilities instead of trusting
   documentation, and keep saved answers on durable storage from the first call.
 - **Check CI, not only the local run.** Five milestones were reported done on a red CI because the two
