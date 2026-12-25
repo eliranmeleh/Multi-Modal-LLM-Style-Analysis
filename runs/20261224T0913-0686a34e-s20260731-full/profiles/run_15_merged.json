@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a consistent oscillation between blank verse (unrhymed iambic pentameter) for noble or serious discourse and prose for comedic or lower-class scenes. It is highly performative and rhetorical, relying on devices such as antithesis, chiasmus, apostrophe, and wordplay to heighten dramatic tension and intellectual depth.",
+    "pronouns": "Usage follows strict Early Modern conventions, maintaining a clear distinction between the formal/plural 'you/your' and the informal/singular 'thou/thee/thy/thine'. This distinction is highly functional, signaling social hierarchy, intimacy, contempt, or shifts in power dynamics. First-person pronouns ('I', 'my') are frequently employed to emphasize internal conflict and individual assertion in soliloquies.",
+    "punctuation": "Punctuation is functional and prosodic rather than strictly grammatical, serving primarily to guide the actor's breath, rhythm, and rhetorical emphasis. Commas are used liberally to mark caesurae, while colons and semicolons are employed to link related independent clauses and manage the logical flow of arguments. Dashes are frequently used to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The syntax is predominantly complex, featuring long, periodic sentences with multiple subordinate clauses, frequent inversion (anastrophe/hyperbaton), and enjambment. While verse passages are often balanced and rhetorical, prose sections—typically reserved for lower-class characters or informal banter—are characterized by shorter, more fragmented, and direct sentence structures.",
+    "verb_forms": "The text consistently employs archaic verb inflections, notably the second-person singular '-st' (e.g., 'hast', 'art') and the third-person singular '-th' (e.g., 'doth', 'hath'). Subjunctive moods are common for hypothetical or future-oriented statements. Contractions (e.g., 'tis', 'o'er') are frequently used to maintain the rhythmic requirements of the meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a blend of elevated, Latinate, and classical terminology alongside earthy, colloquial, and sometimes vulgar slang. There is a pervasive use of metaphorical imagery—often drawing from nature, the body, and warfare—and a frequent reliance on classical allusions. While some sections lean toward courtly or legalistic discourse, others utilize rustic or bawdy idioms to distinguish social classes."
+  },
+  "free_text": "",
+  "structured": true
+}

@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a consistent oscillation between blank verse (iambic pentameter) for elevated speech and prose for lower-class characters or comedic relief. It is highly performative, relying on soliloquies, asides, and rhetorical artifice to establish character interiority and social friction.",
+    "pronouns": "Usage follows a strict social hierarchy: 'thou/thee/thy' is used for intimacy, contempt, or addressing social inferiors, while 'you/ye/your' is reserved for formal address, superiors, or plural groups. First-person singular pronouns are dominant in soliloquies to express internal conflict, while the royal 'we' is used by authority figures.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, serving to guide the actor's breath, caesurae, and cadence. Commas are used to mark pauses, while colons and semicolons connect related independent clauses. Dashes are frequently employed to indicate interruptions or shifts in thought.",
+    "sentence_structure": "The structure oscillates between complex, periodic sentences in verse—often featuring inversion, enjambment, and multiple subordinate clauses—and short, punchy, or fragmented sentences in prose. Rhetorical devices such as antithesis, parallelism, and stichomythia are common to drive dramatic tension.",
+    "verb_forms": "The text employs standard Early Modern English inflections, notably the third-person singular '-th' (e.g., 'hath', 'doth') and the second-person singular '-st' (e.g., 'thou hast'). Subjunctive moods are frequent for hypothetical states, and contractions (e.g., 'tis', 'o'er') are used to maintain rhythmic meter.",
+    "vocabulary": "The lexicon is consistently Early Modern English, characterized by a high density of Latinate roots, archaic terminology, and classical allusions. There is a pervasive contrast between elevated, metaphorical, and poetic diction used by noble characters and colloquial, earthy, or bawdy slang used by commoners. Compound adjectives and specialized jargon related to law, nature, and the body are frequent."
+  },
+  "free_text": "",
+  "structured": true
+}

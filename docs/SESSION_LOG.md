@@ -21,6 +21,32 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — Part 7 of the notebook gets through in Colab (#109)
+
+**Goal.** Run all in Colab on Sunday 2026-12-27 without a cell that stops it.
+
+**Done.**
+- `src/mmlsa/pipeline/score.py`: the length-weighted mean is added from left to right, not with `sum()`, which
+  rounds in another way since Python 3.12.
+- Notebook, Part 7: on Python 3.12 and later the replay runs the newest code, not the run's own commit. If a
+  file still differs, the cell says so and the rest of the part is shown.
+- `docs/RESULTS.md` F-19 and `docs/REPRODUCIBILITY_GUIDE.md` 4.2 say what holds on which version.
+
+**Verified.** Under its own code on Python 3.13.5 the run of record gives `scores.csv DIFFERENT`, as in Colab. With
+the fix it is `REPRODUCED byte for byte` on 3.11.15 and 3.13.5, and so are the 20 runs of F-26 on 3.13.5. The new test
+fails before the change on 3.13 and passes after it. Every test file: 1,062 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. The
+whole notebook on both versions, no key, live calls off: no cell fails. The same in Colab itself, Python 3.13.18, run there
+from the branch without the Drive step: 39 code cells, no error, `REPRODUCED byte for byte`.
+
+**Decided.** Nothing about the method. No label, score or threshold changes.
+
+**Surprised by.** CI ran on Python 3.13 all along and was green: no test compared a run made on one version with a
+replay on another.
+
+**Next.** What the book says about "byte for byte" follows in #105.
+
+---
+
 ## 2026-12-24 (later) — `signal` leaves printed numbers out, and Q27 gets its numbers
 
 **Goal.** Two things agreed on GitHub today: `signal` should not count a printed line number (#84), and
@@ -49,6 +75,34 @@ question before computing it. The printed line numbers, by contrast, are in no d
 2026-12-23.
 
 **Next.** #107, the rescoring without speaker labels and stage directions.
+
+---
+
+## 2026-12-24 — Twenty runs at 800 words, and their place in the notebook (#84)
+
+**Goal.** Extend the ten runs of F-24 toward the 30 Prof. Volkovich named, and see whether the list still moves.
+
+**Done.**
+- Run `20261224T0913-0686a34e-s20260731-full`, `P` = 800, `M` = 20: 30,113 calls, none failed, $74.70 for all
+  20. `docs/RESULTS.md` F-26; its small artifacts and report are committed. The committed configuration has the
+  cache folder as `cache`; the run was started with the folder's full path on our computer.
+- Every score again with old spelling read as modern, beside the measured one (#101).
+- `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`, section 7.13: the 20 runs, with a picture of how the list
+  settles in place of the table.
+- `src/mmlsa/reporting/plots.py`: with more than eight runs the run chart draws every run with the same dot. It
+  had eight shapes, so with 20 runs one shape stood for up to three of them.
+
+**Verified.** Every test file: 1,061 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. Runs 1 to 10 give
+F-24's scores to the last digit. The whole notebook, on Windows, no key, live calls off: no cell fails, and Part 7
+ends with `REPRODUCED byte for byte`. The run chart of the run of record is byte for byte what the old code
+draws. Not run in Colab itself.
+
+**Decided.** Nothing about the method. F-21 stays the run of record until the supervisors choose.
+
+**Surprised by.** A Lover's Complaint is above `tau` in exactly the five runs where the model moved text in one and the
+same chunk, and in no other. And Areopagitica, by Milton, scores lower than all 49.
+
+**Next.** Show it on Sunday 2026-12-27. Runs 21 to 30, about $38, once it is clear who pays.
 
 ---
 

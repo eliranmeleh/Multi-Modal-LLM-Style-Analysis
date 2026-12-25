@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is highly performative and theatrical, characterized by a consistent oscillation between verse and prose to delineate social status or mental state. Key features include the use of soliloquies and asides for psychological interiority, a reliance on rhetorical artifice, and the integration of stage directions and metatheatrical elements.",
+    "pronouns": "The usage strictly follows Early Modern English conventions, maintaining a clear distinction between the formal/plural 'you'/'your' and the informal/singular 'thou'/'thee'/'thy'/'thine'. Pronoun choice is highly sensitive to social hierarchy, intimacy, and power dynamics, with characters frequently shifting between forms to signal changes in emotional distance or authority.",
+    "punctuation": "Punctuation is sparse and functional, serving primarily to guide rhetorical delivery, prosodic pacing, and breath groups rather than modern grammatical rules. Commas are used to mark caesurae, while colons and semicolons are employed to connect related independent clauses and manage the logical flow of arguments.",
+    "sentence_structure": "The structure is dominated by a contrast between blank verse (iambic pentameter) and prose. Verse passages typically feature complex, periodic sentences with frequent enjambment, inversion (anastrophe/hyperbaton), and subordination. Prose passages are generally more direct, fragmented, and conversational, though both modes rely heavily on rhetorical devices such as antithesis, parallelism, and chiasmus.",
+    "verb_forms": "The texts consistently employ archaic verb inflections, specifically the third-person singular '-th' (e.g., 'doth', 'hath') and the second-person singular '-st' (e.g., 'thou hast', 'thou art'). The subjunctive mood is frequently used for hypothetical or future-oriented statements, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The vocabulary is consistently Early Modern English, characterized by a blend of elevated, Latinate, and classical terminology alongside earthy, colloquial, and often bawdy slang. There is a pervasive use of metaphorical imagery, particularly concerning nature, the body, and political or legal structures, with frequent classical allusions."
+  },
+  "free_text": "",
+  "structured": true
+}

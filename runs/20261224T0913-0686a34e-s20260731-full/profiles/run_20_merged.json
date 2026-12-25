@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "other": "The work is defined by a consistent oscillation between blank verse (unrhymed iambic pentameter) for elevated or serious discourse and prose for informal or comedic scenes. The style is highly performative and rhetorical, relying on devices such as antithesis, parallelism, chiasmus, and wordplay to heighten dramatic tension and intellectual impact.",
+    "pronouns": "The system is strictly hierarchical and consistent with Early Modern conventions. The distinction between the formal 'you/your' (used for social superiors, plural address, or distance) and the informal 'thou/thee/thy/thine' (used for intimacy, contempt, or addressing social inferiors) is a primary tool for signaling power dynamics and emotional shifts.",
+    "punctuation": "Punctuation is functional and rhythmic rather than strictly grammatical, serving primarily to guide the actor's breath, cadence, and rhetorical emphasis. Commas are used to mark caesurae, while colons and semicolons are employed to link related independent clauses and build logical arguments. Dashes are frequently used to indicate interruptions, asides, or shifts in thought.",
+    "sentence_structure": "The syntax is predominantly complex and periodic, often utilizing inversion (anastrophe) and hyperbaton to accommodate iambic pentameter. While verse passages are characterized by multi-clausal, enjambed, and rhetorical structures, prose sections—often reserved for lower-class characters or comedic relief—tend to be shorter, more paratactic, and conversational.",
+    "verb_forms": "The text utilizes standard Early Modern English inflections, most notably the third-person singular '-eth' (e.g., 'doth', 'hath') and the second-person singular '-est' (e.g., 'thou art', 'thou hast'). The subjunctive mood is frequently employed for hypothetical or conditional statements, and contractions are common to maintain the rhythmic requirements of the verse.",
+    "vocabulary": "The lexicon is consistently Early Modern, characterized by a high density of Latinate, archaic, and elevated terminology alongside earthy, colloquial, and sometimes vulgar expressions. There is a pervasive use of classical allusions, compound adjectives, and metaphorical imagery—often drawn from nature, the body, law, and warfare—to convey philosophical or emotional depth."
+  },
+  "free_text": "",
+  "structured": true
+}

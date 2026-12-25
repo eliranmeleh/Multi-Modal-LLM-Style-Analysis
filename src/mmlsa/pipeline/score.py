@@ -88,6 +88,18 @@ class CreationScore:
         return self.score is not None
 
 
+def _weighted_total(deltas: list[ChunkDelta]) -> float:
+    """The sum of delta times words, added from left to right.
+
+    Not ``sum()``: since Python 3.12 it corrects its rounding, so the last digit would depend on the
+    Python version and a replay would not match a run made on 3.11 (#109).
+    """
+    total = 0.0
+    for d in deltas:
+        total += d.delta * d.n_words
+    return total
+
+
 def aggregate_run(
     creation_id: str,
     run: int,
@@ -104,9 +116,7 @@ def aggregate_run(
     mean_delta = statistics.fmean(d.delta for d in used) if used else None
 
     total_words = sum(d.n_words for d in used)
-    length_weighted = (
-        sum(d.delta * d.n_words for d in used) / total_words if used and total_words else None
-    )
+    length_weighted = _weighted_total(used) / total_words if used and total_words else None
 
     return RunScore(
         creation_id=creation_id,

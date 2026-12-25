@@ -1,0 +1,203 @@
+{
+  "bins": [
+    {
+      "creation_ids": [
+        "the_merry_wives_of_windsor",
+        "the_tragedy_of_hamlet"
+      ],
+      "index": 0,
+      "n_creations": 2,
+      "tokens": 74396
+    },
+    {
+      "creation_ids": [
+        "king_henry_viii",
+        "king_richard_iii"
+      ],
+      "index": 1,
+      "n_creations": 2,
+      "tokens": 75907
+    },
+    {
+      "creation_ids": [
+        "locrine_mucedorus",
+        "the_winters_tale"
+      ],
+      "index": 2,
+      "n_creations": 2,
+      "tokens": 75552
+    },
+    {
+      "creation_ids": [
+        "king_henry_vi_part_2",
+        "the_tragedy_of_coriolanus"
+      ],
+      "index": 3,
+      "n_creations": 2,
+      "tokens": 75183
+    },
+    {
+      "creation_ids": [
+        "cymbeline",
+        "the_history_of_troilus_and_cressida"
+      ],
+      "index": 4,
+      "n_creations": 2,
+      "tokens": 75688
+    },
+    {
+      "creation_ids": [
+        "the_tragedy_of_king_lear",
+        "the_tragedy_of_othello"
+      ],
+      "index": 5,
+      "n_creations": 2,
+      "tokens": 74512
+    },
+    {
+      "creation_ids": [
+        "a_lovers_complaint",
+        "king_henry_v",
+        "the_tragedy_of_antony_and_cleopatra"
+      ],
+      "index": 6,
+      "n_creations": 3,
+      "tokens": 75661
+    },
+    {
+      "creation_ids": [
+        "king_henry_iv_part_1",
+        "king_henry_vi_part_3"
+      ],
+      "index": 7,
+      "n_creations": 2,
+      "tokens": 69158
+    },
+    {
+      "creation_ids": [
+        "the_tragedy_of_romeo_and_juliet",
+        "the_two_noble_kinsmen"
+      ],
+      "index": 8,
+      "n_creations": 2,
+      "tokens": 68677
+    },
+    {
+      "creation_ids": [
+        "king_richard_ii",
+        "sir_john_oldcastle",
+        "venus_and_adonis"
+      ],
+      "index": 9,
+      "n_creations": 3,
+      "tokens": 75602
+    },
+    {
+      "creation_ids": [
+        "a_yorkshire_tragedy",
+        "loves_labours_lost",
+        "measure_for_measure"
+      ],
+      "index": 10,
+      "n_creations": 3,
+      "tokens": 69950
+    },
+    {
+      "creation_ids": [
+        "as_you_like_it",
+        "much_ado_about_nothing"
+      ],
+      "index": 11,
+      "n_creations": 2,
+      "tokens": 60793
+    },
+    {
+      "creation_ids": [
+        "king_henry_vi_part_1",
+        "merchant_of_venice"
+      ],
+      "index": 12,
+      "n_creations": 2,
+      "tokens": 59721
+    },
+    {
+      "creation_ids": [
+        "fair_em",
+        "king_john",
+        "the_taming_of_the_shrew"
+      ],
+      "index": 13,
+      "n_creations": 3,
+      "tokens": 75920
+    },
+    {
+      "creation_ids": [
+        "arden_of_feversham",
+        "the_merry_devil_of_edmonton",
+        "the_tragedy_of_titus_andronicus"
+      ],
+      "index": 14,
+      "n_creations": 3,
+      "tokens": 74324
+    },
+    {
+      "creation_ids": [
+        "king_edward_iii",
+        "sir_thomas_more"
+      ],
+      "index": 15,
+      "n_creations": 2,
+      "tokens": 56824
+    },
+    {
+      "creation_ids": [
+        "the_life_and_death_of_lord_cromwell",
+        "the_puritan_widow",
+        "the_tragedy_of_julius_caesar"
+      ],
+      "index": 16,
+      "n_creations": 3,
+      "tokens": 75185
+    },
+    {
+      "creation_ids": [
+        "a_midsummer_nights_dream",
+        "pericles",
+        "the_life_of_timon_of_athens"
+      ],
+      "index": 17,
+      "n_creations": 3,
+      "tokens": 75812
+    },
+    {
+      "creation_ids": [
+        "noise_woman_is_a_weathercock",
+        "the_tragedy_of_macbeth",
+        "the_two_gentlemen_of_verona"
+      ],
+      "index": 18,
+      "n_creations": 3,
+      "tokens": 72922
+    },
+    {
+      "creation_ids": [
+        "the_comedy_of_errors",
+        "the_london_prodigal",
+        "the_tempest"
+      ],
+      "index": 19,
+      "n_creations": 3,
+      "tokens": 68044
+    },
+    {
+      "creation_ids": [
+        "the_rape_of_lucrece"
+      ],
+      "index": 20,
+      "n_creations": 1,
+      "tokens": 20277
+    }
+  ],
+  "n_calls": 21,
+  "total_tokens": 1450108
+}
