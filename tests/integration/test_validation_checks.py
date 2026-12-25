@@ -226,6 +226,33 @@ def test_a_recorded_noise_check_replays(tmp_path: Path, monkeypatch, config, bas
     assert replay.replay_check("noise", tmp_path / "replay", monkeypatch).measured == live.measured
 
 
+def test_a_recorded_check_must_replay_to_the_verdict_it_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config, baseline
+) -> None:
+    """A check that failed is recorded as failed, and any other verdict fails the test (#46)."""
+    live = validation.run_heldout(config, baseline, progress=False)
+    record(tmp_path, "heldout", {"baseline": baseline})
+    monkeypatch.setattr(replay, "RECORDED", tmp_path / "recorded")
+    recording_file = tmp_path / "recorded" / "heldout" / "recording.yaml"
+    recording = yaml.safe_load(recording_file.read_text(encoding="utf-8"))
+    other = {"pass": "fail", "fail": "pass"}[live.verdict]
+
+    def expect(verdict: str) -> None:
+        recording_file.write_text(
+            yaml.safe_dump({**recording, "expected_verdict": verdict}), encoding="utf-8"
+        )
+
+    assert replay.expected_verdict("heldout") == "pass"
+    expect(live.verdict)
+    replay.assert_recorded_verdict("heldout", tmp_path / "same", monkeypatch)
+    expect(other)
+    with pytest.raises(AssertionError, match=f"recorded as '{other}'"):
+        replay.assert_recorded_verdict("heldout", tmp_path / "other", monkeypatch)
+    expect("maybe")
+    with pytest.raises(ValueError, match="maybe"):
+        replay.expected_verdict("heldout")
+
+
 # ------------------------------------------------------------------- a minimum number of chunks (#86)
 
 

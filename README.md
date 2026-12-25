@@ -153,8 +153,12 @@ King Henry VIII. Seven of the nine are plays usually counted as apocryphal.
 | The extracted profile matters, beyond the model's own idea of the author | mean distance 0.029 with it, 0.075 without; p = 6.3e-15 | pass |
 | At least 4 of 5 known collaborations are flagged | 1 of 5 | **fail** |
 
-**What it means.** The method separates whole works by other hands. It does not find a co-author's share within a
-play. The gap at the threshold is narrow, so the result reads best as a ranking with a clear top group.
+Of the four validation checks two pass (a passage rewritten again gets the same score; labels hold without the foreign
+texts) and two fail: 6 of 8 reserved texts are classified correctly, and a passage of Marlowe put into a work raises
+its score without making it suspicious.
+
+**What it means.** The method ranks most whole works by other hands high, not all: it misses Marlowe and Bacon among the
+reserved texts, so "authentic" does not mean "by Shakespeare". It does not find a co-author's share within a play. The gap at the threshold is narrow, so the result reads best as a ranking with a clear top group.
 
 **Longer chunks and more runs.** At Prof. Volkovich's request all 49 were run again with chunks of 800 words
 and 20 runs. The same nine stay suspicious, and three join them at the edge of the threshold: Pericles, King

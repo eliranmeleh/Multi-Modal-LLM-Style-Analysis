@@ -64,8 +64,10 @@ extracted profile changes a chunk far less than rewriting toward the model's own
 (success metric 2 passes, p = 6.3e-15). Only one of the five consensus collaborations is flagged (success
 metric 3 fails), and agreement with the prior study is low (Cohen's kappa 0.135). Twenty further runs with
 chunks of 800 words keep the same nine and add three creations at the edge of the threshold; there the
-stability metric fails, by one short poem. The method
-therefore separates whole works by other hands, and does not find a co-author's share within a play. The
+stability metric fails, by one short poem. Of the four validation checks, calibration and noise robustness pass and
+the other two fail: six of eight reserved texts are classified correctly, and passages of Marlowe spliced into a work
+raise its score without making it suspicious. The method therefore ranks most whole works by other hands high,
+not all, and does not find a co-author's share within a play. The
 gap at the threshold is narrow, so the result reads best as a ranking with a clear top group. Old
 spelling, as we expected from the files, and a scene in French and moved passages, which we found by
 reading the rewrites, also raise a score; none of them changes the nine.
@@ -169,7 +171,7 @@ configuration file and a command, and every reported number comes from a saved r
 | 3. Full corpus, all 49 | E4 | Which creations are suspicious? | Success metric 3; agreement with the prior study | Measured (7.3, 7.5) |
 | 4. Purification (optional) | | Only if `tau` is unstable | | Not started |
 | 5. Control: profile against "in the author's style" | E5 | Does the profile matter, or only the model's memory? | Success metric 2 | Measured (7.4) |
-| Validation checks (Book A 4.9) | E6 | Calibration, noise, held-out texts, synthetic mixture | The conditions of Book A 4.9 | The first two measured (7.4), two open |
+| Validation checks (Book A 4.9) | E6 | Calibration, noise, held-out texts, synthetic mixture | The conditions of Book A 4.9 | Measured (7.4) |
 | Comparisons | E7 | Which distance and classifier separate best? | Reported side by side | Measured (7.4) |
 
 Book A presents FWED and Otsu's method as one option among several, the "multi-modal" view of style in
@@ -186,8 +188,7 @@ as prominently as positive ones, and nothing is tuned toward agreement with the 
   replay (Appendix 1).
 
 Potential applications are screening any body of texts attributed to one author for creations by
-other hands, locating a foreign passage through its per-chunk distances (which the synthetic mixture
-check tests), and teaching stylometry with a measure that needs no machine-learning background.
+other hands, as a ranking to be read by an expert, and teaching stylometry with a measure that needs no machine-learning background.
 
 ## 3. The implemented solution
 
@@ -320,7 +321,7 @@ Every experiment command prints its planned calls and tokens and makes no call w
   stability and `P`-sweep tables, and a recommended `M`.
 - `experiment calibration | mixture | heldout | noise` (M14): the four checks, reusing a finished run's
   profiles and `tau`. The mixture check replaces 800 consecutive words in three authentic creations
-  with Marlowe; the held-out check scores seven reserved texts, three Shakespeare plays outside the 49
+  with Marlowe; the held-out check scores eight reserved texts, four works by Shakespeare outside the 49
   and four works by Jonson, Kyd, Marlowe and Bacon; the noise check compares runs with and without
   noise. `pytest tests/validation -q` replays every recorded check in one command, as Book A promises.
 - `report`, `release`, `reproduce` (M15): the final report, judged against consensus cases and prior
@@ -362,7 +363,7 @@ and counts as done only when it passes, in CI as well as locally.
 | M10 | Stage 1, proof of concept | Three pilots (F-15 to F-17) |
 | M11 | Stage 2, stability and `P` sweep | Measured (F-03, F-04); extended to 800 words and 20 runs (F-24, F-26) |
 | M12 | Stage 3, full corpus | The run of record, 16 December (F-21) |
-| M13, M14 | Control experiment; four validation checks | Control, calibration and noise pass (F-06, F-22, F-08); held-out and mixture built, not yet run (#69) |
+| M13, M14 | Control experiment; four validation checks | Control, calibration and noise pass (F-06, F-22, F-08); held-out and mixture fail (F-27, F-07) |
 | M15 | Report, release, reproduce | The run of record reproduces byte for byte (F-19) |
 | M16, M17 | Distances and classifiers; purification (only if `tau` is unstable) | M16 measured (F-25); M17 not started |
 
@@ -597,6 +598,8 @@ left, the 20 runs at 800 words on the right (Section 7.5). Filled dots are suspi
 | Does the profile matter, or only the model's memory? | 300 chunks rewritten twice: mean delta 0.0292 under the profile, 0.0750 under "write like the author". Paired difference -0.0458 (95% CI -0.0567 to -0.0348), two-sided p = 6.3e-15, `d_z` = -0.47. **Success metric 2: pass** | F-06 |
 | Does the model repeat itself? | 100 chunks rewritten five times under one profile: 99 vary by at most 0.15 (90 required). **Pass** | F-22 |
 | Do labels hold without noise? | None of the 34 non-borderline creations changes label. **Pass.** The median spread between runs falls from 0.0111 to 0.0019, so the noise text causes most of it | F-08 |
+| Are texts the profile never saw labelled correctly? | 6 of 8 reserved texts. All four by Shakespeare are authentic. Volpone is flagged (+5%), The Spanish Tragedy too, but only by its old spelling (without it -13%). The Jew of Malta (-19%) and Bacon's Advancement of Learning (-50%) are missed. **Fail** | F-27 |
+| Does a foreign passage show inside a work? | 800 words of Marlowe in three works: none rises above `tau`, and the highest chunk is at the passage in 1 of 3. **Fail.** With 800 to 8,000 words Marlowe's chunks score higher than the rest in 8 of 9 texts, and below `tau` in all | F-07 |
 | Do labels depend on `P` or `M`? | On five plays, no label moves across `P` from 200 to 600 or across five runs. Scores fall as chunks grow, so they compare only at one `P` | F-03, F-04 |
 | Would another distance or classifier do better? | 25 pairs, five distances by five classifiers. None separates the scores better than FWED by more than 0.0014, none finds more than 2 of the 5 consensus cases, and five of the nine are suspicious under all 25 | F-25 |
 | Can the run be reproduced? | From a clean checkout and the archived answers, with no key, `scores.csv` and `threshold.json` come out byte for byte | F-19 |
@@ -649,7 +652,7 @@ We expected old spelling from the files (Q27); the others showed when we read th
 | Threat | Status |
 |---|---|
 | Profile contamination: the profile is drawn from a corpus that may contain the texts sought | Stated limitation of the single-round method (Book A) |
-| Memorization of the corpus by the model | The model names the plays it is shown (F-14); measured by the control experiment (F-06) |
+| Memorization of the corpus by the model | The model names the plays it is shown (F-14) and once put back lines of a sonnet that its chunk did not hold (F-27); measured by the control experiment (F-06) |
 | Answers that change over time | A byte-identical request changed its answer within three months (F-15), and 14 per cent of rewrites within minutes (F-08), so results are reproduced from recorded answers |
 | Uniform modernization inflating every delta | Not observed in general: the models archaize (F-11). Observed for the two files in old spelling, as expected (Q27, #101) |
 | A profile that describes one creation | Observed (F-15); checked before Step 3, and removed by smaller extraction bins (F-16) |
@@ -658,9 +661,10 @@ We expected old spelling from the files (Q27); the others showed when we read th
 
 ### 7.8 Conclusions
 
-1. **The method separates whole works by other hands.** The top of the ranking is mostly apocryphal plays, and
+1. **The method ranks most whole works by other hands high, not all.** The top of the ranking is mostly apocryphal plays, and
    it holds after a correction of the corpus, at two chunk lengths, over 20 runs and under 25 ways of
-   measuring. The distance it measures is to the extracted profile, not to the model's memory of the author.
+   measuring. Of the reserved texts it misses Marlowe and Bacon, so "authentic" does not mean "by Shakespeare".
+   The distance it measures is to the extracted profile, not to the model's memory of the author.
 2. **It does not find shared authorship within a play.** Success metric 3 fails in every configuration we
    tried: at most 2 of the 5 consensus collaborations, and only by an edition's spelling in the second case.
 3. **It is best read as a ranking with a clear top group.** The gap at `tau` is narrow, so a label near it
@@ -722,11 +726,11 @@ Book A words metric 1 as "at least 40 of 49", although only six named creations 
 the run of record meets both.
 
 Of the four validation checks of Book A 4.9, calibration (F-22) and noise robustness (F-08) are measured and
-pass. The held-out and mixture checks are built but not yet measured.
-<TBD: their verdicts, or the reason they were left out (#69).>
+pass. Held-out generalization (F-27, 6 of 8 texts, 8 required) and the synthetic mixture (F-07, 0 of 3 works flagged) fail.
+We wrote down that we expected both to fail before the first call.
 
 **Was the goal met?** The pipeline is unsupervised, zero-shot, readable down to the changed words and
-reproducible byte for byte, and it separates whole works by other hands from the rest of the corpus. It does
+reproducible byte for byte, and it puts most whole works by other hands at the top of the ranking. It does
 not do what metric 3 asked of it, to mark a play as suspicious because another author wrote part of it.
 
 ## 10. Use of AI tools

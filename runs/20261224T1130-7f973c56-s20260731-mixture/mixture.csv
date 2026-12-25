@@ -1,0 +1,4 @@
+creation_id,target,source,score_before,score_after,tau,label,borderline,flagged,splice_chunks,peak_chunk,peak_located,passed
+the_tragedy_of_romeo_and_juliet__mixture_doctor_faustus,the_tragedy_of_romeo_and_juliet,mixture_doctor_faustus,0.01566890761857016,0.01801373612934871,0.048660543355388525,authentic,False,False,2-12,54,False,False
+the_rape_of_lucrece__mixture_edward_ii,the_rape_of_lucrece,mixture_edward_ii,0.01746382869165011,0.02195006144006938,0.048660543355388525,authentic,False,False,9-19,19,True,False
+the_tragedy_of_titus_andronicus__mixture_tamburlaine,the_tragedy_of_titus_andronicus,mixture_tamburlaine,0.01866419090330283,0.01738743905080233,0.048660543355388525,authentic,False,False,20-30,6,False,False

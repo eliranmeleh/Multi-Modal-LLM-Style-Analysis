@@ -305,7 +305,8 @@ to each one that calls the model.
 | Success metric 3: consensus cases | `report --run-id RECORD` | report section "Success metric 3" | `RECORD` | fail, 1 of 5 (F-21, Q26) |
 | Agreement with the prior study | `report --run-id RECORD` | report section and `prior_agreement.csv` | `RECORD` | kappa 0.135 (F-21) |
 | Calibration check | `experiment calibration --config configs/full.yaml --baseline RECORD --yes` | `calibration.json`, `summary.md` | `20261216T1841-ff6f0132-s20260731-calibration` | pass, 99 of 100 chunks (F-22) |
-| Mixture and held-out checks | `experiment mixture\|heldout --config configs/full.yaml --baseline RECORD --yes` | `<check>.json`, `summary.md` | not yet run | wait for #69 |
+| Mixture check | `experiment mixture --config configs/full.yaml --baseline RECORD --yes`; the larger passages add `--set experiment.mixture.splice_words=4000` or `8000` | `mixture.json`, `mixture_chunks.csv`, `summary.md` | `20261224T1129-f08a83cc-s20260731-mixture`; `20261224T1130-7f973c56-s20260731-mixture`, `20261224T1131-8c18ac5c-s20260731-mixture` | fail, 0 of 3 flagged, 1 of 3 located (F-07) |
+| Held-out check | `experiment heldout --config configs/full.yaml --baseline RECORD --yes` | `heldout.json`, `summary.md` | `20261224T1130-f08a83cc-s20260731-heldout` | fail, 6 of 8 (F-27) |
 | Noise robustness | `run --config configs/full.yaml --set noise.enabled=false`, then `experiment noise --config configs/full.yaml --with-noise RECORD --without-noise 20261216T1943-8a6766d3-s20260731-full` | `noise.json`, `summary.md` | `20261216T1943-8a6766d3-s20260731-full`, `20261216T2008-167df6c8-s20260731-noise` | pass, 0 of 34 labels change (F-08) |
 
 Every experiment command prints its plan (calls and tokens) and stops unless `--yes` is given.

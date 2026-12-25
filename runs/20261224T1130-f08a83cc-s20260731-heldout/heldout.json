@@ -1,0 +1,16 @@
+{
+  "baseline": "20261216T1757-ff6f0132-s20260731-full",
+  "check": "heldout",
+  "condition": "every held-out text is classified as its expected_label",
+  "details": {
+    "n_borderline": 5,
+    "n_correct": 6,
+    "n_texts": 8,
+    "tau": 0.048660543355388525
+  },
+  "measured": "6 of 8 held-out texts classified as expected",
+  "reason": "At least one reserved text was misclassified; see heldout.csv.",
+  "run_dir": "runs/20261224T1130-f08a83cc-s20260731-heldout",
+  "run_id": "20261224T1130-f08a83cc-s20260731-heldout",
+  "verdict": "fail"
+}

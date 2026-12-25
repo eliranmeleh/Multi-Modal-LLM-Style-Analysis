@@ -6,9 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from tests.validation.conftest import replay_check
+from tests.validation.conftest import assert_recorded_verdict
 
 
 def test_noise_robustness(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    result = replay_check("noise", tmp_path, monkeypatch)
-    assert result.verdict == "pass", f"{result.measured}; passes if {result.condition}"
+    assert_recorded_verdict("noise", tmp_path, monkeypatch)
