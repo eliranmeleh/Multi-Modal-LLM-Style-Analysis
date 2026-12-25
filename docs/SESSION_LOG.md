@@ -21,6 +21,35 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-25 — #108 after its review: `main` merged in, and three places brought up to the new table
+
+**Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.
+
+**Done.**
+- `main` merged in. The one conflict was this file; all three entries are kept, newest first.
+- `docs/RESULTS.md`, F-25, "What it means": since the update two distances are ahead of FWED, `fw_freq_manhattan`
+  by 0.0014 and `combined` by 0.0010, and six works are flagged under every pair, not five.
+- `docs/designs/M16-distance-and-classifier-comparison.md`, section 3: `signal` leaves out a token that is only
+  digits before the windows are cut.
+- `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`, section 7.14: it reads run
+  `20261224T1235-da895363-s20260731-metrics`, and points 1, 3 and 4 under the table have the new numbers.
+
+**Verified.** From `comparison.csv` of that run: separability 0.7419, 0.7415 and 0.7405; `fw_freq_manhattan` and
+`combined` with Otsu give the nine of F-21; six of the nine are suspicious under all 25 pairs and three under 24.
+The code cell of 7.14, run as it is against the committed files, shows that table. `MMLSA_ALLOW_LIVE=0 pytest`:
+1,061 passed, 4 skipped. `ruff check .`, `ruff format --check .` and `mypy src` clean.
+
+**Decided.** Nothing new.
+
+**Surprised by.** The update block of F-25 gave the new numbers, and the paragraph that draws the conclusion, two
+paragraphs below it, still spoke of "the one distance" ahead and of five works. A finding that gets an update block
+needs its closing paragraph read again.
+
+**Next.** The book, once this is merged: "five of the nine" becomes six in 7.4, and the line on printed line
+numbers in 7.6 changes (#105).
+
+---
+
 ## 2026-12-24 — Part 7 of the notebook gets through in Colab (#109)
 
 **Goal.** Run all in Colab on Sunday 2026-12-27 without a cell that stops it.

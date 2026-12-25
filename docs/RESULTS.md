@@ -1533,11 +1533,13 @@ the winner by the rule is `fw_freq_manhattan` with `gmm`, flagging the nine of F
 `otsu` row does not change, and the separability of `fwed` and of `fw_freq_manhattan` rises to 0.7454
 and 0.7491.
 
-**What it means.** FWED with exact Otsu stays the method. The one distance with a higher separability
-is ahead by 0.0014 and gives the same nine under Otsu. The winner is chosen with the consensus cases,
+**What it means.** FWED with exact Otsu stays the method. Two distances have a higher separability,
+`fw_freq_manhattan` by 0.0014 and, since the update above, `combined` by 0.0010, and each gives the
+same nine under Otsu. The winner is chosen with the consensus cases,
 so its 2 of 5 is not an independent test of success metric 3, and its second case comes from the
-spelling of one file. Success metric 3 stays the one measured on `fwed` with `otsu`: 1 of 5 (F-21). The five works at the top are flagged whatever the distance and the
-classifier; what changes with them is how many works near the threshold are flagged with them.
+spelling of one file. Success metric 3 stays the one measured on `fwed` with `otsu`: 1 of 5 (F-21). The six works at the top
+(five before the update) are flagged whatever the distance and the classifier; what changes with them
+is how many works near the threshold are flagged with them.
 
 **Action.** M16 is done. Decided in #84 on 2026-12-24: the files keep their line numbers and `signal`
 leaves numbers out (the update above). Old spelling is reported as Q27 says, the scores as measured
