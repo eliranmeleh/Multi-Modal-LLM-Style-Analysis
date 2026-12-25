@@ -26,7 +26,9 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 **Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.
 
 **Done.**
-- `main` merged in. The one conflict was this file; all three entries are kept, newest first.
+- `main` merged in twice, after #110 and again after #105 and #106, which were merged meanwhile. This file
+  conflicted both times, and every entry is kept, newest first. The next-actions list of `docs/STATUS.md`
+  conflicted the second time: it is `main`'s list, with #107 in place of the `signal` item, which this branch finishes.
 - `docs/RESULTS.md`, F-25, "What it means": since the update two distances are ahead of FWED, `fw_freq_manhattan`
   by 0.0014 and `combined` by 0.0010, and six works are flagged under every pair, not five.
 - `docs/designs/M16-distance-and-classifier-comparison.md`, section 3: `signal` leaves out a token that is only
@@ -37,7 +39,7 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 **Verified.** From `comparison.csv` of that run: separability 0.7419, 0.7415 and 0.7405; `fw_freq_manhattan` and
 `combined` with Otsu give the nine of F-21; six of the nine are suspicious under all 25 pairs and three under 24.
 The code cell of 7.14, run as it is against the committed files, shows that table. `MMLSA_ALLOW_LIVE=0 pytest`:
-1,061 passed, 4 skipped. `ruff check .`, `ruff format --check .` and `mypy src` clean.
+1,062 passed, 4 skipped, after the second merge. `ruff check .`, `ruff format --check .` and `mypy src` clean.
 
 **Decided.** Nothing new.
 
