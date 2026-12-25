@@ -5,6 +5,10 @@ Each window gives the share of its tokens that are function words, so ``x`` beco
 ``s(x)``. The distance is the dynamic-time-warping cost between ``s(c)`` and ``s(r)``, with cost
 ``|a - b|`` per step, divided by ``max(len(s(c)), len(s(r)))``.
 
+A token that is only digits is left out before the windows are cut. An edition may print line numbers
+in the margin and a rewrite leaves them out, which would shift every window after them and read as a
+change of rhythm (#84, ``docs/RESULTS.md`` F-25). ``skip_numbers=False`` counts every token.
+
 A monotone path of that many steps always exists and each step costs at most 1, so the value lies
 in ``[0, 1]``. It measures the rhythm of function words, not which ones were used. This definition
 is the project's own (``docs/designs/M16-distance-and-classifier-comparison.md`` section 3).
@@ -36,22 +40,35 @@ class FunctionWordDensitySignal:
     name = "signal"
 
     def __init__(
-        self, function_words_path: str, *, with_detail: bool = False, window: int = 20
+        self,
+        function_words_path: str,
+        *,
+        with_detail: bool = False,
+        window: int = 20,
+        skip_numbers: bool = True,
     ) -> None:
         if window < 1:
             raise ValueError(f"signal window must be at least 1 token, got {window}")
         self._vocabulary = frozenset(load_function_words(function_words_path))
         self._with_detail = with_detail
         self._window = window
+        self._skip_numbers = skip_numbers
 
     @property
     def window(self) -> int:
         """Tokens per window."""
         return self._window
 
+    @property
+    def skip_numbers(self) -> bool:
+        """Whether a token that is only digits is left out of the windows."""
+        return self._skip_numbers
+
     def density(self, text: str) -> list[float]:
         """``s(x)``: the function-word share of each consecutive window of tokens."""
         tokens = tokenize(text)
+        if self._skip_numbers:
+            tokens = [token for token in tokens if not token.isdigit()]
         return [
             sum(token in self._vocabulary for token in chunk) / len(chunk)
             for chunk in (

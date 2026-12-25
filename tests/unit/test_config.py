@@ -291,6 +291,7 @@ def test_metrics_defaults() -> None:
         "isolation_forest_fixed",
     ]
     assert metrics.signal_window == 20
+    assert metrics.signal_skip_numbers is True
     assert metrics.contamination == 0.3
 
 

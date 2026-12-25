@@ -21,6 +21,37 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-25 — #108 after its review: `main` merged in, and three places brought up to the new table
+
+**Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.
+
+**Done.**
+- `main` merged in twice, after #110 and again after #105 and #106, which were merged meanwhile. This file
+  conflicted both times, and every entry is kept, newest first. The next-actions list of `docs/STATUS.md`
+  conflicted the second time: it is `main`'s list, with #107 in place of the `signal` item, which this branch finishes.
+- `docs/RESULTS.md`, F-25, "What it means": since the update two distances are ahead of FWED, `fw_freq_manhattan`
+  by 0.0014 and `combined` by 0.0010, and six works are flagged under every pair, not five.
+- `docs/designs/M16-distance-and-classifier-comparison.md`, section 3: `signal` leaves out a token that is only
+  digits before the windows are cut.
+- `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb`, section 7.14: it reads run
+  `20261224T1235-da895363-s20260731-metrics`, and points 1, 3 and 4 under the table have the new numbers.
+
+**Verified.** From `comparison.csv` of that run: separability 0.7419, 0.7415 and 0.7405; `fw_freq_manhattan` and
+`combined` with Otsu give the nine of F-21; six of the nine are suspicious under all 25 pairs and three under 24.
+The code cell of 7.14, run as it is against the committed files, shows that table. `MMLSA_ALLOW_LIVE=0 pytest`:
+1,062 passed, 4 skipped, after the second merge. `ruff check .`, `ruff format --check .` and `mypy src` clean.
+
+**Decided.** Nothing new.
+
+**Surprised by.** The update block of F-25 gave the new numbers, and the paragraph that draws the conclusion, two
+paragraphs below it, still spoke of "the one distance" ahead and of five works. A finding that gets an update block
+needs its closing paragraph read again.
+
+**Next.** The book, once this is merged: "five of the nine" becomes six in 7.4, and the line on printed line
+numbers in 7.6 changes (#105).
+
+---
+
 ## 2026-12-25 — A recorded check names the verdict it is expected to give (#46)
 
 **Done.** `recording.yaml` takes `expected_verdict`, `pass` unless it says `fail`, and `pytest tests/validation` checks that the
@@ -122,6 +153,37 @@ from the branch without the Drive step: 39 code cells, no error, `REPRODUCED byt
 replay on another.
 
 **Next.** What the book says about "byte for byte" follows in #105.
+
+---
+
+## 2026-12-24 (later) — `signal` leaves printed numbers out, and Q27 gets its numbers
+
+**Goal.** Two things agreed on GitHub today: `signal` should not count a printed line number (#84), and
+the spelling check of #101 belongs in Q27, where the question was already open.
+
+**Done.** `src/mmlsa/distance/signal.py`: a token that is only digits is left out before the windows are
+cut; `experiment.metrics.signal_skip_numbers` (`src/mmlsa/config.py`, `configs/default.yaml`), on by
+default, passed by `experiments/metrics.py`. Tests in `tests/unit/test_distances.py` and
+`tests/unit/test_config.py`. `runs/20261224T1235-da895363-s20260731-metrics/`, six files as written. `docs/RESULTS.md`: the update in
+F-25. `docs/OPEN_QUESTIONS.md` Q27 and agenda item S of `docs/MEETINGS.md`: the measured effect of old
+spelling. `docs/DECISIONS.md` I51 and the design name the option. `docs/STATUS.md`.
+
+**Verified.** The new tests failed before the change and pass after it. `python -m mmlsa experiment
+metrics --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full` on `2eb9154` with a
+clean tree; with `--set experiment.metrics.signal_skip_numbers=false` its `scores.csv` and
+`comparison.csv` are byte for byte those of the run committed for F-25. `MMLSA_ALLOW_LIVE=0 pytest`,
+`ruff check`, `ruff format --check` and `mypy src` pass.
+
+**Decided.** A configuration key and not a silent change of the definition, so that the first table of
+F-25 can still be produced. The book and section 7.14 of the notebook are not touched here: both are
+being changed in #105 and #103.
+
+**Surprised by.** The spelling check of #101 was presented as new, and it was not: Q27 had the question
+since 2026-12-15, with the team's answer. What was missing was the number, and nobody looked for the
+question before computing it. The printed line numbers, by contrast, are in no document before
+2026-12-23.
+
+**Next.** #107, the rescoring without speaker labels and stage directions.
 
 ---
 

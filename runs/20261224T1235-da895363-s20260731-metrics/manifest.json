@@ -1,0 +1,35 @@
+{
+  "baseline": "20261216T1757-ff6f0132-s20260731-full",
+  "calls": {},
+  "classifiers": [
+    "otsu",
+    "gmm",
+    "kmedoids",
+    "isolation_forest",
+    "isolation_forest_fixed"
+  ],
+  "config_hash": "da89536372ca6eaa8de898a09d19c8a9085c6b35b3537c8c4af2ca4bfca4e248",
+  "dirty": false,
+  "distances": [
+    "fwed",
+    "fw_freq_cosine",
+    "fw_freq_manhattan",
+    "signal",
+    "combined"
+  ],
+  "ended_utc": "2026-12-24T12:35:07.342372+00:00",
+  "experiment": "metrics",
+  "git_commit": "2eb915499a34aec7be447440dba59a4aa7fc823a",
+  "noise_scored": [
+    "noise_fatal_dowry",
+    "noise_james_the_fourth"
+  ],
+  "noise_skipped": [],
+  "run_id": "20261224T1235-da895363-s20260731-metrics",
+  "seed": 20260731,
+  "started_utc": "2026-12-24T12:35:07.255234+00:00",
+  "winner": [
+    "fw_freq_manhattan",
+    "isolation_forest"
+  ]
+}

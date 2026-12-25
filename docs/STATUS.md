@@ -45,7 +45,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
 | M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). **Mixture and held-out measured 2026-12-24, $2.48: both fail** (F-07, 0 of 3 flagged; F-27, 6 of 8), as we wrote on #46 before the first call. The replayed bundles (#46) are not yet recorded; `pytest tests/validation` fails on a check that fails, so a failing check needs a rule first |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. `signal` and `combined` carry the printed line numbers of two plays (#84), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101) |
+| M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. Since run `20261224T1235-da895363-s20260731-metrics` `signal` leaves printed numbers out (#84, the update in F-25), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101) |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -98,8 +98,7 @@ In order. Keep this list short; three to five items.
 2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
    at submission.
-3. **`signal` and printed numbers (#84, F-25):** decided 2026-12-24, `signal` skips tokens that are all digits and
-   the texts stay as supplied. Left: the change and the new table (Miron).
+3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
 4. **The replayed bundles of the validation checks** (#46): decide how a check that fails is recorded.
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
    items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).

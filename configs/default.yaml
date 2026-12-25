@@ -174,4 +174,5 @@ experiment:
     distances: ["fwed", "fw_freq_cosine", "fw_freq_manhattan", "signal", "combined"]
     classifiers: ["otsu", "gmm", "kmedoids", "isolation_forest", "isolation_forest_fixed"]
     signal_window: 20          # tokens per window of the function-word density signal
+    signal_skip_numbers: true  # leave all-digit tokens, such as printed line numbers, out of them (#84)
     contamination: 0.3         # the outlier share isolation_forest_fixed is told to expect
