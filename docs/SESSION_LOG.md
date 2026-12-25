@@ -21,6 +21,45 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-25 — The book after Miron's review (#104)
+
+**Done.** `docs/book/PHASE_B_BOOK.md`: old spelling is told in the order it happened, expected from the files (Q27) and
+measured afterwards (#101); King Henry V's label is said to rest on one scene; 6.10 marks I52 as our reading. The
+guide's table says five borderline, not three. `docs/book/figures/draw.py` draws both figures. The 20 runs'
+directory has a `CHANGES.md`.
+
+**Verified.** The script gives the committed figures pixel for pixel. The body is 17 pages. 1,061 tests, 0 failures, 4
+skipped; `mypy` and `ruff` clean.
+
+**Next.** After #108: section 7.4, and the line numbers in 7.6.
+
+---
+
+## 2026-12-24 — The book at 17 pages, and the results in the README (#104)
+
+**Goal.** Bring the book under the 20 pages the course allows, with the results up to the 20 runs.
+
+**Done.**
+- `docs/book/PHASE_B_BOOK.md`: chapters 4 to 7 and 9 rewritten, 11,797 words to 8,881. Chapter 7 holds the run of
+  record, the experiments on it, the 20 runs at 800 words (F-26), what raises a score without being style, and the
+  conclusions. Chapter 6 gives each decision as problem, decision and reason.
+- `docs/book/figures/`: every creation's score in both runs, and how the list settles as runs are added.
+- `README.md`: the "Results" part, which was a placeholder.
+- `docs/STATUS.md`: next actions.
+- The 20 runs published as the release `runs-800-words-2026-12-24`; `docs/REPRODUCIBILITY_GUIDE.md`, `README.md`, F-26 and
+  section 7.13 of the notebook point to it.
+
+**Verified.** The release's archive, unpacked into a fresh clone at `8a25ed8` with no key, prints `REPRODUCED byte for
+byte`; downloaded again without signing in, it has the same SHA-256. The body is 17 pages at A4, Times New Roman 12, line spacing 1.15, margins 2.54 cm, references not
+counted. The final count depends on the Word file. Both figures opened at full size.
+
+**Decided.** The run of record stays the main result of the book and the 20 runs stand beside it, until the
+supervisors choose.
+
+**Next.** The AI tools chapter, the links, and the held-out and mixture checks (#69).
+
+---
+
 ## 2026-12-24 — Part 7 of the notebook gets through in Colab (#109)
 
 **Goal.** Run all in Colab on Sunday 2026-12-27 without a cell that stops it.
