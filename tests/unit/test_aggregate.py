@@ -90,6 +90,13 @@ def test_degenerate_chunks_are_counted_but_still_scored() -> None:
     assert result.n_chunks_degenerate == 1
 
 
+def test_length_weighted_mean_has_the_same_digits_on_every_python_version() -> None:
+    """Ten times 0.1 is 0.9999999999999999 from left to right, and 1.0 with ``sum()`` since 3.12."""
+    result = aggregate_run("text_a", 1, make_deltas([0.1] * 10, n_words=1))
+
+    assert result.length_weighted_mean == 0.9999999999999999 / 10
+
+
 def test_length_weighted_mean_differs_when_chunks_differ_in_length() -> None:
     """The sensitivity check from OPEN_QUESTIONS Q3, computed alongside the specified mean.
 

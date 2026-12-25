@@ -21,6 +21,32 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-24 — Part 7 of the notebook gets through in Colab (#109)
+
+**Goal.** Run all in Colab on Sunday 2026-12-27 without a cell that stops it.
+
+**Done.**
+- `src/mmlsa/pipeline/score.py`: the length-weighted mean is added from left to right, not with `sum()`, which
+  rounds in another way since Python 3.12.
+- Notebook, Part 7: on Python 3.12 and later the replay runs the newest code, not the run's own commit. If a
+  file still differs, the cell says so and the rest of the part is shown.
+- `docs/RESULTS.md` F-19 and `docs/REPRODUCIBILITY_GUIDE.md` 4.2 say what holds on which version.
+
+**Verified.** Under its own code on Python 3.13.5 the run of record gives `scores.csv DIFFERENT`, as in Colab. With
+the fix it is `REPRODUCED byte for byte` on 3.11.15 and 3.13.5, and so are the 20 runs of F-26 on 3.13.5. The new test
+fails before the change on 3.13 and passes after it. Every test file: 1,062 tests, 0 failures, 4 skipped; `mypy` and `ruff` clean. The
+whole notebook on both versions, no key, live calls off: no cell fails. The same in Colab itself, Python 3.13.18, run there
+from the branch without the Drive step: 39 code cells, no error, `REPRODUCED byte for byte`.
+
+**Decided.** Nothing about the method. No label, score or threshold changes.
+
+**Surprised by.** CI ran on Python 3.13 all along and was green: no test compared a run made on one version with a
+replay on another.
+
+**Next.** What the book says about "byte for byte" follows in #105.
+
+---
+
 ## 2026-12-24 — Twenty runs at 800 words, and their place in the notebook (#84)
 
 **Goal.** Extend the ten runs of F-24 toward the 30 Prof. Volkovich named, and see whether the list still moves.
