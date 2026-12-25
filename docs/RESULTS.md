@@ -1472,8 +1472,9 @@ The nine creations of F-21 are suspicious in all ten columns.
 
 **Verdict.** The answer to his question: the chunk length matters, at the edge only. What the method says
 with confidence is the nine; King Henry V should not be reported as suspicious without its French scene
-beside it. **Action.** Show it to him on 2026-12-27 and ask whether every text should be written out several
-times; the seams of A Lover's Complaint speak against it. `P` = 400 and `M` = 3 stay the configuration of
+beside it. **Action.** Show it to him on 2026-12-27 and ask whether 20 chunks is a good minimum: he
+asked to repeat only a text with too few, and the seams of A Lover's Complaint are a reason to repeat no
+more than that. `P` = 400 and `M` = 3 stay the configuration of
 record unless he decides otherwise.
 
 ---

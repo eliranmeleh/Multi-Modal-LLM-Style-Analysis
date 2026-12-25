@@ -93,10 +93,11 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
    text. 30 needs 20 more foreign works and about $113 in all. To confirm with him.
    **Run the same evening:** `RESULTS.md` F-24. **2026-12-24:** 20 foreign works added (#97) and ten more runs
    made, 20 in all: F-26. 30 runs come to about $113 together, as estimated.
-2. **Chunks of 800 words,** with the text written out several times in a row before chunking, so that the
-   larger chunks do not leave too few of them. He did not say how many times. The team repeats only the
-   works left with fewer than 20 chunks, seven of the 49; whether he wants every text repeated is to be
-   asked. -> #86, #90.
+2. **Chunks of 800 words,** and a text that this leaves with too few chunks is written out several times in a
+   row before chunking. He did not say how many times, or how many chunks are enough. The team takes 20,
+   which seven of the 49 works do not reach; whether 20 is a good minimum is to be asked. -> #86, #90.
+   *Corrected 2026-12-25:* the condition, too few chunks, is from Eliran's memory of the meeting. The notes
+   in #84 do not have it, and this item first said that he set none.
 3. **Calibrate means try other values,** and items 1 and 2 are the first. -> Q25, resolved.
 4. **The results against other studies.** Not Shakespeare's by them: The Merry Wives of Windsor, The Merry
    Devil of Edmonton, Thomas Lord Cromwell and Arden of Feversham. Suspicious: The Comedy of Errors and Sir

@@ -21,6 +21,31 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-25 — What meeting 3 said about repeating a text, and the book after #108
+
+**Goal.** Correct the record of meeting 3 on repeated texts (#84), and bring two lines of the book up to the
+table of #108.
+
+**Done.**
+- `docs/MEETINGS.md` (meeting 3, item 2), `docs/DECISIONS.md` I52, `docs/RESULTS.md` F-24 and the book, 4.4 and
+  6.10: Prof. Volkovich asked to repeat a text only when it has too few chunks. They said before that he set no
+  condition and that repeating only the short texts was our reading.
+- `docs/book/PHASE_B_BOOK.md` 7.4: six of the nine are suspicious under all 25 pairs, not five. 7.6: the distance
+  that reads every token now leaves printed numbers out.
+- `docs/STATUS.md`, next actions: #103 is merged and off the list, and what to show and ask on Sunday is on it.
+
+**Verified.** From `comparison.csv` of `20261224T1235-da895363-s20260731-metrics`: six of the nine under 25 pairs,
+three under 24, at most 2 consensus cases, and no separability more than 0.0014 above FWED's. 1,062 tests passed, 4
+skipped; `ruff` and `mypy` clean. The body of the book is still 18 pages.
+
+**Decided.** The condition is from Eliran's memory of the meeting, and the notes in #84 do not have it;
+`docs/MEETINGS.md` says so. No run changes: the runs at 800 words repeated only the seven works with fewer
+than 20 chunks. The number 20 is the team's.
+
+**Next.** On Sunday, ask Prof. Volkovich whether 20 chunks is a good minimum.
+
+---
+
 ## 2026-12-25 — #108 after its review: `main` merged in, and three places brought up to the new table
 
 **Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.
