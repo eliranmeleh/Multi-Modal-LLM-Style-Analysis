@@ -157,6 +157,13 @@ REPRODUCED      byte for byte
 its diagnostics. Byte-for-byte equality of both means every number in the book's results tables is
 reproduced. The command exits with code 0 when they match and 1 when they do not.
 
+**On Python 3.12 or later, one column needs newer code.** The two released runs were made on Python 3.11.
+Since 3.12 the built-in `sum()` rounds in another way, and under the runs' own code that moves the last digit
+of `score_length_weighted`, a diagnostic column no label uses: `scores.csv` then reads `DIFFERENT`. Either
+replay on Python 3.11, or use the newest code in place of the run's commit: it adds in the same way on
+every version (#109) and prints a warning that the code is not the run's own. Part 7 of the notebook does this
+in Colab.
+
 The same replay without the comparison, writing a normal run directory, is below. Name the model:
 the cache is keyed by it, and the default in the code may differ from the model of the run.
 
