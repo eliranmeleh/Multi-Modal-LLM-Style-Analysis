@@ -445,7 +445,7 @@ chunks, so a peak anywhere would fall there about 36 to 61 percent of the time.
    So for this author no share, however large, would be expected to turn a work suspicious, and the limit is not only that the mean
    dilutes a short passage (Q21, point 4). The Jew of Malta, a whole play by Marlowe, is below `tau` too (F-27).
 3. **It fits success metric 3.** Marlowe is the co-author claimed for the three parts of King Henry VI, and none of them is
-   flagged (F-21, F-26).
+   flagged (F-21, F-26). Part 1 was the nearest to `tau` of the three, and that closeness was its old spelling (Q27, F-26).
 
 ---
 
