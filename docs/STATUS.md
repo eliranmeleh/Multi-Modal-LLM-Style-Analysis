@@ -92,16 +92,16 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Review and merge #103** (Miron), before the results are shown on Sunday 2026-12-27: until then the
-   notebook on `main` shows ten runs and not twenty. Both runs are published as releases,
-   `run-of-record-2026-12-16` and `runs-800-words-2026-12-24`, and Appendix 1 gives the values of both.
-2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
+1. **Show the results on Sunday 2026-12-27** from the notebook on `main`: the run of record in Part 7, the twenty
+   runs in 7.13, the comparison in 7.14 and the validation checks in 7.15. Ask Q9, Q26, Q27 and Q28 (agenda items R to U in
+   `docs/MEETINGS.md`), whether 20 chunks is a good minimum (I52), and who pays for runs 21 to 30.
+2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-27, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
    at submission.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
-4. **The replayed bundles of the validation checks** (#46): decide how a check that fails is recorded.
-5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
-   items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
+4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
+   repository. Left: publish it.
+5. **Finish M15** and the small issues #71 and #72.
 
 ## Blocked / waiting on
 
