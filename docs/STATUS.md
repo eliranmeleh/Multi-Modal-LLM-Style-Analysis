@@ -92,9 +92,9 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Show the results on Sunday 2026-12-27** from the notebook on `main`: the run of record in Part 7, the twenty
-   runs in 7.13, the comparison in 7.14 and the validation checks in 7.15. Ask Q9, Q26, Q27 and Q28 (agenda items R to U in
-   `docs/MEETINGS.md`), whether 20 chunks is a good minimum (I52), and who pays for runs 21 to 30.
+1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): which three works should not be
+   suspicious, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still wanted and who pays, and
+   Q9, Q27 and Q28. **Then choose the next parameter to vary,** and write down before the run what counts as better.
 2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-27, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
    at submission.
@@ -114,7 +114,7 @@ In order. Keep this list short; three to five items.
 | ~~Billing on the API project~~ | **done 2026-11-24**: Tier 1, prepay, auto-reload off. What the college reimburses is still agenda item C | 2026-08-29 |
 | **How Step 1 is run, so that the profile describes the whole corpus** | next meeting; `docs/OPEN_QUESTIONS.md` Q18, agenda item J. Blocks M10: the pilot's profile described one play (F-15) | 2026-11-26 |
 | **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15); on the full corpus 43 of 49 creations score lower without noise, median ratio 0.85 (F-08) | 2026-11-26 |
-| **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q26, agenda item R | 2026-12-15 |
+| **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | **answered in part 2026-12-27:** the report explains it as a limit. Still open: the comparison by scene beside the metric; `docs/OPEN_QUESTIONS.md` Q26 | 2026-12-15 |
 | ~~The repeated run of record~~ | **done 2026-12-16** (F-21) | 2026-12-15 |
 | **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
 | **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |

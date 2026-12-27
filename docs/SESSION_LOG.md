@@ -21,6 +21,25 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-27 — Prof. Volkovich's answers on the results
+
+**Goal.** Record what he said on 27 December, and give the book the explanation of co-written plays he suggested.
+
+**Done.**
+- `docs/MEETINGS.md`: a new entry, and item 2 of meeting 3 now rests on his answer: only the short works are repeated.
+- `docs/book/PHASE_B_BOOK.md` 7.3: a paragraph on what the label means for a co-written play.
+- `docs/OPEN_QUESTIONS.md` Q26 (b) answered; `docs/STATUS.md`, next actions.
+
+**Verified.** 1,062 tests passed, 4 skipped; `ruff` and `mypy` clean. The body of the book is still 18 pages of the 20
+allowed. Documents only: no code, no number of a run, no model call.
+
+**Decided.** The book does not give averaging as the whole reason. #85 and F-07 show that the co-author's chunks hardly
+stand out before the mean is taken. Success metric 3 stays failed.
+
+**Next.** Ask him which three works should not be suspicious.
+
+---
+
 ## 2026-12-25 — What meeting 3 said about repeating a text, and the book after #108
 
 **Goal.** Correct the record of meeting 3 on repeated texts (#84), and bring two lines of the book up to the

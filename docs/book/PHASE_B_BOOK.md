@@ -583,6 +583,13 @@ Compared scene by scene, Fletcher's scenes of King Henry VIII do not score highe
 (p = 0.56), and Middleton's of Timon of Athens do (p = 0.007), but a difference that large is common when
 the author labels are shifted along the play, so it is a hint and no more (#85).
 
+**What the label means for a co-written play.** The method gives a creation one score and one label, and a
+co-written play is only partly Shakespeare's. His chunks pull the mean down, so the play can come out authentic
+although another author wrote part of it; Prof. Volkovich reads the result this way. That is only part of the
+reason. The co-author's text stands out too little even before it is averaged with the rest: Fletcher's scenes do
+not score higher, and Marlowe's chunks placed inside other works average below `tau` in every test (7.4). For such
+a play, "authentic" means that the difference found was too small, not that Shakespeare wrote all of it.
+
 **Against Volkovich and Avros (2025),** who flag fifteen: both suspicious 4, both authentic 29, only ours 5,
 only theirs 11. 33 of 49 labels agree; Cohen's kappa is 0.135.
 
