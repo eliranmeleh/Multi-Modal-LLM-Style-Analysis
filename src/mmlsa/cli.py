@@ -1067,5 +1067,51 @@ def experiment_metrics(
     typer.echo("\nRead summary.md: the winner's success metric 3 is not an independent test.")
 
 
+@experiment_app.command("aggregates")
+def experiment_aggregates(
+    config: ConfigOption,
+    baseline: BaselineOption,
+    set_options: SetOption = None,
+    verbose: VerboseOption = False,
+) -> None:
+    """Other aggregates of a finished run's chunk deltas, and the check by scene. No calls (#85)."""
+    import csv
+
+    from mmlsa.experiments import validation
+    from mmlsa.experiments.aggregates import run_aggregates
+
+    configure_logging(verbose=verbose)
+    resolved = _load(config, None, None, None, set_options)
+    try:
+        run_dir = run_aggregates(resolved, baseline)
+    except validation.CheckError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+
+    with (run_dir / "aggregates.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    typer.echo("")
+    typer.secho(f"run {run_dir.name}", bold=True)
+    typer.echo(f"artifacts       {run_dir}")
+    typer.echo(f"\n{'aggregate':<16}{'tau':>9}{'suspicious':>12}{'consensus':>11}{'changes':>9}")
+    for row in rows:
+        typer.echo(
+            f"{row['aggregate']:<16}{float(row['tau']):>9.4f}{row['n_suspicious']:>12}"
+            f"{row['consensus']:>11}{row['label_changes']:>9}"
+        )
+    scenes = run_dir / "scenes.csv"
+    if scenes.is_file():
+        with scenes.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                typer.echo(
+                    f"\n{row['creation_id']}: {row['n_main']} chunks at "
+                    f"{float(row['mean_main']):.4f} against {row['n_co_author']} at "
+                    f"{float(row['mean_co_author']):.4f} in the co-author's scenes"
+                    if row["mean_main"] and row["mean_co_author"]
+                    else f"\n{row['creation_id']}: one of the two authors has no chunk"
+                )
+    typer.echo("\nRead summary.md: the mean is the method, and no aggregate is chosen by these.")
+
+
 if __name__ == "__main__":
     app()

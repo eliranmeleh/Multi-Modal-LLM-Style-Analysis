@@ -44,8 +44,9 @@ creations in that run. The noise text is left out of it.
 | `q90` | their 0.90 quantile, by linear interpolation |
 | `share_above` | the share of its chunks whose delta is above `t_i` |
 
-The five were fixed in #84 before any result was read. The two quantile levels are configuration
-keys; the names of the aggregates are not.
+The five were fixed in #84 before any result was read. The quantile levels are configuration keys,
+and a quantile aggregate is named from its level (`q75` for 0.75), so a changed level is never
+reported under another level's name.
 
 For each aggregate, a creation's score is the mean of its values over the `M` runs, as Step 5 does. A
 creation with no `ok` chunk in some run has no score under any aggregate and is listed as unscored.
@@ -63,6 +64,7 @@ Reported for each aggregate:
 | `label_changes` | corpus creations whose label differs between runs, each run thresholded on its own values |
 | `label_changes_judged` | the same, outside `experiment.sensitivity.exempt` |
 | `noise_above_tau` | noise texts whose value in their run is above that run's own threshold |
+| `unscored` | corpus creations with no score, which are left out of the threshold |
 
 Also written: every creation's score and rank under each aggregate.
 
@@ -98,16 +100,20 @@ This is the division F-15 and F-16 used.
    line that named one. Words before the first heading belong to no scene. A scene named in the file
    and not found in the text is an error.
 2. **Chunks.** The play is cut again by `chunking.chunk_text` with the baseline's `P` and
-   `min_chunks`, which gives each chunk's word range. The number of chunks must equal the number in
-   the baseline's deltas. A play that the run wrote out more than once is left out of the check, with
-   a line in the summary: a chunk at a seam has no single place in the play.
+   `min_chunks`, which gives each chunk's word range. A play is left out of the check, with a line
+   in the summary, when the baseline's corpus does not hold it, when its text no longer gives the
+   number of chunks the run recorded in `scores.csv`, or when the run wrote it out more than once:
+   a chunk at a seam has no single place in the play.
 3. **A chunk's author.** `co_author` when at least `scene_min_share` (0.75) of its words stand in the
    co-author's scenes; the corpus's author when at least that share stand in the other scenes that are
    not left out; otherwise neither.
 4. **A chunk's value** is the mean of its `ok` deltas over the runs.
 5. **Reported for each play:** the number of chunks and the mean value for each of the two authors,
    the number of chunks that count for neither, the two-sided Mann-Whitney p-value between the two
-   groups, and in how many of the `M` runs, taken alone, the co-author's mean is the higher.
+   groups, and in how many of the `M` runs, taken alone, the co-author's mean is the higher. The
+   p-value is `scipy`'s default: exact when a group has at most 8 chunks and no value is shared,
+   otherwise the normal approximation with a continuity correction. A play in which one author has
+   no chunk gets the counts and no test.
 6. **The shift check.** Neighbouring chunks are not independent, so the p-value is too small. The
    sequence of author labels is moved along the play by `k = 0 .. n-1` chunks, wrapping round, and
    the absolute difference between the two group means is computed for each position. Reported: the
@@ -143,8 +149,12 @@ The command is accepted when it gives the published numbers again:
 | Baseline | Published | Where |
 |---|---|---|
 | `20261216T1757-ff6f0132-s20260731-full` | the table of five aggregates and the ranks of the five consensus cases | #85 |
-| the same | King Henry VIII 0.0534 (21 chunks) against 0.0476 (32), p = 0.56; Timon of Athens 0.0306 (31) against 0.0389 (16), p = 0.007; shift check 76 percent for Timon of Athens | #85, comment of 2026-12-24 |
+| the same | King Henry VIII 0.0534 (21 chunks) against 0.0476 (32), p = 0.55; Timon of Athens 0.0306 (31) against 0.0389 (16), p = 0.007; shift check 76 percent for Timon of Athens | #85, comment of 2026-12-24 |
 | `20261223T2019-1b9c7c3b-s20260731-full` | King Henry VIII 0.0524 (10) against 0.0456 (14), p = 0.46; Timon of Athens 0.0264 (16) against 0.0477 (7), p = 0.022; shift check 20 percent | the same comment |
+
+One digit differs from what was published. The comment gives King Henry VIII's p-value as 0.56;
+the value is 0.5545, which had been rounded to 0.555 and then to 0.56. Nothing rests on it: the
+difference is far from significant either way.
 
 Both result directories are committed, and F-21, Q26 and #85 then cite them.
 
