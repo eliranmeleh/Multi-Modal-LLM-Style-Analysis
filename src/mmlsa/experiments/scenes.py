@@ -61,7 +61,10 @@ def _scenes(play: str, written: Any) -> frozenset[Scene]:
     """Scenes written as ``"<act>.<scene>"``, or a refusal naming the first that is not."""
     scenes: set[Scene] = set()
     for item in written or []:
-        match = _WRITTEN_SCENE.fullmatch(str(item))
+        if not isinstance(item, str):
+            # Unquoted, YAML reads 3.10 as the number 3.1, which is another scene.
+            raise CheckError(f"'{play}': scene {item!r} must be written in quotes, like \"3.2\"")
+        match = _WRITTEN_SCENE.fullmatch(item)
         if match is None:
             raise CheckError(f"'{play}': scene '{item}' is not written as <act>.<scene>, like 3.2")
         scenes.add((int(match.group(1)), int(match.group(2))))
@@ -103,6 +106,8 @@ def scene_of_words(text: str) -> list[Scene | None]:
 
     total = len(split_words(text))
     scenes: list[Scene | None] = [None] * total
+    if not starts:
+        return scenes
     ends = [position for position, _ in starts[1:]] + [total]
     for (start, scene), end in zip(starts, ends, strict=True):
         scenes[start:end] = [scene] * (end - start)

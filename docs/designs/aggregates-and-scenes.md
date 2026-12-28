@@ -45,8 +45,8 @@ creations in that run. The noise text is left out of it.
 | `share_above` | the share of its chunks whose delta is above `t_i` |
 
 The five were fixed in #84 before any result was read. The quantile levels are configuration keys,
-and a quantile aggregate is named from its level (`q75` for 0.75), so a changed level is never
-reported under another level's name.
+and a quantile aggregate is named from its level (`q75` for 0.75). A level must be a whole percent,
+so a changed level is never reported under another level's name.
 
 For each aggregate, a creation's score is the mean of its values over the `M` runs, as Step 5 does. A
 creation with no `ok` chunk in some run has no score under any aggregate and is listed as unscored.
@@ -66,7 +66,8 @@ Reported for each aggregate:
 | `noise_above_tau` | noise texts whose value in their run is above that run's own threshold |
 | `unscored` | corpus creations with no score, which are left out of the threshold |
 
-Also written: every creation's score and rank under each aggregate.
+Also written: every creation's score and rank under each aggregate. Equal scores are ranked in the
+order of their ids.
 
 **A check on itself.** The `mean` row must give the baseline's own result: every score within 1e-6 of
 `scores.csv` and the same suspicious creations. If it does not, the command stops with an error and
@@ -97,8 +98,9 @@ This is the division F-15 and F-16 used.
 
 1. **Scenes.** A scene starts at a line that begins with `SCENE <number>`, with or without
    `ACT <number>.` before it; numbers may be Roman or Arabic, and the act carries over from the last
-   line that named one. Words before the first heading belong to no scene. A scene named in the file
-   and not found in the text is an error.
+   line that named one. Words before the first heading belong to no scene, and a text with no such
+   heading has no scene at all. A scene named in the file and not found in the text is an error.
+   In the file a scene is written in quotes: unquoted, `3.10` would be read as the number 3.1.
 2. **Chunks.** The play is cut again by `chunking.chunk_text` with the baseline's `P` and
    `min_chunks`, which gives each chunk's word range. A play is left out of the check, with a line
    in the summary, when the baseline's corpus does not hold it, when its text no longer gives the
@@ -152,9 +154,11 @@ The command is accepted when it gives the published numbers again:
 | the same | King Henry VIII 0.0534 (21 chunks) against 0.0476 (32), p = 0.55; Timon of Athens 0.0306 (31) against 0.0389 (16), p = 0.007; shift check 76 percent for Timon of Athens | #85, comment of 2026-12-24 |
 | `20261223T2019-1b9c7c3b-s20260731-full` | King Henry VIII 0.0524 (10) against 0.0456 (14), p = 0.46; Timon of Athens 0.0264 (16) against 0.0477 (7), p = 0.022; shift check 20 percent | the same comment |
 
-One digit differs from what was published. The comment gives King Henry VIII's p-value as 0.56;
-the value is 0.5545, which had been rounded to 0.555 and then to 0.56. Nothing rests on it: the
-difference is far from significant either way.
+One digit differs from what was published. The comment gives King Henry VIII's p-value at 400 words
+as 0.56. `scipy`'s default gives 0.5545 here and its exact method 0.5577. The default is the one that
+gives the other three published p-values, where the exact method gives 0.47 and 0.006 for two of
+them, so the command reports 0.55. Which of the two gave the published 0.56 is not known. Nothing
+rests on it: the difference is far from significant either way.
 
 Both result directories are committed, and F-21, Q26 and #85 then cite them.
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import statistics
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -26,7 +27,7 @@ import yaml
 
 from mmlsa.chunking import chunk_text, copies_needed, split_words
 from mmlsa.config import Config
-from mmlsa.corpus.loader import load_sources
+from mmlsa.corpus.loader import CorpusSources, directories_from_config, load_sources, load_text
 from mmlsa.experiments.scenes import (
     chunk_authors,
     compare_authors,
@@ -40,6 +41,7 @@ from mmlsa.experiments.validation import (
     _write_table,
     label_for,
     load_baseline,
+    mean_by_chunk,
 )
 from mmlsa.pipeline.classify import SUSPICIOUS, ThresholdError, otsu_exact
 from mmlsa.pipeline.orchestrator import _dump
@@ -68,13 +70,19 @@ RunDeltas = dict[str, dict[int, float]]
 
 
 def aggregate_names(quantiles: Sequence[float]) -> tuple[str, ...]:
-    """The aggregates in the order they are reported; a quantile is ``q`` and its percent."""
-    names = (MEAN, MEDIAN, *(f"q{round(level * 100)}" for level in quantiles), SHARE_ABOVE)
-    if len(set(names)) != len(names):
-        raise CheckError(
-            f"experiment.aggregates.quantiles: two of {list(quantiles)} give the same name"
-        )
-    return names
+    """The aggregates in the order they are reported; a quantile is ``q`` and its percent.
+
+    A level must be a whole percent, so that ``q75`` means 0.75 and nothing near it.
+    """
+    percents = [round(level * 100) for level in quantiles]
+    for level, percent in zip(quantiles, percents, strict=True):
+        if not 0 < percent < 100 or not math.isclose(level * 100, percent, abs_tol=1e-9):
+            raise CheckError(
+                f"experiment.aggregates.quantiles: {level} is not a whole percent from 1 to 99"
+            )
+    if len(set(percents)) != len(percents):
+        raise CheckError(f"experiment.aggregates.quantiles: {list(quantiles)} names a level twice")
+    return (MEAN, MEDIAN, *(f"q{percent}" for percent in percents), SHARE_ABOVE)
 
 
 def read_deltas(baseline_dir: Path, runs: int) -> list[RunDeltas]:
@@ -270,6 +278,7 @@ def scene_rows(
     baseline: Baseline,
     runs: Sequence[RunDeltas],
     n_chunks: dict[str, int],
+    sources: CorpusSources,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[str]]:
     """One row per play of the scene division, one per chunk of each, and the plays left out.
 
@@ -285,7 +294,7 @@ def scene_rows(
         if play.id not in baseline.scores:
             left_out.append(f"`{play.id}` is not in this run's corpus.")
             continue
-        text = (config.path(config.corpus.dir) / f"{play.id}.txt").read_text(encoding="utf-8")
+        text = load_text(sources.by_id(play.id), config.root, directories_from_config(config))
         size, minimum = config.chunking.P, config.chunking.min_chunks
         copies = copies_needed(len(split_words(text)), size, minimum)
         if copies > 1:
@@ -308,11 +317,9 @@ def scene_rows(
             play,
             settings.scene_min_share,
         )
-        deltas = [[run.get(play.id, {}).get(chunk.index) for chunk in chunks] for run in runs]
-        values: list[float | None] = []
-        for k in range(len(chunks)):
-            present = [delta for run in deltas if (delta := run[k]) is not None]
-            values.append(statistics.fmean(present) if present else None)
+        by_chunk = [[run.get(play.id, {}).get(chunk.index) for run in runs] for chunk in chunks]
+        values = mean_by_chunk(by_chunk)
+        deltas = [list(in_run) for in_run in zip(*by_chunk, strict=True)]
 
         table.append(
             {
@@ -476,12 +483,13 @@ def run_aggregates(config: Config, baseline_id: str) -> Path:
     rows, final = aggregate_rows(per_run, corpus, noise_by_run, config, cases, prior, apocryphal)
     check_mean(final[MEAN], rows[0]["suspicious"].split(), baseline)
     scenes, scene_chunks, left_out = scene_rows(
-        config, baseline, runs, _chunk_counts(baseline.run_dir)
+        config, baseline, runs, _chunk_counts(baseline.run_dir), sources
     )
 
     ranks: dict[str, dict[str, int]] = {}
     for name in names:
         scored = [text for text in corpus if final[name][text] is not None]
+        # Equal scores are ranked in the order of their ids.
         ordered = sorted(scored, key=lambda text: (-float(final[name][text] or 0.0), text))
         ranks[name] = {text: position for position, text in enumerate(ordered, start=1)}
 

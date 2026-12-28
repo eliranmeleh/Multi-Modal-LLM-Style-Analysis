@@ -62,9 +62,16 @@ def test_the_names_follow_the_quantile_levels() -> None:
     assert aggregates.aggregate_names([0.5]) == ("mean", "median", "q50", "share_above")
 
 
-def test_two_levels_that_would_share_a_name_are_refused() -> None:
-    with pytest.raises(CheckError, match="same name"):
-        aggregates.aggregate_names([0.75, 0.751])
+def test_a_level_is_reported_twice_only_by_mistake() -> None:
+    with pytest.raises(CheckError, match="twice"):
+        aggregates.aggregate_names([0.75, 0.75])
+
+
+@pytest.mark.parametrize("level", [0.751, 0.995])
+def test_a_level_that_is_not_a_whole_percent_is_refused(level: float) -> None:
+    """``q75`` must mean 0.75 and nothing near it."""
+    with pytest.raises(CheckError, match="whole percent"):
+        aggregates.aggregate_names([level])
 
 
 def test_each_aggregate_of_five_evenly_spaced_deltas() -> None:

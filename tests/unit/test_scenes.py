@@ -180,3 +180,29 @@ def test_a_play_with_one_author_missing_has_no_test_and_no_share() -> None:
     assert row["p_value"] is None
     assert row["shift_share"] is None
     assert row["runs_co_author_higher"] is None
+
+
+# ------------------------------------------------------------------ found by the review of #85
+
+
+def test_a_text_with_no_heading_has_no_scene_at_all() -> None:
+    """Twelve corpus texts print ``Actus Primus. Scoena Prima.``, which is no heading here."""
+    assert scene_of_words("Actus Primus. Scoena Prima.\nEnter one.\n") == [None] * 6
+
+
+def test_a_division_for_a_text_with_no_heading_is_refused_by_name() -> None:
+    scenes = scene_of_words("Actus Primus. Scoena Prima.\nEnter one.\n")
+
+    with pytest.raises(CheckError, match=r"1\.2"):
+        chunk_authors(scenes, [(0, 6)], PLAY, 0.75)
+
+
+def test_a_scene_written_without_quotes_is_refused(tmp_path: Path) -> None:
+    """Unquoted, YAML reads 3.10 as the number 3.1, which would name another scene."""
+    path = tmp_path / "scenes.yaml"
+    path.write_text(
+        'plays:\n  - id: p\n    co_author: "X"\n    co_author_scenes: [3.10]\n', encoding="utf-8"
+    )
+
+    with pytest.raises(CheckError, match="quotes"):
+        load_attribution(path)

@@ -127,7 +127,7 @@ def test_a_play_the_corpus_does_not_hold_is_named_in_the_summary(config, baselin
     assert not (run_dir / "scene_chunks.csv").exists()
 
 
-def with_division(tmp_path: Path, scene: str):
+def with_division(tmp_path: Path, scene: str, *extra: str):
     """The mini configuration with a division that gives one scene of ``mini_alpha`` away."""
     division = tmp_path / "scenes.yaml"
     division.write_text(
@@ -139,8 +139,44 @@ def with_division(tmp_path: Path, scene: str):
         set_options=[
             *options(tmp_path),
             f"experiment.aggregates.scene_attribution={division.as_posix()}",
+            *extra,
         ],
     )
+
+
+def test_a_play_written_out_more_than_once_is_left_out(tmp_path: Path) -> None:
+    """With a minimum of five chunks the run writes ``mini_alpha``, three chunks long, out twice."""
+    config = with_division(tmp_path, "1.1", "chunking.min_chunks=5")
+    baseline = execute_run(config, run_id="repeated", progress=False).run_id
+
+    run_dir = aggregates.run_aggregates(config, baseline)
+
+    assert "`mini_alpha` was written out 2 times in this run" in (run_dir / "summary.md").read_text(
+        encoding="utf-8"
+    )
+    assert not (run_dir / "scenes.csv").exists()
+    assert len(rows(run_dir / "aggregates.csv")) == len(NAMES)
+
+
+def test_a_play_whose_text_no_longer_gives_the_runs_chunks_is_left_out(
+    tmp_path: Path, baseline, baseline_dir
+) -> None:
+    """The run recorded nine chunks for a text that gives three: it is not the text the run read."""
+    table = rows(baseline_dir / "scores.csv")
+    for row in table:
+        if row["creation_id"] == "mini_alpha":
+            row["n_chunks"] = "9"
+    with (baseline_dir / "scores.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+
+    run_dir = aggregates.run_aggregates(with_division(tmp_path, "1.1"), baseline)
+
+    assert "`mini_alpha` gives 3 chunks now and the run recorded 9" in (
+        run_dir / "summary.md"
+    ).read_text(encoding="utf-8")
+    assert not (run_dir / "scenes.csv").exists()
 
 
 def test_a_play_whose_every_chunk_is_one_authors_is_written_without_a_test(
@@ -260,7 +296,8 @@ def test_the_run_of_record_gives_the_published_check_by_scene(tmp_path: Path) ->
     assert (int(first["n_main"]), int(first["n_co_author"])) == (21, 32)
     assert float(first["mean_main"]) == pytest.approx(0.0534, abs=5e-5)
     assert float(first["mean_co_author"]) == pytest.approx(0.0476, abs=5e-5)
-    # Published as 0.56: the value is 0.5545, which was rounded to 0.555 and then to 0.56.
+    # Published as 0.56. scipy's default gives 0.5545 and its exact method 0.5577; the default is
+    # the one that gives the other three published p-values, so it is the one pinned here.
     assert float(first["p_value"]) == pytest.approx(0.5545, abs=5e-5)
     assert (int(second["n_main"]), int(second["n_co_author"])) == (31, 16)
     assert float(second["mean_main"]) == pytest.approx(0.0306, abs=5e-5)
