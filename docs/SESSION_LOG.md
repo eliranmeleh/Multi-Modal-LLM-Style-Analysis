@@ -21,6 +21,30 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-28 — The labels under the length-weighted mean (#112, Q3)
+
+**Goal.** Record as a finding that a last chunk of a few words can decide a label, and update Q3, as agreed in #112.
+
+**Done.**
+- `docs/RESULTS.md` F-28 and a row under the threats to validity; `docs/OPEN_QUESTIONS.md` Q3, with both sides;
+  `docs/MEETINGS.md`, agenda item V; `docs/STATUS.md`, next actions.
+- `tests/integration/test_length_weighted_labels.py`: recomputes the labels of three runs under both means, and the run
+  from which each list settles, from the committed files.
+- Section 7.13 of the notebook: a cell with the labels under both means, from the committed scores.
+
+**Verified.** The four new tests pass. The length-weighted scores recomputed from `deltas/` and the corpus agree with the
+column of `scores.csv` within 1e-7 in all three runs. No model call.
+
+**Decided.** The score does not change: Q3 needs the supervisors. F-28 gives no recommendation between the two means.
+
+**Surprised by.** #112 gave the table of the twenty runs and of the run of record only. In the ten runs at 800 words the
+weighted mean adds three creations, and King Henry V stays. Its list settles at the eighteenth run and not at the seventh,
+so the change is less clean than #112 makes it look.
+
+**Next.** Ask Prof. Volkovich item V.
+
+---
+
 ## 2026-12-28 — #111 after its approval: three corrections to the record of 27 December
 
 **Goal.** Make the three corrections Miron's approval of #111 asked for before the merge.
