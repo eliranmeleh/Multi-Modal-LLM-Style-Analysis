@@ -11,6 +11,7 @@ See ``docs/designs/aggregates-and-scenes.md`` section 4.
 from __future__ import annotations
 
 import re
+import statistics
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -139,3 +140,82 @@ def chunk_authors(
         label = CO_AUTHOR if co_author >= min_share else MAIN if main >= min_share else NEITHER
         authors.append((label, co_author))
     return authors
+
+
+# ----------------------------------------------------------------------- the two authors compared
+
+
+def _difference(labels: Sequence[str], values: Sequence[float]) -> float | None:
+    """The absolute difference between the two authors' mean values; None if either has none."""
+    main = [value for label, value in zip(labels, values, strict=True) if label == MAIN]
+    co_author = [value for label, value in zip(labels, values, strict=True) if label == CO_AUTHOR]
+    if not main or not co_author:
+        return None
+    return abs(statistics.fmean(co_author) - statistics.fmean(main))
+
+
+def shift_share(labels: Sequence[str], values: Sequence[float]) -> float | None:
+    """How common a difference as large as the observed one is when the labels are moved along.
+
+    Neighbouring chunks are not independent, so a test that treats them as independent gives a
+    p-value that is too small. Here the whole sequence of labels is moved by ``k = 0 .. n-1``
+    chunks, wrapping round, which keeps the pattern of the labels and breaks only its place in the
+    play. The result is the share of the ``n`` positions, the observed one included, where the
+    absolute difference of the two group means is at least the observed difference. None when
+    either author has no chunk.
+    """
+    observed = _difference(labels, values)
+    if observed is None:
+        return None
+    n = len(labels)
+    as_large = 0
+    for k in range(n):
+        moved = [labels[(j - k) % n] for j in range(n)]
+        difference = _difference(moved, values)
+        as_large += difference is not None and difference >= observed
+    return as_large / n
+
+
+def compare_authors(
+    labels: Sequence[str],
+    values: Sequence[float | None],
+    per_run: Sequence[Sequence[float | None]],
+) -> dict[str, Any]:
+    """The two authors' chunks of one play: counts, means, a rank test and the shift check.
+
+    ``values[k]`` is chunk ``k``'s value over the runs and ``per_run[r][k]`` its delta in run
+    ``r``; a chunk with no value is left out of everything. ``p_value`` is the two-sided
+    Mann-Whitney test between the two groups. ``runs_co_author_higher`` counts the runs in which,
+    taken alone, the co-author's mean is the higher.
+    """
+    from scipy.stats import mannwhitneyu
+
+    kept = [(k, value) for k, value in enumerate(values) if value is not None]
+    kept_labels = [labels[k] for k, _ in kept]
+    kept_values = [value for _, value in kept]
+    main = [v for label, v in zip(kept_labels, kept_values, strict=True) if label == MAIN]
+    co_author = [v for label, v in zip(kept_labels, kept_values, strict=True) if label == CO_AUTHOR]
+    both = bool(main) and bool(co_author)
+
+    higher: int | None = None
+    if both:
+        higher = 0
+        for run in per_run:
+            in_run = [(labels[k], delta) for k, _ in kept if (delta := run[k]) is not None]
+            run_main = [delta for label, delta in in_run if label == MAIN]
+            run_co = [delta for label, delta in in_run if label == CO_AUTHOR]
+            if run_main and run_co and statistics.fmean(run_co) > statistics.fmean(run_main):
+                higher += 1
+
+    return {
+        "n_main": len(main),
+        "mean_main": statistics.fmean(main) if main else None,
+        "n_co_author": len(co_author),
+        "mean_co_author": statistics.fmean(co_author) if co_author else None,
+        "n_neither": sum(label == NEITHER for label in kept_labels),
+        "p_value": (
+            float(mannwhitneyu(main, co_author, alternative="two-sided").pvalue) if both else None
+        ),
+        "shift_share": shift_share(kept_labels, kept_values),
+        "runs_co_author_higher": higher,
+    }
