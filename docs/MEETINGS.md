@@ -89,7 +89,9 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 **Present.** Prof. Zeev Volkovich and Eliran. Written from Eliran's notes; Miron was not there.
 **Raised and decided.**
 1. **The direction is good.**
-2. **Three works come out suspicious and should not.** The notes do not name them. -> to be asked.
+2. **Three works come out suspicious and should not.** Not firm: the notes do not name the works, and Eliran is not
+   certain that he noted this point correctly. Nothing is to be built on it before Prof. Volkovich confirms it. -> to be
+   asked.
 3. **Repeating a text** was meant for the short works only. He added that it matters little and that either way is
    acceptable. This is what was run: seven works, #84. -> I52 stands.
 4. **Keep tuning the parameters** for better results. Which parameters, and what counts as better, is not in the
@@ -101,7 +103,7 @@ Newest at the top. Keep entries short: what was raised, what was decided, what c
 says so.
 **Not in the notes.** Whether 20 chunks is a good minimum; whether runs 21 to 30 are still wanted, and who pays;
 which list he read on 23 December; the order of the noise texts (I53); Q9, Q27 and Q28.
-**Actions.** Eliran: ask which three works, and the open points above.
+**Actions.** Eliran: ask whether he named three works, and which, and the open points above.
 
 ---
 
@@ -117,7 +119,7 @@ which list he read on 23 December; the order of the noise texts (I53); Q9, Q27 a
 2. **Chunks of 800 words,** and a text that this leaves with too few chunks is written out several times in a
    row before chunking. He did not say how many times, or how many chunks are enough. The team takes 20,
    which seven of the 49 works do not reach; whether 20 is a good minimum is to be asked. -> #86, #90.
-   *Confirmed 2026-12-27:* he meant the short works only (next entry). This item first said that he set no
+   *Confirmed 2026-12-27:* he meant the short works only (the entry of 2026-12-27). This item first said that he set no
    condition, as the notes in #84 do.
 3. **Calibrate means try other values,** and items 1 and 2 are the first. -> Q25, resolved.
 4. **The results against other studies.** Not Shakespeare's by them: The Merry Wives of Windsor, The Merry

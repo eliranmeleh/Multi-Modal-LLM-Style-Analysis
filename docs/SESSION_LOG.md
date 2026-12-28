@@ -21,6 +21,22 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-28 — #111 after its approval: three corrections to the record of 27 December
+
+**Goal.** Make the three corrections Miron's approval of #111 asked for before the merge.
+
+**Done.**
+- `docs/MEETINGS.md`, 2026-12-27, item 2: the point on three works is marked as not firm. The entry below reads as if
+  he certainly said it; Eliran is not certain that he noted it correctly. Item 2 of meeting 3 names the entry it points to.
+- `docs/DECISIONS.md` I52: its source now says that he confirmed on 2026-12-27 that he meant the short works only.
+- `docs/STATUS.md`, next actions: the question to him is whether he named three works, and which.
+
+**Verified.** Documents only: no code, no number of a run, no model call.
+
+**Next.** #112: a pull request with the length-weighted labels as a finding and the update of Q3.
+
+---
+
 ## 2026-12-27 — Prof. Volkovich's answers on the results
 
 **Goal.** Record what he said on 27 December, and give the book the explanation of co-written plays he suggested.

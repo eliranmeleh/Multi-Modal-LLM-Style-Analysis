@@ -11,7 +11,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-24 |
+| **Last updated** | 2026-12-28 |
 | **Phase** | B — implementation |
 | **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive and published as a GitHub release, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
@@ -92,9 +92,9 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): which three works should not be
-   suspicious, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still wanted and who pays, and
-   Q9, Q27 and Q28. **Then choose the next parameter to vary,** and write down before the run what counts as better.
+1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): whether he named three works
+   that should not be suspicious, and which, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still
+   wanted and who pays, and Q9, Q27 and Q28. **Then choose the next parameter to vary,** and write down before the run what counts as better.
 2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-27, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
    at submission.
