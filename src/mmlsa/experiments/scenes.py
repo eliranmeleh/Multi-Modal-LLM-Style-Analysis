@@ -1,0 +1,141 @@
+"""The check by scene: which author's scenes a chunk stands in, and the two authors compared.
+
+Inside a co-written play the author changes from scene to scene while the edition, the genre and the
+period stay the same. If the method reads an author's hand, the chunks of the co-author's scenes
+should score higher than the rest. Everything here is a pure function of a play's text, a division
+of its scenes and its chunk deltas; the division is data and names no author in this module (R1).
+
+See ``docs/designs/aggregates-and-scenes.md`` section 4.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from mmlsa.chunking import split_words
+from mmlsa.experiments.validation import CheckError
+
+Scene = tuple[int, int]
+"""An act and a scene in it, both counted from 1."""
+
+MAIN = "main"
+CO_AUTHOR = "co_author"
+NEITHER = "neither"
+
+_NUMBER = r"[IVXLC]+|\d+"
+_HEADING = re.compile(
+    rf"^(?:ACT[ \t]+(?P<act>{_NUMBER})\b\.?[ \t]*)?(?:SCENE[ \t]+(?P<scene>{_NUMBER})\b)?",
+    re.MULTILINE,
+)
+_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+_WRITTEN_SCENE = re.compile(r"(\d+)\.(\d+)")
+
+
+@dataclass(frozen=True)
+class PlayAttribution:
+    """One play's division: the co-author's scenes, and the scenes left out as shared."""
+
+    id: str
+    co_author: str
+    co_author_scenes: frozenset[Scene]
+    left_out: frozenset[Scene]
+    citation: str
+
+
+def _number(written: str) -> int:
+    """A heading's number, printed in Arabic or in Roman numerals."""
+    if written.isdigit():
+        return int(written)
+    values = [_ROMAN[letter] for letter in written]
+    return sum(-v if v < later else v for v, later in zip(values, [*values[1:], 0], strict=True))
+
+
+def _scenes(play: str, written: Any) -> frozenset[Scene]:
+    """Scenes written as ``"<act>.<scene>"``, or a refusal naming the first that is not."""
+    scenes: set[Scene] = set()
+    for item in written or []:
+        match = _WRITTEN_SCENE.fullmatch(str(item))
+        if match is None:
+            raise CheckError(f"'{play}': scene '{item}' is not written as <act>.<scene>, like 3.2")
+        scenes.add((int(match.group(1)), int(match.group(2))))
+    return frozenset(scenes)
+
+
+def load_attribution(path: Path) -> list[PlayAttribution]:
+    """The plays of a scene-division file, in its order."""
+    if not path.is_file():
+        raise CheckError(f"{path} is missing; the check by scene reads its division from it")
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return [
+        PlayAttribution(
+            id=str(play["id"]),
+            co_author=str(play.get("co_author", "")),
+            co_author_scenes=_scenes(str(play["id"]), play.get("co_author_scenes")),
+            left_out=_scenes(str(play["id"]), play.get("left_out")),
+            citation=str(play.get("citation", "")),
+        )
+        for play in raw.get("plays") or []
+    ]
+
+
+def scene_of_words(text: str) -> list[Scene | None]:
+    """For every word of ``text``, the scene it stands in; None before the first heading.
+
+    A scene starts at a line that begins with ``SCENE <number>``, alone or after ``ACT <number>.``,
+    and the act carries over from the last line that named one. A heading's own words belong to
+    its scene. Words are counted as the chunker counts them.
+    """
+    starts: list[tuple[int, Scene]] = []
+    act = 0
+    for match in _HEADING.finditer(text):
+        if match.group("act"):
+            act = _number(match.group("act"))
+        if match.group("scene"):
+            position = len(split_words(text[: match.start()]))
+            starts.append((position, (act, _number(match.group("scene")))))
+
+    total = len(split_words(text))
+    scenes: list[Scene | None] = [None] * total
+    ends = [position for position, _ in starts[1:]] + [total]
+    for (start, scene), end in zip(starts, ends, strict=True):
+        scenes[start:end] = [scene] * (end - start)
+    return scenes
+
+
+def chunk_authors(
+    scenes: Sequence[Scene | None],
+    ranges: Sequence[tuple[int, int]],
+    play: PlayAttribution,
+    min_share: float,
+) -> list[tuple[str, float]]:
+    """Each chunk's author, and the share of its words in the co-author's scenes.
+
+    A chunk counts for an author when at least ``min_share`` of its words stand in his scenes.
+    The scenes of the corpus's author are those that are neither the co-author's nor left out, so a
+    word in a left-out scene, or before the first heading, counts for neither.
+    """
+    missing = sorted((play.co_author_scenes | play.left_out) - set(scenes))
+    if missing:
+        named = ", ".join(f"{act}.{scene}" for act, scene in missing)
+        raise CheckError(f"'{play.id}': the division names scenes its text does not hold: {named}")
+
+    authors: list[tuple[str, float]] = []
+    for start, end in ranges:
+        part = scenes[start:end]
+        if not part:
+            authors.append((NEITHER, 0.0))
+            continue
+        co_author = sum(scene in play.co_author_scenes for scene in part) / len(part)
+        main = sum(
+            scene is not None and scene not in play.co_author_scenes and scene not in play.left_out
+            for scene in part
+        ) / len(part)
+        label = CO_AUTHOR if co_author >= min_share else MAIN if main >= min_share else NEITHER
+        authors.append((label, co_author))
+    return authors
