@@ -21,6 +21,35 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-28 — `gmm_2`: equal scores, and the order of its component weights (#71, #72)
+
+**Goal.** Close the two small issues on the Gaussian-mixture threshold.
+
+**Done.**
+- `src/mmlsa/pipeline/classify.py`, `gmm_2`: when all the scores are equal it returns their common value and fits
+  nothing, as `otsu_exact` and `kmedoids_2` do, so no score is above `tau` (#71). Its diagnostics then hold
+  `equal_scores` and no components.
+- The same function lists `component_weights` in the order of `component_means` (#72). `tau` does not change.
+- `tests/unit/test_otsu.py`: a test for each, written first and seen to fail.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest`: 1,065 passed, 4 skipped. `ruff check .`, `ruff format --check .` and
+`mypy src` clean. On the scores of the run of record (`20261216T1757-ff6f0132-s20260731-full`, seed 20260731) the
+means are 0.0300 and 0.0687 and the weights 0.812 and 0.188, where they were 0.188 and 0.812; `tau` is 0.0503 before
+and after, with the same nine above it.
+
+**Decided.** Equal scores give their common value and not a `ThresholdError`: the comparison of distances (M16) runs
+`gmm` beside `otsu` and `kmedoids` on the same scores, and those two return the common value.
+
+**Surprised by.** The cause of #71 is in the fit and not in the grid. With one distinct value scikit-learn leaves the
+second component with no score and reports its mean as 0, so the split was drawn between 0 and the common value, and
+`tau` came out near half of it. Scores equal at 0 gave the right answer by accident. A second case stays as it was:
+48 scores at 0.05 and one that is up to 3e-15 above still get a `tau` below all 49, because the fit cannot tell values
+this close apart; from 4e-15 up only the higher score is above `tau`. No run has such scores.
+
+**Next.** Nothing from these two issues.
+
+---
+
 ## 2026-12-25 — #108 after its review: `main` merged in, and three places brought up to the new table
 
 **Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.

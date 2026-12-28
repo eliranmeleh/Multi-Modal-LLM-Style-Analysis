@@ -101,7 +101,7 @@ In order. Keep this list short; three to five items.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
 4. **The replayed bundles of the validation checks** (#46): decide how a check that fails is recorded.
 5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
-   items Q to U in `docs/MEETINGS.md`); finish M15 and the small issues #71 and #72 (#70 and #73 in review as #75 and #74).
+   items Q to U in `docs/MEETINGS.md`); finish M15.
 
 ## Blocked / waiting on
 
