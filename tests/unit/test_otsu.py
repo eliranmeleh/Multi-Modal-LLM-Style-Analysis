@@ -219,6 +219,15 @@ def test_gaussian_mixture_splits_the_same_data_between_the_clusters() -> None:
     assert result.diagnostics["converged"] is True
 
 
+@pytest.mark.parametrize("scores", [[0.5, 0.5, 0.5], [0.05] * 49])
+def test_gaussian_mixture_on_equal_scores_returns_their_common_value(scores: list[float]) -> None:
+    """With no spread nothing is above tau, as under exact Otsu, instead of everything."""
+    result = gmm_2(scores, seed=0)
+
+    assert result.tau == scores[0]
+    assert _partition(scores, result.tau) == frozenset()
+
+
 def test_manual_method_uses_the_configured_value() -> None:
     """An explicitly justified threshold, for the case the book allows as a last resort."""
     result = compute_threshold(TWO_CLUSTERS, method="manual", manual_tau=0.12)

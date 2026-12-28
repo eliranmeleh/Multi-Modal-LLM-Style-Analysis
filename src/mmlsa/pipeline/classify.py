@@ -145,12 +145,23 @@ def gmm_2(scores: Sequence[float], *, seed: int = 0) -> ThresholdResult:
     The threshold is the point between the two component means where the posterior crosses 0.5,
     located on a fine grid. Reported alongside Otsu rather than silently substituted for it
     (``docs/OPEN_QUESTIONS.md`` Q9).
+
+    When all the scores are equal there is nothing to split, and ``tau`` is their common value, as
+    under ``otsu_exact``: every score sits on ``tau`` and none is suspicious (#71).
     """
     from sklearn.mixture import GaussianMixture
 
     values = np.asarray([float(s) for s in scores], dtype=float).reshape(-1, 1)
     if values.size < 2:
         raise ThresholdError(f"a threshold needs at least 2 scores, got {values.size}")
+    if values.min() == values.max():
+        # A fit would leave one component with no score and report its mean as 0, which is not a
+        # score; a split between 0 and the common value puts every score above tau.
+        return ThresholdResult(
+            tau=float(values[0, 0]),
+            method="gmm_2",
+            diagnostics={"n_scores": int(values.size), "equal_scores": True},
+        )
 
     model = GaussianMixture(n_components=2, random_state=seed, n_init=5).fit(values)
     means = sorted(float(m) for m in model.means_.ravel())
