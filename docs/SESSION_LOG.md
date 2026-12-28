@@ -21,6 +21,41 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-28 — `experiment aggregates`: the five aggregates and the check by scene, as a command (#85)
+
+**Goal.** Give the two analyses of #85 a command and run ids, so that the book no longer quotes scripts that are
+outside the repository.
+
+**Done.**
+- `src/mmlsa/experiments/aggregates.py` and `scenes.py`; `experiment aggregates` in `cli.py`; `experiment.aggregates`
+  in `config.py` and `configs/default.yaml`; `data/scene_attribution.yaml`. Design:
+  `docs/designs/aggregates-and-scenes.md`. Decision: I54.
+- Two runs, committed: `20261228T0947-9582b457-s20260731-aggregates` on the run of record, and
+  `20261228T0947-d090e8ae-s20260731-aggregates` on the ten runs at 800 words.
+- `docs/RESULTS.md`, an update under F-21: the check by scene with its run ids. Until now it was in the book and in
+  #85 only. Q26, `docs/EXPERIMENTS.md`, `docs/TRACEABILITY.md` and `docs/STATUS.md` name the command.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest`: 1,117 passed, 4 skipped; 55 of them are new. `ruff check .`,
+`ruff format --check .` and `mypy src` clean. Three tests run the command on the committed files of the two
+baselines and compare the output with #85: the table of five aggregates, the ranks of the five consensus cases, and
+the table by scene at 400 and at 800 words with its shift check.
+
+**Decided.** I54. A quantile aggregate is named from its level (`q75`) and a level must be a whole percent, so a
+changed level is never reported under another level's name. A play that the corpus does not hold, or that the run wrote out more than once, is left out of
+the check by scene with a sentence in the summary, and the command goes on.
+
+**Surprised by.** The check by scene came out to the digit from the rule as F-15 words it, without the script that
+first made it: the rule is complete as written. One digit did not come out: King Henry VIII's p-value at 400 words is
+0.5545 by `scipy`'s default and was published as 0.56. The exact method gives 0.5577, but it misses two of the other
+three published p-values, so the default stays; which of the two gave that one number is not known. The mini fixtures
+print the act on a line of its own, which neither of the two plays does; a reader of headings that knew only
+`ACT I. SCENE 1.` would have put every scene of such an edition under act 0. And twelve of the 49 texts print
+`Actus Primus. Scoena Prima.`, which is no heading here: a division for one of them is refused by name.
+
+**Next.** The book, 7.3: "(p = 0.56)" is 0.55, and the sentence can cite the run. #111 holds the book.
+
+---
+
 ## 2026-12-25 — #108 after its review: `main` merged in, and three places brought up to the new table
 
 **Goal.** Bring the branch of #108 up to `main` (#103, #110) and make the three corrections its review asked for.
