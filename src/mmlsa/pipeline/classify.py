@@ -164,7 +164,9 @@ def gmm_2(scores: Sequence[float], *, seed: int = 0) -> ThresholdResult:
         )
 
     model = GaussianMixture(n_components=2, random_state=seed, n_init=5).fit(values)
-    means = sorted(float(m) for m in model.means_.ravel())
+    # Both lists in the order of the means, so that each weight stands beside its own mean (#72).
+    order = np.argsort(model.means_.ravel())
+    means = [float(m) for m in model.means_.ravel()[order]]
 
     grid = np.linspace(means[0], means[1], 4096).reshape(-1, 1)
     posterior = model.predict_proba(grid)
@@ -179,7 +181,7 @@ def gmm_2(scores: Sequence[float], *, seed: int = 0) -> ThresholdResult:
         diagnostics={
             "n_scores": int(values.size),
             "component_means": means,
-            "component_weights": sorted(float(w) for w in model.weights_.ravel()),
+            "component_weights": [float(w) for w in model.weights_.ravel()[order]],
             "converged": bool(model.converged_),
         },
     )

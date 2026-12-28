@@ -228,6 +228,14 @@ def test_gaussian_mixture_on_equal_scores_returns_their_common_value(scores: lis
     assert _partition(scores, result.tau) == frozenset()
 
 
+def test_gaussian_mixture_reports_each_weight_beside_its_own_mean() -> None:
+    """Eight low scores and two high: the high component is second, and its weight is the small one."""
+    result = gmm_2([*LOW_CLUSTER, 0.190, 0.195], seed=0)
+
+    assert result.diagnostics["component_means"] == pytest.approx([0.047875, 0.1925])
+    assert result.diagnostics["component_weights"] == pytest.approx([0.8, 0.2])
+
+
 def test_manual_method_uses_the_configured_value() -> None:
     """An explicitly justified threshold, for the case the book allows as a last resort."""
     result = compute_threshold(TWO_CLUSTERS, method="manual", manual_tau=0.12)
