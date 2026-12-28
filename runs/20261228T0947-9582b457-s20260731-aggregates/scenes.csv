@@ -1,0 +1,3 @@
+creation_id,co_author,n_chunks,n_main,mean_main,n_co_author,mean_co_author,n_neither,p_value,shift_share,runs_co_author_higher,citation
+king_henry_viii,John Fletcher,64,21,0.05336584126984127,32,0.04759109375,11,0.5545158741004141,0.671875,0,"Spedding, J. (1850). Who wrote Shakspere's Henry VIII? The Gentleman's Magazine, 34, 115-123."
+the_life_of_timon_of_athens,Thomas Middleton,49,31,0.03064205376344086,16,0.038868458333333335,2,0.006820959804163596,0.7551020408163265,3,"Jowett, J. (Ed.) (2004). The Life of Timon of Athens. Oxford University Press (The Oxford Shakespeare)."
