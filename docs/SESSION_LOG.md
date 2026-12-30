@@ -21,6 +21,31 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — #114 after its review: `main` merged in, and 0.55 in the book's 7.3
+
+**Goal.** Bring the branch of #114 up to `main` (#111), and make the correction its review asked for.
+
+**Done.**
+- `main` merged in. This file conflicted, and every entry is kept, newest first. The other documents merged without one.
+- `docs/book/PHASE_B_BOOK.md`, 7.3: King Henry VIII's p-value by scene is 0.55 and not 0.56, and the sentence cites run
+  `20261228T0947-9582b457-s20260731-aggregates`.
+- `docs/RESULTS.md`, the update under F-21, and `docs/designs/aggregates-and-scenes.md`, section 6: where the 0.56 came
+  from.
+
+**Verified.** `scenes.csv` of that run gives 0.5545 for King Henry VIII. `MMLSA_ALLOW_LIVE=0 pytest` after the merge:
+1,117 passed, 4 skipped. `ruff check .`, `ruff format --check .` and `mypy src` clean. Not checked: the page count
+of the book, whose sentence is longer by the run id.
+
+**Decided.** Nothing new.
+
+**Surprised by.** The published 0.56 was one number rounded twice. The first script computed the same 0.5545, printed
+it as 0.555, and that was then rounded to 0.56 (Eliran, in the review of #114). A value that goes into a document is
+rounded once, from the full number.
+
+**Next.** #113 goes in first, then `main` into this branch once more: this file will conflict again.
+
+---
+
 ## 2026-12-28 — #111 after its approval: three corrections to the record of 27 December
 
 **Goal.** Make the three corrections Miron's approval of #111 asked for before the merge.

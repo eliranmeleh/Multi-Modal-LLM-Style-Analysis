@@ -1385,7 +1385,8 @@ p-values are too small. The shift check moves the author labels along the play: 
 comes up at 76 percent of the positions at 400 words and at 20 percent at 800. For Timon of Athens that is a hint and
 no more. Success metric 3 stays failed, 1 of 5. These numbers were first computed with a script outside the
 repository (#85, 2026-12-24); the command gives them again, except that King Henry VIII's p-value at 400 words is
-0.55 and was given as 0.56.
+0.55 and was given as 0.56. The first script computed the same 0.5545: it printed 0.555, and that was rounded a
+second time (#114).
 
 ---
 

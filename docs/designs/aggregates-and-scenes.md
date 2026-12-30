@@ -157,8 +157,9 @@ The command is accepted when it gives the published numbers again:
 One digit differs from what was published. The comment gives King Henry VIII's p-value at 400 words
 as 0.56. `scipy`'s default gives 0.5545 here and its exact method 0.5577. The default is the one that
 gives the other three published p-values, where the exact method gives 0.47 and 0.006 for two of
-them, so the command reports 0.55. Which of the two gave the published 0.56 is not known. Nothing
-rests on it: the difference is far from significant either way.
+them, so the command reports 0.55. The published 0.56 came from the default too: the first script
+printed 0.555, and that was rounded a second time (the review of #114). Nothing rests on it: the
+difference is far from significant either way.
 
 Both result directories are committed, and F-21, Q26 and #85 then cite them.
 

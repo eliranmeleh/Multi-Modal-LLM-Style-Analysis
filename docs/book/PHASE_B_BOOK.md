@@ -580,8 +580,9 @@ VI Part 1 (12), Timon of Athens (22), King Henry VI Part 2 (37) and Part 3 (42) 
 chunks does not hide a co-author's share in the last three: under the upper quartile and the 90th percentile
 of the chunk deltas they stay at ranks 24 to 43, and no aggregate we tried finds more than 2 of the 5.
 Compared scene by scene, Fletcher's scenes of King Henry VIII do not score higher than Shakespeare's
-(p = 0.56), and Middleton's of Timon of Athens do (p = 0.007), but a difference that large is common when
-the author labels are shifted along the play, so it is a hint and no more (#85).
+(p = 0.55), and Middleton's of Timon of Athens do (p = 0.007), but a difference that large is common when
+the author labels are shifted along the play, so it is a hint and no more (run
+`20261228T0947-9582b457-s20260731-aggregates`, #85).
 
 **What the label means for a co-written play.** The method gives a creation one score and one label, and a
 co-written play is only partly Shakespeare's. His chunks pull the mean down, so the play can come out authentic
