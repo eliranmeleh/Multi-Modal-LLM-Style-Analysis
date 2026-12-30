@@ -21,6 +21,34 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — Q26: the result of the rescoring without layout words (#107)
+
+**Goal.** Put the result of #107 into Q26, in place of the sentence that said the rescoring was planned with M16.
+
+**Done.**
+- `docs/OPEN_QUESTIONS.md` Q26: the numbers of the rescoring of 2026-12-28, and what it does not show. One line in Q4
+  points to it.
+- `docs/RESULTS.md` F-21: a short update that points to Q26.
+- `docs/STATUS.md`: #107 leaves the next actions.
+
+**Verified.** The numbers are those of the result posted on #107: from the saved rewrites of the run of record,
+`20261216T1757-ff6f0132-s20260731-full`, with no model call, after the 49 scores as in the run came out again exactly.
+Documents only. `MMLSA_ALLOW_LIVE=0 pytest`: 1,124 passed, 4 skipped. `ruff check .`, `ruff format --check .` and
+`mypy src` clean.
+
+**Decided.** Nothing in the method changes. The rescoring is a diagnostic beside the scores, like the ones for printed
+numbers (#84) and old spelling (#101).
+
+**Surprised by.** Rules alone gave a wrong result (2026-12-28). The supplied files print many stage directions with no
+bracket, and the rewrite puts them in brackets or italics. So the rules removed more from the rewrites than from the
+files, and the scores rose by up to 42 percent for that reason alone. When something is removed from both sides of a
+comparison, count first how much leaves each side.
+
+**Next.** Nothing on #107. The twenty runs at 800 words were not rescored; their rewrites are in the release
+`runs-800-words-2026-12-24`, so it would need no model call.
+
+---
+
 ## 2026-12-30 — The poster after its approval (#117)
 
 **Goal.** The corrections that the review of #118 asked for.

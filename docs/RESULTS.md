@@ -1388,6 +1388,14 @@ repository (#85, 2026-12-24); the command gives them again, except that King Hen
 0.55 and was given as 0.56. The first script computed the same 0.5545: it printed 0.555, and that was rounded a
 second time (#114).
 
+**Update, 2026-12-28: scored again without layout words (Q26, #107).** Computed after the fact from the same saved
+rewrites, outside this run, by a script that is not in the repository: with speaker labels, headings and stage
+directions removed from every chunk and from its rewrite, `tau` is 0.0496, the nine suspicious creations are the same
+nine, and the two rankings of the 49 correlate at 0.99 (Spearman). Across the 49 the score correlates with the share of
+lines that hold only a speaker's label at 0.63 before the removal and 0.65 after it, and with the share of words in
+brackets at 0.43 and 0.42 (Spearman), so counting those words is not why the score follows a file's layout. Q26 has the
+other numbers and what they do not show.
+
 ---
 
 ### F-22. Calibration: repeated rewrites give the same delta, mostly because they give the same text

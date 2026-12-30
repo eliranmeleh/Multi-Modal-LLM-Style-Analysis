@@ -99,10 +99,9 @@ In order. Keep this list short; three to five items.
 2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-30, and the
    results are in `README.md`. Left: the AI tools chapter, the book as Word and PDF, the video, the links on the title page, and the
    numbers that exist only at submission (#117). The poster is in `poster/`, built by `docs/poster/build.py`.
-3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
-4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
+3. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
    repository. Left: publish it.
-5. **Finish M15.**
+4. **Finish M15.**
 
 ## Blocked / waiting on
 
