@@ -19,7 +19,7 @@ The repository holds Book A (`book/Project_Book_Phase_A.pdf`), this Book B (`doc
 poster (<LINK: poster>) and the demo video (<LINK: demo video>), together with the code, the corpus,
 the configurations and the recorded runs.
 
-*Draft of 24 December 2026. The results are in Section 7; what is still open is marked `<TBD>`.*
+*Draft of 30 December 2026. The results are in Section 7; what is still open is marked `<TBD>`.*
 
 ---
 
@@ -164,7 +164,7 @@ nothing author-specific in the code; and an open-source, reproducible implementa
 Book A plans five stages and four validation checks, which our plan numbers E1 to E7. Each has a
 configuration file and a command, and every reported number comes from a saved run directory.
 
-| Stage (Book A) | Exp. | Question | Decides | State, 24 Dec 2026 |
+| Stage (Book A) | Exp. | Question | Decides | State, 30 Dec 2026 |
 |---|---|---|---|---|
 | 1. Proof of concept, five plays | E1 | Do the scores separate known cases? | The prediction in `configs/poc.yaml` | Three pilots (7.2) |
 | 2a, 2b. Stability; chunk length `P` | E2, E3 | Do labels hold across runs and across `P`? | Success metric 1 | Measured (7.3 to 7.5) |
@@ -172,7 +172,7 @@ configuration file and a command, and every reported number comes from a saved r
 | 4. Purification (optional) | | Only if `tau` is unstable | | Not started |
 | 5. Control: profile against "in the author's style" | E5 | Does the profile matter, or only the model's memory? | Success metric 2 | Measured (7.4) |
 | Validation checks (Book A 4.9) | E6 | Calibration, noise, held-out texts, synthetic mixture | The conditions of Book A 4.9 | Measured (7.4) |
-| Comparisons | E7 | Which distance and classifier separate best? | Reported side by side | Measured (7.4) |
+| Comparisons | E7 | Which distance and classifier separate best? | Reported side by side | Measured (7.4, 7.5) |
 
 Book A presents FWED and Otsu's method as one option among several, the "multi-modal" view of style in
 the project's title, which E7 tests on recorded rewrites at no model cost. Negative results are reported
@@ -356,7 +356,7 @@ We followed one rule: build and test everything deterministic before anything to
 that the first real run is not the first integration test. Each milestone has an acceptance criterion
 and counts as done only when it passes, in CI as well as locally.
 
-| Milestone | Content | State, 24 Dec 2026 |
+| Milestone | Content | State, 30 Dec 2026 |
 |---|---|---|
 | M0 to M8 | Repository, configuration, corpus, chunking, FWED, Otsu; providers, cache, ledger; Steps 1 and 3; `M` runs with noise | Done, August 2026 |
 | M9 | First real calls; model comparison | Done, 29 August (F-09 to F-11) |
@@ -365,7 +365,7 @@ and counts as done only when it passes, in CI as well as locally.
 | M12 | Stage 3, full corpus | The run of record, 16 December (F-21) |
 | M13, M14 | Control experiment; four validation checks | Control, calibration and noise pass (F-06, F-22, F-08); held-out and mixture fail (F-27, F-07) |
 | M15 | Report, release, reproduce | The run of record reproduces byte for byte (F-19) |
-| M16, M17 | Distances and classifiers; purification (only if `tau` is unstable) | M16 measured (F-25); M17 not started |
+| M16, M17 | Distances and classifiers; purification (only if `tau` is unstable) | M16 measured (F-25, F-30); M17 not started |
 
 ### 4.2 From an offline pipeline to the first pilot (August to November)
 
@@ -637,6 +637,7 @@ all 20, and King Henry VIII in 19.
 | Success metric 3 | **Fail, 1 of 5**, King Henry VIII. The others are at ranks 16, 31, 43 and 47 |
 | Foreign texts | 14 of 19 above `tau`. All for Love, below it, was written in imitation of Shakespeare's style, and Areopagitica, prose by Milton, scores lower than any of the 49: a low score does not show that a text is Shakespeare's |
 | Prior study | Both suspicious 6, both authentic 28, only ours 6, only theirs 9; kappa 0.24 |
+| Other distances | One that ignores word order keeps the nine and Pericles, drops King Henry V and Arden of Feversham and adds The Comedy of Errors; A Lover's Complaint is then below `tau` in all 20 runs. A distance over all words finds 3 of the 5 consensus cases, but by flagging 22 works, and a random 22 would do so with probability 0.40 (F-30) |
 
 So Prof. Volkovich was right that the labels should react to the chunk length: they do, at the edge only. Until
 the supervisors choose, the run at 400 words stays the run of record.
@@ -656,6 +657,12 @@ We expected old spelling from the files (Q27); the others showed when we read th
 - **Printed line numbers.** They do not touch FWED, but raised two plays under a distance that reads every
   token, so that distance now leaves numbers out (F-25).
 
+**The age of a text's English** also moves its score. The rewrite turns `you` into `thou` and `has` into `hath`, so a text
+with newer forms has more to change: across the 49 the score correlates with their share in the original at 0.64
+(Spearman, 800 words). This is not what makes the ranking. The share alone hardly separates nine apocryphal plays
+from the 29 undisputed works (AUC 0.55); the score does (0.97), and with the share taken out it still does (0.98).
+It matters near `tau`, where Fair Em and Locrine / Mucedorus, with their older forms, end just below (F-29).
+
 ### 7.7 Threats to validity
 
 | Threat | Status |
@@ -665,7 +672,7 @@ We expected old spelling from the files (Q27); the others showed when we read th
 | Answers that change over time | A byte-identical request changed its answer within three months (F-15), and 14 per cent of rewrites within minutes (F-08), so results are reproduced from recorded answers |
 | Uniform modernization inflating every delta | Not observed in general: the models archaize (F-11). Observed for the two files in old spelling, as expected (Q27, #101) |
 | A profile that describes one creation | Observed (F-15); checked before Step 3, and removed by smaller extraction bins (F-16) |
-| Genre: poems against plays | Not separated: 49 scores share one threshold |
+| Genre and date | Not held fixed: 49 scores share one threshold. The score follows the share of newer word forms, but not only that (F-29) |
 | No clear gap between two groups | Observed in every run on the 49, so the labels near `tau` are reported as borderline |
 
 ### 7.8 Conclusions
@@ -675,7 +682,8 @@ We expected old spelling from the files (Q27); the others showed when we read th
    measuring. Of the reserved texts it misses Marlowe and Bacon, so "authentic" does not mean "by Shakespeare".
    The distance it measures is to the extracted profile, not to the model's memory of the author.
 2. **It does not find shared authorship within a play.** Success metric 3 fails in every configuration we
-   tried: at most 2 of the 5 consensus collaborations, and only by an edition's spelling in the second case.
+   tried: 1 of the 5 consensus collaborations with our method, and never the 4 required with another distance. Where
+   another distance finds more, an edition's spelling or a list of 22 works explains it.
 3. **It is best read as a ranking with a clear top group.** The gap at `tau` is narrow, so a label near it
    depends on the chunk length and the number of runs.
 4. **Agreement with the prior study is low** (kappa 0.24 at best). Both read the same files, so the
@@ -729,7 +737,7 @@ The metrics were fixed in Book A before any measurement, and the pass rules of t
 |---|---|---|
 | **1. Reproducibility.** Labels stable across the `M` runs for every non-borderline creation; at least 40 of 49 | Run of record: 0 of 30 judged creations changed label, 44 of 49 keep one (F-21). 20 runs at 800 words: 1 of 19 judged creations changed label, A Lover's Complaint, and 27 of 49 keep one (F-26) | **Pass** on the run of record; **fail** at 800 words |
 | **2. Profile contribution.** Mode A delta significantly lower than Mode B, paired t-test at `alpha = 0.05` | 300 pairs, mean difference -0.0458, 95% CI -0.0567 to -0.0348, two-sided p = 6.3e-15 (F-06) | **Pass** |
-| **3. Agreement with consensus.** At least 4 of Henry VIII, Henry VI Parts 1 to 3 and Timon of Athens classified suspicious | 1 of 5, King Henry VIII, in the run of record and in the 20 runs; at most 2 of 5 under 25 pairs of distance and classifier (F-21, F-25, F-26) | **Fail** |
+| **3. Agreement with consensus.** At least 4 of Henry VIII, Henry VI Parts 1 to 3 and Timon of Athens classified suspicious | 1 of 5, King Henry VIII, in the run of record and in the 20 runs; at most 2 of 5 under 25 pairs of distance and classifier, and 3 at 800 words with 22 works flagged (F-21, F-25, F-26, F-30) | **Fail** |
 
 Book A words metric 1 as "at least 40 of 49", although only six named creations may vary, which implies 43;
 the run of record meets both.

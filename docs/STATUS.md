@@ -11,7 +11,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-28 |
+| **Last updated** | 2026-12-30 |
 | **Phase** | B — implementation |
 | **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive and published as a GitHub release, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
@@ -45,7 +45,7 @@ Mirrors `docs/PLAN.md`. That file holds the acceptance criteria; this is the gla
 | M13 | Stage 5, control experiment | **done 2026-12-16.** Run `20261216T1839-ff6f0132-s20260731-full`, 300 pairs: the profile's rewrites change the text less than the generic prompt's, two-sided p = 6.3e-15; **success metric 2 passes** (F-06) |
 | M14 | Validation test suite | **calibration measured 2026-12-16** (run `20261216T1841-ff6f0132-s20260731-calibration`, F-22: pass, 99 of 100 chunks, mostly identical rewrites). **Noise measured 2026-12-16** (run `20261216T2008-167df6c8-s20260731-noise`, F-08: pass, 0 of 34). **Mixture and held-out measured 2026-12-24, $2.48: both fail** (F-07, 0 of 3 flagged; F-27, 6 of 8), as we wrote on #46 before the first call. The replayed bundles (#46) are not yet recorded; `pytest tests/validation` fails on a check that fails, so a failing check needs a rule first |
 | M15 | Reporting and finalization | **acceptance test passed again 2026-12-16** (F-19): a clean checkout of `b5defab` plus the new archive (sha256 `d568d8ca…`) reproduces the repeated run of record byte for byte with no key; the archive is on Drive for Part 7 and **published 2026-12-17** as the GitHub release `run-of-record-2026-12-16`, and Appendix 1 gives its every value. Left: the results in `README.md`, the final open-questions sweep. The prior list holds 5 of 15 works (Q23) |
-| M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. Since run `20261224T1235-da895363-s20260731-metrics` `signal` leaves printed numbers out (#84, the update in F-25), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101) |
+| M16 | Distance-metric comparison (optional) | **done 2026-12-24.** Run `20261224T0736-ab79ccb1-s20260731-metrics` rescores the run of record under five distances and five classifiers, no call (F-25): no distance separates better than FWED by more than 0.0014, the winner by the rule is `fw_freq_manhattan` with Isolation Forest at 2 of 5 consensus cases, and no pair passes success metric 3. Since run `20261224T1235-da895363-s20260731-metrics` `signal` leaves printed numbers out (#84, the update in F-25), and the winner's second consensus case comes from the old spelling of King Henry VI Part 1 (#101). The same on the twenty runs at 800 words, run `20261230T1338-2b2604a2-s20260731-metrics` (F-30): the nine stay without word order, and no pair passes success metric 3 |
 | M17 | Iterative purification (optional) | not started |
 
 **Phase 0 is complete and Phase 1 is underway.** The ordering principle in `docs/PLAN.md` worked as
@@ -95,9 +95,9 @@ In order. Keep this list short; three to five items.
 
 1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): whether he named three works
    that should not be suspicious, and which, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still
-   wanted and who pays, whether chunks are weighted by their length (Q3, F-28), and Q9, Q27 and Q28. **Then choose the next parameter to vary,** and write down before the run what counts as better.
-2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-27, and the
-   results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
+   wanted and who pays, whether chunks are weighted by their length (Q3, F-28), and Q9, Q27 and Q28. Show him F-28 and F-29 together (items V, W). **Then choose the next parameter to vary,** and write down before the run what counts as better.
+2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-30, and the
+   results are in `README.md`. Left: the AI tools chapter, the poster and the video with their links, and the numbers that exist only
    at submission.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
 4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
