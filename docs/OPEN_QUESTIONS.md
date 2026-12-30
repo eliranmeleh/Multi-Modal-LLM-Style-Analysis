@@ -76,6 +76,11 @@ identically to every text, and record the choice in the manifest.
 removal heuristics tend to behave inconsistently across texts and introduce a new error source. The one
 real risk is that the LLM rewrites a stage direction oddly. Inspect a sample during M10 and revisit.
 
+**Update, 2026-12-28:** what removing speaker labels, headings and stage directions from the chunk and from
+its rewrite, after the run, does to the scores of the run of record is measured in Q26 (#107): the same nine
+and `tau` from 0.0487 to 0.0496, with 16 scores moving by more than 2 percent. The model still read them, so
+this does not say what a run on texts without them would give.
+
 ## Q5. Do the poems belong in the same distribution as the plays?
 **Status:** open. **Needs:** supervisors.
 
@@ -572,9 +577,24 @@ across creations layout and authorship cannot be told apart. Within each play, w
 not change, the effect is small: Spearman 0.15 between a chunk's delta and the share of its words in
 stage directions, headings or speaker labels (0.28 in the ten files), and those words are almost as
 common in both groups (9.1 against 8.1 percent). Removing the effect at that slope leaves the same
-nine creations on top. So layout does not explain the apocrypha's scores, though it raises deltas a
-little everywhere; a rescoring with speaker labels and stage directions removed from both sides, at no
-model cost, is planned with the comparison of distances (M16, #61).
+nine creations on top. That was an estimate from a slope; the rescoring below measures what counting
+those words adds.
+
+**Update, 2026-12-28: the rescoring is measured** (#107). From the saved rewrites of the repeated run of
+record (F-21), with no model call, every chunk was scored again under `fwed` with speaker labels,
+headings and stage directions removed from the chunk and from its rewrite. `tau` moves from 0.0487 to
+0.0496, the nine suspicious creations are the same nine, and the two rankings of the 49 correlate at
+0.99 (Spearman). The nine hold, with `tau` at 0.0496 or 0.0497, under the two other settings tried.
+16 creations move by more than 2 percent, 12 down and 4 up; the other 33 move by 2 percent or less,
+and the median of the 49 changes is +0.1 percent. The largest is Love's Labour's Lost, 20 percent
+down, where the rewrite shortens a speaker's label. The consensus cases stay at 1 of 5. Counted again
+on this run with the rules of #107, the score correlates with the share of lines that hold only a
+speaker's label at 0.63 and with the share of words in brackets at 0.43 (the 0.56 and 0.45 above are
+from the review of #60); with the layout removed from both sides they are 0.65 and 0.42. So the score
+does not follow the layout because the layout words are counted: it follows it as much when they are
+gone. What this does not show is whether a file's layout changes how the model rewrites the speech
+around it, which would need new calls. Not done: the twenty runs at 800 words. The rules, their limits
+and the reasons found for five of the 16 are on #107; the script is not in the repository.
 
 **Interim behaviour:** success metric 3 is reported as failed, with the ranks above. Nothing is
 re-tuned to make it pass: tuning toward the consensus cases would use the labels the metric tests.
