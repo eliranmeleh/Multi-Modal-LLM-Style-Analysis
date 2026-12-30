@@ -1,7 +1,7 @@
 """Build the A0 poster, ``poster/Poster_Phase_B.pptx`` and ``.pdf`` (80 x 120 cm).
 
-From the root of the repository: ``python docs/poster/build.py``. It needs ``python-pptx``, and
-Microsoft PowerPoint through ``pywin32`` for the PDF. The chart is drawn from the committed run
+From the root of the repository: ``python docs/poster/build.py``. It needs the
+``poster`` extra (``pip install -e ".[poster]"``) and, for the PDF, Microsoft PowerPoint. The chart is drawn from the committed run
 directory; every other number is in ``docs/RESULTS.md`` under the finding named beside it here.
 """
 
@@ -158,7 +158,9 @@ def draw_scores(target: Path) -> None:
     )
     axes.set(xlim=(0, 0.092), ylim=(-0.8, 48.8), yticks=[])
     axes.set_xticks([0, 0.02, 0.04, 0.06, 0.08], ["0", "0.02", "0.04", "0.06", "0.08"], size=20)
-    axes.set_xlabel("score: mean share of function words that changed", size=22, color=f"#{INK}")
+    axes.set_xlabel(
+        "score: mean share of function words changed, added or removed", size=22, color=f"#{INK}"
+    )
     axes.tick_params(length=0)
     for spine in axes.spines.values():
         spine.set_visible(False)
@@ -235,7 +237,7 @@ def add_method(slide: Any, top: float) -> None:
     steps = [
         (
             "1  Profile",
-            "The model reads the corpus, without names or titles, and describes its shared style.",
+            "The model reads the corpus, without the author's name or the titles, and describes the shared style.",
             True,
         ),
         ("2  Chunk", "Every work is cut into chunks of 400 words.", False),
@@ -246,7 +248,7 @@ def add_method(slide: Any, top: float) -> None:
         ),
         (
             "4  Distance",
-            "The share of function words that changed between chunk and rewrite.",
+            "The share of function words changed, added or removed to turn the chunk into its rewrite.",
             False,
         ),
         ("5  Average", "Over the chunks of a work, then over the runs.", False),
@@ -376,8 +378,8 @@ def build(target: Path) -> None:
     add_method(slide, 38.2)
     heading(slide, LEFT, 55.0, HALF, "Nine of the 49 works stand out")
     line = (
-        "Seven of the nine are among the 12 plays listed as apocryphal. The other two are King Henry VIII, "
-        "written with John Fletcher, and The Merry Wives of Windsor. Scores are averaged over three runs."
+        "Six are apocryphal plays, two were written with John Fletcher (The Two Noble Kinsmen, also listed "
+        "as apocryphal, and King Henry VIII), and one is The Merry Wives of Windsor."
     )
     text(slide, (LEFT, 57.8, HALF, 4.6), [line], 31)
     with tempfile.TemporaryDirectory() as work:
@@ -389,6 +391,7 @@ def build(target: Path) -> None:
     add_conclusions(slide, 104.0)
     deck.core_properties.title = "Multi-Modal LLM Style Analysis"
     deck.core_properties.author = "Eliran Melihov, Miron Hanukaiev"
+    deck.core_properties.last_modified_by = "Eliran Melihov"
     deck.save(str(target))
 
 

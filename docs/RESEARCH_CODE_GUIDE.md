@@ -41,7 +41,8 @@ Python 3.11 to 3.13. Declared in `pyproject.toml`; `pip install -e ".[dev]"` ins
 | `tenacity` | retry with backoff for transient provider errors |
 
 Optional, one per model provider: `google-genai` (`.[gemini]`), `openai` (`.[openai]`),
-`anthropic` (`.[anthropic]`). Development only (`.[dev]`): `pytest`, `pytest-cov`, `hypothesis`,
+`anthropic` (`.[anthropic]`). For `docs/poster/build.py` only: `python-pptx` and, on Windows, `pywin32`
+(`.[poster]`). Development only (`.[dev]`): `pytest`, `pytest-cov`, `hypothesis`,
 `ruff`, `mypy` and type stubs.
 
 ## 3. Repository layout
