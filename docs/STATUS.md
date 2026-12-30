@@ -95,7 +95,7 @@ In order. Keep this list short; three to five items.
 
 1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): whether he named three works
    that should not be suspicious, and which, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still
-   wanted and who pays, whether chunks are weighted by their length (Q3, F-28), and Q9, Q27 and Q28. Show him F-28 and F-29 together (items V, W). **Then choose the next parameter to vary,** and write down before the run what counts as better.
+   wanted and who pays, whether chunks are weighted by their length (Q3, F-28), and Q9, Q27 and Q28. Show him F-28 and F-29 together (items V, W). **The next thing to vary is the extraction prompt, if he agrees** (item X, #120): the plan and what counts as better are in `docs/designs/extraction-prompt.md`, about $13, not approved.
 2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-30, and the
    results are in `README.md`. Left: the AI tools chapter, the book as Word and PDF, the video, the links on the title page, and the
    numbers that exist only at submission (#117). The poster is in `poster/`, built by `docs/poster/build.py`.

@@ -21,6 +21,24 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — A plan for testing another extraction prompt (#120)
+
+**Goal.** Fix what we would run, what counts as better and what it costs, before asking Prof. Volkovich.
+
+**Done.**
+- `docs/designs/extraction-prompt.md`: the wording, the rule, the price. `docs/MEETINGS.md` item X. No code and no model call.
+- F-31 and `tests/integration/test_runs_as_unit.py`; an update in F-06; a second table in section 7.8 of the notebook.
+
+**Decided.** Only the extraction prompt changes, and not the rewrite prompt as #112 first proposed. The run is the unit of the test.
+
+**Surprised by.** The first plan compared the prompts text by text. Between runs with the same prompts that test finds an improvement
+in 32 percent of the pairs. The control experiment had used one profile only, so it was repeated on the saved rewrites
+of the other two: it passes, with half the effect under run 2's.
+
+**Next.** Miron's answers on #120, then item X.
+
+---
+
 ## 2026-12-30 — The poster after its approval (#117)
 
 **Goal.** The corrections that the review of #118 asked for.
