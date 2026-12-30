@@ -406,6 +406,8 @@ distance the method measures is the distance to the corpus as described, not to 
 of its author. The effect is medium by Cohen's convention, and the sample was fixed before the run
 (I38), so the power is not what made it significant.
 
+**Update, 2026-12-30:** the same 300 chunks under the profiles of runs 2 and 3 pass as well, run 2 with about half the effect (F-31).
+
 ---
 
 ### F-07. Synthetic mixture: a Marlowe passage usually scores higher than the work around it, and never lifts the work over `tau`
@@ -1921,6 +1923,38 @@ and under the checks of F-26. No distance finds the co-written plays. **Action.*
 
 ---
 
+### F-31. One profile moves a whole run, so runs and not texts are the unit; success metric 2 holds under three profiles
+
+**Milestone:** M15, from the plan of #120. **Status:** measured. **It changes no result.** No model call: the files of the twenty
+runs, the run of record and the control experiment. `tests/integration/test_runs_as_unit.py` recomputes the numbers.
+
+**Question.** Could a test over texts tell a better prompt from an ordinary difference between two runs? And success metric 2 was
+measured under one profile (F-06): does it hold under others?
+
+**Result.**
+
+1. **The scores of a run move together.** In the twenty runs at 800 words the mean score of the 49 goes from 0.025 (run 1, whose
+   profile holds no foreign text) to 0.058, and a run's own `tau` from 0.031 to 0.076. All rewrites of a run use one profile (F-22).
+2. **A test over texts finds changes that are not there.** Score divided by the run's own `tau`, one run against another, one-sided
+   Wilcoxon over the 49 at 0.05: 123 of the 380 ordered pairs are "better", 32 percent where 5 are expected. The prompts were
+   the same in all of them.
+3. **With one number per run the error is as stated:** four runs against four, exact permutation test, under 5 percent.
+4. **Success metric 2 holds under all three profiles of the run of record,** on the 300 chunks of F-06 and the same generic rewrites:
+
+   | Profile of | Mode A | Mode B | Difference | `d_z` | two-sided p |
+   |---|---|---|---|---|---|
+   | Run 1 (F-06) | 0.0292 | 0.0750 | -0.0458 | -0.47 | 6.3e-15 |
+   | Run 2 | 0.0512 | 0.0750 | -0.0238 | -0.27 | 5.8e-06 |
+   | Run 3 | 0.0282 | 0.0750 | -0.0468 | -0.56 | 1.2e-19 |
+
+**Limits.** Three profiles are few, and run 2 shows that the size of the effect depends on the profile: about half of run 1's. Point 3
+uses the twelve highest creations of the other runs in place of foreign texts.
+
+**Verdict.** The pass of metric 2 does not hang on run 1's profile. **Action.** A comparison of prompts takes the run as its unit
+(`docs/designs/extraction-prompt.md`). F-29 is not affected: each of its 19 foreign texts comes from another run.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -1946,7 +1980,7 @@ anything discovered during implementation.
 | **The same request returning a different profile over time** | **Observed** (F-15): a byte-identical extraction request at `temperature = 0` gave a different profile in August and November | Reproduction replays the saved answers: the run of record reproduces byte for byte from its archive (F-19) |
 | Editions differing from the prior study's | **Removed** (F-18): the corpus is the reference paper's own files, given to us by the supervisors | I48 |
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
-| Run-to-run stochasticity | F-03 | |
+| Run-to-run stochasticity | F-03. One profile moves all scores of its run together (F-31) | A test between settings takes the run as its unit |
 | **A rewrite that moves a passage** | **Observed** (F-24, F-26, #94): in 0.16 percent of chunks at `P` = 400 and 0.25 percent at 800 the rewrite keeps the function words and changes their order, which FWED scores as a large change. More frequent at the seam of a text written out several times | F-26: the labels are given with and without those chunks; the nine suspicious creations of F-21 hold either way |
 | **The score follows how new a text's English is** | **Observed** (F-29, #112): it correlates with the share of newer forms (`you` against `thou`, `has` against `hath`) at 0.64 on the 49 over the twenty runs at 800 words, and at 0.59 in the run of record. The share alone does not separate the apocryphal plays from the undisputed works (AUC 0.55); the score with the share taken out does (0.98) | F-29: a text with older forms scores lower than its style alone would give, which matters near `tau` |
 | **A last chunk of a few words that counts as a full one** | **Observed** (F-28, #112): at `P` = 800 King Henry V ends in a chunk of 13 words, and after twenty runs its label changes when chunks are weighted by their length | F-28: the labels under both means; Q3 |
