@@ -86,6 +86,7 @@ and the run replays from its saved answers byte for byte (F-19).
 | `tests/integration/test_orchestrator.py` | The whole run through the real configuration path |
 | `data/function_words/en_core_v1.txt` | The versioned 127-entry list |
 | `src/mmlsa/experiments/control.py` | M13: a stratified sample rewritten under the profile (Mode A) and under the generic prompt (Mode B); paired t-test, confidence interval, `d_z`, Wilcoxon, achieved power; `control.json`, `pairs.csv`, both arms' rewrites, `summary.md` (I38) |
+| `src/mmlsa/experiments/aggregates.py`, `scenes.py` | #85: a finished run's chunk deltas under the median, upper quantiles and the share of high chunks beside the mean, and the co-author's scenes against the rest inside a play; no call, from the committed files of the run; `aggregates.csv`, `scores.csv`, `scenes.csv`, `scene_chunks.csv`, `summary.md` (I54) |
 | `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` | The pipeline in Google Colab: install, the whole method offline on `configs/mini.yaml`, then a live `compare` on Macbeth and Henry VIII with each step's output, then the same command again from the cache; Part 6 runs `configs/poc.yaml` (M10) behind a dry run, a cost estimate and `RUN_POC`; Part 7 replays the run of record from its archive at the run's own commit and draws its results (F-19), then shows the four experiments on it, the twenty runs at 800 words (F-26, section 7.13) and the distance and classifier comparison (F-25, section 7.14) from their committed files; Part 8 times the cache on Drive. A free or paid `TIER` sets the request limits of every live command, and each live part prints its tokens and cost. Asked for at meeting 1; not a `docs/PLAN.md` milestone |
 
 ## Next actions
@@ -101,7 +102,7 @@ In order. Keep this list short; three to five items.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
 4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
    repository. Left: publish it.
-5. **Finish M15** and the small issues #71 and #72.
+5. **Finish M15.**
 
 ## Blocked / waiting on
 

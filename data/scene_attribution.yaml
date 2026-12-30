@@ -1,0 +1,20 @@
+# The check by scene (docs/designs/aggregates-and-scenes.md section 4): for a co-written play, the
+# scenes that the cited scholarship gives to the co-author, and the scenes left out because both
+# wrote them. Every other scene counts for the author of the corpus. Scenes are "<act>.<scene>".
+#
+# Read only by `experiment aggregates`, to compare chunk deltas inside a play. Never read by the
+# pipeline: no profile, threshold or decision may depend on it (docs/DATA.md section 3).
+#
+# This is the division RESULTS.md F-15 and F-16 used.
+
+plays:
+  - id: king_henry_viii
+    co_author: "John Fletcher"
+    co_author_scenes: ["1.3", "1.4", "2.1", "2.2", "3.1", "4.1", "4.2", "5.2", "5.3", "5.4", "5.5"]
+    left_out: ["3.2"]
+    citation: "Spedding, J. (1850). Who wrote Shakspere's Henry VIII? The Gentleman's Magazine, 34, 115-123."
+  - id: the_life_of_timon_of_athens
+    co_author: "Thomas Middleton"
+    co_author_scenes: ["1.2", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6"]
+    left_out: []
+    citation: "Jowett, J. (Ed.) (2004). The Life of Timon of Athens. Oxford University Press (The Oxford Shakespeare)."

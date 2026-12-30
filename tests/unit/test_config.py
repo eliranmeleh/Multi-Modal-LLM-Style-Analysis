@@ -272,6 +272,22 @@ def test_inverted_length_ratios_are_rejected(tmp_path: Path) -> None:
         load_config(path)
 
 
+def test_aggregates_defaults() -> None:
+    """The quantile levels of #85, the shipped division, and the three-quarters rule of F-15."""
+    aggregates = build_config(CONFIGS_DIR / "default.yaml").experiment.aggregates
+
+    assert aggregates.quantiles == [0.75, 0.90]
+    assert aggregates.scene_attribution == "data/scene_attribution.yaml"
+    assert aggregates.scene_min_share == 0.75
+
+
+def test_a_quantile_level_outside_zero_to_one_is_rejected() -> None:
+    with pytest.raises(ConfigError, match="quantiles"):
+        build_config(
+            CONFIGS_DIR / "default.yaml", set_options=["experiment.aggregates.quantiles=[0.9,1.0]"]
+        )
+
+
 def test_metrics_defaults() -> None:
     """The metric comparison scores every distance under every classifier unless told otherwise."""
     metrics = build_config(CONFIGS_DIR / "default.yaml").experiment.metrics

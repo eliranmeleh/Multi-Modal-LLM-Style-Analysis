@@ -21,6 +21,47 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — #115 after its approval: `main` merged in, and the book's 7.6
+
+**Goal.** Bring the branch of #115 up to `main` (#113, #114), and make the correction its approval asked for.
+
+**Done.**
+- `main` merged in. Only this file conflicted, and every entry is kept, newest first.
+- `docs/book/PHASE_B_BOOK.md`, 7.6: King Henry V's label at 800 words rests on two single chunks, its French scene and its
+  last 13 words, and not on the scene alone.
+- `docs/RESULTS.md` F-28, item 3: at `P` = 400 eight texts end in fewer than 100 words, counted again with `chunk_text`.
+
+**Decided.** Q3 and agenda item V go to Prof. Volkovich without a recommendation, as the review suggests.
+
+**Next.** The finding on the share of newer word forms (#112).
+
+---
+
+## 2026-12-30 — #114 after its review: `main` merged in, and 0.55 in the book's 7.3
+
+**Goal.** Bring the branch of #114 up to `main` (#111), and make the correction its review asked for.
+
+**Done.**
+- `main` merged in. This file conflicted, and every entry is kept, newest first. The other documents merged without one.
+- `docs/book/PHASE_B_BOOK.md`, 7.3: King Henry VIII's p-value by scene is 0.55 and not 0.56, and the sentence cites run
+  `20261228T0947-9582b457-s20260731-aggregates`.
+- `docs/RESULTS.md`, the update under F-21, and `docs/designs/aggregates-and-scenes.md`, section 6: where the 0.56 came
+  from.
+
+**Verified.** `scenes.csv` of that run gives 0.5545 for King Henry VIII. `MMLSA_ALLOW_LIVE=0 pytest` after the merge:
+1,117 passed, 4 skipped. `ruff check .`, `ruff format --check .` and `mypy src` clean. Not checked: the page count
+of the book, whose sentence is longer by the run id.
+
+**Decided.** Nothing new.
+
+**Surprised by.** The published 0.56 was one number rounded twice. The first script computed the same 0.5545, printed
+it as 0.555, and that was then rounded to 0.56 (Eliran, in the review of #114). A value that goes into a document is
+rounded once, from the full number.
+
+**Next.** #113 goes in first, then `main` into this branch once more: this file will conflict again.
+
+---
+
 ## 2026-12-28 — The labels under the length-weighted mean (#112, Q3)
 
 **Goal.** Record as a finding that a last chunk of a few words can decide a label, and update Q3, as agreed in #112.
@@ -58,6 +99,70 @@ so the change is less clean than #112 makes it look.
 **Verified.** Documents only: no code, no number of a run, no model call.
 
 **Next.** #112: a pull request with the length-weighted labels as a finding and the update of Q3.
+
+---
+
+## 2026-12-28 — `experiment aggregates`: the five aggregates and the check by scene, as a command (#85)
+
+**Goal.** Give the two analyses of #85 a command and run ids, so that the book no longer quotes scripts that are
+outside the repository.
+
+**Done.**
+- `src/mmlsa/experiments/aggregates.py` and `scenes.py`; `experiment aggregates` in `cli.py`; `experiment.aggregates`
+  in `config.py` and `configs/default.yaml`; `data/scene_attribution.yaml`. Design:
+  `docs/designs/aggregates-and-scenes.md`. Decision: I54.
+- Two runs, committed: `20261228T0947-9582b457-s20260731-aggregates` on the run of record, and
+  `20261228T0947-d090e8ae-s20260731-aggregates` on the ten runs at 800 words.
+- `docs/RESULTS.md`, an update under F-21: the check by scene with its run ids. Until now it was in the book and in
+  #85 only. Q26, `docs/EXPERIMENTS.md`, `docs/TRACEABILITY.md` and `docs/STATUS.md` name the command.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest`: 1,117 passed, 4 skipped; 55 of them are new. `ruff check .`,
+`ruff format --check .` and `mypy src` clean. Three tests run the command on the committed files of the two
+baselines and compare the output with #85: the table of five aggregates, the ranks of the five consensus cases, and
+the table by scene at 400 and at 800 words with its shift check.
+
+**Decided.** I54. A quantile aggregate is named from its level (`q75`) and a level must be a whole percent, so a
+changed level is never reported under another level's name. A play that the corpus does not hold, or that the run wrote out more than once, is left out of
+the check by scene with a sentence in the summary, and the command goes on.
+
+**Surprised by.** The check by scene came out to the digit from the rule as F-15 words it, without the script that
+first made it: the rule is complete as written. One digit did not come out: King Henry VIII's p-value at 400 words is
+0.5545 by `scipy`'s default and was published as 0.56. The exact method gives 0.5577, but it misses two of the other
+three published p-values, so the default stays; which of the two gave that one number is not known. The mini fixtures
+print the act on a line of its own, which neither of the two plays does; a reader of headings that knew only
+`ACT I. SCENE 1.` would have put every scene of such an edition under act 0. And twelve of the 49 texts print
+`Actus Primus. Scoena Prima.`, which is no heading here: a division for one of them is refused by name.
+
+**Next.** The book, 7.3: "(p = 0.56)" is 0.55, and the sentence can cite the run. #111 holds the book.
+
+---
+
+## 2026-12-28 — `gmm_2`: equal scores, and the order of its component weights (#71, #72)
+
+**Goal.** Close the two small issues on the Gaussian-mixture threshold.
+
+**Done.**
+- `src/mmlsa/pipeline/classify.py`, `gmm_2`: when all the scores are equal it returns their common value and fits
+  nothing, as `otsu_exact` and `kmedoids_2` do, so no score is above `tau` (#71). Its diagnostics then hold
+  `equal_scores` and no components.
+- The same function lists `component_weights` in the order of `component_means` (#72). `tau` does not change.
+- `tests/unit/test_otsu.py`: a test for each, written first and seen to fail.
+
+**Verified.** `MMLSA_ALLOW_LIVE=0 pytest`: 1,065 passed, 4 skipped. `ruff check .`, `ruff format --check .` and
+`mypy src` clean. On the scores of the run of record (`20261216T1757-ff6f0132-s20260731-full`, seed 20260731) the
+means are 0.0300 and 0.0687 and the weights 0.812 and 0.188, where they were 0.188 and 0.812; `tau` is 0.0503 before
+and after, with the same nine above it.
+
+**Decided.** Equal scores give their common value and not a `ThresholdError`: the comparison of distances (M16) runs
+`gmm` beside `otsu` and `kmedoids` on the same scores, and those two return the common value.
+
+**Surprised by.** The cause of #71 is in the fit and not in the grid. With one distinct value scikit-learn leaves the
+second component with no score and reports its mean as 0, so the split was drawn between 0 and the common value, and
+`tau` came out near half of it. Scores equal at 0 gave the right answer by accident. A second case stays as it was:
+48 scores at 0.05 and one that is up to 3e-15 above still get a `tau` below all 49, because the fit cannot tell values
+this close apart; from 4e-15 up only the higher score is above `tau`. No run has such scores.
+
+**Next.** Nothing from these two issues.
 
 ---
 

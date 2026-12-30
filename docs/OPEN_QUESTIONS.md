@@ -537,6 +537,13 @@ between ranks 20 and 43 under all of them, so they hold few high chunks. The mea
 aggregate because it gains a consensus case would use the labels the metric tests. What is left of (a)
 is the check by scene.
 
+**Update, 2026-12-28: the check by scene is measured** (F-21, update of 2026-12-28; `experiment
+aggregates`, I54, run `20261228T0947-9582b457-s20260731-aggregates`). On the run of record Fletcher's scenes of King Henry VIII score below the rest (0.0476
+against 0.0534, p = 0.55), and Middleton's scenes of Timon of Athens above it (0.0389 against 0.0306,
+p = 0.007). When the author labels are moved along the play, 76 percent of the positions give a
+difference at least that large for Timon of Athens. So the co-author's scenes do not stand out in the
+one play, and are a hint and no more in the other.
+
 The run of record classifies none of the five consensus cases as suspicious: 0 of 5, where success
 metric 3 requires at least 4. King Henry VIII comes nearest, rank 10 of 49 and borderline (0.0716
 against `tau` = 0.0805); the three parts of King Henry VI rank 21, 38 and 45 and Timon of Athens 31.

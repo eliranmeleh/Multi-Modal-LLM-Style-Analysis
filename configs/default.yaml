@@ -176,3 +176,7 @@ experiment:
     signal_window: 20          # tokens per window of the function-word density signal
     signal_skip_numbers: true  # leave all-digit tokens, such as printed line numbers, out of them (#84)
     contamination: 0.3         # the outlier share isolation_forest_fixed is told to expect
+  aggregates:
+    quantiles: [0.75, 0.90]    # the levels of the quantile aggregates, reported as q75 and q90
+    scene_attribution: "data/scene_attribution.yaml"   # the co-author's scenes of each co-written play
+    scene_min_share: 0.75      # the share of a chunk's words in one author's scenes for it to count for him
