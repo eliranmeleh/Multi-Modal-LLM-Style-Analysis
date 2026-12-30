@@ -1803,8 +1803,9 @@ V. Until he answers, King Henry V is reported as borderline and as resting on it
 
 ### F-29. The score follows how new a text's word forms are, and still separates the apocryphal plays beyond it
 
-**Milestone:** none; asked for in #112. **Status:** measured, and counted by both of us with separate scripts. **It changes
-no result.**
+**Milestone:** none; asked for in #112. **Status:** measured. Points 1 and 3 to 6, and the run of record in
+points 2 and 7, were counted by both of us with separate scripts; the 800-word numbers of points 2 and 7 were counted once.
+**It changes no result.**
 **Runs:** the run of record (F-21) and the twenty runs at 800 words (F-26). No model call.
 `tests/integration/test_word_forms.py` recomputes points 1, 3, 4, 5 and 6 from the committed files. Points 2 and 7 need the saved
 rewrites, which are in the two releases.
@@ -1872,7 +1873,7 @@ The check does not show why the score separates the groups. The model may know S
 it less; only the control experiment (F-06) speaks to that. The held-out texts stay at 6 of 8 (F-27).
 
 **Verdict.** How new the English of a text is moves its score up or down, and does not make the ranking. It moves plays near
-the threshold: Fair Em and Locrine / Mucedorus have older forms and end just under `tau`. **Action.** The method does not change. No
+the threshold: Fair Em and Locrine / Mucedorus have older forms and end under `tau`, in the borderline band. **Action.** The method does not change. No
 run with other prompts now (#112): its reason was that the score might follow only the age of the English. Agenda item W.
 
 ---
@@ -1901,8 +1902,9 @@ label in fewer runs than the five of F-26; no more than 2 of the 5 consensus cas
 5. **`signal` gives 3 of the 5 consensus cases, and we do not count it as a success.** With `otsu`, `gmm` or `kmedoids` it flags 22
    of the 49, seven of them undisputed. Twenty-two works drawn at random hold at least three of the five with
    probability 0.40. King Henry VI Part 1, one of the three, is there by its old spelling: with 24 old forms read as the modern
-   word in the two files in old spelling, it falls from rank 22 to 30 and leaves the list. The other two are King Henry VIII,
-   rank 11, and Timon of Athens, rank 20.
+   word in the two files in old spelling, it falls from rank 22 to 30 and leaves the list. Only King Henry VIII is
+   clearly inside, rank 11 and 18 percent above `tau`. Timon of Athens is at rank 20, 5 percent above, and King Henry VI Part 1 is
+   the last of the 22, 3 percent above.
 6. **No pair passes success metric 3.** Three pairs give 3 of 5, one gives 2, fifteen give 1 and six give 0. Our prediction of
    at most 2 holds for the distance we asked about and not for `signal`.
 7. **The rule of the design names another winner than at 400 words,** `signal` with `otsu`. It puts the consensus cases first,
@@ -1946,5 +1948,5 @@ anything discovered during implementation.
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |
 | **A rewrite that moves a passage** | **Observed** (F-24, F-26, #94): in 0.16 percent of chunks at `P` = 400 and 0.25 percent at 800 the rewrite keeps the function words and changes their order, which FWED scores as a large change. More frequent at the seam of a text written out several times | F-26: the labels are given with and without those chunks; the nine suspicious creations of F-21 hold either way |
-| **The score follows how new a text's English is** | **Observed** (F-29, #112): it correlates with the share of newer forms (`you` against `thou`, `has` against `hath`) at 0.64 on the 49. The share alone does not separate the apocryphal plays from the undisputed works (AUC 0.55); the score with the share taken out does (0.98) | F-29: a text with older forms scores lower than its style alone would give, which matters near `tau` |
+| **The score follows how new a text's English is** | **Observed** (F-29, #112): it correlates with the share of newer forms (`you` against `thou`, `has` against `hath`) at 0.64 on the 49 over the twenty runs at 800 words, and at 0.59 in the run of record. The share alone does not separate the apocryphal plays from the undisputed works (AUC 0.55); the score with the share taken out does (0.98) | F-29: a text with older forms scores lower than its style alone would give, which matters near `tau` |
 | **A last chunk of a few words that counts as a full one** | **Observed** (F-28, #112): at `P` = 800 King Henry V ends in a chunk of 13 words, and after twenty runs its label changes when chunks are weighted by their length | F-28: the labels under both means; Q3 |

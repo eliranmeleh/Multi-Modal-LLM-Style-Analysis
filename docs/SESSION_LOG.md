@@ -21,6 +21,20 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — The poster after its approval (#117)
+
+**Goal.** The corrections that the review of #118 asked for.
+
+**Done.**
+- `docs/poster/build.py`: step 1 says that the model does not see the author's name or the titles, since the speakers' names stay in the
+  text (#107). Step 4 and the axis say "changed, added or removed", which is what FWED counts. The text over the chart says that two of the
+  nine were written with John Fletcher, The Two Noble Kinsmen and King Henry VIII. The file's properties name us.
+- `pyproject.toml`: the optional extra `poster`. `docs/DECISIONS.md` I55, `docs/RESEARCH_CODE_GUIDE.md` 2.
+
+**Next.** The book as Word and PDF, and the video.
+
+---
+
 ## 2026-12-30 — The poster, and the replay tried again from a fresh clone (#117)
 
 **Goal.** The first of the files the course asks for at submission: the A0 poster.
@@ -40,6 +54,22 @@ reports no text taller than its box.
 repository, and its three loose files make the tree look changed. An examiner who follows the guide sees the same line.
 
 **Next.** The book as Word and PDF, and the video.
+
+---
+
+## 2026-12-30 — #116 after its approval
+
+**Goal.** The corrections that the review of #116 asked for.
+
+**Done.**
+- `long_figures/` is out of the repository and in `.gitignore`. A notebook run outside Colab had left it, and the commit took it in.
+- F-29 says which numbers were counted twice and which once. Its row under the threats to validity and agenda item W name the
+  run behind each correlation. Fair Em and Locrine / Mucedorus end in the borderline band, not "just under" `tau`: they are 10 to 15
+  percent below.
+- F-30, item 5: how far each of the three consensus cases is above `tau` under `signal`.
+- `docs/book/PHASE_B_BOOK.md`, 7.6 and 7.8: the same band, and "22 works or more", since the pair with 2 of 5 flags 28.
+
+**Next.** Merge, close #94, and run the notebook in Colab.
 
 ---
 

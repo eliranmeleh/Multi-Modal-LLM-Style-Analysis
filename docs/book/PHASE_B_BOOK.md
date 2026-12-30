@@ -661,7 +661,7 @@ We expected old spelling from the files (Q27); the others showed when we read th
 with newer forms has more to change: across the 49 the score correlates with their share in the original at 0.64
 (Spearman, 800 words). This is not what makes the ranking. The share alone hardly separates nine apocryphal plays
 from the 29 undisputed works (AUC 0.55); the score does (0.97), and with the share taken out it still does (0.98).
-It matters near `tau`, where Fair Em and Locrine / Mucedorus, with their older forms, end just below (F-29).
+It matters near `tau`, where Fair Em and Locrine / Mucedorus, with their older forms, end below it in the borderline band (F-29).
 
 ### 7.7 Threats to validity
 
@@ -683,7 +683,7 @@ It matters near `tau`, where Fair Em and Locrine / Mucedorus, with their older f
    The distance it measures is to the extracted profile, not to the model's memory of the author.
 2. **It does not find shared authorship within a play.** Success metric 3 fails in every configuration we
    tried: 1 of the 5 consensus collaborations with our method, and never the 4 required with another distance. Where
-   another distance finds more, an edition's spelling or a list of 22 works explains it.
+   another distance finds more, an edition's spelling or a list of 22 works or more explains it.
 3. **It is best read as a ranking with a clear top group.** The gap at `tau` is narrow, so a label near it
    depends on the chunk length and the number of runs.
 4. **Agreement with the prior study is low** (kappa 0.24 at best). Both read the same files, so the
