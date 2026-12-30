@@ -21,6 +21,46 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — #116 after its approval
+
+**Goal.** The corrections that the review of #116 asked for.
+
+**Done.**
+- `long_figures/` is out of the repository and in `.gitignore`. A notebook run outside Colab had left it, and the commit took it in.
+- F-29 says which numbers were counted twice and which once. Its row under the threats to validity and agenda item W name the
+  run behind each correlation. Fair Em and Locrine / Mucedorus end in the borderline band, not "just under" `tau`: they are 10 to 15
+  percent below.
+- F-30, item 5: how far each of the three consensus cases is above `tau` under `signal`.
+- `docs/book/PHASE_B_BOOK.md`, 7.6 and 7.8: the same band, and "22 works or more", since the pair with 2 of 5 flags 28.
+
+**Next.** Merge, close #94, and run the notebook in Colab.
+
+---
+
+## 2026-12-30 — The share of newer word forms, and the distances at 800 words (#112, #94)
+
+**Goal.** Write up what we both counted on #112 as one finding, and answer Miron's question on #94: do the labels at 800
+words hold under a distance that ignores order?
+
+**Done.**
+- `docs/RESULTS.md` F-29 and F-30, a row under the threats to validity, and the "Not done" line of F-25.
+- `tests/integration/test_word_forms.py`: the correlations, the pairs, the nearest works, the foreign texts and the labels
+  with the share taken out, from the committed files.
+- Run `20261230T1338-2b2604a2-s20260731-metrics`, `experiment metrics` on the twenty runs. No call.
+- The book, 4.1, 7.5 to 7.8 and 9. The notebook, a table in 7.13 and one in 7.14. Agenda item W. `docs/STATUS.md`.
+
+**Verified.** The counts of the replacements give Miron's numbers on the run of record: 7,572, 4,434 and 26, and 64 and
+57 percent with the forms joined. The rescoring gives F-26 in its `fwed` and `otsu` row.
+
+**Decided.** Nothing in the method changes. No run with other prompts now (#112).
+
+**Surprised by.** `signal` reaches 3 of the 5 consensus cases, more than any pair before. It flags 22 of the 49, and a random
+22 would do as well with probability 0.40. A count of hits means little without the number of works flagged beside it.
+
+**Next.** Items V and W go to Prof. Volkovich together. Then the poster and the video.
+
+---
+
 ## 2026-12-30 — #115 after its approval: `main` merged in, and the book's 7.6
 
 **Goal.** Bring the branch of #115 up to `main` (#113, #114), and make the correction its approval asked for.

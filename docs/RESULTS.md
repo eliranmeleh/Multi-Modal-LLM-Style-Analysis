@@ -1603,7 +1603,7 @@ is how many works near the threshold are flagged with them.
 
 **Action.** M16 is done. Decided in #84 on 2026-12-24: the files keep their line numbers and `signal`
 leaves numbers out (the update above). Old spelling is reported as Q27 says, the scores as measured
-with the mapped ones beside them (#101). Not done: the same comparison on the ten runs at 800 words.
+with the mapped ones beside them (#101). The same comparison on the twenty runs at 800 words is F-30.
 
 ---
 
@@ -1801,6 +1801,126 @@ V. Until he answers, King Henry V is reported as borderline and as resting on it
 
 ---
 
+### F-29. The score follows how new a text's word forms are, and still separates the apocryphal plays beyond it
+
+**Milestone:** none; asked for in #112. **Status:** measured. Points 1 and 3 to 6, and the run of record in
+points 2 and 7, were counted by both of us with separate scripts; the 800-word numbers of points 2 and 7 were counted once.
+**It changes no result.**
+**Runs:** the run of record (F-21) and the twenty runs at 800 words (F-26). No model call.
+`tests/integration/test_word_forms.py` recomputes points 1, 3, 4, 5 and 6 from the committed files. Points 2 and 7 need the saved
+rewrites, which are in the two releases.
+
+**Question.** A rewrite toward the profile makes words older: `you` becomes `thou`, `has` becomes `hath`. A text that
+already uses the older forms leaves less to change. How far does the score follow that, and does it say anything about
+who wrote a text beyond it?
+**Prediction.** None for the first part. For the second, what counts as yes was written down on 2026-12-28 before the
+script ran: with the share taken out, the score separates the 9 from the 29 with an AUC of at least 0.70 and p < 0.05, and the
+foreign texts agree.
+
+**Definitions.** The *share* of a text is newer / (newer + older), counted on the original with the tokenizer of FWED.
+Newer: `you`, `your`, `yours`, `yourself`, `has`, `does`. Older: `thou`, `thee`, `thy`, `thine`, `thyself`, `ye`, `hath`,
+`doth`. The *9 apocryphal* plays are A Yorkshire Tragedy, The Puritan Widow, The London Prodigal, Thomas Lord Cromwell,
+Sir John Oldcastle, The Merry Devil of Edmonton, Fair Em, Locrine / Mucedorus and Arden of Feversham. The *29 undisputed* works
+are the 49 without these, the five consensus cases, King Edward III, Sir Thomas More, The Two Noble Kinsmen, Pericles, A
+Lover's Complaint and Titus Andronicus. These groups are ours and are not the `apocryphal` mark of
+`data/corpus_sources.yaml`, which has 12 works. They judge the answer and choose nothing.
+
+**Result.**
+
+1. **The score follows the share.** Spearman's correlation, without the chunks shorter than half of `P`:
+
+   | Works | 20 runs at 800 words | Run of record |
+   |---|---|---|
+   | All 49 | 0.64 | 0.59 |
+   | 29 undisputed | 0.71 | 0.72 |
+   | 9 apocryphal | 0.95 | 0.92 |
+
+   Run 1 alone at 800 words gives 0.46 on the 49. With no chunk left out the 49 give 0.63 and 0.58.
+2. **Where it comes from.** In run 1 of the run of record 4,434 of the 7,572 function words that the rewrite replaced
+   went from a newer form of the list to an older one, and 26 the other way. That is 31 percent of all counted
+   edits, 31 to 41 percent over the three runs, and 28 to 47 percent over the twenty.
+3. **The share does not separate the two groups, and the score does.** AUC, 9 against 29, where 0.5 is chance:
+
+   | | 20 runs at 800 words | Run of record |
+   |---|---|---|
+   | The share alone | 0.55 | 0.55 |
+   | The score | 0.97 (252 of 261 pairs) | 0.96 (251) |
+   | The score with the share taken out | 0.98 (256) | 0.98 (255) |
+
+   "Taken out" is what is left after a straight line of the score on the share, fitted on all 49 without labels.
+4. **At the same share the apocryphal plays score higher.** Each of the nine is above all five undisputed works
+   nearest to it in share, in both runs, at 1.5 to 2.6 times their mean.
+5. **The foreign texts agree.** Each of the 19, compared inside its own run with the 29: with the share taken out the
+   median one is above 97 percent of them (one-sided Wilcoxon, p = 0.0001). Areopagitica is the lowest, at 21 percent.
+   Both conditions of the prediction hold.
+6. **Taking the share out is no clear gain.** At 800 words 18 works are then suspicious: all nine apocryphal plays, and
+   five undisputed works in place of two (King Henry V, The Merry Wives of Windsor, The Comedy of Errors, Venus and
+   Adonis, The Rape of Lucrece). The consensus cases stay at 1 of 5, with King Henry VI Part 1 in place of King Henry VIII.
+7. **Neither is reading both forms as one word.** The answer depends on which forms are joined:
+
+   | Forms joined | 20 runs at 800 words | Run of record |
+   |---|---|---|
+   | None, the method | 12 suspicious, 7 of the 9 | 9 suspicious, 6 of the 9 |
+   | The list above | 16, 9 of the 9, mean score 60 percent | 16, 9 of the 9, 64 percent |
+   | Also `art`, `hast`, `dost`, `shalt`, `wilt` | 12, 8 of the 9, 52 percent | 10, 7 of the 9, 57 percent |
+
+   The consensus cases stay at 1 or 2 of 5, and the 9 are above the 29 in 254 to 256 of the 261 pairs. So the two groups do not
+   stand apart because of these forms.
+
+**Limits.** Nine and 19 texts are few, and the two groups are our own lists. Date and genre are not held fixed. The share is
+one measure of how new the English is: `are`, `have`, `shall` and `will` against `art`, `hast`, `shalt` and `wilt` are not in it.
+The check does not show why the score separates the groups. The model may know Shakespeare's own text better and change
+it less; only the control experiment (F-06) speaks to that. The held-out texts stay at 6 of 8 (F-27).
+
+**Verdict.** How new the English of a text is moves its score up or down, and does not make the ranking. It moves plays near
+the threshold: Fair Em and Locrine / Mucedorus have older forms and end under `tau`, in the borderline band. **Action.** The method does not change. No
+run with other prompts now (#112): its reason was that the score might follow only the age of the English. Agenda item W.
+
+---
+
+### F-30. Other distances at 800 words: without word order the nine stay, and a third consensus case comes only with 22 works flagged
+
+**Milestone:** M16, experiment E7, on the twenty runs; asked for in #94. **Status:** measured. **It changes no result.**
+**Run:** `20261230T1338-2b2604a2-s20260731-metrics`, 2026-12-30, code at `075897a`, `dirty: false`, against F-26:
+`python -m mmlsa experiment metrics --config configs/full.yaml --baseline 20261224T0913-0686a34e-s20260731-full
+--set chunking.P=800 --set chunking.min_chunks=20 --set run.M=20`. No model call.
+
+**Question.** FWED compares sequences, so a moved passage scores as a large change (#94). Do the labels at 800 words hold
+under a distance that ignores order, `fw_freq_manhattan`?
+**Prediction,** on #94 before the run: the nine of F-21 stay; King Henry V stays above `tau`; A Lover's Complaint changes
+label in fewer runs than the five of F-26; no more than 2 of the 5 consensus cases.
+
+**Result.** The full table is `summary.md` in the run's directory.
+
+1. **The `fwed` and `otsu` row is F-26 again:** the same 12, `tau` 0.0533.
+2. **Without order the nine stay.** `fw_freq_manhattan` with `otsu` flags 11, `tau` 0.0437: the nine, Pericles (+14 percent)
+   and The Comedy of Errors (+4 percent). Arden of Feversham (-4 percent) and King Henry V (-8 percent) leave.
+3. **We were wrong about King Henry V.** Its French scene is still its highest chunk, 0.215 on average, and no
+   longer enough to lift the play.
+4. **A Lover's Complaint is below `tau` in all 20 runs,** where under FWED it is above in five. Its change of label is the
+   moved text and nothing else.
+5. **`signal` gives 3 of the 5 consensus cases, and we do not count it as a success.** With `otsu`, `gmm` or `kmedoids` it flags 22
+   of the 49, seven of them undisputed. Twenty-two works drawn at random hold at least three of the five with
+   probability 0.40. King Henry VI Part 1, one of the three, is there by its old spelling: with 24 old forms read as the modern
+   word in the two files in old spelling, it falls from rank 22 to 30 and leaves the list. Only King Henry VIII is
+   clearly inside, rank 11 and 18 percent above `tau`. Timon of Athens is at rank 20, 5 percent above, and King Henry VI Part 1 is
+   the last of the 22, 3 percent above.
+6. **No pair passes success metric 3.** Three pairs give 3 of 5, one gives 2, fifteen give 1 and six give 0. Our prediction of
+   at most 2 holds for the distance we asked about and not for `signal`.
+7. **The rule of the design names another winner than at 400 words,** `signal` with `otsu`. It puts the consensus cases first,
+   so its choice is not an independent test (F-25). Separability: `signal` 0.7387, `fwed` 0.6847, `fw_freq_manhattan` 0.6531,
+   `combined` 0.6514, `fw_freq_cosine` 0.6395.
+
+Points 3 and 4, and the numbers on chance and on old spelling in point 5, were computed after the run from the same saved
+rewrites, with a script that gives the run's own scores.
+
+**Not done.** Success metric 1 under another distance than FWED.
+
+**Verdict.** The nine do not depend on word order. King Henry V and Arden of Feversham are at the edge once more: they leave here,
+and under the checks of F-26. No distance finds the co-written plays. **Action.** FWED with exact Otsu stays the method.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -1828,4 +1948,5 @@ anything discovered during implementation.
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |
 | **A rewrite that moves a passage** | **Observed** (F-24, F-26, #94): in 0.16 percent of chunks at `P` = 400 and 0.25 percent at 800 the rewrite keeps the function words and changes their order, which FWED scores as a large change. More frequent at the seam of a text written out several times | F-26: the labels are given with and without those chunks; the nine suspicious creations of F-21 hold either way |
+| **The score follows how new a text's English is** | **Observed** (F-29, #112): it correlates with the share of newer forms (`you` against `thou`, `has` against `hath`) at 0.64 on the 49 over the twenty runs at 800 words, and at 0.59 in the run of record. The share alone does not separate the apocryphal plays from the undisputed works (AUC 0.55); the score with the share taken out does (0.98) | F-29: a text with older forms scores lower than its style alone would give, which matters near `tau` |
 | **A last chunk of a few words that counts as a full one** | **Observed** (F-28, #112): at `P` = 800 King Henry V ends in a chunk of 13 words, and after twenty runs its label changes when chunks are weighted by their length | F-28: the labels under both means; Q3 |
