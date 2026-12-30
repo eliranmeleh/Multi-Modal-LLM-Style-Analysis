@@ -649,7 +649,8 @@ We expected old spelling from the files (Q27); the others showed when we read th
 - **Moved text.** In 0.25 per cent of the chunks at 800 words the rewrite keeps the function words and
   changes the order of two passages. FWED compares sequences, so such a chunk scores up to 0.87 (#94).
 - **Another language.** King Henry V has a scene in French, which the model translates. Without that chunk
-  the play falls below `tau`: its label rests on one scene.
+  the play falls below `tau`. So it does when its last chunk, 13 words that count as much as a full chunk, is
+  weighted by its length (F-28). At 800 words its label rests on two single chunks.
 - **Old spelling.** King Henry VI Part 1 falls from rank 16 to 34 at 800 words once "hee" and similar forms are
   read as the modern word, and no label changes (Section 6.11).
 - **Printed line numbers.** They do not touch FWED, but raised two plays under a distance that reads every

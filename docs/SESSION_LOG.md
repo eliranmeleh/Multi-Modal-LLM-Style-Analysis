@@ -21,6 +21,22 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — #115 after its approval: `main` merged in, and the book's 7.6
+
+**Goal.** Bring the branch of #115 up to `main` (#113, #114), and make the correction its approval asked for.
+
+**Done.**
+- `main` merged in. Only this file conflicted, and every entry is kept, newest first.
+- `docs/book/PHASE_B_BOOK.md`, 7.6: King Henry V's label at 800 words rests on two single chunks, its French scene and its
+  last 13 words, and not on the scene alone.
+- `docs/RESULTS.md` F-28, item 3: at `P` = 400 eight texts end in fewer than 100 words, counted again with `chunk_text`.
+
+**Decided.** Q3 and agenda item V go to Prof. Volkovich without a recommendation, as the review suggests.
+
+**Next.** The finding on the share of newer word forms (#112).
+
+---
+
 ## 2026-12-30 — #114 after its review: `main` merged in, and 0.55 in the book's 7.3
 
 **Goal.** Bring the branch of #114 up to `main` (#111), and make the correction its review asked for.
@@ -43,6 +59,30 @@ it as 0.555, and that was then rounded to 0.56 (Eliran, in the review of #114). 
 rounded once, from the full number.
 
 **Next.** #113 goes in first, then `main` into this branch once more: this file will conflict again.
+
+---
+
+## 2026-12-28 — The labels under the length-weighted mean (#112, Q3)
+
+**Goal.** Record as a finding that a last chunk of a few words can decide a label, and update Q3, as agreed in #112.
+
+**Done.**
+- `docs/RESULTS.md` F-28 and a row under the threats to validity; `docs/OPEN_QUESTIONS.md` Q3, with both sides;
+  `docs/MEETINGS.md`, agenda item V; `docs/STATUS.md`, next actions.
+- `tests/integration/test_length_weighted_labels.py`: recomputes the labels of three runs under both means, and the run
+  from which each list settles, from the committed files.
+- Section 7.13 of the notebook: a cell with the labels under both means, from the committed scores.
+
+**Verified.** The four new tests pass. The length-weighted scores recomputed from `deltas/` and the corpus agree with the
+column of `scores.csv` within 1e-7 in all three runs. No model call.
+
+**Decided.** The score does not change: Q3 needs the supervisors. F-28 gives no recommendation between the two means.
+
+**Surprised by.** #112 gave the table of the twenty runs and of the run of record only. In the ten runs at 800 words the
+weighted mean adds three creations, and King Henry V stays. Its list settles at the eighteenth run and not at the seventh,
+so the change is less clean than #112 makes it look.
+
+**Next.** Ask Prof. Volkovich item V.
 
 ---
 

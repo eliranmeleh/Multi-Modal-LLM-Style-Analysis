@@ -1755,6 +1755,52 @@ Volpone alone is flagged by its style, by 5 percent.
 
 ---
 
+### F-28. The length-weighted mean: one label changes after 20 runs, three after ten, and the list settles later
+
+**Milestone:** none; the sensitivity check of Q3, asked for in #112. **Status:** measured. **It changes no result:** the
+unweighted mean stays the score.
+**Runs:** the run of record (F-21), the ten and the twenty runs at 800 words (F-24, F-26) and the held-out check (F-27).
+No model call. `tests/integration/test_length_weighted_labels.py` recomputes the first table and the settling point from
+the committed files.
+
+**Question.** The last chunk of a text is whatever is left of it (I6), and it counts as much as a full one. At `P` = 800
+four works end in fewer than 100 words: King Henry V (13), King Henry VI Part 3 (41), The Merry Wives of Windsor (57) and
+The Comedy of Errors (70). King Henry V's last chunk holds five function words, scores 0.295 on average, and is one vote
+of 35. Does a label rest on such a chunk? `scores.csv` holds the length-weighted mean of every creation, but its labels
+had not been computed.
+**Prediction.** None was recorded.
+
+**Result.** Exact Otsu on the 49 length-weighted scores:
+
+| Run | Unweighted, the method | Length-weighted | Labels that change |
+|---|---|---|---|
+| Run of record, `P` 400, `M` 3 | 9 suspicious, `tau` 0.0487 | 9, `tau` 0.0488 | none |
+| Ten runs, `P` 800 | 12, `tau` 0.0484 | 15, `tau` 0.0444 | King Henry VI Part 1, Locrine / Mucedorus and Sir Thomas More join |
+| Twenty runs, `P` 800 | 12, `tau` 0.0533 | 11, `tau` 0.0539 | King Henry V leaves |
+
+1. **King Henry V's label rests on 13 words after twenty runs,** and not after ten: it goes from 8 percent above `tau` to 6
+   percent below, and in the ten runs from 9 percent above to 6 percent above. F-26 already gave it as a label that
+   depends on a few chunks.
+2. **The weighted list settles later.** Averaging the first 1 to 20 runs, the unweighted list is the same 12 from the
+   seventh run on. The weighted one has between 9 and 16 creations on the way and is the same 11 only from the
+   eighteenth. The three that join after ten runs are 2 to 5 percent above its `tau`, and none of them is above it after
+   twenty.
+3. **Nothing changes in the run of record.** The nine are the same, and all nine are suspicious under both means in all
+   three rows. This is not for lack of short chunks: at `P` = 400 eight texts end in fewer than 100 words, and Arden of
+   Feversham ends in 2.
+4. **The foreign texts do not change:** 14 of 19 above `tau` in the twenty runs, 7 of 9 in the ten and 2 of 2 in the run of
+   record, under both means.
+5. **The eight held-out texts keep their labels.** Twelfth Night, whose last chunk has 14 words, goes from 7 to 25 percent
+   below `tau`.
+6. **Leaving out the short chunks is the same.** With no chunk under half of `P`, the labels are those of the weighted mean
+   in all three rows.
+
+**Verdict.** The weighted mean treats a short chunk more fairly, and makes the list less steady as runs are added. It
+does not settle which of the two should be the score. **Action.** Q3 goes to Prof. Volkovich with both sides, agenda item
+V. Until he answers, King Henry V is reported as borderline and as resting on its last chunk and on its French scene.
+
+---
+
 ## Deviations from the specification
 
 Anything that ended up differing from `docs/SPEC.md`, with the reason and the approval.
@@ -1782,3 +1828,4 @@ anything discovered during implementation.
 | Genre effect confounding authorship (poems vs plays) | Genre-split scores in F-05 | |
 | Run-to-run stochasticity | F-03 | |
 | **A rewrite that moves a passage** | **Observed** (F-24, F-26, #94): in 0.16 percent of chunks at `P` = 400 and 0.25 percent at 800 the rewrite keeps the function words and changes their order, which FWED scores as a large change. More frequent at the seam of a text written out several times | F-26: the labels are given with and without those chunks; the nine suspicious creations of F-21 hold either way |
+| **A last chunk of a few words that counts as a full one** | **Observed** (F-28, #112): at `P` = 800 King Henry V ends in a chunk of 13 words, and after twenty runs its label changes when chunks are weighted by their length | F-28: the labels under both means; Q3 |

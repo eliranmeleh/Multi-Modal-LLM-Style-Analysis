@@ -50,6 +50,19 @@ computed and reported alongside as a sensitivity check.
 **Recommendation:** keep the unweighted mean as specified. Report the sensitivity and let the data decide
 whether it matters. If the two disagree on any label, raise it immediately.
 
+**Update, 2026-12-28: they disagree at 800 words** (F-28, #112). In the run of record both give the same nine. After twenty
+runs at `P` = 800 King Henry V is suspicious under the unweighted mean only, because of a last chunk of 13 words. After ten
+runs three more creations are suspicious under the weighted mean only.
+
+- **For the weighted mean:** a chunk counts by its length, so 13 words are not one vote of 35. It has no parameter to choose
+  and uses nothing about who wrote a text, and the rule above was fixed before the result.
+- **Against it:** it changes Step 5 of the approved method, and its list settles later as runs are added: from the
+  eighteenth run on, where the unweighted list settles at the seventh.
+
+**The question for Prof. Volkovich:** which of the two is the score? Until he answers the unweighted mean stays, the run of
+record stays as it is, and both are reported. A change would be written under "Deviations from the specification" in
+`docs/RESULTS.md`.
+
 ## Q4. Handling of dramatis personae and speaker prefixes
 **Status:** open. **Needs:** team decision, then record it. **Affects every number.**
 
