@@ -504,7 +504,12 @@ test it (success metric 3). (c) The threshold, which Otsu sets with no free para
 repeated at that `P`.
 
 ## Q26. Success metric 3 failed: may the consensus cases be examined chunk by chunk?
-**Status:** open. **Needs:** supervisors. **Raised:** 2026-12-15, the run of record (`RESULTS.md` F-05).
+**Status:** (b) answered 2026-12-27; (a) open. **Raised:** 2026-12-15, the run of record (`RESULTS.md` F-05).
+
+**Update, 2026-12-27: Prof. Volkovich accepts the result as a limit that the report explains**
+(`docs/MEETINGS.md`). In his reading a co-written play averages out as not suspicious because part of it is
+Shakespeare's. The checks below and F-07 support that only in part, and the book gives both (7.3). Success
+metric 3 stays as Book A fixed it, and failed.
 
 **Update, 2026-12-16: the repeated run of record (F-21) gives 1 of 5.** King Henry VIII is now above
 `tau`, rank 9 and borderline (0.0518 against `tau` = 0.0487); King Henry VI Part 1 is rank 12 and

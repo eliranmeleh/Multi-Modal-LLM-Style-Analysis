@@ -21,6 +21,22 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-28 — #111 after its approval: three corrections to the record of 27 December
+
+**Goal.** Make the three corrections Miron's approval of #111 asked for before the merge.
+
+**Done.**
+- `docs/MEETINGS.md`, 2026-12-27, item 2: the point on three works is marked as not firm. The entry below reads as if
+  he certainly said it; Eliran is not certain that he noted it correctly. Item 2 of meeting 3 names the entry it points to.
+- `docs/DECISIONS.md` I52: its source now says that he confirmed on 2026-12-27 that he meant the short works only.
+- `docs/STATUS.md`, next actions: the question to him is whether he named three works, and which.
+
+**Verified.** Documents only: no code, no number of a run, no model call.
+
+**Next.** #112: a pull request with the length-weighted labels as a finding and the update of Q3.
+
+---
+
 ## 2026-12-28 — `gmm_2`: equal scores, and the order of its component weights (#71, #72)
 
 **Goal.** Close the two small issues on the Gaussian-mixture threshold.
@@ -47,6 +63,50 @@ second component with no score and reports its mean as 0, so the split was drawn
 this close apart; from 4e-15 up only the higher score is above `tau`. No run has such scores.
 
 **Next.** Nothing from these two issues.
+
+---
+
+## 2026-12-27 — Prof. Volkovich's answers on the results
+
+**Goal.** Record what he said on 27 December, and give the book the explanation of co-written plays he suggested.
+
+**Done.**
+- `docs/MEETINGS.md`: a new entry, and item 2 of meeting 3 now rests on his answer: only the short works are repeated.
+- `docs/book/PHASE_B_BOOK.md` 7.3: a paragraph on what the label means for a co-written play.
+- `docs/OPEN_QUESTIONS.md` Q26 (b) answered; `docs/STATUS.md`, next actions.
+
+**Verified.** 1,062 tests passed, 4 skipped; `ruff` and `mypy` clean. The body of the book is still 18 pages of the 20
+allowed. Documents only: no code, no number of a run, no model call.
+
+**Decided.** The book does not give averaging as the whole reason. #85 and F-07 show that the co-author's chunks hardly
+stand out before the mean is taken. Success metric 3 stays failed.
+
+**Next.** Ask him which three works should not be suspicious.
+
+---
+
+## 2026-12-25 — What meeting 3 said about repeating a text, and the book after #108
+
+**Goal.** Correct the record of meeting 3 on repeated texts (#84), and bring two lines of the book up to the
+table of #108.
+
+**Done.**
+- `docs/MEETINGS.md` (meeting 3, item 2), `docs/DECISIONS.md` I52, `docs/RESULTS.md` F-24 and the book, 4.4 and
+  6.10: Prof. Volkovich asked to repeat a text only when it has too few chunks. They said before that he set no
+  condition and that repeating only the short texts was our reading.
+- `docs/book/PHASE_B_BOOK.md` 7.4: six of the nine are suspicious under all 25 pairs, not five. 7.6: the distance
+  that reads every token now leaves printed numbers out.
+- `docs/STATUS.md`, next actions: #103 is merged and off the list, and what to show and ask on Sunday is on it.
+
+**Verified.** From `comparison.csv` of `20261224T1235-da895363-s20260731-metrics`: six of the nine under 25 pairs,
+three under 24, at most 2 consensus cases, and no separability more than 0.0014 above FWED's. 1,062 tests passed, 4
+skipped; `ruff` and `mypy` clean. The body of the book is still 18 pages.
+
+**Decided.** The condition is from Eliran's memory of the meeting, and the notes in #84 do not have it;
+`docs/MEETINGS.md` says so. No run changes: the runs at 800 words repeated only the seven works with fewer
+than 20 chunks. The number 20 is the team's.
+
+**Next.** On Sunday, ask Prof. Volkovich whether 20 chunks is a good minimum.
 
 ---
 

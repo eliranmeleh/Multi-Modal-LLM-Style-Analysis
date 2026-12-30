@@ -401,8 +401,8 @@ and the Stage 2 sweep were made around it (F-03, F-04, F-06, F-08, F-22).
 ### 4.4 More runs and longer chunks (from 23 December)
 
 At the third meeting Prof. Volkovich found three runs too few, and odd that the labels did not depend on
-the chunk length. He asked for chunks of 800 words, for texts written out several times so that the
-longer chunks do not leave too few of them, and for 30 runs. We made ten runs that evening and had 20 by
+the chunk length. He asked for chunks of 800 words, for any text that this leaves with too few chunks
+to be written out several times, and for 30 runs. We made ten runs that evening and had 20 by
 the next day, each with a different foreign text, which required adding 20 texts to the noise pool
 without changing the runs already recorded (I52, I53). Section 7.5 gives the result.
 
@@ -497,8 +497,8 @@ and a declared cut can be checked by a reader where a guessed one could not.
 
 **6.10 Longer chunks and short works.** *Problem:* at 800 words seven works give fewer than 20 chunks,
 and A Lover's Complaint only four. *Decision:* a work that gives fewer than 20 chunks is chunked as if
-written out several times in a row, and no other work is repeated (I52); this is our reading of the
-request, still to be confirmed with Prof. Volkovich. *Reason:* repeating all 49 would
+written out several times in a row, and no other work is repeated (I52). Prof. Volkovich asked to repeat
+a text only when it has too few chunks; the minimum of 20 is ours. *Reason:* repeating all 49 would
 double the cost for works that have enough chunks. The price is a new artifact: where one copy ends and
 the next begins the model sometimes moves text, which FWED reads as a large change (#94).
 
@@ -583,6 +583,13 @@ Compared scene by scene, Fletcher's scenes of King Henry VIII do not score highe
 (p = 0.56), and Middleton's of Timon of Athens do (p = 0.007), but a difference that large is common when
 the author labels are shifted along the play, so it is a hint and no more (#85).
 
+**What the label means for a co-written play.** The method gives a creation one score and one label, and a
+co-written play is only partly Shakespeare's. His chunks pull the mean down, so the play can come out authentic
+although another author wrote part of it; Prof. Volkovich reads the result this way. That is only part of the
+reason. The co-author's text stands out too little even before it is averaged with the rest: Fletcher's scenes do
+not score higher, and Marlowe's chunks placed inside other works average below `tau` in every test (7.4). For such
+a play, "authentic" means that the difference found was too small, not that Shakespeare wrote all of it.
+
 **Against Volkovich and Avros (2025),** who flag fifteen: both suspicious 4, both authentic 29, only ours 5,
 only theirs 11. 33 of 49 labels agree; Cohen's kappa is 0.135.
 
@@ -601,7 +608,7 @@ left, the 20 runs at 800 words on the right (Section 7.5). Filled dots are suspi
 | Are texts the profile never saw labelled correctly? | 6 of 8 reserved texts. All four by Shakespeare are authentic. Volpone is flagged (+5%), The Spanish Tragedy too, but only by its old spelling (without it -13%). The Jew of Malta (-19%) and Bacon's Advancement of Learning (-50%) are missed. **Fail** | F-27 |
 | Does a foreign passage show inside a work? | 800 words of Marlowe in three works: none rises above `tau`, and the highest chunk is at the passage in 1 of 3. **Fail.** With 800 to 8,000 words Marlowe's chunks score higher than the rest in 8 of 9 texts, and below `tau` in all | F-07 |
 | Do labels depend on `P` or `M`? | On five plays, no label moves across `P` from 200 to 600 or across five runs. Scores fall as chunks grow, so they compare only at one `P` | F-03, F-04 |
-| Would another distance or classifier do better? | 25 pairs, five distances by five classifiers. None separates the scores better than FWED by more than 0.0014, none finds more than 2 of the 5 consensus cases, and five of the nine are suspicious under all 25 | F-25 |
+| Would another distance or classifier do better? | 25 pairs, five distances by five classifiers. None separates the scores better than FWED by more than 0.0014, none finds more than 2 of the 5 consensus cases, and six of the nine are suspicious under all 25 | F-25 |
 | Can the run be reproduced? | From a clean checkout and the archived answers, with no key, `scores.csv` and `threshold.json` come out byte for byte | F-19 |
 
 ### 7.5 Longer chunks and more runs
@@ -644,8 +651,8 @@ We expected old spelling from the files (Q27); the others showed when we read th
   the play falls below `tau`: its label rests on one scene.
 - **Old spelling.** King Henry VI Part 1 falls from rank 16 to 34 at 800 words once "hee" and similar forms are
   read as the modern word, and no label changes (Section 6.11).
-- **Printed line numbers.** They do not touch FWED, but raise two plays under a distance that reads every
-  token (F-25).
+- **Printed line numbers.** They do not touch FWED, but raised two plays under a distance that reads every
+  token, so that distance now leaves numbers out (F-25).
 
 ### 7.7 Threats to validity
 

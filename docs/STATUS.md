@@ -11,7 +11,7 @@ History belongs in `docs/SESSION_LOG.md`, not here. Findings belong in `docs/RES
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-24 |
+| **Last updated** | 2026-12-28 |
 | **Phase** | B — implementation |
 | **Current milestone** | **M12 done; the experiments on it under way.** The run of record was repeated on the corrected corpus on 2026-12-16 (`RESULTS.md` F-21, $11.29: 9 of 49 suspicious, `tau` 0.0487 under the bimodality flag with the Gaussian-mixture split giving the same nine, metric 1 passes, metric 3 fails 1 of 5). It reproduces byte for byte from its archive with no key (F-19), the archive is on Drive and published as a GitHub release, and Part 7 of the notebook points at it. On it: the control experiment passes (F-06, success metric 2), the calibration check passes (F-22, with the model's near-determinism stated), the Stage 2 sweep holds every label across runs and chunk lengths (F-03, F-04; the rule for `M` is Q28), and the noise check passes against the no-noise variant (F-08, $6.87: 0 of 34 non-borderline labels change; the noise is most of the spread between runs). Left: M16 (#61), the held-out and mixture checks after #69, and M15's finishing. The first run of record (2026-12-15, F-05) stays recorded; the pilots F-15 to F-17 ran on the earlier corpus reconstruction and their scores do not carry over |
 | **Pipeline state** | **The pipeline is finished and it has now run against a real provider.** All six steps, `M` times, with noise injection, into an immutable run directory. On 2026-08-29 it made its first live calls and produced real deltas on real text. **It runs in Google Colab** through `notebooks/Multi-Modal-LLM-Style-Analysis.ipynb` (I30). |
@@ -92,16 +92,16 @@ and the run replays from its saved answers byte for byte (F-19).
 
 In order. Keep this list short; three to five items.
 
-1. **Review and merge #103** (Miron), before the results are shown on Sunday 2026-12-27: until then the
-   notebook on `main` shows ten runs and not twenty. Both runs are published as releases,
-   `run-of-record-2026-12-16` and `runs-800-words-2026-12-24`, and Appendix 1 gives the values of both.
-2. **Finish the book** (#104). The body is at 17 pages of the 20 allowed, with the results up to F-26, and the
+1. **Ask Prof. Volkovich what the notes of 2026-12-27 leave open** (`docs/MEETINGS.md`): whether he named three works
+   that should not be suspicious, and which, whether 20 chunks is a good minimum (I52), whether runs 21 to 30 are still
+   wanted and who pays, and Q9, Q27 and Q28. **Then choose the next parameter to vary,** and write down before the run what counts as better.
+2. **Finish the book.** The body is at 18 pages of the 20 allowed, with the results up to F-27, and the
    results are in `README.md`. Left: the AI tools chapter, the poster and video links, and the numbers that exist only
    at submission.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
-4. **The replayed bundles of the validation checks** (#46): decide how a check that fails is recorded.
-5. **Show the supervisors** the run of record (Part 7 in Colab) and ask Q9, Q25, Q26, Q27 and Q28 (agenda
-   items Q to U in `docs/MEETINGS.md`); finish M15.
+4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
+   repository. Left: publish it.
+5. **Finish M15.**
 
 ## Blocked / waiting on
 
@@ -114,7 +114,7 @@ In order. Keep this list short; three to five items.
 | ~~Billing on the API project~~ | **done 2026-11-24**: Tier 1, prepay, auto-reload off. What the college reimburses is still agenda item C | 2026-08-29 |
 | **How Step 1 is run, so that the profile describes the whole corpus** | next meeting; `docs/OPEN_QUESTIONS.md` Q18, agenda item J. Blocks M10: the pilot's profile described one play (F-15) | 2026-11-26 |
 | **Whether the noise step raises every delta** | next meeting; `docs/OPEN_QUESTIONS.md` Q19, agenda item K. In the pilot, run 1 without noise scored about half of runs 2 and 3 (F-15); on the full corpus 43 of 49 creations score lower without noise, median ratio 0.85 (F-08) | 2026-11-26 |
-| **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q26, agenda item R | 2026-12-15 |
+| **How success metric 3's failure is read, and whether the chunk-level comparison is reported beside it** | **answered in part 2026-12-27:** the report explains it as a limit. Still open: the comparison by scene beside the metric; `docs/OPEN_QUESTIONS.md` Q26 | 2026-12-15 |
 | ~~The repeated run of record~~ | **done 2026-12-16** (F-21) | 2026-12-15 |
 | **Whether Otsu's flagged split stands, or the Gaussian-mixture split is reported beside it** | next meeting; `docs/OPEN_QUESTIONS.md` Q9, agenda item T. On the run of record both give the same nine (F-21) | 2026-12-16 |
 | **Whether `M` is raised because most chunks vary between runs** | next meeting; `docs/OPEN_QUESTIONS.md` Q28, agenda item U. Interim: `M` = 3 | 2026-12-16 |
