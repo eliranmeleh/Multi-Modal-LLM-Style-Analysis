@@ -21,6 +21,22 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — #116 after its approval
+
+**Goal.** The corrections that the review of #116 asked for.
+
+**Done.**
+- `long_figures/` is out of the repository and in `.gitignore`. A notebook run outside Colab had left it, and the commit took it in.
+- F-29 says which numbers were counted twice and which once. Its row under the threats to validity and agenda item W name the
+  run behind each correlation. Fair Em and Locrine / Mucedorus end in the borderline band, not "just under" `tau`: they are 10 to 15
+  percent below.
+- F-30, item 5: how far each of the three consensus cases is above `tau` under `signal`.
+- `docs/book/PHASE_B_BOOK.md`, 7.6 and 7.8: the same band, and "22 works or more", since the pair with 2 of 5 flags 28.
+
+**Next.** Merge, close #94, and run the notebook in Colab.
+
+---
+
 ## 2026-12-30 — The share of newer word forms, and the distances at 800 words (#112, #94)
 
 **Goal.** Write up what we both counted on #112 as one finding, and answer Miron's question on #94: do the labels at 800

@@ -26,6 +26,9 @@ dist/
 .coverage
 htmlcov/
 
+# Figures that a notebook run outside Colab leaves in the repository
+/long_figures/
+
 # OS and editors
 .DS_Store
 Thumbs.db
