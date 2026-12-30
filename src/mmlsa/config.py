@@ -19,7 +19,7 @@ See ``docs/ARCHITECTURE.md`` section 7 and ``docs/DECISIONS.md`` I16.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Annotated, Any, Literal, cast
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
@@ -285,6 +285,19 @@ class MetricsExperimentConfig(_Base):
     """The share of outliers ``isolation_forest_fixed`` is told to expect."""
 
 
+class AggregatesExperimentConfig(_Base):
+    """Other aggregates of the chunk deltas and the check by scene, with no model call (#85)."""
+
+    quantiles: list[Annotated[float, Field(gt=0, lt=1)]] = Field(
+        default_factory=lambda: [0.75, 0.90]
+    )
+    """The levels of the quantile aggregates; each is reported as ``q`` and its percent."""
+    scene_attribution: str = "data/scene_attribution.yaml"
+    """The scenes of each co-written play that scholarship gives to the co-author."""
+    scene_min_share: float = Field(default=0.75, gt=0.5, le=1)
+    """The share of a chunk's words that must stand in one author's scenes to count for him."""
+
+
 class ExperimentConfig(_Base):
     """Parameters for the validation experiments in ``docs/EXPERIMENTS.md``."""
 
@@ -294,6 +307,7 @@ class ExperimentConfig(_Base):
     calibration: CalibrationExperimentConfig = Field(default_factory=CalibrationExperimentConfig)
     heldout: HeldoutExperimentConfig = Field(default_factory=HeldoutExperimentConfig)
     metrics: MetricsExperimentConfig = Field(default_factory=MetricsExperimentConfig)
+    aggregates: AggregatesExperimentConfig = Field(default_factory=AggregatesExperimentConfig)
 
 
 # ------------------------------------------------------------------------------------ root model

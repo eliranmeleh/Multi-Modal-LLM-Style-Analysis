@@ -1361,6 +1361,33 @@ property of a run, not of the method; the order is what carries over.
 classifiers (#61) and, after #69, the held-out and mixture checks. Q9, Q26 and Q27 go to the
 supervisors with these numbers.
 
+**Update, 2026-12-28: point 3 from a command, with the check by scene (#85, I54).**
+`python -m mmlsa experiment aggregates --config configs/full.yaml --baseline 20261216T1757-ff6f0132-s20260731-full`,
+run `20261228T0947-9582b457-s20260731-aggregates`, no call, on `1e12c86` with a clean tree. It gives the numbers of
+point 3 again: King Henry VI Part 1 is at rank 9 under the upper quartile, and shares ranks 9 and 10 with King
+Henry VIII under the share of chunks above a chunk-level threshold, where the two have the same score. No aggregate
+finds more than 2 of the 5 (`aggregates.csv`, `scores.csv`).
+
+The check by scene, which point 3 left open, by the rule of F-15 (`data/scene_attribution.yaml`). Mean delta per
+chunk over the runs; the last two rows are the same command on the ten runs at 800 words (F-24), run
+`20261228T0947-d090e8ae-s20260731-aggregates`:
+
+| Play | Run | Shakespeare | Co-author | Mann-Whitney, two-sided | Shift check |
+|------|-----|-------------|-----------|-------------------------|-------------|
+| King Henry VIII | this run | 0.0534 (21 chunks) | Fletcher 0.0476 (32 chunks) | p = 0.55 | 67 percent |
+| Timon of Athens | this run | 0.0306 (31 chunks) | Middleton 0.0389 (16 chunks) | p = 0.007 | 76 percent |
+| King Henry VIII | ten runs, 800 words | 0.0524 (10 chunks) | Fletcher 0.0456 (14 chunks) | p = 0.46 | 53 percent |
+| Timon of Athens | ten runs, 800 words | 0.0264 (16 chunks) | Middleton 0.0477 (7 chunks) | p = 0.022 | 20 percent |
+
+Fletcher's scenes score a little below Shakespeare's in both runs, as in both pilots. Middleton's score higher in
+both, and in 9 of the ten runs at 800 words taken alone. But neighbouring chunks are not independent, so the
+p-values are too small. The shift check moves the author labels along the play: a difference at least this large
+comes up at 76 percent of the positions at 400 words and at 20 percent at 800. For Timon of Athens that is a hint and
+no more. Success metric 3 stays failed, 1 of 5. These numbers were first computed with a script outside the
+repository (#85, 2026-12-24); the command gives them again, except that King Henry VIII's p-value at 400 words is
+0.55 and was given as 0.56. The first script computed the same 0.5545: it printed 0.555, and that was rounded a
+second time (#114).
+
 ---
 
 ### F-22. Calibration: repeated rewrites give the same delta, mostly because they give the same text

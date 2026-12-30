@@ -87,6 +87,7 @@ recorded. The mechanics, the replay included, are tested offline in
 | 4. Optional refinement | `configs/purification.yaml` | M17 | conditional |
 | 5. Control experiment and comparison | `configs/control.yaml` | M13 | F-06 |
 | Distance and classifier comparison (I51) | any finished run, `experiment metrics` | M16 | `experiments/metrics.py`; `unit/test_metrics.py`, `integration/test_metric_comparison.py`, `unit/test_cli.py` |
+| Other aggregates and the check by scene (I54) | any finished run, `experiment aggregates` | #85 | `experiments/aggregates.py`, `experiments/scenes.py`; `unit/test_aggregates.py`, `unit/test_scenes.py`, `integration/test_aggregates_command.py` |
 
 ## Risks (book section 4.10)
 

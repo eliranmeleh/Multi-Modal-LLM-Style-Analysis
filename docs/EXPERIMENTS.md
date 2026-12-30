@@ -183,6 +183,23 @@ Forest variants, and writes `comparison.csv`, `scores.csv` and `summary.md` to a
 call, so no `--yes`. The definitions and the selection rule are `DECISIONS.md` I51 and
 `docs/designs/M16-distance-and-classifier-comparison.md`.
 
+## Other aggregates, and the check by scene
+
+Not a stage of Book A: two diagnostics beside the scores, asked for in #85. The mean stays Step 5, and
+success metric 3 stays the one measured on it.
+
+```bash
+python -m mmlsa experiment aggregates --config configs/full.yaml --baseline <RUN_ID>
+```
+
+It reads the baseline's saved chunk deltas and scores, so it needs neither the archive of rewrites nor a
+key. It scores every creation under the mean, the median, the 0.75 and 0.90 quantiles and the share of
+its chunks above a chunk-level threshold, and inside each play of `data/scene_attribution.yaml` it
+compares the chunks of the co-author's scenes with the rest. It writes `aggregates.csv`, `scores.csv`
+and `summary.md` to a new run directory, and `scenes.csv` and `scene_chunks.csv` when a play of the
+division could be compared. No call, so no `--yes`. The definitions are `DECISIONS.md` I54 and
+`docs/designs/aggregates-and-scenes.md`.
+
 ## Reporting standard
 
 Every experiment writes into the run report:

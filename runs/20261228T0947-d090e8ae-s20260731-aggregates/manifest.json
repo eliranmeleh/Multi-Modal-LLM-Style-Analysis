@@ -1,0 +1,36 @@
+{
+  "aggregates": [
+    "mean",
+    "median",
+    "q75",
+    "q90",
+    "share_above"
+  ],
+  "baseline": "20261223T2019-1b9c7c3b-s20260731-full",
+  "calls": {},
+  "chunk_thresholds": [
+    0.059387999999999996,
+    0.0836675,
+    0.0537145,
+    0.068703,
+    0.07099,
+    0.07433100000000001,
+    0.087338,
+    0.111747,
+    0.0705295,
+    0.2861415
+  ],
+  "config_hash": "d090e8ae808b125018235ab9eeba10331e4bedd8c356b0260352bbdac4237bd6",
+  "dirty": false,
+  "ended_utc": "2026-12-28T09:47:34.619822+00:00",
+  "experiment": "aggregates",
+  "git_commit": "1e12c865763cce8f9a00921ca88c84e3f2a96afa",
+  "plays_compared": [
+    "king_henry_viii",
+    "the_life_of_timon_of_athens"
+  ],
+  "plays_left_out": [],
+  "run_id": "20261228T0947-d090e8ae-s20260731-aggregates",
+  "seed": 20260731,
+  "started_utc": "2026-12-28T09:47:34.466528+00:00"
+}
