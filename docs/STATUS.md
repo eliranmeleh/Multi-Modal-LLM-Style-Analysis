@@ -101,7 +101,7 @@ In order. Keep this list short; three to five items.
 3. **#107:** rescore the run of record with speaker labels and stage directions removed from both sides, with no model call (Q26).
 4. **The replay bundles of the validation checks** (#46): agreed, they go into one release archive and not into the
    repository. Left: publish it.
-5. **Finish M15** and the small issues #71 and #72.
+5. **Finish M15.**
 
 ## Blocked / waiting on
 
