@@ -21,6 +21,28 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 ---
 
+## 2026-12-30 — The poster, and the replay tried again from a fresh clone (#117)
+
+**Goal.** The first of the files the course asks for at submission: the A0 poster.
+
+**Done.**
+- `docs/poster/build.py` builds `poster/Poster_Phase_B.pptx`, which can be edited in PowerPoint, and the PDF for the
+  printer. The chart is drawn from the run of record's `scores.csv` and `threshold.json`; the other numbers are those of
+  `docs/RESULTS.md`. The QR code opens the repository.
+- `docs/REPRODUCIBILITY_GUIDE.md` 4.2 explains a warning that the replay prints (below).
+
+**Verified.** In a fresh clone of the public repository at `b5defab`, with no key: `corpus verify`, 71 checks passed; the
+three-text example, `tau` 0.0517 and 1 of 3; `reproduce` on the run of record, byte for byte, 27 seconds, 8,179 answers from
+the cache and none from the model. The poster's example sentence gives 3 of 6 with `FunctionWordEditDistance`. PowerPoint
+reports no text taller than its box.
+
+**Surprised by.** The replay in that untouched clone warned of local changes. The guide says to unpack the archive into the
+repository, and its three loose files make the tree look changed. An examiner who follows the guide sees the same line.
+
+**Next.** The book as Word and PDF, and the video.
+
+---
+
 ## 2026-12-30 — The share of newer word forms, and the distances at 800 words (#112, #94)
 
 **Goal.** Write up what we both counted on #112 as one finding, and answer Miron's question on #94: do the labels at 800
