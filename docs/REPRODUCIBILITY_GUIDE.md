@@ -153,6 +153,10 @@ record          <temporary folder>/20261216T1757-ff6f0132-s20260731-full.reprodu
 REPRODUCED      byte for byte
 ```
 
+One line before these may begin with `WARNING` and say that the code "has local changes". The archive, its
+checksum file and `RELEASE.md`, unpacked into the repository, count as such changes. When `git status --short`
+lists only these three, the code is the run's own and the warning can be ignored.
+
 `scores.csv` holds every creation's score and label; `threshold.json` holds the threshold `tau` and
 its diagnostics. Byte-for-byte equality of both means every number in the book's results tables is
 reproduced. The command exits with code 0 when they match and 1 when they do not.
