@@ -27,7 +27,7 @@ here and, crucially, **why** — the reasoning that would otherwise be lost betw
 
 **Done.**
 - `docs/designs/extraction-prompt.md`: the wording, the rule, the price. `docs/MEETINGS.md` item X. No code and no model call.
-- F-31 and `tests/integration/test_runs_as_unit.py`; an update in F-06.
+- F-31 and `tests/integration/test_runs_as_unit.py`; an update in F-06; a second table in section 7.8 of the notebook.
 
 **Decided.** Only the extraction prompt changes, and not the rewrite prompt as #112 first proposed. The run is the unit of the test.
 
